@@ -30,7 +30,8 @@ Later, still on 2026-12-21:
 - New version notice (off by default) and the `publish` workflow: Windows installer and a release per tag.
   The `dev` PR went into `master` and the tag `v0.0.12` was created, but the release did not go out: the
   workflow failed the first time and is being fixed on a test branch.
-- Main documentation in English; the Portuguese documentation moved to `docs/pt-BR/`.
+- Main documentation in English; the Portuguese documentation moved to `docs/pt-BR/`. This log is
+  English only.
 
 ## 2026-12-20 and 2026-12-21 · 0.0.2 to 0.0.11
 
