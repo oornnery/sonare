@@ -70,7 +70,7 @@ uv run task fmt
 
 Guia de uso em [user-guide/](user-guide/README.md), instalação em
 [installation.md](installation.md), arquitetura em [architecture.md](architecture.md),
-andamento em [log.md](log.md), mudanças em [CHANGELOG.md](CHANGELOG.md). A documentação é escrita primeiro em
+andamento em [log.md](../log.md) (só em inglês), mudanças em [CHANGELOG.md](CHANGELOG.md). A documentação é escrita primeiro em
 inglês; esta pasta é a tradução, atualizada na mesma mudança.
 
 ## Licença

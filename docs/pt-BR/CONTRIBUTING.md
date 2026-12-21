@@ -26,7 +26,7 @@ corrige no código: não a desligue nem a afrouxe.
 - O trabalho entra em `dev`; `master` recebe por PR.
 - Um comportamento novo vem com o seu teste e com a documentação, no mesmo commit.
 - A documentação é escrita em inglês (`README.md`, `docs/`); a mesma mudança atualiza a tradução em
-  `docs/pt-BR/`.
+  `docs/pt-BR/`. O registro de trabalho (`docs/log.md`) existe só em inglês.
 - Leia [docs/development.md](development.md) antes de mexer na interface: ele lista as
   convenções e as pegadinhas do Ardor.
 - A interface não chama SIP durante a renderização, e a engine não conhece a interface. Veja
