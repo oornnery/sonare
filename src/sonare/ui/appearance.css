@@ -1,0 +1,12 @@
+/* Appearance panel: the selected item is a neutral fill with a 1px border, no double ring. */
+.ui-look-option[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--foreground);
+  box-shadow: none;
+}
+.ui-appearance {
+  width: min(20rem, calc(100vw - 4rem));
+}
+/* The focus the panel gives the first option on open does not become a second ring. */
+.ui-look-option:focus, .ui-look-option:focus-visible { outline: none; box-shadow: none; }
+.ui-look-option:focus-visible:not([aria-pressed="true"]) { border-color: var(--muted-foreground); }

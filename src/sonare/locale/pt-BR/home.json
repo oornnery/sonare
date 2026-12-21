@@ -1,0 +1,17 @@
+{
+  "Add": "Adicionar",
+  "Done": "Concluir",
+  "Outgoing account": "Conta de saída",
+  "Send the message": "Enviar a mensagem",
+  "Choose the outgoing account": "Escolher a conta de saída",
+  "Hide": "Esconder",
+  "Close the window or the search": "Fechar a janela ou a busca",
+  "Call the typed number": "Ligar para o número digitado",
+  "Customize": "Personalizar",
+  "Redial": "Rediscar",
+  "Restore default": "Restaurar padrão",
+  "Outgoing through {label}": "Saída por {label}",
+  "{label} is turned off": "{label} está desligada",
+  "{n} pinned": "{n} fixados",
+  "Drag the cards to change their order or column.": "Arraste os cartões para mudar a ordem ou a coluna."
+}

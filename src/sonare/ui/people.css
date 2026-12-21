@@ -1,0 +1,33 @@
+/* Contacts and Accounts. */
+/* Contacts: list and detail side by side to the footer; in a narrow window, one or the other. */
+.people {
+  flex: 1 1 0; min-height: 24rem;
+}
+.people > * { min-height: 0; min-width: 0; }
+.people .back-only { display: none; }
+/* Stacked: one pane at a time, filling the remaining height (no gap below) */
+.people.stacked > :first-child, .people.stacked > :last-child { flex: 1 1 0 !important; }
+.people.stacked.open > :first-child, .people.stacked:not(.open) > :last-child { display: none; }
+.people.stacked .back-only { display: flex; flex: none; }
+/* Avatar always round, rows of one name line and one number line. */
+.people .ui-avatar { min-width: var(--avatar-size, 2rem); min-height: var(--avatar-size, 2rem); }
+.people .ui-item.sm { padding: 0.5rem 0.75rem; }
+.people .ui-item-content { gap: 0; }
+/* Accounts: tab text does not wrap, the type button fits on the line. */
+.ui-toggle-group .ui-toggle { white-space: nowrap; }
+/* Account editor: the save bar sits at the window bottom, opaque and away from the floating phone. */
+.save-bar {
+  position: sticky; bottom: 0; z-index: 4; background: var(--background);
+  padding: 0.5rem 4.5rem 0.5rem 0;
+}
+/* Readable list avatar: 2rem, initials in xs. */
+.people .ui-item-media .ui-avatar { width: 2rem; height: 2rem; flex: none; font-size: var(--text-xs); }
+
+/* Watched: a dot with the line state color; text on a single line. */
+.blf-dot { display: block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--muted-foreground); }
+.blf-dot.tone-success { background: var(--success, #16a34a); }
+.blf-dot.tone-warning { background: var(--warning, #d97706); }
+.blf-dot.tone-destructive { background: var(--destructive); }
+.watched .ui-item-title, .watched .ui-item-description {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}

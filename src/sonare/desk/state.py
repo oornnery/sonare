@@ -1,0 +1,186 @@
+"""What the shell, Home and History are showing: open dialer, filters, tabs."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import field
+from typing import TYPE_CHECKING
+
+from ardor import Field, State, toast, window
+
+from sonare import autostart
+from sonare.desk import layout
+from sonare.desk.layout import DOCK_WIDTH, clamp_dock
+from sonare.folder import open_folder
+from sonare.i18n import t
+from sonare.paths import data_dir
+from sonare.runtime import rt
+
+if TYPE_CHECKING:
+    from sonare.telephony.models import Event
+
+
+def tray_running() -> bool:
+    return (tray := rt().tray) is not None and tray.running
+
+
+class DeskState(State):
+    dialer: bool = False  # the floating phone is open
+    docked: bool = False  # the docked phone in a right column (stored across sessions)
+    dock_width: int = DOCK_WIDTH  # docked column width, in px (stored across sessions)
+    dialer_tab: str = 'keys'  # keys, contacts
+    shortcuts: bool = False  # the shortcuts dialog
+    about: bool = False  # the About Sonare dialog
+    on_top: bool = False  # the window stays on top (stored across sessions)
+    start_minimized: bool = False  # the window opens minimized
+    close_to_tray: bool = False  # closing hides the window in the tray (stored across sessions)
+    autostart: bool = (
+        False  # the app starts with the system (the file or key is the source of truth)
+    )
+    quality_range: str = '24h'  # 24h, 7d: the Quality card period
+    keypad: bool = False  # the DTMF keypad on the call card
+    history_filter: str = 'all'  # all, missed, failed, scripts
+    history_account: str = 'all'
+    history_way: str = 'all'  # all, in, out
+    history_range: str = 'all'  # all, today, yesterday, 7, 30, custom
+    history_dates: tuple[str, str] = ('', '')  # YYYY-MM-DD, start and end of the custom period
+    history_clear: bool = False  # the clear-history dialog
+    history_older: str = '30'  # clear what is older than this many days; '0' is everything
+    history_search: Field = Field()
+    accounts_tab: str = 'accounts'  # accounts, keepalive
+    account_search: Field = Field()
+    contact_search: Field = Field()
+    home_cols: layout.Columns = layout.DEFAULT  # the Home cards, per column
+    # divider sizes, per page
+    panes: layout.Panes = field(default_factory=lambda: layout.load_panes(None))
+    home_editing: bool = False  # Customize mode: the layout is a draft until Done
+
+    def boot(self) -> None:
+        """Filters start open; the phone comes back docked if it was."""
+        self.docked = rt().store.get('dialer_docked') == '1'
+        self.dialer = self.docked
+        self.dock_width = clamp_dock(rt().store.get('dock_width'))
+        self.home_cols = layout.load(rt().store.get('home_layout'))
+        self.panes = layout.load_panes(rt().store.get('pane_sizes'))
+        self.on_top = rt().store.get('on_top') == '1'
+        self.start_minimized = rt().store.get('start_minimized') == '1'
+        self.close_to_tray = rt().store.get('close_to_tray') == '1'
+        self.autostart = autostart.enabled()
+        if self.on_top:
+            window('on_top')
+        if self.start_minimized:
+            window('minimize')
+
+    def on_event(self, event: Event) -> None:
+        """The shell only reads the root state."""
+
+    def hides_on_close(self) -> bool:
+        """Closing the window only hides it, and only if there is a tray to bring it back."""
+        return self.close_to_tray and tray_running()
+
+    def toggle_dialer(self) -> None:
+        self.dialer = not self.dialer
+
+    def toggle_dock(self) -> None:
+        self.docked = not self.docked
+        self.dialer = True
+        rt().store.set('dialer_docked', '1' if self.docked else '0')
+
+    def set_dock_width(self, width: int) -> None:
+        self.dock_width = width
+        rt().store.set('dock_width', str(width))
+
+    def open_dialer(self) -> None:
+        """The keypad: opens the phone on the keys tab, where DTMF is sent."""
+        self.dialer, self.dialer_tab = True, 'keys'
+
+    def close_dialer(self) -> None:
+        self.dialer = False
+
+    def ask_clear(self) -> None:
+        self.history_clear = True
+
+    def set_clear(self, is_open: bool) -> None:
+        self.history_clear = is_open
+
+    def toggle_keypad(self) -> None:
+        self.keypad = not self.keypad
+
+    def show_shortcuts(self) -> None:
+        self.shortcuts = True
+
+    def set_shortcuts(self, is_open: bool) -> None:
+        self.shortcuts = is_open
+
+    def show_about(self) -> None:
+        self.about = True
+
+    def open_data(self) -> None:
+        open_folder(data_dir())
+
+    def set_about(self, is_open: bool) -> None:
+        self.about = is_open
+
+    def toggle_fullscreen(self) -> None:
+        window('fullscreen')
+
+    def set_on_top(self, on: bool) -> None:
+        self.on_top = on
+        rt().store.set('on_top', '1' if on else '0')
+        window('on_top' if on else 'off_top')
+
+    def set_start_minimized(self, on: bool) -> None:
+        self.start_minimized = on
+        rt().store.set('start_minimized', '1' if on else '0')
+
+    def set_close_to_tray(self, on: bool) -> None:
+        self.close_to_tray = on
+        rt().store.set('close_to_tray', '1' if on else '0')
+
+    def set_autostart(self, on: bool) -> None:
+        try:
+            autostart.set_enabled(on)
+        except OSError as exc:
+            toast(
+                t('Could not change starting with the system'),
+                description=str(exc),
+                tone='warning',
+            )
+            return
+        self.autostart = on
+
+    def resize(self, page: str, sizes: list[float]) -> None:
+        """A divider was released: stores the page sizes (invalid ones are ignored)."""
+        if page in layout.PANES and (fixed := layout.valid_panes(page, sizes)) is not None:
+            self.panes = {**self.panes, page: fixed}
+            rt().store.set('pane_sizes', json.dumps(self.panes))
+
+    def edit_home(self) -> None:
+        self.home_editing = True
+
+    def arrange(self, raw: object) -> None:
+        """A card was dropped: the new order applies if it has the same cards as before."""
+        cols = layout.load(raw if isinstance(raw, str) else None)
+        if cols == layout.DEFAULT and str(raw).replace(' ', '') != layout.dump(cols).replace(
+            ' ', ''
+        ):
+            return  # load returns the default for what it does not understand
+        if sorted([*cols[0], *cols[1]]) == sorted([*self.home_cols[0], *self.home_cols[1]]):
+            self.home_cols = cols
+
+    def hide_card(self, card: str) -> None:
+        self.home_cols = layout.hide(self.home_cols, card)
+
+    def add_card(self, card: str) -> None:
+        self.home_cols = layout.add(self.home_cols, card)
+
+    def reset_home(self) -> None:
+        self.home_cols = layout.DEFAULT
+
+    def finish_home(self) -> None:
+        rt().store.set('home_layout', layout.dump(self.home_cols))
+        self.home_editing = False
+
+    def discard_home(self) -> None:
+        self.home_cols = layout.load(rt().store.get('home_layout'))
+        self.home_editing = False

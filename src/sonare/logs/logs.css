@@ -1,0 +1,13 @@
+/* The logs screen: dense lines (mono xs, 2px padding, no border) and the empty state with a solid border. */
+.log-list { gap: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
+.log-list .ui-list-item { padding: 2px 0.75rem; border-radius: 0; line-height: 1.4; font-size: var(--text-xs); }
+.log-list .ui-badge { padding: 0; border: 0; background: none; height: auto; line-height: 1.4; font-size: var(--text-xs); }
+.log-empty { border-style: solid !important; }
+/* the list and the detail reach the footer */
+.log-grid { flex: 1 1 0; min-height: 0; }
+/* stacked: the list takes 3/5 of the height, the detail 2/5 */
+.log-grid.stacked {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem;
+  flex: none; height: calc(100vh - 17rem); min-height: 28rem;
+  grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+}

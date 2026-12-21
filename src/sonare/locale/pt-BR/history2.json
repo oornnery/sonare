@@ -1,0 +1,23 @@
+{
+  "90 days": "90 dias",
+  "The calls leave this computer, with their signalling, RTP, notes and recording. This cannot be undone.": "As chamadas saem deste computador, com a sinalização, o RTP, as notas e a gravação de cada uma. Não dá para desfazer.",
+  "Notes are available once the call ends.": "As notas ficam disponíveis quando a chamada terminar.",
+  "The notes are longer than {limit} characters": "As notas passam de {limit} caracteres",
+  "Copy summary": "Copiar resumo",
+  "From": "De",
+  "Pick the period": "Escolha o período",
+  "Dates…": "Datas…",
+  "Tags": "Etiquetas",
+  "Outgoing": "Feita",
+  "History cleared": "Histórico limpo",
+  "Older than": "Mais antigas que",
+  "At most {n} tags per call": "No máximo {n} etiquetas por chamada",
+  "Notes saved": "Notas salvas",
+  "Number, note or tag": "Número, nota ou etiqueta",
+  "What happened on this call": "O que aconteceu nesta chamada",
+  "Yesterday": "Ontem",
+  "Comma-separated. They show in the list and in the search.": "Separadas por vírgula. Aparecem na lista e entram na busca.",
+  "A tag is longer than {limit} characters": "Uma etiqueta passa de {limit} caracteres",
+  "echo, customer, test": "eco, cliente, teste",
+  "script": "script"
+}

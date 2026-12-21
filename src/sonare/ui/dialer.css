@@ -1,0 +1,43 @@
+/* Dialer: keypad, modes and docked column. */
+.dialer {
+  position: fixed; right: 1.5rem; bottom: 6rem; z-index: 29; width: 20rem;
+  padding: 1rem; border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.5);
+  background: var(--popover); color: var(--popover-foreground); box-shadow: var(--shadow-md);
+  display: flex; flex-direction: column; gap: 0.75rem;
+}
+.dialer .ui-button-group {
+  width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+}
+.dialer .ui-toggle { border: 0; border-radius: 0; justify-content: center; }
+.dialer .ui-toggle + .ui-toggle { border-left: 1px solid var(--border); }
+.dialer .ui-toggle[aria-pressed='true'] { background: var(--accent); color: var(--accent-foreground); }
+.dialer .ui-toggle:disabled { opacity: 0.5; }
+
+/* Docked: full column beside the content, which shrinks (SidePanel: width and handle are
+   Ardor's). Too narrow, it floats again like the loose phone. */
+@media (min-width: 1000px) {
+  .dialer.dock {
+    position: relative; inset: auto; margin: 0; padding: 0; z-index: auto; border-width: 0;
+    border-radius: 0; box-shadow: none; background: transparent;
+  }
+  .dock-body { height: 100%; padding: 1rem; }
+  body:has(.dock) .ui-fab { display: none; }
+}
+@media (max-width: 999px) {
+  .dialer.dock { width: 20rem !important; }
+  .dialer.dock > .ui-sidepanel-handle { display: none; }
+}
+.dock-body { display: flex; flex-direction: column; gap: 0.75rem; }
+/* Call with the icon beside the text; redial and message square, the height of Call. */
+.dialer .ui-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; }
+.dialer .ui-button.lg { height: 2.5rem; min-width: 2.5rem; }
+
+/* The header bell: the number sits over the button corner and does not push its neighbors. */
+.bell { position: relative; display: inline-flex; flex: none; }
+.bell-count {
+  position: absolute; top: -0.125rem; right: -0.125rem; min-width: 1rem; height: 1rem;
+  padding: 0 0.25rem; border-radius: 999px; background: var(--destructive);
+  color: var(--destructive-foreground, #fff); font-size: 0.625rem; line-height: 1rem;
+  text-align: center; pointer-events: none;
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Sonare
+GenericName=Softphone SIP
+Comment=Softphone SIP com diagnóstico de chamadas
+Exec=sonare %u
+Icon=sonare
+Terminal=false
+Categories=Network;Telephony;
+MimeType=x-scheme-handler/sip;x-scheme-handler/sips;x-scheme-handler/tel;
+StartupWMClass=sonare

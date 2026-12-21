@@ -1,0 +1,7 @@
+{
+  "What the engine and the accounts said, with the whole SIP message.": "O que a engine e as contas disseram, com a mensagem SIP inteira.",
+  "SIP tests without placing a call: OPTIONS, URI, SDP and network.": "Testes de SIP sem fazer chamada: OPTIONS, URI, SDP e rede.",
+  "Answer after (s)": "Atender depois de (s)",
+  "Answer after: 0 to {n} s": "Atender depois de: de 0 a {n} s",
+  "Invalid DTMF: {method}": "DTMF inválido: {method}"
+}

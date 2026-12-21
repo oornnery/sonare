@@ -1,0 +1,142 @@
+"""What the diagnostics screen shows: the open dialog, the chosen message, the filters."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+from ardor import Field, State, copy, navigate, save_file, toast
+
+from sonare.diagnostics import export
+from sonare.i18n import t
+from sonare.runtime import rt
+
+if TYPE_CHECKING:
+    from sonare.journal import LogLine
+    from sonare.telephony.models import CallRecord, Event, RtpSample, SipMsg
+
+RECORD = 'record'  # `selected` when the screen shows a call from history
+CLOSED = 'closed'  # `selected` after the x: nothing open, not even the call in progress
+LOG_TAIL = 500  # log lines drawn; the exported file has all of them
+
+
+class DiagState(State):
+    selected: str = ''  # the Call-ID of an in-memory dialog, or RECORD
+    record: CallRecord | None = None
+    sip: tuple[SipMsg, ...] = ()  # the trace of the open history call
+    rtp: tuple[RtpSample, ...] = ()
+    message: int = -1  # the message chosen on the ladder
+    tab: str = 'ladder'
+    note: Field = Field()  # notes and tags of the open history call
+    note_tags: Field = Field()
+    detail: str = 'table'  # the chosen message: 'table' or 'raw'
+    search: Field = Field()
+    log_search: Field = Field()
+    log_level: str = 'all'
+    log_source: str = 'all'
+    log_paused: bool = False
+    log_frozen: tuple[LogLine, ...] = ()  # what was on screen when paused
+
+    def boot(self) -> None:
+        """Nothing to load: diagnostics starts empty."""
+
+    def on_event(self, event: Event) -> None:
+        """Events already went to the journal through the root state."""
+
+    # ------------------------------------------------------------ what to show
+
+    def choose(self, selected: str) -> None:
+        self.selected, self.message = selected, -1
+        self.note, self.note_tags = Field(), Field()
+
+    def open_live(self, call_id: str) -> None:
+        self.choose(call_id)
+        navigate('history')
+
+    def open_record(self, call_id: int) -> None:
+        store = rt().store
+        record = next((r for r in store.calls(limit=100_000) if r.id == call_id), None)
+        if record is None:
+            toast(t('This call is no longer in the history'), tone='warning')
+            return
+        self.record = record
+        self.sip, self.rtp = store.trace(call_id)
+        # shortcut: the dialog end (486, ACK) arrives after the call is saved and is only in the
+        # journal of this session; save late ones to the database when history needs them
+        live = tuple(rt().journal.sip.get(record.call_id, ()))
+        if len(live) > len(self.sip):
+            self.sip = live
+        self.choose(RECORD)
+        self.note, self.note_tags = Field(record.notes), Field(record.tags)
+        navigate('history')
+
+    def close(self) -> None:
+        self.choose(CLOSED)
+
+    def select_message(self, index: int) -> None:
+        self.message = index
+
+    def copy_text(self, text: str) -> None:
+        copy(text)
+        toast(t('Copied'))
+
+    def messages(self) -> tuple[SipMsg, ...]:
+        """Messages of the open dialog (outside a handler: read only)."""
+        if self.selected == RECORD:
+            return self.sip
+        return tuple(rt().journal.sip.get(self.selected, ()))
+
+    def copy_message(self) -> None:
+        messages = self.messages()
+        if 0 <= self.message < len(messages):
+            copy(export.sanitize(messages[self.message].raw))
+            toast(t('Message copied, without credentials'))
+
+    # ------------------------------------------------------------ export
+
+    def export_ladder(self) -> None:
+        save_file(DiagState.write_ladder, name='escada-sip.txt', types=(t('Text (*.txt)'),))
+
+    def write_ladder(self, path: str) -> None:
+        self._write(path, export.ladder_text(self.messages()))
+
+    def export_sip(self) -> None:
+        save_file(DiagState.write_sip, name='mensagens-sip.txt', types=(t('Text (*.txt)'),))
+
+    def write_sip(self, path: str) -> None:
+        self._write(path, export.sip_text(self.messages()))
+
+    def export_report(self) -> None:
+        save_file(DiagState.write_report, name='relatorio-chamada.json', types=('JSON (*.json)',))
+
+    def write_report(self, path: str) -> None:
+        record = self.record if self.selected == RECORD else None
+        samples = self.rtp if self.selected == RECORD else ()
+        data = export.report(record, self.messages(), samples)
+        self._write(path, json.dumps(data, ensure_ascii=False, indent=2))
+
+    def export_logs(self) -> None:
+        save_file(DiagState.write_logs, name='sonare-logs.txt', types=(t('Text (*.txt)'),))
+
+    def write_logs(self, path: str) -> None:
+        self._write(path, export.logs_text(rt().journal.logs))
+
+    def _write(self, path: str | tuple[str, ...], text: str) -> None:
+        target = Path(path[0] if isinstance(path, tuple) else path)
+        try:
+            target.write_text(text, encoding='utf-8')
+        except OSError as exc:
+            toast(t('Could not save'), description=str(exc), tone='destructive')
+            return
+        toast(t('Saved to {name}', name=target.name), tone='success')
+
+    # ------------------------------------------------------------ logs
+
+    def pause_logs(self, paused: bool) -> None:
+        self.log_paused = paused
+        self.log_frozen = tuple(rt().journal.logs) if paused else ()
+
+    def clear_logs(self) -> None:
+        rt().journal.logs.clear()
+        self.log_frozen = ()

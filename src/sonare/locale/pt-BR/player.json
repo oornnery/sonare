@@ -1,0 +1,18 @@
+{
+  "Ended by": "Encerrada por",
+  "Other side": "Outro lado",
+  "You": "Você",
+  "hung up": "desligou",
+  "cancelled": "cancelou",
+  "rejected": "recusou",
+  "network failure": "falha de rede",
+  "Notify": "Notificar",
+  "Shows a system notification. In browser mode it only goes to the run log.": "Mostra uma notificação do sistema. No modo navegador fica só no registro da execução.",
+  "Title": "Título",
+  "Webhook": "Webhook",
+  "Sends a JSON POST (script, number and text). Fails unless the answer is 2xx.": "Envia um POST com JSON (script, número e texto). Falha se a resposta não for 2xx.",
+  "Only http:// or https://": "Só http:// ou https://",
+  "A secret variable, like ${webhook_secret}; signs with HMAC-SHA256": "Uma variável segredo, como ${webhook_secret}; assina com HMAC-SHA256",
+  "no notifications here: {text}": "sem notificações aqui: {text}",
+  "URL": "URL"
+}

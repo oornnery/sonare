@@ -1,0 +1,14 @@
+/* Home, search and shortcuts. */
+.recent .col-result { min-width: 5rem; text-align: right; }
+.recent .col-when { min-width: 3rem; text-align: right; }
+.home-off { visibility: hidden; }
+.ui-avatar { flex: none; }
+.ui-palette { max-height: 70vh; margin-top: 8vh; }
+.ui-modal-close:focus, .ui-modal-close:focus-visible { outline: none; box-shadow: none; }
+.ui-shortcuts { columns: 2 16rem; }
+
+/* Customize: cards can be dragged; the one being dragged is translucent. */
+.home-editing [data-key^="home-card-"] { cursor: grab; }
+.home-editing [data-key^="home-card-"].dragging { opacity: 0.4; }
+.home-editing .home-col { min-height: 6rem; }
+.home-grip { color: var(--muted-foreground); }

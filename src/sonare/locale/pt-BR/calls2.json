@@ -1,0 +1,23 @@
+{
+  "WAV file...": "Arquivo WAV...",
+  "Drag to change the order. Applies to all accounts.": "Arraste para mudar a ordem. Vale para todas as contas.",
+  "Answer after (s)": "Atender depois de (s)",
+  "Answer after: 0 to {n} s": "Atender depois de: de 0 a {n} s",
+  "Invalid DTMF: {method}": "DTMF inválido: {method}",
+  "For incoming calls: the app's, none or your own WAV.": "Das chamadas recebidas: o do app, nenhum ou um WAV.",
+  "In-band (in the audio)": "In-band (no áudio)",
+  "Unavailable (480)": "Indisponível (480)",
+  "Early media (183)": "Mídia antecipada (183)",
+  "None chosen: PCMA and PCMU apply, the simple-phone default.": "Nenhum escolhido: valem PCMA e PCMU, o padrão do simple-phone.",
+  "Not a WAV that Sonare can play": "Não é um WAV que o Sonare saiba tocar",
+  "Busy (486)": "Ocupado (486)",
+  "The caller hears your audio before you answer.": "Quem liga ouve o seu áudio antes de você atender.",
+  "RFC 4733 is the most widely accepted.": "RFC 4733 é o mais aceito.",
+  "SIP INFO": "SIP INFO",
+  "Silent": "Silencioso",
+  "Keypad and incoming calls": "Teclado e chamadas recebidas",
+  "Rings this long before answering on its own. 0 answers at once.": "Toca esse tempo antes de atender sozinho. 0 atende na hora.",
+  "Plays each dialer key's DTMF tone on the speaker.": "Toca o tom DTMF de cada tecla do discador no alto-falante.",
+  "Key tones": "Tom nas teclas",
+  "Ringtone": "Toque"
+}

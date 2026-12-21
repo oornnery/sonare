@@ -1,0 +1,21 @@
+/* Side-by-side panes with a draggable divider (Ardor's Resizable): 1px line, handle only on
+   hover or focus, no shadow or colored stripe. */
+.panes > .ui-resizable-handle { width: 1rem; background: none; box-shadow: none; }
+.panes > .ui-resizable-handle::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: calc(50% - 0.5px); width: 1px;
+  background: var(--border);
+}
+.panes > .ui-resizable-handle:hover::before, .panes > .ui-resizable-handle:active::before,
+.panes > .ui-resizable-handle:focus-visible::before { background: var(--muted-foreground); }
+.panes > .ui-resizable-handle:hover, .panes > .ui-resizable-handle:active,
+.panes > .ui-resizable-handle:focus-visible { background: none; box-shadow: none; outline: none; }
+.panes .ui-resizable-grip {
+  position: relative; opacity: 0; background: var(--muted); color: var(--muted-foreground);
+}
+.panes > .ui-resizable-handle:hover .ui-resizable-grip,
+.panes > .ui-resizable-handle:active .ui-resizable-grip,
+.panes > .ui-resizable-handle:focus-visible .ui-resizable-grip { opacity: 1; }
+/* the list never shrinks to the point of cutting names */
+.people > :first-child, .split.panes > :first-child { min-width: 16rem; }
+/* The list filter (Favorites, Unread) does not wrap; the counter yields space. */
+.panes .ui-toggle { white-space: nowrap; flex: none; }

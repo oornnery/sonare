@@ -1,0 +1,21 @@
+{
+  "Export": "Exportar",
+  "Back to list": "Voltar à lista",
+  "Open in Messages": "Abrir em Mensagens",
+  "Calls with this contact appear here.": "As chamadas com este contato aparecem aqui.",
+  "Messages with an extension or contact appear here.": "As mensagens com um ramal ou contato aparecem aqui.",
+  "Pick a conversation": "Escolha uma conversa",
+  "Messages ({n})": "Mensagens ({n})",
+  "No calls": "Nenhuma chamada",
+  "No conversation matches": "Nenhuma conversa com esse filtro",
+  "Name, number or message": "Nome, número ou mensagem",
+  "Unread": "Não lidas",
+  "Try again": "Tentar de novo",
+  "View contact": "Ver contato",
+  "View in History": "Ver no Histórico",
+  "conversation": "conversa",
+  "conversations": "conversas",
+  "{when} · Not delivered": "{when} · Não entregue",
+  "Last call": "Última chamada",
+  "Last message": "Última mensagem"
+}

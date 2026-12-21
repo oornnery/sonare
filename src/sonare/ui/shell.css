@@ -1,0 +1,83 @@
+.fab-timer {
+  padding: 0.125rem 0.625rem; border: 1px solid var(--border); border-radius: 999px;
+  background: transparent; color: inherit; cursor: pointer;
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.fab-timer::before {
+  content: ""; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--success);
+}
+.metric { padding: 0.5rem 0.75rem; border-left: 1px solid var(--border); min-width: 0; }
+.metric:first-child { border-left: 0; }
+.metrics {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+.metric small { display: block; font-size: var(--text-xs); color: var(--muted-foreground); }
+.metric b { font-family: var(--font-mono); font-weight: 500; font-size: var(--text-sm); }
+.big-timer { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 600; }
+
+/* One scale for the whole app: card 1rem inside, 0.75rem between blocks. */
+.ui-card { gap: 0.75rem; padding: 1rem; }
+.ui-menubar { border: 0; box-shadow: none; background: transparent; }
+.list { display: flex; flex-direction: column; min-width: 0; }
+.list.inset { margin: 0 -0.75rem; }
+.list .ui-item { padding: 0.5rem 0.75rem; gap: 0.75rem; flex-wrap: nowrap; }
+.list .ui-item-media.icon {
+  width: 1.25rem; height: 1.25rem; border: 0; background: none; color: var(--muted-foreground);
+}
+.list .ui-item-content { min-width: 0; gap: 0; }
+.list .ui-item-title, .list .ui-item-description {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pane { display: flex; flex-direction: column; min-width: 0; padding: 0; gap: 0; }
+.pane-head { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; }
+.pane-bar {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.5rem 0.25rem 1rem;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.pane-body { padding: 0.5rem; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; }
+.pair > * { min-width: 0; width: 100%; }
+.panel { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; min-width: 0; }
+.call-head { display: flex; align-items: center; gap: 0.75rem; }
+.pair .ui-datepicker { width: 100%; }
+.call-head > :first-child { flex: 1; min-width: 0; }
+.call-head > :last-child { flex: none; }
+
+/* The shell: the sidebar sits in the background and the content is a rounded panel beside it. */
+body { background: var(--sidebar); }
+.ui-sidebar { border-right: 0; background: transparent; }
+.ui-sidebar + .ui-page {
+  margin: 0 0.5rem 0 0; padding: 0 1rem 1rem !important; border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px); background: var(--background);
+}
+.ui-sidebar + .ui-page > .ui-header {
+  position: sticky; top: 0; z-index: 5; margin: 0 -1rem; padding: 0 1rem;
+  border-radius: calc(var(--radius) + 4px) calc(var(--radius) + 4px) 0 0;
+}
+.ui-statusbar { border-top: 0; background: transparent; }
+/* List and detail side by side (Resizable), full height: each column scrolls inside. */
+.split { flex: 1 1 0 !important; min-height: 0; }
+.split > * { min-height: 0; min-width: 0; }
+.split > .ui-card { overflow: auto; }
+.split > .ui-card:first-child { overflow: hidden; }
+.split > .ui-card:first-child > .ui-scroll { flex: 1 1 0; min-height: 0; }
+/* Stacked: the page scrolls and the list has its own height. */
+.split.stacked { flex: none !important; }
+.split.stacked > .ui-card:first-child > .ui-scroll { flex: none; max-height: 20rem; }
+/* Narrow window: the page columns become one and the day's numbers wrap into three. */
+@media (max-width: 1000px) {
+  .ui-page > .ui-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .ui-card > .ui-grid:has(> .ui-stat) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .metrics { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .metric:nth-child(3n + 1) { border-left: 0; }
+}
+.metric b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The floating phone does not cover the page end or the notices. */
+.ui-sidebar + .ui-page > :last-child:not(.split, .panes, .ui-modal) { margin-bottom: 3.5rem; }
+
+/* Keep alive: one bar per OPTIONS, the height is the latency. */
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 1.5rem; padding: 0 0.75rem 0.5rem; }
+.bar { flex: 1; max-width: 6px; min-height: 2px; border-radius: 1px; background: var(--muted-foreground); }
+.bar.bad { background: var(--destructive); }

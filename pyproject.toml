@@ -1,0 +1,79 @@
+[project]
+name = "sonare"
+version = "0.0.11"
+description = "Softphone SIP desktop com diagnóstico de chamadas"
+readme = "README.md"
+requires-python = ">=3.14"
+license = "GPL-2.0-or-later"
+dependencies = [
+    "desktop-notifier>=6.3.0",
+    "keyring>=25",
+    "pyardor[qt]>=0.0.36,<0.0.37",
+    "pygobject>=3.58.2 ; sys_platform == 'linux'",
+    "pystray>=0.19.5",
+    "simple-phone>=0.1.28",
+]
+
+[project.optional-dependencies]
+voz = ["simple-phone[stt,tts]>=0.1.28"]  # Falar e Ouvir nos scripts: Piper e faster-whisper
+
+[project.scripts]
+sonare = "sonare.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sonare"]
+
+[dependency-groups]
+dev = [
+    "bandit>=1.8",
+    "pip-audit>=2.7",
+    "pytest>=8.0",
+    "ruff>=0.11",
+    "rumdl>=0.4",
+    "taskipy>=1.14",
+    "ty>=0.0.26",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "RUF", "C4", "N", "PT", "TC", "TID", "PTH", "PERF", "LOG", "G", "S", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+"**/__init__.py" = ["F401"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ty.rules]
+all = "error"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--tb=short"]
+markers = ["sip: abre o PJSIP de verdade e faz chamadas locais"]
+
+[tool.rumdl]
+disable = ["MD013", "MD033"]
+
+[tool.rumdl.MD060]
+enabled = true
+style = "aligned"
+
+[tool.taskipy.tasks]
+fmt = "ruff format . && ruff check . --fix && rumdl fmt ."
+lint = "ruff format --check . && ruff check . && rumdl check ."
+type = "ty check"
+sec = "bandit -q -r src && pip-audit"
+test = "pytest"
+check = "task lint && task type && task sec && task test"

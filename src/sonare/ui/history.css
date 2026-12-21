@@ -1,0 +1,83 @@
+/* History: call detail (ladder + message, metrics, RTP). */
+.hmetrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+}
+.hmetrics .metric { border: 0; box-shadow: 1px 0 0 var(--border), 0 1px 0 var(--border); }
+.hmetrics .metric.wide { grid-column: span 2; }
+.hmetrics .metric small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hmetrics .metric b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.actions > .grow { flex: 1 1 0; }
+.chead { display: flex; align-items: center; gap: 0.75rem; }
+.chead > .ui-avatar { flex: none; }
+.row-bad .ui-item-description { color: var(--destructive); }
+.trace-tabs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.legend { display: inline-flex; gap: 0.75rem; font-size: var(--text-xs); color: var(--muted-foreground); }
+.lg { display: inline-block; width: 1.5rem; margin-right: 0.25rem; vertical-align: middle; border-top: 1px solid currentcolor; }
+.lg-rtp { border-top-style: dashed; }
+.lg-dtmf { border-top: 2px dotted currentcolor; }
+
+/* The ladder on the left and the message on the right; in a narrow window, one above the other.
+   Both panes share the same frame, the same header (3rem) and the same breathing room (0.75rem). */
+.trace { --trace-height: max(30rem, calc(100vh - 26rem)); }
+.trace-grid { height: var(--trace-height); }
+/* Stacked: each pane with its own height, one under the other; the detail scrolls. */
+.trace-grid.stacked {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; height: auto;
+}
+.trace-grid.stacked > :first-child { height: 24rem; }
+.trace-grid.stacked > :last-child { height: 28rem; }
+.trace-pane {
+  display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: auto;
+  border: 1px solid var(--border); border-radius: var(--radius); background: transparent;
+}
+.trace-head {
+  display: flex; align-items: center; gap: 0.5rem; flex: none; box-sizing: border-box;
+  height: 3rem; padding: 0 0.75rem; border-bottom: 1px solid var(--border);
+}
+.trace-head > :first-child { min-width: 0; }
+.trace-head.ladder-head { display: grid; padding: 0; }
+.msg-pane { overflow: hidden; }
+.msg-body {
+  display: flex; flex-direction: column; gap: 0.75rem; flex: 1 1 0; min-height: 0;
+  overflow: auto; padding: 0.75rem;
+}
+.msg-body > * { margin: 0; }
+.kvs { font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.5; }
+.kv-first { margin: 0; padding-bottom: 0.5rem; font-weight: 500; overflow-wrap: anywhere; }
+.kv {
+  display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.75rem;
+  padding: 0.5rem 0; border-top: 1px solid var(--border);
+}
+.kv span { color: var(--muted-foreground); }
+.kv b { font-weight: 400; overflow-wrap: anywhere; }
+.kv b.kv-id { color: var(--warning); }
+.kv-title {
+  padding: 0.5rem 0; border-top: 1px solid var(--border); font-weight: 500;
+  color: var(--muted-foreground); text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+/* Raw: colored SIP. The response color comes from the ladder (.tone-*). */
+.hl-raw { font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.5; }
+.hl-line { min-height: 1.5em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hl-raw [class*='tone-'], .kv-first [class*='tone-'] { color: var(--tone); }
+.hl-code, .kv-first [class*='tone-'] { font-weight: 600; }
+.hl-muted { color: var(--muted-foreground); }
+.hl-name { color: var(--chart-2, var(--primary)); }
+.hl-key { color: var(--primary); font-weight: 600; }
+
+/* RTP report: cards drop a column instead of squeezing the values. */
+.auto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.75rem; }
+.auto-grid.wide { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.auto-grid > * { min-width: 0; }
+.rtp-pane { display: flex; flex-direction: column; gap: 0.75rem; }
+.rtp-pane .ui-row { flex-wrap: wrap; }
+.rtp-pane .ui-dl-row { grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem; }
+.rtp-pane .ui-dl-desc { text-align: right; white-space: nowrap; overflow-wrap: normal; }
+.chead > .grow { flex: 1 1 0; min-width: 0; }
+.chead > :not(.grow) { flex: none; }
+
+/* Call tags, under the list row. */
+.row-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; padding: 0 0.75rem 0.5rem; }
+.player { width: 100%; height: 2.25rem; }

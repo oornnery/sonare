@@ -1,0 +1,292 @@
+"""SIP engineering tools and the operations panel."""
+
+from __future__ import annotations
+
+import time
+from typing import TYPE_CHECKING
+
+from ardor import (
+    Alert,
+    Badge,
+    Button,
+    Card,
+    Column,
+    DescriptionList,
+    Empty,
+    Grid,
+    Input,
+    PageHeader,
+    Row,
+    Select,
+    Spacer,
+    Spinner,
+    Tabs,
+    Text,
+)
+
+from sonare.fmt import measured
+from sonare.i18n import t
+from sonare.state import DIRECT_LABEL
+from sonare.telephony import dialplan
+from sonare.telephony.models import DIRECT
+from sonare.tools import codes
+from sonare.tools.inspectors import message_tab, sdp_tab, uri_tab
+from sonare.tools.panel import dashboard
+from sonare.tools.state import ToolsState
+from sonare.ui.manage import ENGINE, STATUS
+
+if TYPE_CHECKING:
+    from ardor.components.content import Tone
+
+    from sonare.state import Sonare
+    from sonare.tools.net import Report
+    from sonare.tools.state import Probe
+
+__all__ = ['dashboard', 'tools']
+
+TABS = [
+    ('options', 'OPTIONS'),
+    ('uri', 'URI'),
+    ('sdp', 'SDP'),
+    ('message', t('Message')),
+    ('codes', t('Codes')),
+    ('dialplan', t('Dialing')),
+    ('net', t('Network')),
+    ('engine', t('Engine')),
+]
+FIRST_FAILURE = 300
+AUTH_CODES = (401, 407)
+OPTIONS_NOTE = t(
+    'PJSUA sends OPTIONS without credentials: a 401 or 407 from a PBX means '
+    '"alive, but asks for authentication".'
+)
+TRANSPORTS_NOTE = t(
+    'The installed simple-phone does not report the build transports (UDP, TCP, '
+    'TLS); a missing transport only shows up as an error when the account '
+    'opens.'
+)
+
+
+def tools(s: Sonare):
+    yield PageHeader(
+        t('Tools'),
+        description=t('SIP tests without placing a call: OPTIONS, URI, SDP and network.'),
+    )
+    with Tabs(value=ToolsState.tab, tabs=TABS, key='tools-tabs'), Column(gap=3):
+        yield from SECTIONS[s.tools.tab](s)
+
+
+# ---------------------------------------------------------------- OPTIONS
+
+
+def options_tab(s: Sonare):
+    ts = s.tools
+    choices = [(DIRECT, DIRECT_LABEL, 'dot:info')]
+    choices += [
+        (v.account.id, v.account.label, f'dot:{STATUS[v.status][1]}')
+        for v in s.accounts
+        if v.account.enabled
+    ]
+    with Row(gap=2, align='end'):
+        yield Select(ToolsState.account, choices, label=t('Account'), key='options-account')
+        yield Input(
+            ts.target, label=t('Destination'), placeholder=t('sip:pbx.example.com or 1001'),
+            key='options-target', on_submit=ToolsState.send_options, grow=True,
+        )  # fmt: skip
+        yield Button(
+            t('Send OPTIONS'), icon='send', variant='primary', key='options-send',
+            on_click=ToolsState.send_options, disabled=s.engine != 'running',
+        )  # fmt: skip
+    yield Text(OPTIONS_NOTE, size='sm', muted=True)
+    if not ts.probes:
+        return
+    with Row(align='center'):
+        yield Text(t('Results from this session'), weight='semibold')
+        yield Spacer()
+        yield Button(
+            icon='trash-2', variant='ghost', size='sm', tooltip=t('Clear results'),
+            on_click=ToolsState.clear_probes,
+        )  # fmt: skip
+    with Column(gap=1):
+        for probe in ts.probes:
+            yield probe_row(s, probe)
+
+
+def _probe_badge(p: Probe) -> tuple[str, Tone]:
+    if not p.done:
+        return t('waiting'), 'secondary'
+    if p.error:
+        return t('error'), 'destructive'
+    if p.code is None:
+        return t('no response'), 'destructive'
+    if p.code < FIRST_FAILURE:
+        return str(p.code), 'success'
+    if p.code in AUTH_CODES:
+        return str(p.code), 'info'
+    return str(p.code), 'warning'
+
+
+def probe_row(s: Sonare, p: Probe):
+    label, tone = _probe_badge(p)
+    when = time.strftime('%H:%M:%S', time.localtime(p.at))
+    detail = f'{s.label_of(p.account_id)} · {when}'
+    if p.done:
+        detail += f' · {measured(p.elapsed_ms, " ms", 0)}'
+    with Row(gap=3, align='center', pad=2, key=f'probe-{p.key}'):
+        yield Badge(label, tone=tone, key=f'probe-code-{p.key}')
+        with Column(gap=0, grow=True):
+            yield Text(p.uri or p.target, mono=True, size='sm', truncate=True)
+            yield Text(detail, size='xs', muted=True)
+        if p.error or p.reason:
+            yield Text(p.error or p.reason, size='sm', key=f'probe-reason-{p.key}')
+
+
+# ---------------------------------------------------------------- reference and dialing
+
+
+def codes_tab(s: Sonare):
+    query = s.tools.code_query
+    yield Input(
+        query, placeholder=t('Code (48) or word (authentication)'), type='search',
+        icon='search', clearable=True, key='codes-search',
+    )  # fmt: skip
+    found = codes.search(query.value)
+    if not found:
+        yield Empty(icon='search-x', title=t('No code found'))
+        return
+    with Column(gap=1):
+        for c in found:
+            with Row(gap=3, align='start', pad=2, key=f'code-{c.code}'):
+                yield Badge(str(c.code), tone='outline')
+                with Column(gap=0, grow=True):
+                    yield Text(c.phrase, weight='medium')
+                    yield Text(f'{c.meaning} Causa provável: {c.cause}', size='xs', muted=True)
+
+
+def dialplan_tab(s: Sonare):
+    text = s.tools.dial
+    yield Input(text, label=t('Typed text'), placeholder=t('(11) 4002-8922'), key='dial-input')
+    if not text.value.strip():
+        yield Text(t('Shows what the dialer sends to the engine.'), size='sm', muted=True)
+        return
+    try:
+        target = dialplan.normalize(text.value)
+    except ValueError as exc:
+        yield Alert(t('Cannot dial'), str(exc), tone='destructive', key='dial-error')
+        return
+    route = (
+        t('direct call: the destination already gives the host')
+        if dialplan.has_host(target)
+        else t('goes to the domain of the chosen account')
+    )
+    with Card(pad=3, key='dial-result'):
+        yield DescriptionList({t('Destination'): target, t('Route'): route})
+
+
+# ---------------------------------------------------------------- network
+
+
+def net_tab(s: Sonare):
+    ts = s.tools
+    with Row(gap=2, align='end'):
+        yield Input(
+            ts.host, label=t('Host'), placeholder='pbx.exemplo.com', key='net-host',
+            on_submit=ToolsState.check_net, grow=True,
+        )  # fmt: skip
+        yield Input(ts.port, label=t('TCP port'), type='number', key='net-port', width='110px')
+        yield Button(
+            t('Test'), icon='radar', variant='primary', key='net-check',
+            on_click=ToolsState.check_net, disabled=ts.net_busy,
+        )  # fmt: skip
+    if ts.net_busy:
+        with Row(gap=2, align='center'):
+            yield Spinner()
+            yield Text(t('Resolving and connecting...'), size='sm', muted=True)
+    if ts.net_error:
+        yield Alert(ts.net_error, tone='destructive', key='net-error')
+    if ts.report is not None:
+        yield from report_view(ts.report)
+
+
+def report_view(r: Report):
+    tcp = (
+        t('connected in {time}', time=measured(r.tcp_ms, ' ms', 0))
+        if r.tcp_ms is not None
+        else r.tcp_error
+    )
+    with Card(pad=3, title=f'{r.host}:{r.port}', key='net-report'):
+        yield DescriptionList(
+            {
+                'A/AAAA': ', '.join(r.addresses) or r.resolve_error,
+                'TCP': tcp,
+            }
+        )
+    with Card(pad=3, title=t('SRV records')):
+        if r.srv_note:
+            yield Text(r.srv_note, size='sm', muted=True)
+        for answer in r.srv:
+            if answer.error:
+                value = answer.error
+            elif answer.records:
+                value = ', '.join(
+                    t(
+                        '{target}:{port} (prio {priority}, weight {weight})',
+                        target=x.target,
+                        port=x.port,
+                        priority=x.priority,
+                        weight=x.weight,
+                    )
+                    for x in answer.records
+                )
+            else:
+                value = t('no record')
+            yield Text(f'{answer.name}: {value}', size='sm', mono=True)
+
+
+# ---------------------------------------------------------------- engine
+
+
+def engine_tab(s: Sonare):
+    with Card(pad=3, title=t('SIP engine'), icon='cpu'):
+        yield DescriptionList(
+            {t('State'): ENGINE[s.engine][0], t('Version'): s.engine_detail or '—'}
+        )
+        yield Text(TRANSPORTS_NOTE, size='sm', muted=True)
+    with Card(pad=3, title=t('Codecs, in priority order'), icon='audio-lines'):
+        if not s.codecs:
+            yield Text(t('The engine has not reported the codecs yet.'), size='sm', muted=True)
+        with Grid(cols=3, gap=2):
+            for index, codec in enumerate(s.codecs, 1):
+                yield Text(f'{index}. {codec}', mono=True, size='sm', key=f'codec-{index}')
+    with Card(pad=3, title=t('Audio devices'), icon='headphones'):
+        with Row():
+            yield Button(
+                t('List devices'), icon='refresh-cw', size='sm', variant='outline',
+                key='devices-list',
+                on_click=ToolsState.list_devices, disabled=s.engine != 'running',
+            )  # fmt: skip
+        if not s.devices:
+            yield Text(t('No devices listed yet.'), size='sm', muted=True)
+        for d in s.devices:
+            yield Text(
+                t(
+                    '{name} · {inputs} inputs · {outputs} outputs',
+                    name=d.name,
+                    inputs=d.inputs,
+                    outputs=d.outputs,
+                ),
+                size='sm',
+                key=f'dev-{d.id}',
+            )
+
+
+SECTIONS = {
+    'options': options_tab,
+    'uri': uri_tab,
+    'sdp': sdp_tab,
+    'message': message_tab,
+    'codes': codes_tab,
+    'dialplan': dialplan_tab,
+    'net': net_tab,
+    'engine': engine_tab,
+}

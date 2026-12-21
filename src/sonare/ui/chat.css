@@ -1,0 +1,29 @@
+/* SIP chat: fills the panel height; the send field stays at the bottom. */
+.chat-pane { display: flex; flex-direction: column; gap: 0.75rem; flex: 1 1 0; min-height: 0; }
+.chat-pane > .thread {
+  flex: 1 1 0; min-height: 8rem; background: transparent; border: 0; padding: 0;
+}
+/* the floating phone sits in the bottom corner: the send field does not pass under it */
+.chat-pane > .ui-chat-input { margin-right: 3.25rem; }
+/* Both sides in neutral-fill bubbles; the time goes below the bubble. */
+.thread .ui-chat-body { gap: 0.25rem; }
+.thread .ui-chat-meta { order: 1; }
+.thread .ui-chat-actions { order: 2; }
+.thread .ui-chat-message:not(.user, .system) .ui-chat-bubble {
+  padding: 0.5rem 0.875rem; border-radius: calc(var(--radius) + 4px); background: var(--muted);
+}
+.thread .ui-chat-message:not(.system) .ui-chat-body { width: max-content; max-width: min(85%, 36rem); }
+.thread .ui-chat-message.failed .ui-chat-meta { color: var(--destructive); }
+.thread .ui-chat-text { line-height: 1.5; }
+/* The contact tab fills the panel: the conversation grows to the end and the rest scrolls. */
+.ui-tabs.fill { flex: 1 1 0; min-height: 0; }
+.ui-tabs.fill > .ui-tabpanel {
+  flex: 1 1 0; min-height: 0; flex-direction: column; gap: 0.75rem; padding-top: 0.75rem;
+  overflow: auto;
+}
+.ui-tabs.fill > .ui-tabpanel > * { flex: none; }
+.ui-tabs.fill > .ui-tabpanel > .chat-pane { flex: 1 1 0; }
+.ui-tabs.fill > .ui-tabpanel > .ui-empty { flex: 1 1 0; }
+.thread .ui-chat-meta { white-space: nowrap; }
+.thread .ui-chat-message.failed .ui-chat-body { min-width: 15rem; }
+.thread .ui-chat-actions { flex-wrap: nowrap; gap: 0.5rem; }

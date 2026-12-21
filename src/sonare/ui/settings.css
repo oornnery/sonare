@@ -1,0 +1,22 @@
+/* Settings. */
+.st-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.st-nav { display: flex; flex-direction: column; gap: 0.25rem; }
+.st-nav > .ui-separator { margin: 0.5rem 0; }
+
+/* The save bar sits at the content foot; the right side is free for the phone button. */
+.st-bar {
+  position: sticky; z-index: 5;
+  display: flex; flex-direction: column; gap: 0.5rem;
+  bottom: -1rem; padding: 0.5rem 4.5rem 1rem 0;
+  background: var(--background);
+}
+.st-bar > .ui-card { background: var(--card); }
+
+.ui-empty { border-style: solid; }
+
+@media (max-width: 1000px) {
+  .st-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .st-nav { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0.25rem; }
+  .st-nav > * { flex: none; width: auto !important; }
+  .st-nav > .ui-separator { width: 1px !important; height: 1.5rem; margin: 0 0.25rem; }
+}
