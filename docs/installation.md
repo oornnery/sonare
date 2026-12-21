@@ -59,8 +59,7 @@ Lá ficam `sonare.db` (contas sem senha, histórico, contatos, mensagens, automa
 
 ## Pacotes
 
-Ainda não há instalador, AppImage nem pacote no AUR. Uma tag `vX.Y.Z` gera o wheel, o sdist e o
-`SHA256SUMS` num GitHub Release (`.github/workflows/release.yml`).
+Ainda não há instalador, AppImage nem pacote no AUR. O wheel e o sdist saem de `uv build`.
 
 ## Licenças
 
