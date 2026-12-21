@@ -4,7 +4,7 @@ Softphone SIP para desktop, em Python. Faz e recebe chamadas com várias contas 
 histórico no próprio computador. A interface é do [Ardor](https://github.com/oornnery/ardor) (pacote `pyardor` no PyPI) e a engine SIP
 é o [simple-phone](https://github.com/oornnery/simple-phone), que traz o PJSIP compilado.
 
-Versão 0.0.12. O que existe, o que falta e o que nunca foi testado com um servidor de verdade está em
+Versão 0.0.13. O que existe, o que falta e o que nunca foi testado com um servidor de verdade está em
 [feature-matrix.md](feature-matrix.md). In English: [README](../../README.md).
 
 ![Início: números do dia, qualidade, avisos, contas e contatos](../images/home.png)

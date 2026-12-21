@@ -30,6 +30,7 @@ Later, still on 2026-12-21:
 - New version notice (off by default) and the `publish` workflow: Windows installer and a release per tag.
   The `dev` PR went into `master` and the tag `v0.0.12` was created, but the release did not go out: the
   workflow failed the first time and is being fixed on a test branch.
+- The installer test run built the `.msi` on the fifth try; 0.0.13 is the release that carries it.
 - Main documentation in English; the Portuguese documentation moved to `docs/pt-BR/`. This log is
   English only.
 

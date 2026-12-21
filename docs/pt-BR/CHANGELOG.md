@@ -1,10 +1,17 @@
 # Changelog
 
-## 0.0.12
+## 0.0.13
+
+A primeira release com arquivos: instalador de Windows (.msi), wheel e sdist.
 
 - Documentação primeiro em inglês, com imagens no README; a de português fica em `docs/pt-BR/`.
 - O rótulo da conta direta segue o idioma da interface (aparecia em português com o app em inglês).
 - Um arquivo de contas com níveis demais é recusado em qualquer versão do Python.
+- O workflow `publish` roda no GitHub: bibliotecas de sistema para a verificação, o arquivo de
+  licença e uma dependência só em código-fonte para o instalador.
+
+## 0.0.12 · com tag, sem release (o workflow falhou)
+
 - Aviso de versão nova, desligado por padrão (Ajustes › Geral): mostra no Início e abre a página.
 - Instalador de Windows (.msi) e release pelo GitHub a cada tag `vX.Y.Z` (workflow `publish`).
 - Painel no menu lateral (taxa de sucesso, MOS, gráficos por período).

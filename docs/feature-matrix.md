@@ -1,6 +1,6 @@
 # Feature matrix
 
-Status as of 0.0.12.
+Status as of 0.0.13.
 
 **Platforms**: everything below was tested only on Linux. Windows x86_64 and macOS arm64 have
 simple-phone and PySide6 wheels, but no tests.
@@ -159,7 +159,7 @@ library). The engine is simple-phone 0.1.31.
 | Passwords in the system vault                                                                | done    | `test_app`, `test_units`          | Real vault without automated test                                                                                            |
 | Global shortcuts                                                                             | missing |                                   |                                                                                                                              |
 | Optional AI                                                                                  | missing |                                   | Not started                                                                                                                  |
-| Release by tag (`publish` workflow)                                                          | partial |                                   | Written; has not run yet                                                                                                     |
-| Windows installer (.msi, Briefcase)                                                          | partial |                                   | Only the configuration was validated; never generated                                                                        |
+| Release by tag (`publish` workflow)                                                          | partial |                                   | Checked in a test run; the first real release is 0.0.13                                                                      |
+| Windows installer (.msi, Briefcase)                                                          | partial |                                   | Built on GitHub; never installed or opened on Windows                                                                        |
 | New version notice                                                                           | done    | `test_updates`                    | Off by default; only notifies and opens the page, does not install                                                           |
 | AppImage, AUR                                                                                | missing |                                   |                                                                                                                              |

@@ -60,8 +60,8 @@ Lá ficam `sonare.db` (contas sem senha, histórico, contatos, mensagens, automa
 ## Pacotes
 
 Uma tag `vX.Y.Z` roda o workflow `publish`: confere o projeto, gera o instalador de Windows (`.msi`,
-com o Briefcase), o wheel e o sdist, e abre uma GitHub Release com os arquivos e o `SHA256SUMS`. O
-workflow ainda não rodou nenhuma vez. Não há AppImage nem pacote no AUR.
+com o Briefcase), o wheel e o sdist, e abre uma GitHub Release com os arquivos e o `SHA256SUMS`. Uma
+execução de teste gerou o instalador; ninguém o instalou num Windows ainda. Não há AppImage nem pacote no AUR.
 
 À mão, num Windows:
 

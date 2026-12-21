@@ -61,7 +61,7 @@ There you find `sonare.db` (accounts without passwords, history, contacts, messa
 
 A `vX.Y.Z` tag runs the `publish` workflow: it checks the project, builds the Windows installer
 (`.msi`, with Briefcase), the wheel and the sdist, and opens a GitHub Release with the files and the
-`SHA256SUMS`. The workflow has not run yet. There is no AppImage or AUR package.
+`SHA256SUMS`. A test run built the installer; nobody has installed it on Windows yet. There is no AppImage or AUR package.
 
 By hand, on Windows:
 

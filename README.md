@@ -5,7 +5,7 @@ the history on your own computer. The interface is [Ardor](https://github.com/oo
 `pyardor` package on PyPI) and the SIP engine is
 [simple-phone](https://github.com/oornnery/simple-phone), which ships PJSIP compiled.
 
-Version 0.0.12. What exists, what is missing and what was never tested against a real server is in
+Version 0.0.13. What exists, what is missing and what was never tested against a real server is in
 [docs/feature-matrix.md](docs/feature-matrix.md). Em português: [docs/pt-BR/](docs/pt-BR/README.md).
 
 ![Home: today's numbers, call quality, alerts, accounts and contacts](docs/images/home.png)

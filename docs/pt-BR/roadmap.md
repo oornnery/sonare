@@ -3,7 +3,7 @@
 A ordem segue a especificação. O estado de cada item está na
 [matriz de funcionalidades](feature-matrix.md).
 
-| Fase            | Estado em 0.0.12                                                                     |
+| Fase            | Estado em 0.0.13                                                                     |
 | --------------- | ------------------------------------------------------------------------------------ |
 | 0 Discovery     | Feita                                                                                |
 | 1 Fundação      | Feita                                                                                |

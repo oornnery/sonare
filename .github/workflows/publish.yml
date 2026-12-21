@@ -6,7 +6,6 @@ name: publish
 on:
   push:
     tags: ['v*']
-    branches: ['publish-test']
   workflow_dispatch:
 
 permissions:

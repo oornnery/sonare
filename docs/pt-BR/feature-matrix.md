@@ -1,6 +1,6 @@
 # Matriz de funcionalidades
 
-Estado em 0.0.12.
+Estado em 0.0.13.
 
 **Plataformas**: tudo abaixo foi testado só em Linux. Windows x86_64 e macOS arm64 têm wheel do
 simple-phone e do PySide6, mas nenhum teste.
@@ -159,7 +159,7 @@ biblioteca). A engine é o simple-phone 0.1.31.
 | Senhas no cofre do sistema                                                                          | feito   | `test_app`, `test_units`          | Cofre real sem teste automático                                                                                            |
 | Atalhos globais                                                                                     | falta   |                                   |                                                                                                                            |
 | IA opcional                                                                                         | falta   |                                   | Não começada                                                                                                               |
-| Release por tag (workflow `publish`)                                                                | parcial |                                   | Escrito; ainda não rodou                                                                                                   |
-| Instalador de Windows (.msi, Briefcase)                                                             | parcial |                                   | Só a configuração foi validada; nunca gerado                                                                               |
+| Release por tag (workflow `publish`)                                                                | parcial |                                   | Conferido numa execução de teste; a primeira release de verdade é a 0.0.13                                                 |
+| Instalador de Windows (.msi, Briefcase)                                                             | parcial |                                   | Gerado no GitHub; nunca instalado nem aberto num Windows                                                                   |
 | Aviso de versão nova                                                                                | feito   | `test_updates`                    | Desligado por padrão; só avisa e abre a página, não instala                                                                |
 | AppImage, AUR                                                                                       | falta   |                                   |                                                                                                                            |

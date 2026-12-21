@@ -1,11 +1,18 @@
 # Changelog
 
-## 0.0.12
+## 0.0.13
+
+The first release with files: Windows installer (.msi), wheel and sdist.
 
 - Documentation in English first, with screenshots in the README; the Portuguese one lives in
   `docs/pt-BR/`.
 - The direct account's label follows the interface language (it showed in Portuguese under English).
 - An accounts file nested too deep is refused on any Python build.
+- The `publish` workflow builds on GitHub: system libraries for the check, the license file and
+  one source-only dependency for the installer.
+
+## 0.0.12 · tagged, no release (the workflow failed)
+
 - New version notice, off by default (Settings › General): shows on Home and opens the release page.
 - Windows installer (.msi) and a GitHub release for each `vX.Y.Z` tag (`publish` workflow).
 - Dashboard in the side menu (success rate, MOS, charts by period).
