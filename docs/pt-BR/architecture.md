@@ -55,7 +55,6 @@ raiz. As decisões maiores estão em [adr/](adr/).
 | Timer em vez de `background()` para os eventos           | Uma tarefa de fundo eterna trava o `Tester` do Ardor; o timer também agrupa atualizações                   |
 | Chamada encerrada não volta                              | A engine ignora eventos atrasados de uma chamada que já tem relatório final                                |
 | Estado de registro só de eventos finais                  | O PJSUA responde o desafio 401/407 sozinho; o que chega já é o resultado                                   |
-| Licença GPL-2.0-or-later                                 | É a do simple-phone, que embute o PJSIP                                                                    |
 
 ## Limites conhecidos
 
