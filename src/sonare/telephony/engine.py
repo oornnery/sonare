@@ -12,6 +12,7 @@ import asyncio
 import contextlib
 import logging
 import queue
+import re
 import threading
 import time
 from dataclasses import replace
@@ -64,6 +65,8 @@ log = logging.getLogger(__name__)
 STOP_TIMEOUT_S = 15
 BUSY_HERE = 486
 EARLY_MEDIA = 183
+NATIVE_LOG = 2  # PJSIP's own log: errors and warnings only
+_NATIVE_PREFIX = re.compile(r'^[\d:.]+\s+\S+\s+\.*')  # time, source file, depth dots
 # only the address text shown on the account; the real bind is Settings > Network
 ANY_INTERFACE = '0.0.0.0'  # noqa: S104  # nosec B104
 
@@ -96,7 +99,6 @@ class SipEngine:
         self._recording: dict[str, str] = {}  # recording now
         self._recorded: dict[str, str] = {}  # the latest recording of each call
         self._accounts: dict[str, Account] = {}  # open accounts, for the dialing rules
-        self._closing: dict[str, asyncio.Future[None]] = {}  # accounts closing now
         self._paced: dict[str, float] = {}  # when each account may dial again (CPS)
         # what runs around a ringing call, by (call, 'ring' | 'auto')
         self._tasks: dict[tuple[str, str], asyncio.Task[Any] | None] = {}
@@ -267,7 +269,7 @@ class SipEngine:
         except (PhoneError, ValueError, LookupError) as exc:
             self.events.put(CommandFailed(action, str(exc)))
         except Exception as exc:
-            log.exception('comando %s falhou', action)
+            log.exception('command %s failed', action)
             self.events.put(CommandFailed(action, f'{type(exc).__name__}: {exc}'))
 
     # ------------------------------------------------------------ lifecycle (engine loop)
@@ -283,7 +285,7 @@ class SipEngine:
             local_port=port,
             rtp_port=c.rtp_port,
             amd=False,
-            log_level=0,
+            log_level=NATIVE_LOG,
             user_agent=c.user_agent or self.user_agent,
             media=media,
             speaker=media == 'mic',
@@ -310,14 +312,13 @@ class SipEngine:
             except PhoneError:  # most often the SIP port is busy: any free port will do
                 anchor = await phone(0).__aenter__()
             codecs = tuple(codec['id'] for codec in await anchor.codecs())
+            transports = (await anchor.capabilities()).transports
         except (PhoneError, ValueError) as exc:
             self.events.put(EngineFailed(str(exc)))
             return
         self._anchor = anchor
         self._listen(anchor)
-        # shortcut: simple-phone 0.1.25 does not say which transports the build has; swap for
-        # capabilities() once published. Until then, a missing transport fails on account open.
-        self.events.put(EngineStarted(codecs, __version__))
+        self.events.put(EngineStarted(codecs, __version__, transports))
         for account, password in accounts:
             await self._open(account, password)
 
@@ -325,7 +326,6 @@ class SipEngine:
         anchor, self._anchor = self._anchor, None
         self._phones.clear()
         self._accounts.clear()
-        self._closing.clear()
         self._calls.clear()
         self._scripted.clear()
         self._tasks.clear()
@@ -340,8 +340,6 @@ class SipEngine:
     async def _open(self, account: Account, password: str | None) -> None:
         if self._anchor is None:
             raise PhoneError('The SIP engine is not running')
-        if (closing := self._closing.get(account.id)) is not None:
-            await asyncio.shield(closing)
         try:
             phone = await self._anchor.account(
                 password=password,
@@ -396,13 +394,7 @@ class SipEngine:
         phone = self._phones.pop(account_id, None)
         self._accounts.pop(account_id, None)
         if phone is not None:
-            # commands run together: whoever reopens the account waits for this close to finish
-            closing = self._closing[account_id] = asyncio.ensure_future(phone.close())
-            try:
-                await closing
-            finally:
-                if self._closing.get(account_id) is closing:
-                    del self._closing[account_id]
+            await phone.close()  # simple-phone 0.1.29: account() waits for a close in progress
 
     async def _register(self, account_id: str) -> None:
         try:
@@ -622,6 +614,9 @@ class SipEngine:
                 put(MwiChanged(account_id, event.waiting, event.body.strip()))
             case AsyncPhone.Warning():
                 put(LogSeen('warning', 'engine', event.text))
+            case AsyncPhone.Log():  # the only place a refused TLS certificate is named
+                level = 'error' if event.level <= 1 else 'warning'
+                put(LogSeen(level, 'pjsip', _NATIVE_PREFIX.sub('', event.text)))
             case _:
                 pass
 

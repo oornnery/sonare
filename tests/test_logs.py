@@ -226,3 +226,9 @@ def test_dtmf_line_belongs_to_its_call(desk) -> None:
 
     assert a.label in desk.ui.find('log-meta').props['text']
     assert desk.ui.find('log-call')
+
+
+def test_refused_tls_certificate_is_named_even_with_a_sip_code_in_the_line() -> None:
+    line = 'SIP registration failed, status=503 (SSL certificate verification error)'
+
+    assert 'TLS' in causes.probable(line, level='warning')

@@ -4,7 +4,7 @@ Softphone SIP para desktop, em Python. Faz e recebe chamadas com várias contas 
 histórico no próprio computador. A interface é do [Ardor](https://github.com/oornnery/ardor) (pacote `pyardor` no PyPI) e a engine SIP
 é o [simple-phone](https://github.com/oornnery/simple-phone), que traz o PJSIP compilado.
 
-Versão 0.0.11. O que existe, o que falta e o que nunca foi testado com um servidor de verdade está em
+Versão 0.0.12. O que existe, o que falta e o que nunca foi testado com um servidor de verdade está em
 [docs/feature-matrix.md](docs/feature-matrix.md).
 
 ## Rodar
@@ -23,7 +23,7 @@ uv sync --extra voz
 ```
 
 O extra traz só os programas (cerca de 400 MB). A voz `.onnx` e o modelo Whisper você baixa e escolhe em
-Ajustes › Voz: o Sonare não baixa nada sozinho. Os pacotes ainda não têm wheel para Python 3.15.
+Ajustes › Voz: o Sonare não baixa nada sozinho. No Python 3.15 o extra instala sem os motores de voz: use o 3.14.
 
 ## O que já faz
 
@@ -52,7 +52,7 @@ Ajustes › Voz: o Sonare não baixa nada sozinho. Os pacotes ainda não têm wh
 As senhas ficam no cofre do sistema operacional (via `keyring`) ou, se você preferir, só na memória até
 fechar o programa. Nunca vão para o banco, para os logs nem para o que se exporta; a resposta de autenticação SIP é
 ocultada antes de a sinalização ser guardada. Não há telemetria nem serviço externo.
-Sinalização e mídia vão sem criptografia: os wheels do simple-phone não têm TLS. Detalhes em
+O padrão é UDP, sem criptografia; TLS e SRTP se ligam em Ajustes e na conta. Detalhes em
 [docs/security.md](docs/security.md).
 
 ## Desenvolvimento

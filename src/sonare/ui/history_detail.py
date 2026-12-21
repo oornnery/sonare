@@ -119,7 +119,7 @@ def call_card(s: Sonare, x: Shown):
                 yield Text(party(x.remote), size='lg', weight='semibold', truncate=True)
                 yield Badge(label, tone=tone)
                 if x.call is not None and x.call.recording:
-                    yield Badge(t('Recording'), tone='outline', dot='destructive')
+                    yield Badge(t('Recording', ctx='verb'), tone='outline', dot='destructive')
             yield Text(subtitle(s, x), size='xs', muted=True, truncate=True)
         yield Html(t'<span class="big-timer">{timer(s, x)}</span>', key='timer')
         yield Button(

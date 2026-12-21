@@ -246,7 +246,7 @@ def contact_row(s: Sonare, c: Contact, presence: Presence | None, unread: int):
         title.append(Badge('', tone='outline', dot=tone, tooltip=label, key=f'presence-{c.id}'))
     marks: list[Node] = [Badge(str(unread), key=f'unread-{c.id}')] if unread else []
     if c.favorite:
-        marks.append(Icon('star', size=14, tooltip=t('Favorite')))
+        marks.append(Icon('star', size=14, tooltip=t('Favorite', ctx='adj')))
     return Item(
         ItemMedia(Avatar(name=c.name)),
         ItemContent(
@@ -333,7 +333,7 @@ def contact_sheet(s: Sonare):
             yield Input(f.company, label=t('Company'), key='c-company')
             yield Input(f.email, label='E-mail', type='email', key='c-email')
         yield Input(f.tags, label='Tags', placeholder=t('client, support'), key='c-tags')
-        yield Switch(ContactForm.favorite, t('Favorite'), key='c-favorite')
+        yield Switch(ContactForm.favorite, t('Favorite', ctx='adj'), key='c-favorite')
         with Row(justify='end'):
             yield Button(t('Cancel'), variant='outline', on_click=ContactsState.cancel)
             yield Button(t('Save'), icon='save', on_click=ContactsState.save, key='c-save')

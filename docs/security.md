@@ -24,14 +24,18 @@ Um relatório ainda contém números, endereços IP e Call-IDs. Olhe antes de co
 ## Rede
 
 - Nenhuma telemetria. Nenhum serviço externo obrigatório.
+- "Procurar versão nova" (Ajustes › Geral) é o único contato que o Sonare faz sozinho com um serviço
+  externo, e vem desligado: um GET à API pública do GitHub, sem dado do usuário. Da resposta só se usa
+  o número da versão; o link que o aviso abre é montado pelo Sonare.
 - O Sonare só fala com os servidores SIP das contas, com os destinos discados, com o que o usuário pede
   nas ferramentas (DNS, OPTIONS, teste de porta) e com os webhooks que ele cadastrou.
 - Webhooks: só `http` e `https`, só para URLs cadastradas, corpo assinado com HMAC-SHA256. O segredo é
   sempre uma variável guardada no cofre, nunca texto no banco. Entram desligados quando importados.
 - As portas SIP escutam em todas as interfaces por padrão; Ajustes › Rede e NAT › Interface restringe.
 - Gravação automática começa desligada. As gravações ficam só no computador.
-- Os wheels do simple-phone não têm TLS: sinalização e mídia vão sem criptografia. Use numa rede
-  em que isso é aceitável, ou atrás de uma VPN.
+- O padrão é UDP, sem criptografia na sinalização nem na mídia. TLS se escolhe em Ajustes › Rede e
+  NAT e vale para todas as contas; o certificado do servidor é conferido com os do sistema, e um
+  autoassinado é recusado. SRTP se liga por conta; o obrigatório exige TLS.
 
 ## Entrada de fora
 

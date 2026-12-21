@@ -16,7 +16,12 @@ from sonare.state import _remove_recording
 if TYPE_CHECKING:
     from sonare.state import Sonare
 
-OLDER = [('7', t('7 days')), ('30', t('30 days')), ('90', t('90 days')), ('0', t('All'))]
+OLDER = [
+    ('7', t('7 days')),
+    ('30', t('30 days')),
+    ('90', t('90 days')),
+    ('0', t('All', ctx='period')),
+]
 DAY_SECONDS = 86400
 
 

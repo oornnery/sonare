@@ -39,6 +39,7 @@ from sonare.settings.prefs import RECORD_FIELDS, record_name
 from sonare.settings.state import SettingsState
 from sonare.settings.voice import voice
 from sonare.state import SYSTEM_DEVICE, Sonare
+from sonare.telephony.models import TRANSPORTS
 
 DEFAULT_CODECS = ('PCMA', 'PCMU')  # what simple-phone offers without a list (auto)
 # the texts of the Ardor Appearance panel (in English, unless said otherwise)
@@ -403,7 +404,7 @@ def network(s: Sonare):
         )
         yield ToggleGroup(
             SettingsState.transport,
-            [('udp', 'UDP'), ('tcp', 'TCP'), ('tls', 'TLS')],
+            [(x, x.upper()) for x in TRANSPORTS if x in s.transports or x == p.transport],
             required=True,
             label=t('Transport'),
             key='transport',
@@ -434,7 +435,7 @@ def nat(s: Sonare):
         yield Input(
             p.public_address,
             label=t('Public address'),
-            placeholder=t('automatic'),
+            placeholder=t('automatic', ctx='masc'),
             description=t('Empty: automatic.'),
             key='public-address',
         )
@@ -588,6 +589,16 @@ def window_card(d: DeskState):
             if tray
             else t('Needs the system tray, which is not running.'),
             key='opt-tray',
+        )
+        yield Switch(
+            d.check_updates,
+            t('Check for a new version'),
+            on_change=DeskState.set_check_updates,
+            description=t(
+                'Asks GitHub for the latest version when Sonare opens, and shows it on Home. '
+                'Off, nothing is asked.'
+            ),
+            key='opt-updates',
         )
         yield Switch(
             d.on_top,

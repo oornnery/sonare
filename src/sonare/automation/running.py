@@ -179,7 +179,7 @@ class RunMixin(ScriptsData):
         last = self.last
         if last is None:
             return
-        where = t('Step {n}', n=note.index + 1) if note.index >= 0 else t('Run')
+        where = t('Step {n}', n=note.index + 1) if note.index >= 0 else t('Run', ctx='noun')
         line = f'{time.strftime("%H:%M:%S")} {where}: {note.text}'
         steps = last.steps
         if note.status == 'reset':

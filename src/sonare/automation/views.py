@@ -45,7 +45,7 @@ if TYPE_CHECKING:
     from sonare.state import Sonare
 
 __all__ = ['FLOW_CSS', 'automation', 'pinned']
-FILTERS = [('all', t('All')), ('pinned', t('Pinned')), ('auto', t('Automatic'))]
+FILTERS = [('all', t('All', ctx='masc')), ('pinned', t('Pinned')), ('auto', t('Automatic'))]
 ACTIONS = '7.5rem'  # the button column: fixed width, "Last run" truncates before it
 RUN_LABEL = {'running': t('running…'), 'passed': t('passed'), 'failed': t('failed')}
 

@@ -36,7 +36,7 @@ STATE_WORDS = {
     'ready': t('ready'),
     'connecting': t('connecting'),
     'failed': t('failed'),
-    'off': t('off'),
+    'off': t('off', ctx='fem'),
 }
 DOT = {
     'registered': 'success',

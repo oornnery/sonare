@@ -59,12 +59,12 @@ raiz. As decisões maiores estão em [adr/](adr/).
 
 ## Limites conhecidos
 
-- O simple-phone 0.1.28 publicado não tem `capabilities()`: um transporte que o build não tem falha ao
-  iniciar, com a mensagem na tela.
-- Transporte, codecs, STUN, endereço público, interface (bind), User-Agent e cancelador de eco valem para
+- Transporte, STUN, endereço público, interface (bind), User-Agent e cancelador de eco valem para
   o endpoint inteiro, não por conta: o simple-phone recusa uma segunda conta com valores diferentes.
-  Ficam em Ajustes e mudá-los reinicia a engine. Salvar, desligar ou remover uma conta fecha só
-  ela (simple-phone 0.1.28); o Sonare escolhe a faixa de RTP livre de cada conta.
+  Ficam em Ajustes e mudá-los reinicia a engine. Os codecs mudam sem reiniciar e valem da próxima
+  chamada. Salvar, desligar ou remover uma conta fecha só ela.
+- Ajustes só oferece os transportes que o build do simple-phone tem (`capabilities()`, lido quando
+  a engine sobe). Um transporte já salvo que sumiu continua visível para poder ser trocado.
 - Bandeja e notificação do sistema vêm do `pystray` e do `desktop-notifier`; no Linux a bandeja
   precisa do AppIndicator.
 - O idioma é lido uma vez, na abertura: trocar em Ajustes vale na próxima vez que o Sonare abrir.

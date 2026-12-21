@@ -39,6 +39,7 @@ if TYPE_CHECKING:
 PAGES = {
     'home': (t('Home'), 'house'),
     'history': (t('History'), 'history'),
+    'dashboard': (t('Dashboard'), 'chart-column'),
     'contacts': (t('Contacts'), 'user'),
     'messages': (t('Messages'), 'message-square'),
     'accounts': (t('Accounts'), 'users'),

@@ -155,6 +155,9 @@ Valem na hora, sem Salvar, e ficam guardadas neste computador.
 - **Iniciar com o sistema**: no Linux grava `~/.config/autostart/sonare.desktop` (ou o `XDG_CONFIG_HOME`)
   e desligar apaga o arquivo; no Windows usa a chave Run do usuário. No macOS ainda não funciona e a
   chave fica desligada.
+- **Procurar versão nova**: desligada por padrão. Ligada, o Sonare pergunta ao GitHub qual é a última
+  versão cada vez que abre; se houver uma mais nova, aparece um aviso no Início com o botão Baixar, que
+  abre a página da versão no navegador. Nada é instalado sozinho.
 - **Iniciar minimizado**: ao abrir, a janela é minimizada uma vez.
 - **Fechar para a bandeja**: fechar a janela só a esconde e o Sonare segue ativo (chamadas, registro). Só
   liga se o ícone da bandeja está ativo; senão a chave fica desligada e diz por quê. "Abrir o Sonare" na

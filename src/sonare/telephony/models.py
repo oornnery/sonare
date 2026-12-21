@@ -252,6 +252,7 @@ class AudioDevice:
 class EngineStarted:
     codecs: tuple[str, ...]
     version: str
+    transports: tuple[str, ...] = TRANSPORTS  # what this simple-phone build supports
 
 
 @dataclass(frozen=True)
@@ -402,6 +403,14 @@ class OpenRequested:
     target: str
 
 
+@dataclass(frozen=True)
+class UpdateFound:
+    """A release newer than this one (only looked for when the user turned the check on)."""
+
+    version: str
+    url: str
+
+
 type Event = (
     EngineStarted
     | EngineFailed
@@ -424,4 +433,5 @@ type Event = (
     | NatDetected
     | WebhookSent
     | OpenRequested
+    | UpdateFound
 )
