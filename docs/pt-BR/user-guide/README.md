@@ -6,7 +6,7 @@ O resumo do dia (chamadas, atendidas, perdidas, falhas, tempo em linha, MOS méd
 as chamadas recentes, as contas (a aba Keep alive mostra o estado, a latência e os últimos 30 OPTIONS de cada conta, manda um
 OPTIONS na hora e liga o monitor) e os contatos. Clicar numa conta a escolhe para as próximas chamadas.
 
-Sob os cartões ficam as estatísticas: taxas, MOS e gráficos, com um período e **Widgets**. Não há página Painel.
+As estatísticas também são cartões: sucesso e qualidade, códigos SIP finais e MOS por dia, com um seletor de período no topo. **Personalizar** arrasta qualquer cartão e **Adicionar** traz os que ficaram de fora (MOS por conta, MOS por destino). O nome do app na barra lateral abre um menu com os comandos do dia a dia.
 
 **Personalizar** arrasta cada cartão para outra posição ou coluna, e o esconde ou traz de volta. Três cartões cuidam do
 que pede atenção:

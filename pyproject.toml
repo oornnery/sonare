@@ -1,6 +1,6 @@
 [project]
 name = "sonare"
-version = "0.0.14"
+version = "0.0.15"
 description = "Softphone SIP desktop com diagnóstico de chamadas"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -13,11 +13,11 @@ dependencies = [
     "pygobject>=3.58.2 ; sys_platform == 'linux'",
     "pynput>=1.8.2",
     "pystray>=0.19.5",
-    "simple-phone>=0.1.31",
+    "simple-phone>=0.1.32",
 ]
 
 [project.optional-dependencies]
-voz = ["simple-phone[stt,tts]>=0.1.31"]  # Speak and Listen steps; on Python 3.15 it installs no engine yet
+voz = ["simple-phone[stt,tts]>=0.1.32"]  # Speak and Listen steps; on Python 3.15 it installs no engine yet
 
 [project.scripts]
 sonare = "sonare.app:main"

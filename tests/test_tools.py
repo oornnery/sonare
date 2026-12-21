@@ -553,15 +553,12 @@ def test_dashboard_with_calls_shows_rates_and_charts(desk) -> None:
     assert len(_nodes(desk, 'chart')) == 2
 
 
-def test_dashboard_period_and_widgets_are_remembered(desk) -> None:
+def test_statistics_period_is_remembered_and_shown_on_the_cards(desk) -> None:
     desk.ui.navigate('home')
     desk.ui.change('period', 'all')
-    desk.ui.change('widget-codes', False)
 
     assert desk.store.get('dashboard.period') == 'all'
-    assert 'codes' not in desk.store.get('dashboard.widgets').split(',')
-    with pytest.raises(LookupError):
-        desk.ui.find('w-codes')
+    assert desk.ui.find('codes').props['meta'] == 'Tudo'
 
 
 def _nodes(desk, kind: str) -> list[Node]:

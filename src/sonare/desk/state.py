@@ -67,6 +67,11 @@ class DeskState(State):
         self.dialer = self.docked
         self.dock_width = clamp_dock(rt().store.get('dock_width'))
         self.home_cols = layout.load(rt().store.get('home_layout'))
+        if rt().store.get('home_stats') != '1':  # once: a layout saved before these cards existed
+            for card in layout.NEW_STATS:
+                self.home_cols = layout.add_left(self.home_cols, card)
+            rt().store.set('home_layout', layout.dump(self.home_cols))
+            rt().store.set('home_stats', '1')
         self.panes = layout.load_panes(rt().store.get('pane_sizes'))
         self.on_top = rt().store.get('on_top') == '1'
         self.start_minimized = rt().store.get('start_minimized') == '1'

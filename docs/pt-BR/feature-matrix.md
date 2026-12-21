@@ -1,12 +1,12 @@
 # Matriz de funcionalidades
 
-Estado em 0.0.14.
+Estado em 0.0.15.
 
 **Plataformas**: tudo abaixo foi testado só em Linux. Windows x86_64 e macOS arm64 têm wheel do
 simple-phone e do PySide6, mas nenhum teste.
 
 Estados: **feito** (com teste automático), **parcial**, **falta**, **bloqueado** (depende de outra
-biblioteca). A engine é o simple-phone 0.1.31.
+biblioteca). A engine é o simple-phone 0.1.32.
 
 ## Contas
 
@@ -80,7 +80,7 @@ biblioteca). A engine é o simple-phone 0.1.31.
 | PDD e "Encerrada por" no cartão da chamada                              | feito  | `test_player`                           | Da engine; do rastro SIP nas chamadas antigas   |
 | Relatório RTP: TX e RX, gráficos                                        | feito  | `test_diagnostics`                      | Lado TX depende do RTCP do outro lado           |
 | Exportar escada, mensagens e relatório                                  | feito  | `test_diagnostics`                      | Sem credenciais; com números e IPs              |
-| Estatísticas sob os cartões do Início: taxas, MOS, gráficos por período | feito  | `test_tools`                            | Substitui a página Painel, removida na 0.0.14   |
+| Estatísticas sob os cartões do Início: taxas, MOS, gráficos por período | feito  | `test_tools`                            | Substitui a página Painel, removida na 0.0.15   |
 | PCAP                                                                    | falta  |                                         | Ver ADR 0003                                    |
 
 ## Contatos e mensagens

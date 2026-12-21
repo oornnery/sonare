@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.0.14
+## 0.0.15
+
+- Início: as estatísticas são cartões como os outros (sucesso e qualidade, códigos SIP finais,
+  MOS por dia), no mesmo arrastar e soltar; MOS por conta e por destino entram pelo Adicionar. Um
+  seletor de período no topo vale para todos.
+- Corrigido: arrastar um cartão do Início podia deixá-lo duplicado ou na coluna errada.
+- O nome do app na barra lateral abre um menu com os comandos do dia a dia. Sair fica em vermelho.
+- Corrigido: um teste que dependia da versão do Python barrou a release 0.0.14.
+- simple-phone 0.1.32.
+
+## 0.0.14 · com tag, sem release (um teste falhou no Python 3.14)
 
 - Teclado do telefone: teclas planas, sem borda e maiores; as teclas e o botão redondo crescem sob
   o ponteiro.

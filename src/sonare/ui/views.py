@@ -47,7 +47,7 @@ from sonare.i18n import t
 from sonare.settings.state import SettingsState
 from sonare.settings.views import LOOK_LABELS
 from sonare.state import Sonare
-from sonare.ui.commands import ALL_PAGES, PAGES, dialogs, menubar, palette
+from sonare.ui.commands import ALL_PAGES, PAGES, brand_menu, dialogs, menubar, palette
 from sonare.ui.dialer import KEYPAD, dock, floating
 from sonare.ui.manage import ENGINE, account_dialog
 
@@ -212,9 +212,18 @@ def unread(s: Sonare) -> str | int:
 
 
 def sidebar(s: Sonare):
-    with Sidebar(
-        title='Sonare', subtitle=f'v{__version__}', icon='audio-waveform', collapsed=s.collapsed
-    ):
+    with Sidebar(collapsed=s.collapsed):
+        with Element('div', classes='brand'):
+            yield DropdownMenu(
+                '' if s.collapsed else 'Sonare',
+                trigger_icon='audio-waveform',
+                items=brand_menu(s),
+                variant='ghost',
+                tooltip=t('Sonare menu'),
+                key='brand',
+            )
+            if not s.collapsed:
+                yield Text(f'v{__version__}', size='xs', muted=True, cls='brand-version')
         with SidebarGroup(t('Platform')):
             for page, (title, icon) in PAGES.items():
                 yield NavItem(

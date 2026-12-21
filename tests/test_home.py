@@ -65,7 +65,7 @@ def test_customize_hides_a_card_and_done_keeps_it_across_restarts(desk) -> None:
     desk.ui.click('home-done')
     assert not desk.state.desk.home_editing
     saved = layout.load(desk.store.get('home_layout'))
-    assert saved[0] == ('today', 'quality', 'pinned')
+    assert saved[0] == ('today', 'rates', 'codes', 'mos_day', 'pinned')
     desk.ui.click('Personalizar')
     desk.ui.click('home-hide-today')
     desk.ui.click('home-discard')
@@ -74,10 +74,12 @@ def test_customize_hides_a_card_and_done_keeps_it_across_restarts(desk) -> None:
 
 def test_add_menu_only_appears_when_a_card_is_hidden(desk) -> None:
     desk.ui.click('Personalizar')
+    assert desk.ui.find('home-add') is not None  # the two MOS cards outside the default
+    for card in ('mos_account', 'mos_target'):
+        desk.ui.session.submit(desk.ui.session.apply_handler, DeskState.add_card, card).result()
+    desk.ui.settle()
     with pytest.raises(LookupError):
         desk.ui.find('home-add')
-    desk.ui.click('home-hide-contacts')
-    assert desk.ui.find('home-add') is not None
 
 
 def test_discard_throws_the_draft_away(desk) -> None:
@@ -97,7 +99,8 @@ def test_restore_default_brings_back_the_original_layout(desk) -> None:
 
 def test_dropping_a_card_keeps_the_new_order_only_with_the_same_cards(desk) -> None:
     desk.ui.click('Personalizar')
-    moved = [['pinned', 'today', 'quality'], ['recent', 'alerts', 'mode', 'accounts', 'contacts']]
+    left, right = layout.DEFAULT
+    moved = [[*left[1:], right[0]], [left[0], *right[1:]]]
     drop = lambda raw: desk.ui.session.submit(  # noqa: E731
         desk.ui.session.apply_handler, DeskState.arrange, raw
     ).result()
@@ -113,7 +116,7 @@ def test_dropping_a_card_keeps_the_new_order_only_with_the_same_cards(desk) -> N
 
 def test_hidden_card_comes_back_through_the_shorter_column() -> None:
     cols = layout.hide(layout.DEFAULT, 'contacts')
-    assert layout.hidden(cols) == ('contacts',)
+    assert layout.hidden(cols) == ('contacts', 'mos_account', 'mos_target')
     assert layout.add(cols, 'contacts') == layout.DEFAULT
     assert layout.add(layout.DEFAULT, 'today') == layout.DEFAULT
 

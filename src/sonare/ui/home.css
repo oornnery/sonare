@@ -15,3 +15,6 @@
 
 /* Statistics charts shrink with their column instead of widening the page. */
 .stats-charts > * { min-width: 0; overflow: hidden; }
+
+/* Charts in a card stay compact. */
+[data-key='home-grid'] .ui-chart svg { max-height: 13rem; }

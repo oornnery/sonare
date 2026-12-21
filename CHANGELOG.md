@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.0.14
+## 0.0.15
+
+- Home: the statistics are cards like the others (success and quality, final SIP codes, MOS by
+  day), in the same drag and drop; MOS by account and by destination come in through Add. One
+  period switch at the top applies to all of them.
+- Fixed: dragging a Home card could leave it duplicated or in the wrong column.
+- The app name in the sidebar opens a menu with the everyday commands. Quit is red.
+- Fixed: a test that depended on the Python version stopped the 0.0.14 release.
+- simple-phone 0.1.32.
+
+## 0.0.14 · tagged, no release (a test failed on Python 3.14)
 
 - Phone keypad: flat keys without borders, larger; keys and the round button grow under the pointer.
 - Home and Dashboard are one page: the statistics sit under the Home cards.
