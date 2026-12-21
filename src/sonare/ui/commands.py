@@ -135,6 +135,41 @@ def palette(s: Sonare):
     )
 
 
+def open_palette(s: Sonare) -> None:
+    s.palette = True
+
+
+def customize_home(s: Sonare) -> None:
+    s.desk.edit_home()
+    navigate('home')
+
+
+def brand_menu(s: Sonare) -> list[MenuEntry]:
+    """The menu under the app name in the sidebar: the everyday commands in one place."""
+    return [
+        MenuLabel(t('File')),
+        item('brand-account', t('New account'), Sonare.new_account, 'user-plus'),
+        item('brand-contact', t('New contact'), Sonare.new_contact, 'user', 'contact'),
+        item('brand-script', t('New script'), Sonare.new_script, 'plus'),
+        item('brand-import', t('Import contacts'), Sonare.import_contacts, 'upload'),
+        MenuSeparator(),
+        item('brand-config', t('Open config.toml'), Sonare.open_config_toml, 'file-cog'),
+        item('brand-data', t('Open data folder'), DeskState.open_data, 'folder'),
+        item('brand-reconnect', t('Reconnect accounts'), Sonare.reconnect, 'refresh-cw'),
+        MenuLabel(t('View')),
+        item('brand-customize', t('Customize Home'), customize_home, 'layout-grid'),
+        MenuCheck(t('Always on top'), s.desk.on_top, DeskState.set_on_top, icon='pin'),
+        item('brand-full', t('Full screen'), DeskState.toggle_fullscreen, 'maximize', 'fullscreen'),
+        MenuLabel(t('Help')),
+        item('brand-search', t('Search or run a command'), open_palette, 'search', 'palette'),
+        item('brand-keys', t('Shortcuts'), DeskState.show_shortcuts, 'keyboard', 'shortcuts'),
+        item('brand-updates', t('Check for updates'), check_updates, 'refresh-cw'),
+        item('brand-about', t('About Sonare'), DeskState.show_about, 'info'),
+        MenuSeparator(),
+        item('brand-quit', t('Quit'), Sonare.quit, 'log-out', 'quit', destructive=True),
+    ]
+
+
 def file_menu() -> list[MenuEntry]:
     return [
         item('new-account', t('New account'), Sonare.new_account, 'plus'),
@@ -151,7 +186,7 @@ def file_menu() -> list[MenuEntry]:
         item('reconnect', t('Reconnect accounts'), Sonare.reconnect, 'refresh-cw'),
         MenuItem(t('Settings'), to='settings', icon='sliders-horizontal', key='go-settings'),
         MenuSeparator(),
-        item('quit', t('Quit'), Sonare.quit, 'log-out', 'quit'),
+        item('quit', t('Quit'), Sonare.quit, 'log-out', 'quit', destructive=True),
     ]
 
 

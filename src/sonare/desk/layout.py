@@ -5,8 +5,15 @@ from __future__ import annotations
 import json
 from typing import Any
 
-CARDS = ('today', 'pinned', 'recent', 'accounts', 'contacts', 'alerts', 'quality', 'mode')
-DEFAULT = (('today', 'quality', 'pinned', 'recent'), ('alerts', 'mode', 'accounts', 'contacts'))
+CARDS = (
+    'today', 'pinned', 'recent', 'accounts', 'contacts', 'alerts', 'quality', 'mode',
+    'rates', 'codes', 'mos_day', 'mos_account', 'mos_target',
+)  # fmt: skip
+# out of the default, offered by Add: mos_account, mos_target
+DEFAULT = (
+    ('today', 'rates', 'codes', 'mos_day', 'recent', 'pinned'),
+    ('alerts', 'mode', 'accounts', 'quality', 'contacts'),
+)
 Columns = tuple[tuple[str, ...], tuple[str, ...]]
 DOCK_WIDTH, DOCK_MIN, DOCK_MAX = 352, 320, 544  # px: the docked phone (22rem, 20 to 34rem)
 
@@ -42,6 +49,13 @@ def hidden(cols: Columns) -> tuple[str, ...]:
 def hide(cols: Columns, card: str) -> Columns:
     left, right = cols
     return tuple(c for c in left if c != card), tuple(c for c in right if c != card)
+
+
+NEW_STATS = ('rates', 'codes', 'mos_day')  # the statistics cards of the default
+
+
+def add_left(cols: Columns, card: str) -> Columns:
+    return cols if card in (*cols[0], *cols[1]) else ((*cols[0], card), cols[1])
 
 
 def add(cols: Columns, card: str) -> Columns:

@@ -18,22 +18,13 @@ if TYPE_CHECKING:
     from sonare.telephony.models import Event
 
 KEEP_PROBES = 20
-WIDGETS = {
-    'status': t('Accounts and calls'),
-    'quality': t('Success and quality'),
-    'codes': t('Final SIP codes'),
-    'mos_day': t('MOS by day'),
-    'mos_account': t('MOS by account'),
-    'mos_target': t('MOS by destination'),
-    'recent': t('Recent calls'),
-}
 PERIODS = {
     'today': t('Today'),
     '7d': t('7 days'),
     '30d': t('30 days'),
     'all': t('All', ctx='period'),
 }
-PERIOD_KEY, WIDGETS_KEY = 'dashboard.period', 'dashboard.widgets'
+PERIOD_KEY = 'dashboard.period'
 
 
 @dataclass(frozen=True)
@@ -76,15 +67,12 @@ class ToolsState(State):
     erl_secs: Field = Field('180')
     erl_block: Field = Field('1')
     period: str = '7d'
-    widgets: tuple[str, ...] = tuple(WIDGETS)
 
     def boot(self) -> None:
         """Runs once, when the application opens (inside a handler)."""
         store = rt().store
         saved_period = store.get(PERIOD_KEY, self.period)
         self.period = saved_period if saved_period in PERIODS else self.period
-        saved = store.get(WIDGETS_KEY, ','.join(WIDGETS))
-        self.widgets = tuple(w for w in saved.split(',') if w in WIDGETS)
 
     def on_event(self, event: Event) -> None:
         """Receives each engine event (inside a handler)."""
@@ -153,7 +141,3 @@ class ToolsState(State):
     def set_period(self, period: str) -> None:
         self.period = period
         rt().store.set(PERIOD_KEY, period)
-
-    def toggle_widget(self, name: str) -> None:
-        self.widgets = tuple(w for w in WIDGETS if (w in self.widgets) != (w == name))
-        rt().store.set(WIDGETS_KEY, ','.join(self.widgets))

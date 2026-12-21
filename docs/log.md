@@ -1,5 +1,21 @@
 # Work log
 
+## 2026-12-21 · 0.0.15: statistics as Home cards, drag fixed
+
+Done:
+
+- 0.0.14 was tagged but not released: a new test read the Python version through a reference the
+  patch did not reach, and failed on 3.14 in the workflow. Fixed; run on 3.14 before the tag.
+- The statistics became Home cards in the same drag and drop; a saved layout gets the three default
+  ones added once (`home_stats` in the store).
+- Drag and drop: the script moved the card's node itself, so the renderer lost track of it. It now
+  puts the node back and lets the new order come from the state.
+- The app name in the sidebar opens a menu; Quit is red in the menus.
+
+Checked: three drags in a row between columns in web mode, no duplicate; the name menu opens.
+
+Not checked: a real mouse drag in the native window; Windows.
+
 ## 2026-12-21 · 0.0.14: Home and Dashboard in one, calculators, AppImage
 
 Done:

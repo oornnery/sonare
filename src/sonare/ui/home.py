@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from functools import partial
 
 from ardor import (
     Avatar,
@@ -19,6 +20,7 @@ from ardor import (
     Spacer,
     Stat,
     Text,
+    ToggleGroup,
 )
 
 from sonare.automation import views as automation
@@ -28,9 +30,10 @@ from sonare.fmt import clock, measured
 from sonare.i18n import t
 from sonare.state import Sonare
 from sonare.tools import metrics
-from sonare.tools.panel import dashboard
+from sonare.tools.state import PERIODS, ToolsState
 from sonare.ui.home_cards import alerts_card, mode_card, quality_card
 from sonare.ui.home_lists import RECENT, accounts_card, outcome, recent_card
+from sonare.ui.home_stats import STATS
 
 __all__ = ('home', 'outcome')  # history.py reads outcome from here
 
@@ -80,6 +83,11 @@ def titles() -> dict[str, str]:
         'alerts': t('Alerts'),
         'quality': t('Quality'),
         'mode': t('Mode'),
+        'rates': t('Success and quality'),
+        'codes': t('Final SIP codes'),
+        'mos_day': t('MOS by day'),
+        'mos_account': t('MOS by account'),
+        'mos_target': t('MOS by destination'),
     }
 
 
@@ -88,6 +96,12 @@ def home(s: Sonare):
     with Row(gap=2, align='center', wrap=True):
         yield Text(today(s.now or time.time()), muted=True)
         yield Spacer()
+        if not d.home_editing:
+            yield ToggleGroup(
+                ToolsState.period, list(PERIODS.items()), required=True, size='sm',
+                on_change=ToolsState.set_period, tooltip=t('Period of the statistics cards'),
+                key='period',
+            )  # fmt: skip
         yield from edit_bar(s) if d.home_editing else personalize_button()
     if d.home_editing:
         yield Text(t('Drag the cards to change their order or column.'), size='sm', muted=True)
@@ -101,6 +115,9 @@ def home(s: Sonare):
         'quality': quality_card,
         'mode': mode_card,
     }
+    summary = metrics.summarize(metrics.in_period(s.history, s.tools.period, time.time()))
+    for name, card in STATS.items():
+        cards[name] = partial(card, summary=summary)
     editing = 'home-editing' if d.home_editing else ''
     grid = Grid(cols='2fr 1fr', gap=4, align='start', cls=editing, key='home-grid')
     with grid.on('arrange', DeskState.arrange):
@@ -109,8 +126,6 @@ def home(s: Sonare):
                 for card in column:
                     with Column(key=f'home-card-{card}'):
                         yield from cards[card](s, corner(s))
-    if not d.home_editing:
-        yield from dashboard(s)
 
 
 def personalize_button():

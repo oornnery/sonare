@@ -450,6 +450,7 @@ def test_voice_says_the_engines_are_missing_on_this_python_not_that_the_extra_is
 ) -> None:
     monkeypatch.setattr('sonare.voice.find_spec', lambda module: None)
     monkeypatch.setattr('sonare.voice.no_engines', lambda: True)
+    monkeypatch.setattr('sonare.settings.voice.no_engines', lambda: True)  # its own reference
     section(desk, 'voice')
     alert = desk.ui.find('voice-extra').props
     assert (

@@ -21,5 +21,10 @@
   "Ctrl+Alt+A answers, Ctrl+Alt+H hangs up and Ctrl+Alt+S shows the window, from any app. Not available on Wayland.": "Ctrl+Alt+A atende, Ctrl+Alt+H desliga e Ctrl+Alt+S mostra a janela, de qualquer app. Não funciona no Wayland.",
   "From any app (turned on in Settings)": "De qualquer app (ligado nos Ajustes)",
   "Check for updates": "Verificar atualizações",
-  "Show the window": "Mostrar a janela"
+  "Show the window": "Mostrar a janela",
+  "Period of the statistics cards": "Período dos cartões de estatística",
+  "Open data folder": "Abrir a pasta de dados",
+  "Customize Home": "Personalizar o Início",
+  "Search or run a command": "Buscar ou executar um comando",
+  "Sonare menu": "Menu do Sonare"
 }

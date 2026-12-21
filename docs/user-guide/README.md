@@ -5,7 +5,7 @@
 The day's summary: calls, answered, missed, failed, time on the line, average MOS. Also the pinned scripts,
 recent calls, accounts and contacts. Clicking an account selects it for the next calls.
 
-Under the cards are the statistics: rates, MOS and charts, with a period and **Widgets**. There is no Dashboard page.
+The statistics are cards too: success and quality, final SIP codes and MOS by day, with one period switch at the top. **Customize** drags any card and **Add** brings in the ones left out (MOS by account, MOS by destination). The app name in the sidebar opens a menu with the everyday commands.
 
 - **Keep alive** tab: each account's state, latency and last 30 OPTIONS. It sends an OPTIONS right away and
   turns on the monitor.

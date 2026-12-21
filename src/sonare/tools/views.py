@@ -32,7 +32,6 @@ from sonare.telephony.models import DIRECT
 from sonare.tools import codes
 from sonare.tools.calc import calc_tab
 from sonare.tools.inspectors import message_tab, sdp_tab, uri_tab
-from sonare.tools.panel import dashboard
 from sonare.tools.state import ToolsState
 from sonare.ui.manage import ENGINE, STATUS
 
@@ -43,7 +42,7 @@ if TYPE_CHECKING:
     from sonare.tools.net import Report
     from sonare.tools.state import Probe
 
-__all__ = ['dashboard', 'tools']
+__all__ = ['tools']
 
 TABS = [
     ('options', 'OPTIONS'),
