@@ -11,11 +11,11 @@ dependencies = [
     "pyardor[qt]>=0.0.36,<0.0.37",
     "pygobject>=3.58.2 ; sys_platform == 'linux'",
     "pystray>=0.19.5",
-    "simple-phone>=0.1.30",
+    "simple-phone>=0.1.31",
 ]
 
 [project.optional-dependencies]
-voz = ["simple-phone[stt,tts]>=0.1.30; python_version < '3.15'"]  # Speak and Listen steps; onnxruntime has no 3.15 wheel yet
+voz = ["simple-phone[stt,tts]>=0.1.31"]  # Speak and Listen steps; on Python 3.15 it installs no engine yet
 
 [project.scripts]
 sonare = "sonare.app:main"

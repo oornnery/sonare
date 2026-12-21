@@ -32,8 +32,8 @@ uv run sonare
 uv sync --extra voz
 ```
 
-Instala `simple-phone[stt,tts]`: Piper e faster-whisper com o ONNX Runtime, cerca de 400 MB. Hoje só
-resolvem em Python 3.14 (o ONNX Runtime ainda não publica wheel para 3.15). Nenhum modelo vem junto: baixe
+Instala `simple-phone[stt,tts]`: Piper e faster-whisper com o ONNX Runtime, cerca de 400 MB. No Python
+3.15 o extra instala sem os motores (o ONNX Runtime ainda não publica wheel): use o 3.14. Nenhum modelo vem junto: baixe
 você mesmo uma voz do Piper (`.onnx` e `.onnx.json`) e um modelo faster-whisper, e escolha os dois em
 Ajustes › Voz.
 

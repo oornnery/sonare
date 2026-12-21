@@ -23,7 +23,7 @@ uv sync --extra voz
 ```
 
 O extra traz só os programas (cerca de 400 MB). A voz `.onnx` e o modelo Whisper você baixa e escolhe em
-Ajustes › Voz: o Sonare não baixa nada sozinho. Os pacotes ainda não têm wheel para Python 3.15.
+Ajustes › Voz: o Sonare não baixa nada sozinho. No Python 3.15 o extra instala sem os motores de voz: use o 3.14.
 
 ## O que já faz
 

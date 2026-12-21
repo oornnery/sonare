@@ -1540,26 +1540,26 @@ wheels = [
 
 [[package]]
 name = "simple-phone"
-version = "0.1.30"
+version = "0.1.31"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "rich" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7e/07/7e8d2cf4053e2d4d0c0b9890907bc25c619b7695fb2b7de7496c0dd0abc1/simple_phone-0.1.30-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:7867bfa05c91860dcbf1c7c6d3d17d28de6d150d01864b033415b8fbbaa30abf", size = 4985520, upload-time = "2026-12-21T06:00:00.32Z" },
-    { url = "https://files.pythonhosted.org/packages/b5/3c/68088b93cbe0b7e3387a9495423a7301cdcd963229fc09b5eb7b37290d08/simple_phone-0.1.30-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:569315fee4c1ba997f8b81ccb365a5d5e713a1c4bcae74ef0c492c8e2949e01c", size = 4953352, upload-time = "2026-12-21T06:00:02.235Z" },
-    { url = "https://files.pythonhosted.org/packages/ed/aa/d879523f290f9515e208058d15aa692f07c257ff3f384b86b91ae84e0b5a/simple_phone-0.1.30-cp314-cp314-win_amd64.whl", hash = "sha256:c39ed80629b591f39605a1900e29f08852bd88c07fa50773a5a9d6a7d81b5b15", size = 2552439, upload-time = "2026-12-21T06:00:03.696Z" },
-    { url = "https://files.pythonhosted.org/packages/26/a1/ed4d845bc574d55950a8b57b74cf88c12716a72afed0e041f21ebf43a310/simple_phone-0.1.30-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:769edd9c8cc06edc6dc4923c2f3961496c2253d2f39fe952a30060f35d6c2301", size = 4985873, upload-time = "2026-12-21T06:00:05.513Z" },
-    { url = "https://files.pythonhosted.org/packages/d3/bc/1f58278f700b160ef39597b121360351c1c13ede17487f8532208da80b82/simple_phone-0.1.30-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b6b88a1598701c0cdcbe542eb97c897f83c10dd977f9ca3998ac4c10df5acac9", size = 4954101, upload-time = "2026-12-21T06:00:07.235Z" },
-    { url = "https://files.pythonhosted.org/packages/dc/04/e317cd4474c01117575ca026885b23a11359756b1f14964367fab0d718e0/simple_phone-0.1.30-cp315-cp315-win_amd64.whl", hash = "sha256:cb9309e3be6b4877e0bc889eb91b7d79f29e8ae9e07cf4432b7f30383d4430e4", size = 2552437, upload-time = "2026-12-21T06:00:08.788Z" },
+    { url = "https://files.pythonhosted.org/packages/63/e5/bff67e254ccdd2ccfe8bdc2796efbefd020075f267c64092f9e0861f4cc6/simple_phone-0.1.31-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:3b9568a8370cdd6bcf151fdf4202cdb722105eecb5de8193c46653bd459870e5", size = 4985699, upload-time = "2026-12-21T14:00:28.246Z" },
+    { url = "https://files.pythonhosted.org/packages/65/30/69e917092fd5d064de9edf1c1e2b1aa8563c1f66989e87513fa2d9481812/simple_phone-0.1.31-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8798951cca6f9ae25e29347aa91ab720eeb8472c53122c064bc4a4f6b6517065", size = 4953538, upload-time = "2026-12-21T14:00:29.865Z" },
+    { url = "https://files.pythonhosted.org/packages/1f/22/08f04a36cf6fcae241ec8a49f0391d09508f2e02dec018295865128a7a83/simple_phone-0.1.31-cp314-cp314-win_amd64.whl", hash = "sha256:3b8e43e67c45c7df312ba429b60c79b5647529ffb47499d230223e0cd0343819", size = 2552632, upload-time = "2026-12-21T14:00:31.6Z" },
+    { url = "https://files.pythonhosted.org/packages/ee/3e/bf6ad68f3178e19de1acaba7a434fe31aa28d41c707ac499610cd3cb338d/simple_phone-0.1.31-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:e3e168771393575ccb4f1a4f9fd367d279759dc60573df1472ddb31fb4c92d2e", size = 4986054, upload-time = "2026-12-21T14:00:33.052Z" },
+    { url = "https://files.pythonhosted.org/packages/34/b9/96bacfabb3ae408afecfd86a10edf9cb7cfbafa96f7d138b9767be0e0467/simple_phone-0.1.31-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e060c692c62cea4fad56f88666d53b4faa13e628720b219a290d5e8f3c7f9e23", size = 4954285, upload-time = "2026-12-21T14:00:34.51Z" },
+    { url = "https://files.pythonhosted.org/packages/f5/a9/c9ec9a62ffa619abea6597fa22b772423af7ebfd7a709fee54ddc289ba49/simple_phone-0.1.31-cp315-cp315-win_amd64.whl", hash = "sha256:88fede4fc6f8df1009590d13331b3ffbe225c1777747deee4290ac1586139af7", size = 2552626, upload-time = "2026-12-21T14:00:35.95Z" },
 ]
 
 [package.optional-dependencies]
 stt = [
-    { name = "faster-whisper" },
+    { name = "faster-whisper", marker = "python_full_version < '3.15'" },
 ]
 tts = [
-    { name = "piper-tts" },
+    { name = "piper-tts", marker = "python_full_version < '3.15'" },
 ]
 
 [[package]]
@@ -1586,7 +1586,7 @@ dependencies = [
 
 [package.optional-dependencies]
 voz = [
-    { name = "simple-phone", extra = ["stt", "tts"], marker = "python_full_version < '3.15'" },
+    { name = "simple-phone", extra = ["stt", "tts"] },
 ]
 
 [package.dev-dependencies]
@@ -1607,8 +1607,8 @@ requires-dist = [
     { name = "pyardor", extras = ["qt"], specifier = ">=0.0.36,<0.0.37" },
     { name = "pygobject", marker = "sys_platform == 'linux'", specifier = ">=3.58.2" },
     { name = "pystray", specifier = ">=0.19.5" },
-    { name = "simple-phone", specifier = ">=0.1.30" },
-    { name = "simple-phone", extras = ["stt", "tts"], marker = "python_full_version < '3.15' and extra == 'voz'", specifier = ">=0.1.30" },
+    { name = "simple-phone", specifier = ">=0.1.31" },
+    { name = "simple-phone", extras = ["stt", "tts"], marker = "extra == 'voz'", specifier = ">=0.1.31" },
 ]
 provides-extras = ["voz"]
 

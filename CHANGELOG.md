@@ -6,8 +6,9 @@
 - Logs mostra os erros e avisos do PJSIP; um certificado TLS recusado aparece com a causa.
 - Ajustes › Rede só oferece os transportes que a simple-phone instalada suporta.
 - pt-BR: gênero e número certos ("Todas as chamadas", "Todos os scripts", conta "Desligada").
-- Extra `voz` só no Python abaixo de 3.15, até o ONNX Runtime publicar a wheel.
-- simple-phone 0.1.30: motor SIP novo (PJSIP 2.18); nada muda no uso do Sonare.
+- simple-phone 0.1.31: motor SIP novo (PJSIP 2.18, desde a 0.1.30); nada muda no uso do Sonare.
+- Extra `voz` instala em qualquer Python; no 3.15 vem sem os motores de voz, até o ONNX Runtime
+  publicar a wheel.
 - Ferramentas › Engine mostra os transportes do build. A documentação dizia que não havia TLS; há.
 - simple-phone 0.1.29: fechar e reabrir a mesma conta rápido funciona direto; saiu o contorno do
   Sonare.
