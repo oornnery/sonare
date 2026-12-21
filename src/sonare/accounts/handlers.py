@@ -6,6 +6,7 @@ A plain class (not `State`): Ardor runs the inherited methods at the root.
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import MISSING, asdict, dataclass, fields, replace
 from pathlib import Path
@@ -32,6 +33,8 @@ if TYPE_CHECKING:
     from sonare.settings.state import SettingsState
 
 IMPORT_LIMIT = 1_000_000  # bytes of an imported accounts file
+IMPORT_DEPTH = 16  # an account has lists of rules inside: 4 levels
+_JSON_STRING = re.compile(r'"(?:\\.|[^"\\])*"')
 ACCOUNT_KEY = 'account:'  # key prefix of an account's test OPTIONS
 MONITOR_KEY = 'monitor:'  # key prefix of the periodic OPTIONS (keep alive)
 PING_KEY = 'ping:'  # key prefix of the manual keep alive OPTIONS (no toast)
@@ -427,7 +430,15 @@ class AccountsMixin:
 def read_json_list(source: Path) -> list[Any]:
     if source.stat().st_size > IMPORT_LIMIT:
         raise ValueError(t('The file is too large for a list of accounts'))
-    data = json.loads(source.read_text(encoding='utf-8'))
+    text = source.read_text(encoding='utf-8')
+    depth = 0
+    for char in _JSON_STRING.sub(
+        '', text
+    ):  # how deep a parser recurses depends on the Python build
+        depth += (char in '[{') - (char in ']}')
+        if depth > IMPORT_DEPTH:
+            raise ValueError(t('The file is nested too deep for a list of accounts'))
+    data = json.loads(text)
     if not isinstance(data, list):
         raise ValueError(t('The file is not a list of accounts'))
     return data
