@@ -5,6 +5,7 @@ from __future__ import annotations
 import http.server
 import json
 import threading
+import time
 
 import pytest
 
@@ -65,3 +66,29 @@ def test_check_is_off_by_default_and_a_found_release_shows_on_home(desk, monkeyp
 
     assert 'O Sonare 99.0.0 está disponível' in desk.ui.texts()
     assert opened == ['https://example.test/release']
+
+
+def test_check_now_shows_the_result_in_place_even_with_the_switch_off(desk, monkeypatch) -> None:
+    def ask(answer):
+        def fetch():
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        monkeypatch.setattr(updates, 'fetch', fetch)
+        desk.ui.click('check-updates-now')
+        for _ in range(100):  # the check runs in a thread and answers through the engine queue
+            if not desk.engine.events.empty():
+                break
+            time.sleep(0.02)
+        desk.emit()
+        return desk.ui.texts()
+
+    desk.ui.navigate('settings')
+    desk.ui.click('section-general')
+    assert desk.state.desk.check_updates is False
+    assert 'Você já tem a versão mais recente (' in ''.join(ask(None))
+    assert 'Não foi possível verificar. Tente de novo mais tarde.' in ask(OSError('offline'))
+    assert 'O Sonare 99.0.0 está disponível' in ask(UpdateFound('99.0.0', 'https://x.test/r'))
+    assert desk.ui.find('update-download')
+    assert desk.state.desk.check_updates is False

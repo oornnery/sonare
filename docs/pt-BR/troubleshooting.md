@@ -14,6 +14,7 @@
 | TLS não aparece nos transportes          | O build do simple-phone não tem TLS: veja Ferramentas › Engine                                                  |
 | Conta em TLS falha com 503               | Veja Logs: "certificate verification error" quer dizer que o certificado do servidor não é confiável no sistema |
 | Trocou de rede e as contas caíram        | Ajustes › Rede e NAT → "A rede mudou"                                                                           |
+| O Windows diz que o app não é seguro     | O instalador não é assinado. Escolha "Mais informações" e depois "Executar assim mesmo"                         |
 | Segunda janela não abre                  | É de propósito: uma só por usuário. Apague o arquivo `instance` na pasta de dados se sobrou de um travamento    |
 
 Para relatar um defeito: reproduza e anexe os logs copiados e o relatório da chamada (Histórico → "…"). Os dois saem sem credenciais, mas com números e endereços.

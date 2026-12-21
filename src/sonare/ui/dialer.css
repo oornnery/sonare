@@ -1,16 +1,14 @@
 /* Dialer: keypad, modes and docked column. */
 .dialer {
-  position: fixed; right: 1.5rem; bottom: 6rem; z-index: 29; width: 20rem;
+  position: fixed; right: 1.5rem; bottom: 6.5rem; z-index: 29; width: 22rem;
   padding: 1rem; border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.5);
   background: var(--popover); color: var(--popover-foreground); box-shadow: var(--shadow-md);
   display: flex; flex-direction: column; gap: 0.75rem;
 }
 .dialer .ui-button-group {
-  width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border);
-  border-radius: var(--radius); overflow: hidden;
+  width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;
 }
-.dialer .ui-toggle { border: 0; border-radius: 0; justify-content: center; }
-.dialer .ui-toggle + .ui-toggle { border-left: 1px solid var(--border); }
+.dialer .ui-toggle { border: 0; border-radius: var(--radius); justify-content: center; background: var(--secondary); }
 .dialer .ui-toggle[aria-pressed='true'] { background: var(--accent); color: var(--accent-foreground); }
 .dialer .ui-toggle:disabled { opacity: 0.5; }
 
@@ -25,13 +23,27 @@
   body:has(.dock) .ui-fab { display: none; }
 }
 @media (max-width: 999px) {
-  .dialer.dock { width: 20rem !important; }
+  .dialer.dock { width: 22rem !important; }
   .dialer.dock > .ui-sidepanel-handle { display: none; }
 }
 .dock-body { display: flex; flex-direction: column; gap: 0.75rem; }
 /* Call with the icon beside the text; redial and message square, the height of Call. */
 .dialer .ui-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; }
-.dialer .ui-button.lg { height: 2.5rem; min-width: 2.5rem; }
+.dialer .ui-button.lg { height: 3rem; min-width: 3rem; }
+/* Keys: flat neutral fill, no border; they grow a little under the pointer. */
+.dialer .ui-button, .dialer .ui-toggle { border: 0; box-shadow: none; }
+.keypad .ui-button {
+  height: 3.5rem; font-size: 1.375rem; font-weight: 500; transition: transform 0.12s ease-out;
+}
+.keypad .ui-button:hover { background: var(--accent); transform: scale(1.06); }
+.keypad .ui-button:active { transform: scale(0.97); }
+/* The round phone button: larger, and larger still under the pointer. */
+.ui-fab { width: 4rem; height: 4rem; transition: transform 0.12s ease-out; }
+.ui-fab svg { width: 1.75rem; height: 1.75rem; }
+.ui-fab:hover { transform: scale(1.1); }
+@media (prefers-reduced-motion: reduce) {
+  .keypad .ui-button, .ui-fab { transition: none; }
+}
 
 /* The header bell: the number sits over the button corner and does not push its neighbors. */
 .bell { position: relative; display: inline-flex; flex: none; }

@@ -4,7 +4,7 @@
 uv run task check
 ```
 
-602 tests in 0.0.13.
+619 tests in 0.0.14.
 
 ## Layers
 
@@ -16,8 +16,7 @@ uv run task check
 | Languages   | `tests/test_i18n.py`          | Every marked text has a translation, with the same fields                |
 | Visual      | manual                        | The native window opened with `--screenshot`, checked screen by screen   |
 
-The fake engine (`tests/conftest.py`) records the commands the interface sends and injects events. Each test
-states: with this event, the screen looks like this and this command goes out.
+The fake engine (`tests/conftest.py`) records the commands the interface sends and injects events.
 
 ## Rules
 

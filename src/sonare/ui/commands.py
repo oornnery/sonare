@@ -21,6 +21,7 @@ from ardor import (
     MenuLabel,
     MenuSeparator,
     Shortcuts,
+    navigate,
 )
 
 from sonare import __version__
@@ -39,7 +40,6 @@ if TYPE_CHECKING:
 PAGES = {
     'home': (t('Home'), 'house'),
     'history': (t('History'), 'history'),
-    'dashboard': (t('Dashboard'), 'chart-column'),
     'contacts': (t('Contacts'), 'user'),
     'messages': (t('Messages'), 'message-square'),
     'accounts': (t('Accounts'), 'users'),
@@ -49,6 +49,13 @@ PAGES = {
 }
 CRUMB = ' › '  # noqa: RUF001 - the path separator of Settings items
 ALL_PAGES = PAGES | {'settings': (t('Settings'), 'sliders-horizontal')}
+
+
+def check_updates(s: Sonare) -> None:
+    """Help > Check for updates: asks once and shows the answer in Settings > General."""
+    s.desk.check_now()
+    s.prefs.go('general')
+    navigate('settings')
 
 
 def item(name: str, text: str, handler, icon: str, hotkey: str = '', **props) -> MenuItem:
@@ -204,6 +211,7 @@ def menubar(s: Sonare):
                 item(
                     'shortcuts', t('Shortcuts'), DeskState.show_shortcuts, 'keyboard', 'shortcuts'
                 ),
+                item('check-updates', t('Check for updates'), check_updates, 'refresh-cw'),
                 item('about', t('About Sonare'), DeskState.show_about, 'info'),
             ],
         ),

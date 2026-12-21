@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import contextlib
+import os
 import sys
+import threading
 from pathlib import Path
 
 from ardor import App
@@ -13,6 +15,7 @@ from sonare.automation import views as automation
 from sonare.contacts import views as contacts
 from sonare.desktop import Notifier, Tray
 from sonare.diagnostics import views as diagnostics
+from sonare.hotkeys import Hotkeys
 from sonare.logs import views as logs
 from sonare.settings import prefs
 from sonare.state import Sonare
@@ -20,12 +23,12 @@ from sonare.storage import Store, data_dir
 from sonare.telephony.engine import SipEngine
 from sonare.telephony.models import OpenRequested
 from sonare.tools import views as tools
-from sonare.tools.panel import dashboard
 from sonare.ui import history, home, manage, messages, views
 from sonare.ui.keys import REGISTERED
 from sonare.vault import Vault
 
 _UI = Path(__file__).parent / 'ui'
+EXIT_GUARD_S = 20  # longer than the engine's own stop timeout
 _CSS_FILES = ('history', 'dialer', 'appearance', 'settings', 'people', 'home', 'panes', 'chat')
 _PAGE_CSS = [(_UI / f'{name}.css').read_text(encoding='utf-8') for name in _CSS_FILES]
 
@@ -53,7 +56,6 @@ def build(services: runtime.Runtime) -> App[Sonare]:
             'automation': automation.automation,
             'logs': logs.logs,
             'tools': tools.tools,
-            'dashboard': dashboard,
             'settings': manage.settings,
         },
         layout=views.shell,
@@ -90,12 +92,17 @@ def main() -> None:
     if not {'--web', '--screenshot'} & set(sys.argv):  # tray and notification: only with a window
         services.notifier = Notifier(engine.events.put)
         services.tray = Tray(engine.events.put, lambda: any(a.dnd for a in store.accounts()))
+        services.hotkeys = Hotkeys(engine.events.put)
         services.notifier.start()
         services.tray.start()
     try:
         build(services).run()
     finally:
-        for part in (services.tray, services.notifier):
+        # shortcut: a hung cleanup is cut after EXIT_GUARD_S, nothing unsaved is left by then
+        guard = threading.Timer(EXIT_GUARD_S, os._exit, (0,))
+        guard.daemon = True
+        guard.start()
+        for part in (services.tray, services.notifier, services.hotkeys):
             if part is not None:
                 part.stop()
         instance.release(server, marker)

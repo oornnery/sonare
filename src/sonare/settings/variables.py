@@ -9,13 +9,13 @@ import json
 import re
 import time
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 from sonare.i18n import t
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Iterable, Mapping
 
     from sonare.storage import Store
     from sonare.vault import Vault
@@ -50,6 +50,15 @@ class Variable:
     def value(self, env: str) -> str:
         found = dict(self.values)
         return found.get(env, found.get(DEFAULT_ENV, ''))
+
+    def with_value(self, env: str, value: str) -> Variable:
+        """The value of `env`; empty outside Default removes it, and the Default one applies."""
+        values = dict(self.values)
+        if value or env == DEFAULT_ENV:
+            values[env] = value
+        else:
+            values.pop(env, None)
+        return replace(self, values=tuple(sorted(values.items())))
 
 
 def _system(name: str) -> str | None:
@@ -120,6 +129,27 @@ def delete(store: Store, vault: Vault, variable: Variable, envs: tuple[str, ...]
     if variable.kind == 'secret':
         for env in envs:
             vault.delete(secret_key(env, variable.name))
+
+
+def rename(store: Store, vault: Vault, old: Variable, name: str, envs: tuple[str, ...]) -> None:
+    """The variable under a new name; a secret takes its values along."""
+    save(store, replace(old, name=name))
+    with store.db:
+        store.db.execute('DELETE FROM variables WHERE name = ?', (old.name,))
+    if old.kind == 'secret':
+        for env in envs:
+            if (value := vault.get(secret_key(env, old.name))) is not None:
+                vault.set(secret_key(env, name), value, remember=True)
+            vault.delete(secret_key(env, old.name))
+
+
+def usage(sources: Iterable[tuple[str, str]]) -> dict[str, list[str]]:
+    """Where each variable is referenced: `sources` are (place, text) pairs."""
+    found: dict[str, list[str]] = {}
+    for place, text in sources:
+        for name in sorted(names_in(text)):
+            found.setdefault(name, []).append(place)
+    return found
 
 
 def environments(store: Store) -> tuple[str, ...]:

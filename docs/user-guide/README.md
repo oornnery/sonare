@@ -5,11 +5,13 @@
 The day's summary: calls, answered, missed, failed, time on the line, average MOS. Also the pinned scripts,
 recent calls, accounts and contacts. Clicking an account selects it for the next calls.
 
+Under the cards are the statistics: rates, MOS and charts, with a period and **Widgets**. There is no Dashboard page.
+
 - **Keep alive** tab: each account's state, latency and last 30 OPTIONS. It sends an OPTIONS right away and
   turns on the monitor.
 
-Three cards show what needs attention. **Customize** drags each card to another position or column, and hides
-or shows it.
+**Customize** drags each card to another position or column, and hides or shows it. Three cards show what
+needs attention:
 
 - **Alerts**: real problems only, each with the button that fixes it: engine stopped (Reconnect); accounts with
   a failure or no registration (opens Accounts, filtered); recordings folder not writable or under 1 GiB free
@@ -94,6 +96,16 @@ In the account editor:
 On import, an unknown DTMF mode goes back to RFC 4733, and a WAV file that does not exist goes back to Sonare's
 ringtone.
 
+Import accepts accounts with no id or no password. Each gets a new id. A Register account's password becomes a
+variable: the file's `${NAME}`, or one named after the account (`Alfa Support` becomes `${ALFA_SUPPORT_PASSWORD}`).
+A missing variable is created as an empty secret: fill it in Settings > Variables. The import message says how many
+accounts still wait. A password typed in the editor can be a `${NAME}` too. When the account opens, a stored
+password that is exactly one `${NAME}` is replaced by that variable.
+
+To edit several accounts, tick them in the list (or **Select all** for what the filter shows), then **Edit selected**.
+Server, domain, port, password and on/off apply to all of them; an empty field keeps each account's value. The
+accounts reconnect as after a single edit.
+
 ## Scripts
 
 Test flows made of steps: call, wait, DTMF, check quality, repeat, and so on. They run by hand, by interval, by cron,
@@ -122,26 +134,38 @@ Steps from the Audio group, for the open call:
 
 Both need the `voz` extra (`uv sync --extra voz`) and a model that **you** downloaded. Sonare never downloads
 anything. Without the extra, the steps show the warning "Install Sonare with the voz extra", and the run fails at that
-step with the same message.
+step with the same message. On Python 3.15 the engines have no build yet, so the extra installs none: the warning then
+says so ("use Python 3.14").
 
 ## Logs and Tools
 
 - **Logs**: All, Errors, SIP, RTP and DTMF. Search, account filter, pause, copy and clear. The chosen line shows the
   whole SIP message and the likely cause of the error.
 - **Tools**: OPTIONS, URI, SDP and message inspectors, SIP codes, DNS, dial plan.
+- **Calculators** (a tab in Tools): bandwidth per codec, and trunks for a load (Erlang B).
 
 ## Settings
 
-| Section         | What it keeps                                                                                            |
-| --------------- | -------------------------------------------------------------------------------------------------------- |
-| Variables       | `${name}` for numbers, headers, webhooks and scripts; environments; secrets in the keyring               |
-| Audio           | Devices, gains, test tone, echo canceller, codecs, key tones, early media                                |
-| Network and NAT | SIP and RTP ports, interface, transport, User-Agent, STUN, public address                                |
-| Recording       | When to record, folder, file name, retention (automatic off by default)                                  |
-| Voice           | Piper `.onnx` voice file (Speak), Whisper model and speech language (Listen)                             |
-| Webhooks        | JSON POST signed with HMAC-SHA256 to the registered URLs                                                 |
-| General         | Language, window (start with the system, minimized, close to tray, always on top), keep alive, MOS alert |
-| Appearance      | Theme, base color, accent, radius, scale                                                                 |
+| Section         | What it keeps                                                                                                                           |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Variables       | `${name}` for numbers, headers, webhooks and scripts; environments; secrets in the keyring                                              |
+| Audio           | Devices, gains, test tone, echo canceller, codecs, key tones, early media                                                               |
+| Network and NAT | SIP and RTP ports, interface, transport, User-Agent, STUN, public address                                                               |
+| Recording       | When to record, folder, file name, retention (automatic off by default)                                                                 |
+| Voice           | Piper `.onnx` voice file (Speak), Whisper model and speech language (Listen)                                                            |
+| Webhooks        | JSON POST signed with HMAC-SHA256 to the registered URLs                                                                                |
+| General         | Language, window (start with the system, minimized, close to tray, always on top), new version, global shortcuts, keep alive, MOS alert |
+| Appearance      | Theme, base color, accent, radius, scale                                                                                                |
+
+### Variables (Settings › Variables)
+
+The **Environment** card picks the environment in use, or creates one with **New environment**. The table lists each
+variable with its name, its value in that environment and its type. Type a value right in the table and it is stored.
+In an environment other than Default, an empty value shows the Default one in grey, and that one applies. A secret never shows
+its value: the field says "in the keychain" or "not set", and **Set** opens the editor to type it. The row buttons copy
+the `${name}` reference, edit (rename, change the value) and delete (asks first). A variable used by an account or a
+script says where, and is flagged when it has no value in the environment in use. The search field and the type tabs
+narrow the list.
 
 ### Window (Settings › General)
 
@@ -151,19 +175,26 @@ These take effect at once, without Save, and are kept on this computer.
   turning it off deletes the file. On Windows it uses the user's Run key. On macOS it does not work yet, and the switch
   stays off.
 - **Check for a new version**: off by default. When on, Sonare asks GitHub for the latest version each time it opens.
-  If there is a newer one, a notice appears on Home with a Download button, which opens the version's page in the
-  browser. Nothing installs on its own.
+  A newer one shows a notice on Home with a Download button, which opens the version's page in the browser. Nothing
+  installs on its own. **Check now**, beside the switch, asks once even with the switch off, and says in place
+  whether you are up to date, a newer version exists or it could not check. Help > Check for updates does the same.
 - **Start minimized**: on opening, the window is minimized once.
 - **Close to tray**: closing the window only hides it, and Sonare stays active (calls, registration). It turns on only
   if the tray icon is active. Otherwise the switch stays off and says why. "Open Sonare" in the tray, a click on the
   notification, and Answer bring the window back. "Quit" in the tray really closes it.
 - **Always on top**: the same item as in the View menu. It is now kept and reapplied on opening.
 
-Without "Close to tray", closing the window quits Sonare.
+Without "Close to tray", closing the window quits Sonare. The window closes at once; the SIP engine stops after it
+(not checked on Windows).
+
+- **Global shortcuts**: off by default. Ctrl+Alt+A answers, Ctrl+Alt+H hangs up and Ctrl+Alt+S shows the window, from
+  any app. Not available on Wayland. They use `pynput`.
 
 ### Export and import the configuration
 
-**Export...** (Settings menu) writes one `.zip` with everything that is configuration:
+**Export...**, **Import...** and **Open config.toml** sit at the bottom of the Settings section list.
+
+**Export...** writes one `.zip` with everything that is configuration:
 
 | File                | Content                                                                                                              |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -192,6 +223,11 @@ History, messages, recordings and the authorized destinations of scripts are not
 - `.zip` files of JSON from versions 0.0.x are still accepted.
 
 The imported language takes effect at the next opening.
+
+**Open config.toml** writes the same `config.toml` as an export (no passwords, no secret values) to the data folder and
+opens it in your editor. Once it was opened, **Reload config.toml** appears: it reads the file back through the same
+checks and the same summary and question as an import, so what you edited is merged, never deleted, and what is new or
+moved comes in off.
 
 ## Shortcuts
 
@@ -231,9 +267,8 @@ Ctrl+K (or the search button in the header) opens the palette. Type to filter, a
 - **Actions**: New account, New contact, New script, import and export, Reconnect accounts, Shortcuts, About Sonare,
   and Quit.
 
-Ardor does not pass the text typed in the palette to the app, so the palette cannot offer "Call" with what you typed.
-Type "call" and choose **Call a number...**. A dialog asks for the number, extension or SIP URI. Enter calls through the
-outgoing account, as the dialer does.
+Text typed in the palette that matches no command becomes a "Call <text>" line, the same path as the dialer. You can also
+choose **Call a number...**: a dialog asks for the number, extension or SIP URI.
 
 ## Menus
 
@@ -245,5 +280,5 @@ outgoing account, as the dialer does.
 - **Call**: Open the phone, Repeat the last, See the calls, Answer, Hang up, Mute, Hold, Keypad (opens the dialer on the
   keys) and Transfer. The call items are off with no call. Also the Do not disturb, Auto answer and Record modes (the
   first two apply to the outgoing account).
-- **Help**: Shortcuts and **About Sonare**, with the versions of Sonare and simple-phone, Python, the system, and the
+- **Help**: Shortcuts, **Check for updates** (opens Settings > General and asks once) and **About Sonare**, with the versions of Sonare and simple-phone, Python, the system, and the
   data folder.

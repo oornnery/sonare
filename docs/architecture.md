@@ -1,6 +1,6 @@
 # Architecture
 
-A monolith with four parts. Each arrow is the only link between its two ends.
+A monolith. Each arrow is the only link between its two ends.
 
 ```mermaid
 flowchart LR
@@ -26,7 +26,7 @@ flowchart LR
 | `diagnostics/`        | SIP ladder, RTP report and the exports without credentials                          |
 | `logs/`               | The Logs screen: lines by type and account, probable cause                          |
 | `contacts/`           | Contacts, BLF, voicemail and messages, with their own tables                        |
-| `tools/`              | Tools and the dashboard                                                             |
+| `tools/`              | Tools and calculators                                                               |
 | `automation/`         | Test scripts: step catalog, runner, flow editor and runs                            |
 | `i18n.py`, `locale/`  | Interface language: Portuguese in the code, one JSON catalog per language           |
 | `journal.py`          | Signaling, RTP and session logs, in memory and capped                               |
@@ -35,8 +35,8 @@ flowchart LR
 | `vault.py`            | Passwords in the system vault, or only in the session                               |
 | `runtime.py`          | Where the handlers find the database, vault and engine (the Ardor state is copied)  |
 
-Each feature package has its own sub-state (`boot()` and `on_event(event)`), called by the root state. The
-major decisions are in [adr/](adr/).
+Each feature package has a sub-state (`boot()` and `on_event(event)`), called by the root state. The major
+decisions are in [adr/](adr/).
 
 ## Threads
 
@@ -45,6 +45,8 @@ major decisions are in [adr/](adr/).
 - `ardor-worker`: the Ardor event thread. A 100 ms timer (`Sonare.pump`) empties the engine queue and applies
   the events to the state. Updates in the same interval become one render.
 - SQLite is used only by `ardor-worker`.
+- On quit the close handler does not wait for the engine. `main()` stops it after the window is gone. Not
+  checked on Windows.
 
 ## Decisions
 

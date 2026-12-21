@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from sonare.desktop import Notifier, Tray
+    from sonare.hotkeys import Hotkeys
     from sonare.storage import Store
     from sonare.telephony.engine import SipEngine
     from sonare.vault import Vault
@@ -29,6 +30,7 @@ class Runtime:
     recordings: Path = field(default_factory=lambda: data_dir() / 'recordings')
     notifier: Notifier | None = None  # system notification and tray: native app only
     tray: Tray | None = None
+    hotkeys: Hotkeys | None = None  # global shortcuts: started only when the option is on
 
 
 _current: Runtime | None = None

@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 from uuid import uuid4
 
-from ardor import Field, Look, confirm, pick_folder, quit_app, set_theme, toast
+from ardor import Field, Look, confirm, copy, pick_folder, quit_app, set_theme, toast
 
 from sonare import i18n
 from sonare.folder import open_folder
@@ -62,10 +62,14 @@ class SettingsState(VoiceForm):
     monitor_interval_text: Field = Field('30')
     mos_alert: Field = Field('3.5')
     error: str = ''
+    config_opened: bool = False  # config.toml was written and opened: Reload shows
     nat: str = ''
     look: Look = Look()
     # variables
     variables: tuple[vars_mod.Variable, ...] = ()
+    secrets_set: tuple[
+        str, ...
+    ] = ()  # secrets with a value in the vault, in the environment in use
     envs: tuple[str, ...] = (vars_mod.DEFAULT_ENV,)
     env: str = vars_mod.DEFAULT_ENV
     var_filter: str = 'all'
@@ -308,7 +312,17 @@ class SettingsState(VoiceForm):
     # ------------------------------------------------------------ variables
 
     def _publish_variables(self) -> None:
-        rt().engine.set_variables(vars_mod.resolve(rt().store, rt().vault))
+        vault = rt().vault
+        rt().engine.set_variables(vars_mod.resolve(rt().store, vault))
+        self.secrets_set = tuple(
+            v.name
+            for v in self.variables
+            if v.kind == 'secret'
+            and any(
+                vault.get(vars_mod.secret_key(env, v.name)) is not None
+                for env in (self.env, vars_mod.DEFAULT_ENV)
+            )
+        )
 
     def new_variable(self) -> None:
         self.var_open, self.var_editing, self.var_error = True, '', ''
@@ -324,56 +338,67 @@ class SettingsState(VoiceForm):
         self.var_open = False
 
     def save_variable(self) -> None:
-        name = self.var_editing or self.var_name.value.strip()
+        name = self.var_name.value.strip()
         try:
             variable = self._variable(name)
         except ValueError as exc:
             self.var_error = str(exc)
             return
-        vars_mod.save(rt().store, variable)
+        store, vault = rt().store, rt().vault
+        if self.var_editing and name != self.var_editing:
+            old = next(v for v in self.variables if v.name == self.var_editing)
+            vars_mod.rename(store, vault, old, name, self.envs)
+        vars_mod.save(store, variable)
         value = self.var_value.value
         if variable.kind == 'secret' and value:  # empty keeps the value stored in the vault
-            rt().vault.set(vars_mod.secret_key(self.env, name), value, remember=True)
-        self.variables = vars_mod.load(rt().store)
+            vault.set(vars_mod.secret_key(self.env, name), value, remember=True)
+        self.variables = vars_mod.load(store)
         self.var_open = False
         self._publish_variables()
 
     def _variable(self, name: str) -> vars_mod.Variable:
         if not vars_mod.NAME.fullmatch(name):
             raise ValueError(t('Invalid name: use letters, numbers and _'))
-        if not self.var_editing and any(v.name == name for v in self.variables):
+        if name != self.var_editing and any(v.name == name for v in self.variables):
             raise ValueError(t('${{{name}}} already exists', name=name))
         kind, value = self.var_kind, self.var_value.value.strip()
         if kind not in vars_mod.KINDS:
             raise ValueError(t('Unknown type'))
-        if kind == 'number' and value:
-            try:
-                float(value.replace(',', '.'))
-            except ValueError:
-                raise ValueError(t('The value must be a number')) from None
-        old = next((v for v in self.variables if v.name == name), None)
-        values = dict(old.values) if old else {}
+        if kind == 'number' and value and not is_number(value):
+            raise ValueError(t('The value must be a number'))
+        old = next((v for v in self.variables if v.name == (self.var_editing or name)), None)
         if kind == 'secret':
-            values = {}
-        elif value or self.env == vars_mod.DEFAULT_ENV:
-            values[self.env] = value
-        else:
-            values.pop(self.env, None)  # empty outside Default: the Default value applies
-        return vars_mod.Variable(name, kind, tuple(sorted(values.items())))
-
-    def duplicate_variable(self, name: str) -> None:
-        source = next(v for v in self.variables if v.name == name)
-        taken = {v.name for v in self.variables}
-        copy = next(
-            f'{name}_copia{n or ""}' for n in range(100) if f'{name}_copia{n or ""}' not in taken
+            return vars_mod.Variable(name, kind)
+        return replace(old or vars_mod.Variable(name), name=name, kind=kind).with_value(
+            self.env, value
         )
-        vars_mod.save(rt().store, replace(source, name=copy))
-        if source.kind == 'secret':
-            for env in self.envs:
-                if (value := rt().vault.get(vars_mod.secret_key(env, name))) is not None:
-                    rt().vault.set(vars_mod.secret_key(env, copy), value, remember=True)
+
+    def set_value(self, name: str, text: str) -> None:
+        """A value typed in the table: stored right away, for the environment in use."""
+        variable = next((v for v in self.variables if v.name == name), None)
+        if variable is None or variable.kind == 'secret':
+            return
+        if variable.kind == 'number' and text.strip() and not is_number(text):
+            toast(t('The value must be a number'), tone='warning')
+            return
+        vars_mod.save(rt().store, variable.with_value(self.env, text))
         self.variables = vars_mod.load(rt().store)
         self._publish_variables()
+
+    def copy_reference(self, name: str) -> None:
+        copy(f'${{{name}}}')
+        toast(t('Copied'))
+
+    def ask_delete_variable(self, name: str) -> None:
+        confirm(
+            t('Delete ${{{name}}}? What uses it stops working.', name=name),
+            SettingsState.delete_variable,
+            value=name,
+            title=t('Delete variable?'),
+            yes=t('Delete'),
+            no=t('Cancel'),
+            destructive=True,
+        )
 
     def delete_variable(self, name: str) -> None:
         variable = next(v for v in self.variables if v.name == name)
@@ -542,6 +567,14 @@ class SettingsState(VoiceForm):
                 )
             case _:
                 pass
+
+
+def is_number(text: str) -> bool:
+    try:
+        float(text.strip().replace(',', '.'))
+    except ValueError:
+        return False
+    return True
 
 
 def look_of(store) -> Look:

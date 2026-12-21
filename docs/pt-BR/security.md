@@ -9,6 +9,9 @@
   `contacts.toml`, `scripts/`) também não leva senhas, valores de segredo nem a pasta de gravação; a
   exportação diz quantos segredos ficaram no cofre. Cifrar as senhas no arquivo pede um cifrador
   autenticado, que a biblioteca padrão não tem: por isso não há "exportar com frase-senha".
+- Uma senha escrita como `${NOME}` é uma referência, não um segredo. O segredo fica no cofre, como valor da
+  variável. Uma senha guardada que é exatamente um `${NOME}` é trocada por esse valor quando a conta abre. A
+  importação usa isso nas senhas que viram `${ROTULO_PASSWORD}`.
 - A resposta de autenticação SIP (`Authorization`, `Proxy-Authorization`) é ocultada na engine, antes de a
   mensagem chegar ao diário da sessão e ao SQLite.
 
@@ -24,11 +27,11 @@ Um relatório ainda contém números, endereços IP e Call-IDs. Olhe antes de co
 ## Rede
 
 - Nenhuma telemetria. Nenhum serviço externo obrigatório.
-- "Procurar versão nova" (Ajustes › Geral) é o único contato que o Sonare faz sozinho com um serviço
-  externo, e vem desligado: um GET à API pública do GitHub, sem dado do usuário. Da resposta só se usa
-  o número da versão; o link que o aviso abre é montado pelo Sonare.
-- O Sonare só fala com os servidores SIP das contas, com os destinos discados, com o que o usuário pede
-  nas ferramentas (DNS, OPTIONS, teste de porta) e com os webhooks que ele cadastrou.
+- A busca de versão nova ("Procurar versão nova", desligada por padrão, e "Verificar agora", ambas em Ajustes ›
+  Geral) é o único uso de rede além do SIP: um GET à API pública do GitHub, sem dado do usuário. Da resposta só
+  se usa o número da versão; o link do aviso é montado pelo Sonare.
+- Fora isso, o Sonare só fala com os servidores SIP das contas, com os destinos discados, com o que o usuário
+  pede nas ferramentas (DNS, OPTIONS, teste de porta) e com os webhooks que ele cadastrou.
 - Webhooks: só `http` e `https`, só para URLs cadastradas, corpo assinado com HMAC-SHA256. O segredo é
   sempre uma variável guardada no cofre, nunca texto no banco. Entram desligados quando importados.
 - As portas SIP escutam em todas as interfaces por padrão; Ajustes › Rede e NAT › Interface restringe.

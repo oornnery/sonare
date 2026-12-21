@@ -30,6 +30,7 @@ from sonare.state import DIRECT_LABEL
 from sonare.telephony import dialplan
 from sonare.telephony.models import DIRECT
 from sonare.tools import codes
+from sonare.tools.calc import calc_tab
 from sonare.tools.inspectors import message_tab, sdp_tab, uri_tab
 from sonare.tools.panel import dashboard
 from sonare.tools.state import ToolsState
@@ -52,6 +53,7 @@ TABS = [
     ('codes', t('Codes')),
     ('dialplan', t('Dialing')),
     ('net', t('Network')),
+    ('calc', t('Calculators')),
     ('engine', t('Engine')),
 ]
 FIRST_FAILURE = 300
@@ -286,5 +288,6 @@ SECTIONS = {
     'codes': codes_tab,
     'dialplan': dialplan_tab,
     'net': net_tab,
+    'calc': calc_tab,
     'engine': engine_tab,
 }

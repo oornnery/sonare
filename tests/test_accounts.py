@@ -7,6 +7,7 @@ from typing import override
 import pytest
 
 from sonare.runtime import rt
+from sonare.settings import variables as vars_mod
 from sonare.settings.webhooks import Webhook, save_all
 from sonare.state import Sonare
 from sonare.telephony.models import (
@@ -255,3 +256,67 @@ def test_row_shows_the_default_badge_and_the_description(desk) -> None:
 
     assert 'Padrão' in texts
     assert 'Ramal da frente' in texts
+
+
+def import_file(desk, tmp_path, rows) -> None:
+    source = tmp_path / 'contas.json'
+    source.write_text(json.dumps(rows), 'utf-8')
+    desk.ui.navigate('accounts')
+    desk.ui.transport.file_answers.append((str(source),))
+    desk.ui.send('accounts-menu', 'item:3')
+    desk.ui.settle()
+
+
+def test_import_without_id_or_password_gets_an_id_and_a_password_variable(desk, tmp_path) -> None:
+    import_file(desk, tmp_path, [{'label': 'Alfa Support', 'server': 'a.test', 'user': '1'}])
+
+    [account] = [v.account for v in desk.state.accounts]
+    assert account.id
+    assert desk.services.vault.get(account.id) == '${ALFA_SUPPORT_PASSWORD}'
+    assert ('ALFA_SUPPORT_PASSWORD', 'secret') in {
+        (v.name, v.kind) for v in vars_mod.load(desk.store)
+    }
+    notes = [p[1].get('description') or '' for p in desk.ui.patches if p[0] == 'toast']
+    assert '1 aguardam uma variável de senha' in notes[-1]
+
+
+def test_import_keeps_an_existing_variable_and_accepts_a_reference(desk, tmp_path) -> None:
+    vars_mod.save(desk.store, vars_mod.Variable('TRONCO', 'secret'))
+    desk.services.vault.set(vars_mod.secret_key('default', 'TRONCO'), 'x', remember=True)
+    rows = [{'server': 'b.test', 'user': '2', 'password': '${TRONCO}'}]
+
+    import_file(desk, tmp_path, rows)
+
+    [account] = [v.account for v in desk.state.accounts]
+    assert desk.services.vault.get(account.id) == '${TRONCO}'
+    assert desk.services.vault.get(vars_mod.secret_key('default', 'TRONCO')) == 'x'
+    assert [v.name for v in vars_mod.load(desk.store)] == ['TRONCO']
+
+
+def test_bulk_edit_applies_only_the_filled_fields_to_the_selected_accounts(desk) -> None:
+    first, second, other = add(desk), add(desk), add(desk)
+    desk.ui.change(f'select-{first.id}', True)
+    desk.ui.change(f'select-{second.id}', True)
+    desk.ui.click('bulk-edit')
+    desk.ui.type('bulk-port', '5070')
+    desk.ui.change('bulk-enabled', 'off')
+    desk.ui.click('bulk-apply')
+
+    saved = {a.id: a for a in desk.store.accounts()}
+    assert [(saved[a.id].port, saved[a.id].enabled) for a in (first, second)] == [(5070, False)] * 2
+    assert (saved[first.id].server, saved[other.id].port, saved[other.id].enabled) == (
+        'pbx.test', 5060, True,
+    )  # fmt: skip
+    assert desk.services.vault.get(first.id) == 'segredo'  # empty password keeps it
+
+
+def test_bulk_edit_on_select_all_sets_a_password_reference(desk) -> None:
+    accounts = [add(desk), add(desk)]
+    desk.ui.change('account-select-all', True)
+    desk.ui.click('bulk-edit')
+    desk.ui.type('bulk-password', '${PBX_PASSWORD}')
+    desk.ui.click('bulk-apply')
+
+    assert [desk.services.vault.get(a.id) for a in accounts] == ['${PBX_PASSWORD}'] * 2
+    assert 'PBX_PASSWORD' in {v.name for v in desk.state.prefs.variables}
+    assert desk.state.bulk.selected == ()

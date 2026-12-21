@@ -63,6 +63,7 @@ if TYPE_CHECKING:
 
 log = logging.getLogger(__name__)
 STOP_TIMEOUT_S = 15
+PASSWORD_REF = re.compile(r'\$\{[A-Za-z_][\w.-]*\}')
 BUSY_HERE = 486
 EARLY_MEDIA = 183
 NATIVE_LOG = 2  # PJSIP's own log: errors and warnings only
@@ -72,6 +73,14 @@ ANY_INTERFACE = '0.0.0.0'  # noqa: S104  # nosec B104
 
 
 _NEEDS_CALL = (Call.Ended, Call.MediaChanged, Call.Stats, Call.Dtmf, Call.TransferStatus)
+
+
+def real_password(stored: str | None, variables: Mapping[str, str]) -> str | None:
+    """A stored password that is exactly one `${NAME}` becomes that variable's value; any other
+    text is the password itself, even with `${` inside."""
+    if stored is not None and PASSWORD_REF.fullmatch(stored):
+        return expand(stored, variables)
+    return stored
 
 
 class SipEngine:
@@ -342,7 +351,8 @@ class SipEngine:
             raise PhoneError('The SIP engine is not running')
         try:
             phone = await self._anchor.account(
-                password=password,
+                # `${NAME}` in the stored password: the secret variable (Settings > Variables)
+                password=real_password(password, self.variables),
                 account_id=account.id,
                 server=account.server,
                 user=account.user,

@@ -14,6 +14,7 @@
 | TLS does not appear in the transports          | The simple-phone build has no TLS: see Tools › Engine                                                    |
 | TLS account fails with 503                     | See Logs: "certificate verification error" means the server's certificate is not trusted by the system   |
 | Changed network and the accounts dropped       | Settings › Network and NAT → "The network changed"                                                       |
+| Windows says the app is unsafe                 | The installer is not code-signed. Choose "More info", then "Run anyway"                                  |
 | Second window does not open                    | On purpose: one per user. Delete the `instance` file in the data folder if it is left over from a freeze |
 
 To report a defect: reproduce it and attach the copied logs and the call report (History → "…"). Both

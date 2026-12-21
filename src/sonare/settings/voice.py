@@ -22,7 +22,7 @@ from ardor import (
 )
 
 from sonare.i18n import t
-from sonare.voice import STT_LANGUAGES, missing, model_problem, voice_problem
+from sonare.voice import STT_LANGUAGES, missing, model_problem, no_engines, voice_problem
 
 if TYPE_CHECKING:
     from sonare.settings.prefs import Prefs
@@ -84,7 +84,9 @@ def voice(s: Sonare):
     if message := missing('say') or missing('listen'):
         yield Alert(
             message,
-            t('Speak and Listen need the voice extra: see the install section of the README.'),
+            t('Speak and Listen run on Python 3.14: the extra installs no engine on this one.')
+            if no_engines()
+            else t('Speak and Listen need the voice extra: see the install section of the README.'),
             tone='warning',
             key='voice-extra',
         )

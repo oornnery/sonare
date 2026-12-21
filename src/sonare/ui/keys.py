@@ -75,6 +75,7 @@ def one(group: str, shown: str, text: str, handler: Callable[..., Any] | None = 
 
 
 GENERAL, CALL, CHAT = t('General'), t('Call'), t('Messages')
+GLOBAL = t('From any app (turned on in Settings)')
 KEYS = {
     'palette': one(GENERAL, 'Ctrl+K', t('Search or call')),
     'sidebar': one(GENERAL, 'Ctrl+B', t('Collapse the sidebar'), Sonare.toggle_sidebar),
@@ -103,6 +104,9 @@ KEYS = {
     'hold': one(CALL, 'Ctrl+H', t('Hold'), Sonare.hold_active),
     'transfer': one(CALL, 'Ctrl+T', t('Transfer'), Sonare.transfer_active),
     'send': one(CHAT, 'Enter', t('Send the message')),
+    'global_answer': one(GLOBAL, 'Ctrl+Alt+A', t('Answer the ringing call')),
+    'global_hangup': one(GLOBAL, 'Ctrl+Alt+H', t('Hang up')),
+    'global_show': one(GLOBAL, 'Ctrl+Alt+S', t('Show the window')),
 }
 REGISTERED = {combo: handler for key in KEYS.values() for combo, handler in key.handlers.items()}
 

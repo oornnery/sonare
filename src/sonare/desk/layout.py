@@ -8,7 +8,7 @@ from typing import Any
 CARDS = ('today', 'pinned', 'recent', 'accounts', 'contacts', 'alerts', 'quality', 'mode')
 DEFAULT = (('today', 'quality', 'pinned', 'recent'), ('alerts', 'mode', 'accounts', 'contacts'))
 Columns = tuple[tuple[str, ...], tuple[str, ...]]
-DOCK_WIDTH, DOCK_MIN, DOCK_MAX = 320, 288, 512  # px: the docked phone (20rem, 18 to 32rem)
+DOCK_WIDTH, DOCK_MIN, DOCK_MAX = 352, 320, 544  # px: the docked phone (22rem, 20 to 34rem)
 
 
 def clamp_dock(raw: str | None) -> int:

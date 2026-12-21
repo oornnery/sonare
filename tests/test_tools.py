@@ -17,7 +17,7 @@ from sonare.telephony.models import (
     EngineStarted,
     RequestResult,
 )
-from sonare.tools import codes, metrics, net
+from sonare.tools import calc, codes, metrics, net
 from sonare.tools.sdp import parse_sdp, problems
 from sonare.tools.sip import parse_message, parse_uri
 
@@ -530,7 +530,7 @@ def test_engine_tab_asks_for_devices(desk) -> None:
 
 
 def test_dashboard_without_calls_shows_dashes_not_zeros(desk) -> None:
-    desk.ui.navigate('dashboard')
+    desk.ui.navigate('home')
 
     texts = desk.ui.texts()
     assert 'Nenhuma chamada no período.' in texts
@@ -544,17 +544,17 @@ def test_dashboard_with_calls_shows_rates_and_charts(desk) -> None:
         CallEnded(record(ref='c1', mos=4.2, answer_time=2.0)),
         CallEnded(record(ref='c2', answered_at=None, code=486, reason='Busy Here')),
     )
-    desk.ui.navigate('dashboard')
+    desk.ui.navigate('home')
 
     stats = {n.props['label']: n.props['value'] for n in _nodes(desk, 'stat')}
     assert stats['Taxa de sucesso'] == '50%'
     assert stats['MOS médio'] == '4.20'
     assert stats['Chamadas no período'] == '2'
-    assert len(_nodes(desk, 'chart')) == 4
+    assert len(_nodes(desk, 'chart')) == 2
 
 
 def test_dashboard_period_and_widgets_are_remembered(desk) -> None:
-    desk.ui.navigate('dashboard')
+    desk.ui.navigate('home')
     desk.ui.change('period', 'all')
     desk.ui.change('widget-codes', False)
 
@@ -566,3 +566,29 @@ def test_dashboard_period_and_widgets_are_remembered(desk) -> None:
 
 def _nodes(desk, kind: str) -> list[Node]:
     return [n for n in iter_nodes(desk.ui.tree) if n.kind == kind]
+
+
+def test_bandwidth_of_g711_at_20_ms_is_the_known_figure() -> None:
+    ip, ethernet = calc.packet_kbps(64.0, 20)
+
+    assert (round(ip, 1), round(ethernet, 1)) == (80.0, 87.2)
+
+
+def test_g729_with_srtp_carries_the_authentication_tag() -> None:
+    assert round(calc.packet_kbps(8.0, 20, srtp=True)[0], 1) == 28.0
+
+
+def test_erlang_b_matches_the_published_table() -> None:
+    assert calc.erlangs(100, 180) == 5.0
+    assert calc.trunks_for(5.0, 0.01) == 11  # 5 Erl at 1% blocking
+    assert calc.blocking(5.0, 11) < 0.01 < calc.blocking(5.0, 10)
+    assert calc.trunks_for(0, 0.01) is None
+
+
+def test_calculators_tab_shows_the_trunks_for_the_default_load(desk) -> None:
+    desk.ui.navigate('tools')
+    desk.ui.change('tools-tabs', 'calc')
+
+    stats = {n.props['label']: n.props['value'] for n in _nodes(desk, 'stat')}
+    assert stats['Troncos necessários'] == '11'
+    assert stats['Por chamada, cada sentido (IP)'] == '80.0 kbit/s'

@@ -127,7 +127,7 @@ def keypad(s: Sonare):
         *(
             Button(
                 digit,
-                variant='outline',
+                variant='secondary',
                 size='lg',
                 width='100%',
                 on_click=Sonare.press,
@@ -138,6 +138,7 @@ def keypad(s: Sonare):
         ),
         cols=3,
         gap=2,
+        cls='keypad',
         key='key-tones-on' if s.prefs.saved.key_tones else 'keypad',  # keytones.js plays
     )
 
@@ -174,7 +175,7 @@ def actions(s: Sonare):
         hangup_button() if s.calls else dial_button(s),
         Button(
             icon='rotate-ccw',
-            variant='outline',
+            variant='secondary',
             size='lg',
             tooltip=redial_tip,
             on_click=Sonare.redial,
@@ -183,7 +184,7 @@ def actions(s: Sonare):
         ),
         Button(
             icon='message-square',
-            variant='outline',
+            variant='secondary',
             size='lg',
             tooltip=t('Message'),
             on_click=message_number,

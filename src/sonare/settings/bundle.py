@@ -31,6 +31,7 @@ from sonare.automation.check import dump
 from sonare.contacts import store as contacts_store
 from sonare.desk import layout
 from sonare.i18n import t
+from sonare.paths import data_dir
 from sonare.settings import prefs as prefs_mod
 from sonare.settings import variables as vars_mod
 from sonare.settings import webhooks as hooks_mod
@@ -104,6 +105,18 @@ def write(store: Store, vault: Vault, target: Path) -> Exported:
     )
 
 
+def config_path() -> Path:
+    """Where Settings writes the editable copy of the configuration."""
+    return data_dir() / CONFIG
+
+
+def config_text(store: Store) -> str:
+    """The `config.toml` of an export, alone: no passwords, no secret values."""
+    accounts, variables = store.accounts(), vars_mod.load(store)
+    hooks, envs = hooks_mod.load(store), vars_mod.environments(store)
+    return dumps(_config(store, accounts, variables, hooks, envs))
+
+
 def _config(store: Store, accounts, variables, hooks, envs) -> dict[str, Any]:
     prefs = {k: v for k, v in asdict(prefs_mod.load(store)).items() if k not in LOCAL_PREFS}
     return {
@@ -155,10 +168,12 @@ def _secrets(vault: Vault, accounts, variables, envs) -> int:
 
 
 def read(source: Path) -> Bundle:
-    """Reads and validates the .zip without touching anything. Raises `BundleError` (or `OSError`)
-    with the reason."""
-    members = _members(source)
+    """Reads and validates the .zip (or a lone `config.toml`) without touching anything. Raises
+    `BundleError` (or `OSError`) with the reason."""
     try:
+        if source.suffix == '.toml':
+            return _read_config_file(source)
+        members = _members(source)
         if MANIFEST in members:
             return _read_toml(members)
         if 'manifest.json' in members:
@@ -168,6 +183,13 @@ def read(source: Path) -> Bundle:
     except (ValueError, RecursionError) as exc:  # a validator refused a whole part
         raise BundleError(str(exc)) from exc
     raise BundleError(t('Not a settings file exported by Sonare'))
+
+
+def _read_config_file(source: Path) -> Bundle:
+    """A lone `config.toml`: the settings of an export, without contacts and scripts."""
+    if source.stat().st_size > MEMBER_LIMIT:
+        raise BundleError(t('The file is too large for a settings file'))
+    return parse(_toml(source.read_bytes(), source.name), {}, {})
 
 
 def _members(source: Path) -> dict[str, bytes]:

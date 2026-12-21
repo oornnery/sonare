@@ -138,6 +138,7 @@ def test_listen_is_limited_to_a_minute_and_the_label_must_exist() -> None:
 
 def test_without_the_extra_the_steps_fail_with_a_clear_message(monkeypatch) -> None:
     monkeypatch.setattr(voice, 'find_spec', lambda _name: None)
+    monkeypatch.setattr(voice, 'no_engines', lambda: False)  # on 3.15 the message differs
     phone = VoicePhone()
     for kind in ('say', 'listen'):
         ok, notes = run(script(*call(new_step(kind))), phone)

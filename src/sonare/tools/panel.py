@@ -6,7 +6,6 @@ import time
 from typing import TYPE_CHECKING
 
 from ardor import (
-    BarChart,
     Card,
     Column,
     Empty,
@@ -14,6 +13,7 @@ from ardor import (
     LineChart,
     PieChart,
     Popover,
+    Progress,
     Row,
     Spacer,
     Stat,
@@ -33,14 +33,17 @@ if TYPE_CHECKING:
     from sonare.tools.metrics import Summary
 
 RECENT = 6
+MOS_MAX = 5.0
 NO_MOS = t('No MOS sample in the period.')
 
 
 def dashboard(s: Sonare):
+    """The statistics under the Home cards: period, chosen widgets."""
     ts = s.tools
     records = metrics.in_period(s.history, ts.period, time.time())
     summary = metrics.summarize(records)
-    with Row(gap=2, align='center'):
+    with Row(gap=2, align='center', wrap=True):
+        yield Text(t('Statistics'), weight='semibold')
         yield ToggleGroup(
             ToolsState.period, list(PERIODS.items()), required=True,
             on_change=ToolsState.set_period, key='period',
@@ -64,18 +67,18 @@ def dashboard(s: Sonare):
         yield quality(summary)
     charts = [CHARTS[name](summary) for name in CHARTS if name in ts.widgets]
     if charts:
-        with Grid(cols=2, gap=3):
+        with Grid(min_cell='22rem', gap=3, cls='stats-charts'):
             yield from charts
     if 'recent' in ts.widgets:
         yield recent(records)
 
 
 def status(s: Sonare, summary: Summary):
-    registered = sum(v.status == 'registered' for v in s.accounts)
+    registered = sum(v.status in ('registered', 'ready') for v in s.accounts)
     failed = sum(v.status == 'failed' for v in s.accounts)
-    with Grid(cols=4, gap=3, key='w-status'):
+    with Grid(min_cell='10rem', gap=3, key='w-status'):
         yield Stat(
-            t('Registered accounts'), registered, dot='success' if registered else None, size='sm'
+            t('Accounts ready'), registered, dot='success' if registered else None, size='sm'
         )
         yield Stat(
             t('Accounts with failure'), failed, dot='destructive' if failed else None, size='sm'
@@ -86,7 +89,7 @@ def status(s: Sonare, summary: Summary):
 
 def quality(summary: Summary):
     rate = summary.success_rate
-    with Grid(cols=3, gap=3, key='w-quality'):
+    with Grid(min_cell='12rem', gap=3, key='w-quality'):
         yield Stat(
             t('Success rate'), measured(rate, '%', 0),
             delta=t(
@@ -125,7 +128,11 @@ def _mos_bars(title: str, key: str, items: tuple[tuple[str, float], ...]):
         if not items:
             yield Text(NO_MOS, size='sm', muted=True)
             return
-        yield BarChart([(f'{name} ({v:.2f})', round(v, 2)) for name, v in items], horizontal=True)
+        for name, v in items:  # rows, not a chart: one horizontal bar collapses to no height
+            with Row(gap=3, align='center', key=f'{key}-{name}'):
+                yield Text(name, size='sm', truncate=True, width='40%')
+                yield Progress(v / MOS_MAX * 100, grow=True)
+                yield Text(f'{v:.2f}', size='sm', weight='medium')
 
 
 def mos_account_chart(summary: Summary):
@@ -152,6 +159,6 @@ def recent(records: tuple[CallRecord, ...]):
         for r in records[:RECENT]:
             when = time.strftime('%d/%m %H:%M', time.localtime(r.started_at))
             outcome = f'{r.code} {r.reason}' if r.code is not None else metrics.NO_ANSWER
-            with Row(gap=3, align='center', key=f'recent-{r.id}'):
+            with Row(gap=3, align='center', wrap=True, key=f'recent-{r.id}'):
                 yield Text(party(r.remote), weight='medium', truncate=True, grow=True)
                 yield Text(f'{when} · {outcome} · MOS {measured(r.mos, digits=2)}', size='xs')

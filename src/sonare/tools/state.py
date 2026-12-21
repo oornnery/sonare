@@ -68,6 +68,13 @@ class ToolsState(State):
     net_busy: bool = False
     net_error: str = ''
     report: net.Report | None = None
+    calc_codec: str = 'G.711 (PCMA/PCMU)'
+    calc_ptime: str = '20'
+    calc_calls: Field = Field('10')
+    calc_srtp: bool = False
+    erl_calls: Field = Field('100')
+    erl_secs: Field = Field('180')
+    erl_block: Field = Field('1')
     period: str = '7d'
     widgets: tuple[str, ...] = tuple(WIDGETS)
 

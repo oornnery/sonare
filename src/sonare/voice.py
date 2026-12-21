@@ -10,6 +10,7 @@ here.
 from __future__ import annotations
 
 import re
+import sys
 import unicodedata
 from importlib.util import find_spec
 from pathlib import Path
@@ -20,6 +21,7 @@ from simple_phone.media import PiperTTS, WhisperSTT
 from sonare.i18n import t
 
 STT_LANGUAGES = ('pt', 'en', 'es')
+NO_ENGINES_FROM = (3, 15)  # piper-tts and faster-whisper have no wheel from this Python on
 MODULES = {'say': 'piper', 'listen': 'faster_whisper'}  # the step -> the extra package
 _NAME = re.compile(r'[\w.-]+')  # base, small, large-v3: a short name, not a path
 _engines: dict[tuple[str, ...], Any] = {}  # the model loads once and stays in memory
@@ -29,10 +31,19 @@ class VoiceError(ValueError):
     """A voice failure with the message ready for the step log."""
 
 
+def no_engines() -> bool:
+    """The engines have no build for this Python (3.15): the extra installs nothing there."""
+    return sys.version_info >= NO_ENGINES_FROM
+
+
 def missing(kind: str) -> str:
-    """Empty with the extra installed; otherwise the warning of the editor and the step failure."""
+    """Empty with the engine present; otherwise the warning of the editor and the step failure."""
     module = MODULES.get(kind)
-    return '' if module is None or find_spec(module) else t('Install Sonare with the voice extra')
+    if module is None or find_spec(module):
+        return ''
+    if no_engines():
+        return t('The voice engines have no build for this Python yet: use Python 3.14')
+    return t('Install Sonare with the voice extra')
 
 
 def voice_problem(path: str) -> str:

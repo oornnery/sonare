@@ -121,6 +121,68 @@ def test_text_variable_has_one_value_per_environment(desk) -> None:
     assert desk.engine.variables == {'ramal': '1001'}
 
 
+def test_value_typed_in_the_table_is_stored_per_environment_and_a_secret_never_shows(
+    desk,
+) -> None:
+    section(desk, 'variables')
+    desk.ui.click('new-variable')
+    desk.ui.type('var-name', 'ramal')
+    desk.ui.click('var-save')
+    desk.ui.click('new-variable')
+    desk.ui.type('var-name', 'token')
+    desk.ui.change('var-kind', 'secret')
+    desk.ui.type('var-value', 'xyz-secreto')
+    desk.ui.click('var-save')
+    desk.ui.change('var-value-ramal', '1001')
+    assert desk.engine.variables == {'ramal': '1001', 'token': 'xyz-secreto'}
+    desk.ui.click('new-env')
+    desk.ui.type('env-name', 'lab')
+    desk.ui.click('env-save')
+    desk.ui.change('var-value-ramal', '2002')
+    assert desk.engine.variables['ramal'] == '2002'
+    assert dict(desk.state.prefs.variables[0].values) == {'default': '1001', 'lab': '2002'}
+    assert desk.ui.find('var-value-token').props['placeholder'] == 'no cofre'
+    assert 'xyz-secreto' not in str(desk.ui.find('var-table').props) + '\n'.join(desk.ui.texts())
+
+
+def test_variable_is_renamed_with_its_secret_and_deleted_only_after_confirming(desk) -> None:
+    section(desk, 'variables')
+    desk.ui.click('new-variable')
+    desk.ui.type('var-name', 'token')
+    desk.ui.change('var-kind', 'secret')
+    desk.ui.type('var-value', 'xyz-secreto')
+    desk.ui.click('var-save')
+    desk.ui.click('var-edit-token')
+    desk.ui.type('var-name', 'chave')
+    desk.ui.click('var-save')
+    assert desk.engine.variables == {'chave': 'xyz-secreto'}
+    desk.ui.click('var-delete-chave')
+    assert desk.engine.variables == {'chave': 'xyz-secreto'}  # not confirmed yet
+    desk.ui.answer('yes')
+    assert desk.engine.variables == {}
+
+
+def test_a_used_variable_without_a_value_is_flagged(desk) -> None:
+    from sonare.accounts.handlers import AccountView
+    from sonare.telephony.models import Account
+
+    account = Account('a1', 'Lab', 'pbx.test', '1001', headers=('X-Host: ${host}',))
+
+    def put(state) -> None:
+        state.accounts = (AccountView(account, 'ready'),)
+
+    desk.ui.session.submit(desk.ui.session.apply_handler, put).result()
+    section(desk, 'variables')
+    desk.ui.click('new-variable')
+    desk.ui.type('var-name', 'host')
+    desk.ui.click('var-save')
+    assert 'usado em conta Lab' in desk.ui.texts()
+    assert desk.ui.find('var-missing-host')
+    desk.ui.change('var-value-host', 'pbx.test')
+    with pytest.raises(LookupError):
+        desk.ui.find('var-missing-host')
+
+
 def test_webhook_fires_for_marked_events_only(desk, monkeypatch) -> None:
     fired = []
     monkeypatch.setattr(
@@ -192,6 +254,37 @@ def test_config_export_has_no_password_and_import_brings_the_account_back_turned
     assert (imported.account.id, imported.account.enabled) == (account_id, False)
     assert 'Configuração importada' in desk.ui.toasts
     assert len(list((desk.folder / 'backups').glob('sonare-backup-*.zip'))) == 1
+
+
+def test_open_config_toml_writes_no_secret_and_reload_goes_through_the_import_question(
+    desk, tmp_path
+) -> None:
+    from sonare.paths import data_dir
+
+    desk.ui.navigate('accounts')
+    desk.ui.click('Nova conta')
+    for key, value in {'f-server': 'pbx.test', 'f-user': '1001', 'f-password': 'segredo'}.items():
+        desk.ui.type(key, value)
+    desk.ui.click('f-save')
+    section(desk, 'variables')
+    desk.ui.click('new-variable')
+    desk.ui.type('var-name', 'token')
+    desk.ui.change('var-kind', 'secret')
+    desk.ui.type('var-value', 'xyz-secreto')
+    desk.ui.click('var-save')
+    desk.ui.click('open-config')
+    target = data_dir() / 'config.toml'
+    text = target.read_text(encoding='utf-8')
+    assert desk.ui.opened == [('open', str(target))]
+    assert 'pbx.test' in text
+    assert 'segredo' not in text
+    assert 'xyz-secreto' not in text
+    target.write_text(text.replace('pbx.test', 'outro.test'), encoding='utf-8')
+    desk.ui.click('reload-config')
+    assert desk.ui.dialogs[-1].get('title') == 'Importar a configuração?'
+    desk.ui.answer('yes')
+    assert desk.state.accounts[0].account.server == 'outro.test'  # moved: updated, turned off
+    assert desk.state.accounts[0].account.enabled is False
 
 
 def test_zip_with_a_path_outside_is_refused(desk, tmp_path) -> None:
@@ -350,3 +443,17 @@ def test_transport_picker_offers_only_what_the_engine_build_has(desk) -> None:
 
     values = [o['value'] for o in desk.ui.find('transport').props['options']]
     assert values == ['udp', 'tcp']
+
+
+def test_voice_says_the_engines_are_missing_on_this_python_not_that_the_extra_is(
+    desk, monkeypatch
+) -> None:
+    monkeypatch.setattr('sonare.voice.find_spec', lambda module: None)
+    monkeypatch.setattr('sonare.voice.no_engines', lambda: True)
+    section(desk, 'voice')
+    alert = desk.ui.find('voice-extra').props
+    assert (
+        alert['title']
+        == 'Os motores de voz ainda não têm versão para este Python: use o Python 3.14'
+    )
+    assert alert['text'].startswith('Falar e Ouvir funcionam no Python 3.14')

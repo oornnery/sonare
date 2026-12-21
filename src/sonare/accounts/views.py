@@ -23,7 +23,7 @@ from ardor import (
     ToggleGroup,
 )
 
-from sonare.accounts import editor
+from sonare.accounts import bulk, editor
 from sonare.i18n import t
 from sonare.state import Sonare
 
@@ -45,6 +45,7 @@ DOT = {
     'failed': 'destructive',
 }
 HOLLOW = {'background': 'transparent', 'box-shadow': 'inset 0 0 0 1px currentColor'}
+SELECTED = {'background': 'var(--muted)'}  # a picked row: neutral fill only
 TABS = (
     ('all', t('All')),
     ('ready', t('Ready')),
@@ -136,6 +137,8 @@ def page(s: Sonare):
                 description=t('Change the search, tab or type.'),
             )
             return
+        yield from bulk.toolbar(s, shown)
+        yield from bulk.dialog(s)
         with Column(gap=2):
             for view in shown:
                 yield row(s, view)
@@ -183,7 +186,7 @@ def filters(s: Sonare):
         ('nopass', t('No password · {n}', n=nopass)),
         ('dnd', t('Do not disturb · {n}', n=dnd)),
     ]
-    with Column(gap=2):
+    with Row(gap=2, align='center', wrap=True):  # search first, its filters after, like Logs
         yield Input(
             s.account_search,
             placeholder=t('Search account'),
@@ -192,14 +195,13 @@ def filters(s: Sonare):
             key='account-search',
             width='320px',
         )
-        with Row(gap=2, align='center', wrap=True):
-            yield ToggleGroup(
-                Sonare.account_tab,
-                [(tab, f'{label} {counts[tab]}' if counts[tab] else label) for tab, label in TABS],
-                required=True,
-                key='account-tab',
-            )
-            yield Select(Sonare.account_kind, kinds, key='account-kind', width='180px')
+        yield ToggleGroup(
+            Sonare.account_tab,
+            [(tab, f'{label} {counts[tab]}' if counts[tab] else label) for tab, label in TABS],
+            required=True,
+            key='account-tab',
+        )
+        yield Select(Sonare.account_kind, kinds, key='account-kind', width='180px')
 
 
 def _detail(view: AccountView) -> str:
@@ -225,7 +227,9 @@ def status_dot(view: AccountView) -> Text:
 
 def row(s: Sonare, view: AccountView):
     a = view.account
-    with Card(pad=3, key=f'account-{a.id}'), Row(gap=3, align='center'):
+    picked = SELECTED if a.id in s.bulk.selected else None
+    with Card(pad=3, key=f'account-{a.id}', css=picked), Row(gap=3, align='center'):
+        yield bulk.checkbox(s, a)
         with Column(gap=1, grow=True):
             with Row(gap=2, align='center'):
                 yield status_dot(view)

@@ -3,11 +3,13 @@
 ## Início
 
 O resumo do dia (chamadas, atendidas, perdidas, falhas, tempo em linha, MOS médio), os scripts fixados,
-as chamadas recentes, as contas (a aba Keep alive mostra o estado, a latência e os últimos 30 OPTIONS de cada conta, manda um OPTIONS na hora e liga o monitor) e os contatos. Clicar numa conta a escolhe para
-as próximas chamadas.
+as chamadas recentes, as contas (a aba Keep alive mostra o estado, a latência e os últimos 30 OPTIONS de cada conta, manda um
+OPTIONS na hora e liga o monitor) e os contatos. Clicar numa conta a escolhe para as próximas chamadas.
 
-Três cartões cuidam do que pede atenção. **Personalizar** deixa arrastar cada um para outra posição ou coluna, esconde
-e traz de volta, como os outros.
+Sob os cartões ficam as estatísticas: taxas, MOS e gráficos, com um período e **Widgets**. Não há página Painel.
+
+**Personalizar** arrasta cada cartão para outra posição ou coluna, e o esconde ou traz de volta. Três cartões cuidam do
+que pede atenção:
 
 - **Avisos**: só problemas de verdade, cada um com o botão que leva ao conserto: a engine parou
   (Reconectar), contas com falha ou sem registro (abre Contas já filtrada), a pasta das gravações sem
@@ -98,6 +100,16 @@ No editor de uma conta:
 Ao importar contas, um DTMF desconhecido volta para RFC 4733 e um WAV que não existe volta para o toque
 do app.
 
+A importação aceita contas sem id ou sem senha. Cada uma ganha um id novo. A senha de uma conta Register vira uma
+variável: o `${NOME}` do arquivo, ou uma com o nome da conta (`Alfa Support` vira `${ALFA_SUPPORT_PASSWORD}`). Uma
+variável que não existe é criada secreta e vazia: preencha em Ajustes > Variáveis. A mensagem da importação diz quantas
+contas ainda aguardam. A senha digitada no editor também pode ser um `${NOME}`. Quando a conta abre, uma senha guardada
+que é exatamente um `${NOME}` é trocada por essa variável.
+
+Para editar várias contas, marque-as na lista (ou **Selecionar todas** para o que o filtro mostra) e use **Editar
+selecionadas**. Servidor, domínio, porta, senha e ligada/desligada valem para todas; um campo vazio mantém o valor de
+cada conta. As contas reconectam como depois de uma edição.
+
 ## Scripts
 
 Fluxos de teste montados com passos (ligar, esperar, DTMF, verificar qualidade, repetir...). Rodam à mão,
@@ -127,26 +139,37 @@ Passos do grupo Áudio, para a chamada aberta:
 
 Os dois pedem o extra `voz` (`uv sync --extra voz`) e um modelo que **você** baixou: o Sonare nunca baixa
 nada. Sem o extra os passos aparecem no editor com o aviso "Instale o Sonare com o extra voz" e a
-execução falha nesse passo, com a mesma mensagem.
+execução falha nesse passo, com a mesma mensagem. No Python 3.15 os motores ainda não têm versão, então o extra
+não instala nenhum: o aviso diz isso ("use o Python 3.14").
 
 ## Logs e Ferramentas
 
 - **Logs**: Tudo, Erros, SIP, RTP e DTMF; busca, filtro por conta, pausar, copiar e limpar. A linha
   escolhida mostra a mensagem SIP inteira e a causa provável do erro.
 - **Ferramentas**: OPTIONS, inspetores de URI, SDP e mensagem, códigos SIP, DNS, plano de discagem.
+- **Calculadoras** (uma aba de Ferramentas): banda por codec e troncos para uma carga (Erlang B).
 
 ## Ajustes
 
-| Seção      | O que guarda                                                                                                         |
-| ---------- | -------------------------------------------------------------------------------------------------------------------- |
-| Variáveis  | `${nome}` para números, headers, webhooks e scripts; ambientes; segredos no cofre                                    |
-| Áudio      | Dispositivos, ganhos, tom de teste, cancelador de eco, codecs, tom nas teclas, mídia antecipada                      |
-| Rede e NAT | Portas SIP e RTP, interface, transporte, User-Agent, STUN, endereço público                                          |
-| Gravação   | Quando gravar, pasta, nome do arquivo, retenção (automática desligada por padrão)                                    |
-| Voz        | Arquivo `.onnx` da voz do Piper (Falar), modelo Whisper e idioma da fala (Ouvir)                                     |
-| Webhooks   | POST JSON assinado com HMAC-SHA256 para as URLs cadastradas                                                          |
-| Geral      | Idioma, janela (iniciar com o sistema, minimizado, fechar para a bandeja, sempre no topo), keep alive, alerta de MOS |
-| Aparência  | Tema, cor base, destaque, raio, escala                                                                               |
+| Seção      | O que guarda                                                                                                                                       |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Variáveis  | `${nome}` para números, headers, webhooks e scripts; ambientes; segredos no cofre                                                                  |
+| Áudio      | Dispositivos, ganhos, tom de teste, cancelador de eco, codecs, tom nas teclas, mídia antecipada                                                    |
+| Rede e NAT | Portas SIP e RTP, interface, transporte, User-Agent, STUN, endereço público                                                                        |
+| Gravação   | Quando gravar, pasta, nome do arquivo, retenção (automática desligada por padrão)                                                                  |
+| Voz        | Arquivo `.onnx` da voz do Piper (Falar), modelo Whisper e idioma da fala (Ouvir)                                                                   |
+| Webhooks   | POST JSON assinado com HMAC-SHA256 para as URLs cadastradas                                                                                        |
+| Geral      | Idioma, janela (iniciar com o sistema, minimizado, fechar para a bandeja, sempre no topo), versão nova, atalhos globais, keep alive, alerta de MOS |
+| Aparência  | Tema, cor base, destaque, raio, escala                                                                                                             |
+
+### Variáveis (Ajustes › Variáveis)
+
+O cartão **Ambiente** escolhe o ambiente em uso, ou cria um com **Novo ambiente**. A tabela lista cada variável com o
+nome, o valor naquele ambiente e o tipo. Digite o valor direto na tabela e ele é guardado. Em um ambiente que não é o
+Padrão, valor vazio mostra o do Padrão em cinza, e é ele que vale. Um segredo nunca mostra o valor: o campo diz "no cofre" ou
+"não definido", e **Definir** abre o editor para digitá-lo. Os botões da linha copiam a referência `${nome}`, editam
+(renomear, mudar o valor) e excluem (pergunta antes). Uma variável usada por uma conta ou um script diz onde, e é
+marcada quando não tem valor no ambiente em uso. A busca e as abas de tipo filtram a lista.
 
 ### Janela (Ajustes › Geral)
 
@@ -157,18 +180,26 @@ Valem na hora, sem Salvar, e ficam guardadas neste computador.
   chave fica desligada.
 - **Procurar versão nova**: desligada por padrão. Ligada, o Sonare pergunta ao GitHub qual é a última
   versão cada vez que abre; se houver uma mais nova, aparece um aviso no Início com o botão Baixar, que
-  abre a página da versão no navegador. Nada é instalado sozinho.
+  abre a página da versão no navegador. Nada é instalado sozinho. **Verificar agora**, ao lado da chave, pergunta uma
+  vez, mesmo com a chave desligada, e diz no lugar se você está em dia, se há versão nova ou se não foi possível
+  verificar. Ajuda > Verificar atualizações faz o mesmo.
 - **Iniciar minimizado**: ao abrir, a janela é minimizada uma vez.
 - **Fechar para a bandeja**: fechar a janela só a esconde e o Sonare segue ativo (chamadas, registro). Só
   liga se o ícone da bandeja está ativo; senão a chave fica desligada e diz por quê. "Abrir o Sonare" na
   bandeja, o clique na notificação e Atender trazem a janela de volta; "Sair" da bandeja encerra de verdade.
 - **Sempre no topo**: o mesmo item do menu Exibir; agora fica guardado e é reaplicado ao abrir.
 
-Sem "Fechar para a bandeja" ligado, fechar a janela encerra o Sonare.
+Sem "Fechar para a bandeja" ligado, fechar a janela encerra o Sonare. A janela fecha na hora; a engine SIP para depois
+(não conferido no Windows).
+
+- **Atalhos globais**: desligados por padrão. Ctrl+Alt+A atende, Ctrl+Alt+H desliga e Ctrl+Alt+S mostra a janela, de
+  qualquer app. Não funcionam no Wayland. Usam o `pynput`.
 
 ### Exportar e importar a configuração
 
-**Exportar...** (no menu de Ajustes) grava um só `.zip` com tudo o que é configuração:
+**Exportar...**, **Importar...** e **Abrir config.toml** ficam no fim da lista de seções de Ajustes.
+
+**Exportar...** grava um só `.zip` com tudo o que é configuração:
 
 | Arquivo             | Conteúdo                                                                                          |
 | ------------------- | ------------------------------------------------------------------------------------------------- |
@@ -198,6 +229,11 @@ autorizados dos scripts não fazem parte da configuração.
 - O `.zip` de JSON das versões 0.0.x ainda é aceito.
 
 O idioma importado vale na próxima abertura.
+
+**Abrir config.toml** grava o mesmo `config.toml` de uma exportação (sem senhas, sem valores de segredos) na pasta de
+dados e o abre no seu editor. Depois de aberto, aparece **Recarregar config.toml**: lê o arquivo de volta com as mesmas
+verificações, o mesmo resumo e a mesma pergunta de uma importação. O que você editou entra por mescla, nada é apagado, e
+o que é novo ou mudou de destino entra desligado.
 
 ## Atalhos
 
@@ -237,9 +273,8 @@ Ctrl+K (ou o botão de busca do cabeçalho) abre a paleta; digite para filtrar e
 - **Ações**: Nova conta, Novo contato, Novo script, importar e exportar, Reconectar contas,
   Atalhos, Sobre o Sonare e Sair.
 
-O Ardor não entrega à aplicação o texto digitado na paleta, então ela não oferece "Ligar para" o que
-você digitou. Digite "ligar" e escolha **Ligar para um número...**: um diálogo pede o número, o ramal
-ou a URI SIP e Enter liga pela conta de saída, como o discador.
+O texto digitado na paleta que não casa com nenhum comando vira a linha "Ligar para <texto>", o mesmo caminho do
+discador. Também dá para escolher **Ligar para um número...**: um diálogo pede o número, o ramal ou a URI SIP.
 
 ## Menus
 
@@ -251,5 +286,5 @@ ou a URI SIP e Enter liga pela conta de saída, como o discador.
 - **Chamada**: Abrir o telefone, Repetir a última, Ver as chamadas, Atender, Desligar, Mudo, Espera,
   Teclado (abre o discador nas teclas) e Transferir, que ficam desligados sem chamada, e os modos
   Não perturbe, Atender automático e Gravar (os dois primeiros valem para a conta de saída).
-- **Ajuda**: Atalhos e **Sobre o Sonare**, com as versões do Sonare e do simple-phone, a do Python,
+- **Ajuda**: Atalhos, **Verificar atualizações** (abre Ajustes > Geral e pergunta uma vez) e **Sobre o Sonare**, com as versões do Sonare e do simple-phone, a do Python,
   o sistema e a pasta de dados.

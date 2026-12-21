@@ -59,17 +59,28 @@ Lá ficam `sonare.db` (contas sem senha, histórico, contatos, mensagens, automa
 
 ## Pacotes
 
-Uma tag `vX.Y.Z` roda o workflow `publish`: confere o projeto, gera o instalador de Windows (`.msi`,
-com o Briefcase), o wheel e o sdist, e abre uma GitHub Release com os arquivos e o `SHA256SUMS`. Uma
-execução de teste gerou o instalador; ninguém o instalou num Windows ainda. Não há AppImage nem pacote no AUR.
+Uma tag `vX.Y.Z` roda o workflow `publish`. Ele confere o projeto, gera os arquivos abaixo e abre uma
+GitHub Release com eles e o `SHA256SUMS`.
 
-À mão, num Windows:
+| Arquivo             | O que é                                                                               |
+| ------------------- | ------------------------------------------------------------------------------------- |
+| `.msi`              | Instalador de Windows (Briefcase). Não abre o app depois de instalar                  |
+| `.zip`              | Windows portátil: descompacte e rode                                                  |
+| `.AppImage`         | Linux: um Python isolado com o Sonare instalado, empacotado com o appimagetool        |
+| wheel e sdist       | Saem de `uv build`                                                                    |
+
+Nada é assinado. O SmartScreen do Windows avisa: escolha "Mais informações" e depois "Executar assim mesmo".
+
+Não conferido: uma execução de teste gerou o `.msi`, e ninguém o instalou nem rodou o `.zip` num Windows. O
+AppImage nunca foi gerado no GitHub nem rodou em outra máquina; só a pasta desempacotada abriu aqui. Não há
+pacote no AUR.
+
+À mão:
 
 ```bash
-uvx --python 3.14 briefcase package windows -p msi
+uvx --python 3.14 briefcase package windows -p msi   # no Windows; -p zip para o portátil
+packaging/appimage.sh                                # no Linux; pede uv, curl e as bibliotecas de build do PyGObject
 ```
-
-O wheel e o sdist saem de `uv build`.
 
 ## Licença
 
