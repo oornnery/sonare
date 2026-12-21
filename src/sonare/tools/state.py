@@ -27,7 +27,12 @@ WIDGETS = {
     'mos_target': t('MOS by destination'),
     'recent': t('Recent calls'),
 }
-PERIODS = {'today': t('Today'), '7d': t('7 days'), '30d': t('30 days'), 'all': t('All')}
+PERIODS = {
+    'today': t('Today'),
+    '7d': t('7 days'),
+    '30d': t('30 days'),
+    'all': t('All', ctx='period'),
+}
 PERIOD_KEY, WIDGETS_KEY = 'dashboard.period', 'dashboard.widgets'
 
 

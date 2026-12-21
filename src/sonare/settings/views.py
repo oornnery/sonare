@@ -434,7 +434,7 @@ def nat(s: Sonare):
         yield Input(
             p.public_address,
             label=t('Public address'),
-            placeholder=t('automatic'),
+            placeholder=t('automatic', ctx='masc'),
             description=t('Empty: automatic.'),
             key='public-address',
         )

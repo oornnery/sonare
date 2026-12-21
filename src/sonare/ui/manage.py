@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from sonare.state import AccountForm, Sonare
 
 STATUS: dict[str, tuple[str, Tone]] = {
-    'off': (t('Off'), 'secondary'),
+    'off': (t('Off', ctx='fem'), 'secondary'),
     'connecting': (t('Registering'), 'warning'),
     'registered': (t('Registered'), 'success'),
     'ready': (t('Not registered'), 'info'),

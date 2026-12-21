@@ -34,7 +34,7 @@ if TYPE_CHECKING:
 ERROR_CODE = 400
 # filter -> label; AMD and raw PJSIP are left out: Sonare's engine does not deliver them
 FILTERS = {
-    'all': t('All'),
+    'all': t('All', ctx='masc'),
     'error': t('Errors'),
     'sip': 'SIP',
     'rtp': 'RTP',

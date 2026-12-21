@@ -1,9 +1,6 @@
 {
   "WAV file...": "Arquivo WAV...",
   "Drag to change the order. Applies to all accounts.": "Arraste para mudar a ordem. Vale para todas as contas.",
-  "Answer after (s)": "Atender depois de (s)",
-  "Answer after: 0 to {n} s": "Atender depois de: de 0 a {n} s",
-  "Invalid DTMF: {method}": "DTMF inválido: {method}",
   "For incoming calls: the app's, none or your own WAV.": "Das chamadas recebidas: o do app, nenhum ou um WAV.",
   "In-band (in the audio)": "In-band (no áudio)",
   "Unavailable (480)": "Indisponível (480)",

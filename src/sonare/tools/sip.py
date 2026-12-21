@@ -140,7 +140,7 @@ def _hostport(text: str) -> tuple[str, int | None]:
         return host, _port(port_text)
     host, colon, port_text = text.partition(':')
     if not valid_host(host):
-        raise ValueError(t('Invalid host: {host}', host=host or t('(empty)')))
+        raise ValueError(t('Invalid host: {host}', host=host or t('(empty)', ctx='masc')))
     return host, _port(port_text if colon else None)
 
 

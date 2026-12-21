@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-voz = ["simple-phone[stt,tts]>=0.1.29"]  # Falar e Ouvir nos scripts: Piper e faster-whisper
+voz = ["simple-phone[stt,tts]>=0.1.29; python_version < '3.15'"]  # Speak and Listen steps; onnxruntime has no 3.15 wheel yet
 
 [project.scripts]
 sonare = "sonare.app:main"

@@ -262,7 +262,7 @@ def props(s: Sonare, c: Contact):
         yield Text(default)
     watch = next((p for p in s.contacts.presence if p.contact_id == c.id), None)
     yield Text('BLF', muted=True)
-    yield subscription(s, c, watch) if c.blf else Text(t('off'))
+    yield subscription(s, c, watch) if c.blf else Text(t('off', ctx='fem'))
     if c.watch:
         yield Text(t('Presence'), muted=True)
         yield subscription(s, c, watch)

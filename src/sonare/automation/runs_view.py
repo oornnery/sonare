@@ -100,7 +100,7 @@ def run_bar(a: AutomationState, sc: Script):
                 on_click=S.toggle_panel,
                 key='scr-panel',
             )
-            yield Text(t('Run'), weight='semibold')
+            yield Text(t('Run', ctx='noun'), weight='semibold')
             if run is None:
                 yield Text(t('Run the script or pick a run'), size='sm', muted=True)
             else:

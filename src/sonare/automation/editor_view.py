@@ -122,7 +122,11 @@ def toolbar(a: AutomationState, sc: Script):
         if count:
             yield Badge(str(count), tone='secondary')
         yield Switch(
-            sc.active, t('Active'), on_change=S.set_field, value='active', key='scr-active'
+            sc.active,
+            t('Active', ctx='masc'),
+            on_change=S.set_field,
+            value='active',
+            key='scr-active',
         )
         yield Spacer()
         yield Toggle(

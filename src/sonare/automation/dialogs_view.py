@@ -299,7 +299,7 @@ def input_row(sc: Script, index: int, ask: Ask):
                 )
             yield Switch(
                 ask.required,
-                t('Required'),
+                t('Required', ctx='fem'),
                 on_change=S.set_input,
                 value=(index, 'required'),
                 key=f'in-{index}-required',
