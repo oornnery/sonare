@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.0.12 · ainda sem release
+## 0.0.12
 
 - Aviso de versão nova, desligado por padrão (Ajustes › Geral): mostra no Início e abre a página.
 - Instalador de Windows (.msi) e release pelo GitHub a cada tag `vX.Y.Z` (workflow `publish`).
