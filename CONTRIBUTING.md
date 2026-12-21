@@ -1,8 +1,8 @@
-# Contribuindo
+# Contributing
 
-O Sonare é GPL-2.0-or-later. Ao contribuir, você concorda em licenciar a contribuição assim.
+Sonare is GPL-2.0-or-later. By contributing, you agree to license your contribution the same way.
 
-## Preparar
+## Setup
 
 ```bash
 uv sync
@@ -12,22 +12,24 @@ uv sync
 uv run sonare
 ```
 
-## Antes de abrir um PR
+## Before opening a PR
 
 ```bash
 uv run task check
 ```
 
-O comando roda formatação, lint, Markdown, tipos, segurança e testes. Uma checagem que falha se
-corrige no código: não a desligue nem a afrouxe.
+The command runs formatting, lint, Markdown, types, security and tests. A check that fails is fixed in
+the code: do not turn it off or loosen it.
 
-## Regras da casa
+## House rules
 
-- O trabalho entra em `dev`; `master` recebe por PR.
-- Um comportamento novo vem com o seu teste e com a documentação, no mesmo commit.
-- Leia [docs/development.md](docs/development.md) antes de mexer na interface: ele lista as
-  convenções e as pegadinhas do Ardor.
-- A interface não chama SIP durante a renderização, e a engine não conhece a interface. Veja
+- Work goes into `dev`; `master` receives it by PR.
+- A new behavior comes with its test and its documentation, in the same commit.
+- Docs are written in English (`README.md`, `docs/`); the same change updates the Portuguese
+  translation in `docs/pt-BR/`. The work log (`docs/log.md`) is English only.
+- Read [docs/development.md](docs/development.md) before touching the interface: it lists the conventions
+  and the pitfalls of Ardor.
+- The interface does not call SIP during rendering, and the engine does not know about the interface. See
   [docs/architecture.md](docs/architecture.md).
-- Nada de dado fictício fora de teste, nem botão sem ação.
-- Segredo nunca vai para log, exportação ou repositório. Veja [docs/security.md](docs/security.md).
+- No fake data outside tests, and no button without an action.
+- A secret never goes into logs, exports or the repository. See [docs/security.md](docs/security.md).

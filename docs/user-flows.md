@@ -1,45 +1,45 @@
-# Fluxos de uso
+# User flows
 
-## Primeira chamada, sem conta
+## First call, no account
 
-1. Abrir o Sonare. A engine sobe sozinha; o selo no topo diz "Engine ativa".
-2. Abrir o telefone (botão redondo no canto, ou Ctrl+D), digitar `1002@10.0.0.5` e ligar.
-   "Direto (IP ou URI)" já vem escolhido.
-3. A chamada aparece no Histórico, no topo da lista, e o cronômetro fica ao lado do botão do telefone.
+1. Open Sonare. The engine starts on its own; the badge at the top says "Engine active".
+2. Open the phone (round button in the corner, or Ctrl+D), type `1002@10.0.0.5` and call.
+   "Direct (IP or URI)" is already selected.
+3. The call appears in History, at the top of the list, and the timer sits next to the phone button.
 
-## Configurar uma conta
+## Set up an account
 
-1. Contas → Nova conta. Escolha o tipo: Registro (ramal de um PABX), Por IP (tronco sem registro) ou
-   Local (testes na própria máquina).
-2. O editor é uma página com cartões: Geral, Servidor, Autenticação, Mídia, Recursos, Discagem e Avançado.
-3. A conta registra ao salvar. A linha mostra o estado e o motivo quando falha.
-4. Testar manda REGISTER de novo e um OPTIONS: diz se o servidor responde, o que não é o mesmo que estar
-   registrada.
+1. Accounts → New account. Choose the type: Registration (an extension on a PBX), By IP (a trunk with no
+   registration) or Local (tests on the same machine).
+2. The editor is a page with cards: General, Server, Authentication, Media, Features, Dialing and Advanced.
+3. The account registers on save. The row shows the state and the reason when it fails.
+4. Test sends REGISTER again and an OPTIONS: it says whether the server responds, which is not the same
+   as being registered.
 
-Transporte, codecs, STUN e endereço público valem para todas as contas: ficam em Ajustes.
+Transport, codecs, STUN and public address apply to all accounts: they live in Settings.
 
-## Durante a chamada
+## During a call
 
-- No cartão da chamada, em Histórico: Mudo, Espera, Teclado (DTMF), Transferir e Desligar.
-- No "…": gravar e, com duas chamadas atendidas, transferência assistida e conferência.
-- A chamada que toca tem Atender e Recusar no topo de qualquer tela.
+- On the call card, in History: Mute, Hold, Keypad (DTMF), Transfer and Hang up.
+- In the "…" menu: record and, with two answered calls, assisted transfer and conference.
+- The ringing call has Answer and Decline at the top of any screen.
 
-## Investigar uma chamada que deu errado
+## Investigate a call that went wrong
 
-1. Histórico → escolher a chamada. Os filtros Perdidas e Falhas encurtam a lista.
-2. Ladder SIP mostra a troca de mensagens; clicar numa abre o texto bruto, os cabeçalhos, o SDP e a
-   diferença para a anterior do mesmo tipo. Log lista as mesmas mensagens em texto; Relatório RTP mostra
-   a mídia.
-3. Em Logs, a linha de erro traz a causa provável e "Ver a chamada".
-4. No "…" da chamada: exportar a escada, as mensagens ou o relatório. Nenhum leva credenciais.
+1. History → choose the call. The Missed and Failed filters shorten the list.
+2. SIP Ladder shows the exchange of messages; clicking one opens the raw text, the headers, the SDP and
+   the difference from the previous one of the same type. Log lists the same messages as text; RTP Report
+   shows the media.
+3. In Logs, the error line carries the likely cause and "See the call".
+4. In the call's "…" menu: export the ladder, the messages or the report. None of them carries credentials.
 
-## Rodar um script de teste
+## Run a test script
 
-1. Scripts → escolher um modelo ou começar em branco.
-2. Autorizar os destinos que o script pode discar.
-3. Executar: as entradas são perguntadas, e o resumo mostra o resultado por número.
+1. Scripts → choose a template or start from blank.
+2. Authorize the destinations the script may dial.
+3. Run: the inputs are asked for, and the summary shows the result per number.
 
-## Receber um `sip:` ou `tel:` do sistema
+## Receive a `sip:` or `tel:` from the system
 
-`sonare sip:1002@pbx` abre o Sonare com o destino no discador. Se já houver uma janela aberta, o
-destino vai para ela. O Sonare nunca disca sozinho por causa disso.
+`sonare sip:1002@pbx` opens Sonare with the destination in the dialer. If a window is already open, the
+destination goes to it. Sonare never dials on its own because of this.

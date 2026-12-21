@@ -1,22 +1,22 @@
-# Instalação
+# Installation
 
-## Requisitos
+## Requirements
 
-- Python 3.14 ou mais novo e [uv](https://docs.astral.sh/uv/).
-- Linux x86_64, Windows x86_64 ou macOS arm64: são as plataformas com wheel do simple-phone.
-  Só o Linux foi testado.
-- Um cofre de senhas do sistema (Secret Service no Linux, Credential Manager no Windows, Keychain
-  no macOS). Sem ele, as senhas valem só até fechar o Sonare.
+- Python 3.14 or newer and [uv](https://docs.astral.sh/uv/).
+- Linux x86_64, Windows x86_64 or macOS arm64: these are the platforms with a simple-phone wheel.
+  Only Linux has been tested.
+- A system password vault (Secret Service on Linux, Credential Manager on Windows, Keychain on
+  macOS). Without it, passwords last only until Sonare closes.
 
-## Dependências nativas
+## Native dependencies
 
-| Dependência  | De onde vem                         | Observação                                     |
-| ------------ | ----------------------------------- | ---------------------------------------------- |
-| PJSIP        | dentro do wheel do simple-phone     | Com TLS e SRTP no wheel de Linux               |
-| Qt WebEngine | PySide6, pelo extra `pyardor[qt]`   | No Linux pede as bibliotecas de X11 ou Wayland |
-| Áudio        | ALSA ou PulseAudio/PipeWire (Linux) | CoreAudio no macOS, WASAPI no Windows          |
+| Dependency   | Where it comes from                      | Note                                           |
+| ------------ | ---------------------------------------- | ---------------------------------------------- |
+| PJSIP        | inside the simple-phone wheel            | With TLS and SRTP in the Linux wheel           |
+| Qt WebEngine | PySide6, through the `pyardor[qt]` extra | On Linux it needs the X11 or Wayland libraries |
+| Audio        | ALSA or PulseAudio/PipeWire (Linux)      | CoreAudio on macOS, WASAPI on Windows          |
 
-## A partir do código
+## From the source code
 
 ```bash
 uv sync
@@ -26,52 +26,52 @@ uv sync
 uv run sonare
 ```
 
-### Falar e Ouvir (extra `voz`)
+### Speak and Listen (`voz` extra)
 
 ```bash
 uv sync --extra voz
 ```
 
-Instala `simple-phone[stt,tts]`: Piper e faster-whisper com o ONNX Runtime, cerca de 400 MB. No Python
-3.15 o extra instala sem os motores (o ONNX Runtime ainda não publica wheel): use o 3.14. Nenhum modelo vem junto: baixe
-você mesmo uma voz do Piper (`.onnx` e `.onnx.json`) e um modelo faster-whisper, e escolha os dois em
-Ajustes › Voz.
+Installs `simple-phone[stt,tts]`: Piper and faster-whisper with ONNX Runtime, about 400 MB. On Python
+3.15 the extra installs without the engines (ONNX Runtime does not publish a wheel yet): use 3.14. No
+model comes with it: download a Piper voice yourself (`.onnx` and `.onnx.json`) and a faster-whisper
+model, and choose both in Settings › Voice.
 
-## Abrir links `sip:` e `tel:` (Linux)
+## Open `sip:` and `tel:` links (Linux)
 
-Copie `packaging/sonare.desktop` para `~/.local/share/applications/` e `packaging/sonare.svg`
-para `~/.local/share/icons/hicolor/scalable/apps/`, e então:
+Copy `packaging/sonare.desktop` to `~/.local/share/applications/` and `packaging/sonare.svg`
+to `~/.local/share/icons/hicolor/scalable/apps/`, then:
 
 ```bash
 xdg-mime default sonare.desktop x-scheme-handler/sip x-scheme-handler/tel
 ```
 
-## Onde ficam os dados
+## Where the data lives
 
-| Sistema | Pasta                                   |
+| System  | Folder                                  |
 | ------- | --------------------------------------- |
 | Linux   | `~/.local/share/sonare`                 |
 | macOS   | `~/Library/Application Support/sonare`  |
 | Windows | `%APPDATA%\sonare`                      |
 
-Lá ficam `sonare.db` (contas sem senha, histórico, contatos, mensagens, automações) e
+There you find `sonare.db` (accounts without passwords, history, contacts, messages, automations) and
 `recordings/`.
 
-## Pacotes
+## Packages
 
-Uma tag `vX.Y.Z` roda o workflow `publish`: confere o projeto, gera o instalador de Windows (`.msi`,
-com o Briefcase), o wheel e o sdist, e abre uma GitHub Release com os arquivos e o `SHA256SUMS`. O
-workflow ainda não rodou nenhuma vez. Não há AppImage nem pacote no AUR.
+A `vX.Y.Z` tag runs the `publish` workflow: it checks the project, builds the Windows installer
+(`.msi`, with Briefcase), the wheel and the sdist, and opens a GitHub Release with the files and the
+`SHA256SUMS`. A test run built the installer; nobody has installed it on Windows yet. There is no AppImage or AUR package.
 
-À mão, num Windows:
+By hand, on Windows:
 
 ```bash
 uvx --python 3.14 briefcase package windows -p msi
 ```
 
-O wheel e o sdist saem de `uv build`.
+The wheel and the sdist come from `uv build`.
 
-## Licenças
+## Licenses
 
-Sonare: GPL-2.0-or-later, por causa do PJSIP que o simple-phone embute. Ardor, PySide6 (LGPL),
-keyring (MIT) e as demais dependências mantêm as suas licenças; `uv tree` lista todas.
+Sonare: GPL-2.0-or-later, because of the PJSIP that simple-phone embeds. Ardor, PySide6 (LGPL),
+keyring (MIT) and the other dependencies keep their own licenses; `uv tree` lists them all.

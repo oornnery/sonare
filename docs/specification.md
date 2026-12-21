@@ -1,37 +1,36 @@
-# Especificação
+# Specification
 
-O que o Sonare é, para quem, e o que ele não é. O estado de cada item está na
-[matriz de funcionalidades](feature-matrix.md).
+What Sonare is, for whom, and what it is not. The state of each item is in the
+[feature matrix](feature-matrix.md).
 
-## Produto
+## Product
 
-Um softphone SIP de desktop, de código aberto, para dois públicos na mesma janela:
+An open-source desktop SIP softphone for two audiences in the same window:
 
-- **Quem só quer telefonar**: contas, telefone, histórico, contatos, mensagens.
-- **Quem opera telefonia** (suporte, desenvolvimento, testes): sinalização, mídia, logs, ferramentas e
-  scripts de teste.
+- **Those who only want to make calls**: accounts, phone, history, contacts, messages.
+- **Those who operate telephony** (support, development, testing): signaling, media, logs, tools and
+  test scripts.
 
-As telas são as mesmas para os dois: a sinalização de uma chamada está no próprio Histórico.
+The screens are the same for both: the signaling of a call is in the History itself.
 
-## Restrições
+## Constraints
 
 - Python 3.14+, uv, Ruff, ty, pytest, SQLite, asyncio.
-- Interface no Ardor. Engine SIP no simple-phone, só pela API pública.
-- Sem servidor HTTP, sem serviço externo obrigatório, sem telemetria.
-- Um processo só (monólito modular), com a interface separada do SIP.
+- Interface in Ardor. SIP engine in simple-phone, only through the public API.
+- No HTTP server, no required external service, no telemetry.
+- One process only (modular monolith), with the interface separate from SIP.
 
-## Requisitos de comportamento
+## Behavior requirements
 
-- Nenhuma chamada SIP acontece durante a renderização.
-- Eventos de chamada e de registro nunca são descartados; estatísticas de alta frequência podem
-  ser agrupadas.
-- Valor não medido aparece como "—", nunca como zero.
-- O que a engine ou a plataforma não faz fica fora da tela, e a matriz diz por quê.
-- Ação destrutiva pede confirmação.
-- Arquivo importado é validado antes de entrar.
+- No SIP call happens during rendering.
+- Call and registration events are never dropped; high-frequency statistics may be grouped.
+- A value not measured appears as "—", never as zero.
+- What the engine or the platform does not do stays off the screen, and the matrix says why.
+- A destructive action asks for confirmation.
+- An imported file is validated before it comes in.
 
-## Fora do escopo desta versão
+## Out of scope for this version
 
-- Vídeo.
-- Captura PCAP: a sinalização vem dos eventos da engine, não da rede.
-- Recursos de IA (transcrição, síntese, assistente).
+- Video.
+- PCAP capture: signaling comes from the engine's events, not from the network.
+- AI features (transcription, synthesis, assistant).

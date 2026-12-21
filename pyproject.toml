@@ -1,10 +1,11 @@
 [project]
 name = "sonare"
-version = "0.0.12"
+version = "0.0.13"
 description = "Softphone SIP desktop com diagnóstico de chamadas"
 readme = "README.md"
 requires-python = ">=3.14"
 license = "GPL-2.0-or-later"
+license-files = ["LICENSE"]
 dependencies = [
     "desktop-notifier>=6.3.0",
     "keyring>=25",
@@ -90,3 +91,7 @@ description = "Desktop SIP softphone with call diagnostics"
 long_description = "Open-source SIP softphone for calls, contacts, messages, call diagnostics and test scripts."
 sources = ["src/sonare"]
 icon = "packaging/sonare"
+
+[tool.briefcase.app.sonare.windows]
+# pywebview needs proxy-tools, published only as source (pure Python); Briefcase asks for wheels only
+requirement_installer_args = ["--no-binary", "proxy-tools"]

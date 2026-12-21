@@ -1,109 +1,138 @@
-# Registro de trabalho
+# Work log
 
-## 2026-12-21 · 0.0.12: simple-phone 0.1.30, inglês como padrão
+## 2026-12-21 · 0.0.12: simple-phone 0.1.30, English as default
 
-Feito:
+Done:
 
-- Código, logs e erros em inglês; pt-BR virou catálogo (`locale/pt-BR`), com `ctx` para gênero e número.
-- simple-phone 0.1.30 (PJSIP 2.18): codecs trocados sem reiniciar, PDD e "encerrada por" vindos da
-  engine, transportes de Ajustes filtrados por `capabilities()`.
-- Passos Notificar e Webhook; cartões do Início arrastáveis; bandeja e notificação do sistema.
-- Repositório privado no GitHub, sem CI; `master` só por PR.
+- Code, logs and errors in English; pt-BR became a catalog (`locale/pt-BR`), with `ctx` for gender and number.
+- simple-phone 0.1.30 (PJSIP 2.18): codecs changed without a restart, PDD and "Ended by" coming from the
+  engine, Settings transports filtered by `capabilities()`.
+- Notify and Webhook steps; Home cards draggable; tray and system notification.
+- Private repository on GitHub, no CI; `master` only by PR.
 
-Achados:
+Findings:
 
-- O wheel de Linux do simple-phone tem TLS e SRTP; a documentação dizia que não. Registro por TLS
-  conferido com um servidor local: certificado autoassinado é recusado e aparece só como 503.
-- SRTP obrigatório sem TLS não disca (`PJSIP_ESESSIONINSECURE`).
+- The simple-phone Linux wheel has TLS and SRTP; the documentation said it did not. Registration over TLS
+  checked with a local server: a self-signed certificate is refused and shows only as 503.
+- Mandatory SRTP without TLS does not dial (`PJSIP_ESESSIONINSECURE`).
 
-Não conferido:
+Not checked:
 
-- Áudio real e PBX real com a 0.1.30; ligação completa com TLS e SRTP; Windows e macOS.
-- A página Painel (`dashboard`) segue sem link na interface.
+- Real audio and a real PBX with 0.1.30; a complete call with TLS and SRTP; Windows and macOS.
 
-## 2026-12-20 · telas refeitas, idiomas, chamadas reais
+Later, still on 2026-12-21:
 
-Feito:
+- The Dashboard page got a link in the side menu.
+- simple-phone 0.1.31: the `voz` extra installs on any Python.
+- Logs shows the PJSIP errors; the refused TLS certificate shows with its cause.
+- Tested against a public SIP server (UDP): registration with authentication, a call to an IVR with audio
+  received, a call between two accounts with DTMF, cancellation and refusal.
+- New version notice (off by default) and the `publish` workflow: Windows installer and a release per tag.
+  The `dev` PR went into `master` and the tag `v0.0.12` was created, but the release did not go out: the
+  workflow failed the first time and is being fixed on a test branch.
+- The installer test run built the `.msi` on the fifth try; 0.0.13 is the release that carries it.
+- Main documentation in English; the Portuguese documentation moved to `docs/pt-BR/`. This log is
+  English only.
 
-- Telas refeitas: Início, Histórico em mestre-detalhe (cartão da chamada, Ladder SIP, Log, Relatório
-  RTP), Contatos com BLF e mensagens no contato, Mensagens, Contas com tipos e editor em página, Scripts
-  com editor de fluxo, Logs com causa provável, Ajustes por seção. Telefone flutuante, menu e atalhos.
-  O modo engenharia e as páginas Telefone e Diagnóstico saíram.
-- Uma escala de espaçamento para o app inteiro; seleção com fundo neutro, sem borda lateral colorida.
-- Idiomas: `i18n.py`, catálogos em `locale/`, teste que cobra tradução de todo texto marcado. A marcação
-  dos textos está em andamento.
-- Revisão de segurança e correções: credencial Digest fora do banco, importações endurecidas, tetos de
-  histórico e de mensagens, destinos autorizados dos scripts, segredo no socket de instância única.
-- Chamadas reais entre três contas locais: atender, DTMF, espera, mudo, gravação, recusa, cancelamento,
-  MESSAGE, OPTIONS, transferência cega e conferência.
+## 2026-12-20 and 2026-12-21 · 0.0.2 to 0.0.11
 
-Achados:
+Versions 0.0.2 to 0.0.11 were work steps, with no tag and no release: the repository's first commit is
+already 0.0.11. The detail of each one is in the [CHANGELOG](../CHANGELOG.md).
 
-- O simple-phone entrega eventos de chamada sem a chamada depois de uma transferência; a engine quebrava
-  no handler. Agora ignora, com teste.
-- Transporte, codecs, STUN, endereço público, bind e User-Agent são do endpoint, não da conta.
-- O cartão do Ardor usa 1.5rem por padrão; misturado com valores locais dava três escalas na mesma tela.
+| Version | What came in                                                                                                   |
+| ------- | -------------------------------------------------------------------------------------------------------------- |
+| 0.0.2   | Keep alive tab on Home: state, latency and OPTIONS per account                                                 |
+| 0.0.3   | Ladder and SIP message side by side, fixed phone on the side, Appearance panel, Customize                      |
+| 0.0.4   | Draggable dividers, incoming call options, tray and notification, export everything                            |
+| 0.0.5   | Notes, tags and period in History; call shortcuts; Ctrl+K calls; complete menus                                |
+| 0.0.6   | Recording player, PDD and "Ended by", Alerts, Quality and Mode cards, window in Settings                       |
+| 0.0.7   | Speak and Listen steps, Registration and After triggers, Settings › Voice, `voz` extra                         |
+| 0.0.8   | Contacts and Messages redone: search, unread, try again, links between the screens                             |
+| 0.0.9   | Ardor 0.0.32; English as the default language                                                                  |
+| 0.0.10  | Ardor 0.0.36 (unread in the bar, close to tray); simple-phone 0.1.26                                           |
+| 0.0.11  | Code, logs and errors in English; Notify and Webhook steps; draggable cards on Home                            |
 
-Não conferido:
+## 2026-12-20 · screens redone, languages, real calls
 
-- Áudio real, PBX real, NAT, Windows e macOS.
-- A página Painel existe (`dashboard`) mas ainda não tem link na interface.
+Done:
 
-## 2026-12-19 · 0.0.1: fundação e telefonia básica
+- Screens redone: Home, History as master-detail (call card, SIP Ladder, Log, RTP Report), Contacts with BLF
+  and messages on the contact, Messages, Accounts with types and page-based editor, Scripts with a flow
+  editor, Logs with likely cause, Settings by section. Floating phone, menu and shortcuts. The engineering
+  mode and the Phone and Diagnostics pages were removed.
+- One spacing scale for the whole app; selection with a neutral background, no colored side border.
+- Languages: `i18n.py`, catalogs in `locale/`, a test that requires a translation for every marked text. The
+  marking of the texts is in progress.
+- Security review and fixes: Digest credential out of the database, hardened imports, history and message
+  ceilings, authorized destinations for scripts, secret on the single-instance socket.
+- Real calls between three local accounts: answer, DTMF, hold, mute, recording, refusal, cancellation,
+  MESSAGE, OPTIONS, blind transfer and conference.
 
-Feito:
+Findings:
 
-- Projeto criado (uv, ruff, ty, pytest, bandit, pip-audit, rumdl, taskipy), branch `dev`, sem commit ainda.
-- Adaptador SIP sobre o simple-phone, estado e telas no Ardor, SQLite, cofre de senhas.
-- 32 testes: unidades, a interface sem janela sobre uma engine falsa, e uma chamada real entre duas contas
-  locais (atender, espera, desligar, histórico).
-- Telas abertas na janela nativa e conferidas por print: Telefone, Contas, Histórico (tema escuro, modo
-  engenharia) e Configurações com uma chamada real tocando (as duas pernas, com Atender e Rejeitar).
+- simple-phone delivers call events without the call after a transfer; the engine broke in the handler. It
+  now ignores them, with a test.
+- Transport, codecs, STUN, public address, bind and User-Agent belong to the endpoint, not the account.
+- The Ardor card uses 1.5rem by default; mixed with local values it gave three scales on the same screen.
 
-Não conferido:
+Not checked:
 
-- Áudio real (microfone e alto-falante): os testes rodam com mídia silenciosa.
-- Registro contra um servidor SIP de verdade.
-- Windows e macOS.
+- Real audio, real PBX, NAT, Windows and macOS.
+- The Dashboard page exists (`dashboard`) but still has no link in the interface.
 
-Achados:
+## 2026-12-19 · 0.0.1: foundation and basic telephony
 
-- O simple-phone publicado (0.1.25) não tem `capabilities()` nem a família de erros `PortInUse`; elas
-  existem só no checkout local, ainda sem commit. O adaptador usa a API publicada.
-- O `Button` do Ardor não aceita filhos, e `max_width` não existe (só `width`). Só o print mostrou.
-- simple-phone é GPL-2.0-or-later: o Sonare segue a mesma licença.
+Done:
 
-## 2026-12-19 · 0.0.1: o resto da especificação
+- Project created (uv, ruff, ty, pytest, bandit, pip-audit, rumdl, taskipy), branch `dev`, no commit yet.
+- SIP adapter over simple-phone, state and screens on Ardor, SQLite, password keyring.
+- 32 tests: units, the interface without a window over a fake engine, and a real call between two local
+  accounts (answer, hold, hang up, history).
+- Screens opened in the native window and checked by screenshot: Phone, Accounts, History (dark theme,
+  engineering mode) and Settings with a real call ringing (both legs, with Answer and Reject).
 
-Feito, em quatro frentes paralelas (um agente por pacote, arquivos separados):
+Not checked:
 
-- **Núcleo**: eventos e comandos novos na engine (OPTIONS, MESSAGE, presença, dispositivos, gravação,
-  conferência), diário em memória (`journal.py`), sinalização e RTP gravados com a chamada.
-- **Diagnóstico** (`diagnostics/`): escada SIP em HTML próprio, detalhe da mensagem, RTP com TX e RX
-  separados, logs, exportações sem credenciais.
-- **Chamadas e contas**: gravação, transferências, conferência, ganho, dispositivos, opções avançadas
-  da conta, OPTIONS, duplicar, importar e exportar.
-- **Contatos e mensagens** (`contacts/`), **ferramentas e painel** (`tools/`), **automações**
-  (`automation/`).
-- **Desktop**: instância única, `sip:` e `tel:` pela linha de comando, CI, release por tag, `.desktop`.
-- Documentação da especificação (§20) e quatro ADRs.
+- Real audio (microphone and speaker): the tests run with silent media.
+- Registration against a real SIP server.
+- Windows and macOS.
 
-Conferido na janela nativa, com uma chamada real entre duas contas locais: escada SIP, detalhe da
-mensagem, RTP (233 pacotes, MOS 4.39), logs, configurações, contas, histórico, contatos, mensagens,
-painel e ferramentas.
+Findings:
 
-Não conferido:
+- The published simple-phone (0.1.25) has no `capabilities()` and no `PortInUse` error family; they exist
+  only in the local checkout, not yet committed. The adapter uses the published API.
+- Ardor's `Button` does not accept children, and `max_width` does not exist (only `width`). Only the
+  screenshot showed it.
+- simple-phone is GPL-2.0-or-later: Sonare follows the same license.
 
-- Áudio real, registro e autenticação num servidor SIP de verdade, NAT, presença e MWI de um servidor.
-- Transferências e conferência com três pontas reais: os testes conferem o comando que sai.
-- Windows e macOS. Os workflows do GitHub nunca rodaram.
+## 2026-12-19 · 0.0.1: the rest of the specification
 
-Achados:
+Done, on four parallel fronts (one agent per package, separate files):
 
-- Numa t-string, `{{` é chave literal: `style={{...}}` saiu como texto. Só o teste de interface pegou.
-- O `Tester` do Ardor libera a tarefa do diálogo de arquivo antes de enfileirar a resposta: os testes
-  esperam 50 ms.
-- `--screenshot` fotografa cedo demais para uma chamada atendida; os prints usaram um atraso no script.
-- `nat_type()` exige STUN no endpoint, que é da conta-âncora: o diagnóstico de NAT ficou de fora.
+- **Core**: new events and commands in the engine (OPTIONS, MESSAGE, presence, devices, recording,
+  conference), in-memory journal (`journal.py`), signaling and RTP recorded with the call.
+- **Diagnostics** (`diagnostics/`): SIP ladder in its own HTML, message detail, RTP with separate TX and RX,
+  logs, exports without credentials.
+- **Calls and accounts**: recording, transfers, conference, gain, devices, advanced account options, OPTIONS,
+  duplicate, import and export.
+- **Contacts and messages** (`contacts/`), **tools and dashboard** (`tools/`), **automations** (`automation/`).
+- **Desktop**: single instance, `sip:` and `tel:` from the command line, CI, release by tag, `.desktop`.
+- Specification documentation (§20) and four ADRs.
 
-Próximos passos: ver [roadmap.md](roadmap.md).
+Checked in the native window, with a real call between two local accounts: SIP ladder, message detail, RTP
+(233 packets, MOS 4.39), logs, settings, accounts, history, contacts, messages, dashboard and tools.
+
+Not checked:
+
+- Real audio, registration and authentication against a real SIP server, NAT, presence and MWI from a server.
+- Transfers and conference with three real endpoints: the tests check the command that goes out.
+- Windows and macOS. The GitHub workflows never ran.
+
+Findings:
+
+- In a t-string, `{{` is a literal brace: `style={{...}}` came out as text. Only the interface test caught it.
+- Ardor's `Tester` releases the file dialog task before queueing the response; the tests wait 50 ms.
+- `--screenshot` takes the picture too early for an answered call; the screenshots used a delay in the script.
+- `nat_type()` requires STUN on the endpoint, which belongs to the anchor account: NAT diagnostics were left out.
+
+Next steps: see [roadmap.md](roadmap.md).

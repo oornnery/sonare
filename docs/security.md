@@ -1,73 +1,77 @@
-# Segurança e privacidade
+# Security and privacy
 
-## Credenciais
+## Credentials
 
-- A senha de uma conta vai para o cofre do sistema (keyring). Ela nunca entra no SQLite.
-- "Guardar a senha" desligado, ou cofre indisponível: a senha vale só até fechar o Sonare. Desligar a
-  opção numa conta que já tinha senha guardada tira a senha do cofre e a deixa só na sessão.
-- Duplicar, exportar e importar contas não levam senha. O .zip de configuração (`config.toml`,
-  `contacts.toml`, `scripts/`) também não leva senhas, valores de segredo nem a pasta de gravação; a
-  exportação diz quantos segredos ficaram no cofre. Cifrar as senhas no arquivo pede um cifrador
-  autenticado, que a biblioteca padrão não tem: por isso não há "exportar com frase-senha".
-- A resposta de autenticação SIP (`Authorization`, `Proxy-Authorization`) é ocultada na engine, antes de a
-  mensagem chegar ao diário da sessão e ao SQLite.
+- An account's password goes to the system keyring. It never goes into SQLite.
+- "Save password" off, or keyring unavailable: the password lasts only until Sonare closes. Turning the
+  option off on an account that already had a saved password removes it from the keyring and keeps it
+  only in the session.
+- Duplicating, exporting and importing accounts does not carry passwords. The configuration .zip
+  (`config.toml`, `contacts.toml`, `scripts/`) does not carry passwords, secret values or the recording
+  folder either; the export says how many secrets stayed in the keyring. Encrypting passwords in the
+  file requires an authenticated cipher, which the standard library does not have: that is why there is
+  no "export with passphrase".
+- The SIP authentication response (`Authorization`, `Proxy-Authorization`) is hidden in the engine,
+  before the message reaches the session journal and SQLite.
 
-## O que sai em arquivo
+## What goes into files
 
-Escada, mensagens SIP, relatório da chamada e logs passam por `diagnostics.export.sanitize`:
-os cabeçalhos `Authorization`, `Proxy-Authorization`, `WWW-Authenticate` e `Proxy-Authenticate`
-viram `[oculto]`, inclusive quando vêm dobrados em várias linhas, e a senha embutida em URI
-(`sip:user:senha@host`) também. O mesmo vale para o que se copia e para as linhas de Logs na tela.
+The ladder, SIP messages, call report and logs pass through `diagnostics.export.sanitize`: the headers
+`Authorization`, `Proxy-Authorization`, `WWW-Authenticate` and `Proxy-Authenticate` become `[hidden]`,
+including when they are folded across several lines, and a password embedded in a URI
+(`sip:user:password@host`) too. The same applies to what is copied and to the Logs lines on screen.
 
-Um relatório ainda contém números, endereços IP e Call-IDs. Olhe antes de compartilhar.
+A report still contains numbers, IP addresses and Call-IDs. Check it before sharing.
 
-## Rede
+## Network
 
-- Nenhuma telemetria. Nenhum serviço externo obrigatório.
-- "Procurar versão nova" (Ajustes › Geral) é o único contato que o Sonare faz sozinho com um serviço
-  externo, e vem desligado: um GET à API pública do GitHub, sem dado do usuário. Da resposta só se usa
-  o número da versão; o link que o aviso abre é montado pelo Sonare.
-- O Sonare só fala com os servidores SIP das contas, com os destinos discados, com o que o usuário pede
-  nas ferramentas (DNS, OPTIONS, teste de porta) e com os webhooks que ele cadastrou.
-- Webhooks: só `http` e `https`, só para URLs cadastradas, corpo assinado com HMAC-SHA256. O segredo é
-  sempre uma variável guardada no cofre, nunca texto no banco. Entram desligados quando importados.
-- As portas SIP escutam em todas as interfaces por padrão; Ajustes › Rede e NAT › Interface restringe.
-- Gravação automática começa desligada. As gravações ficam só no computador.
-- O padrão é UDP, sem criptografia na sinalização nem na mídia. TLS se escolhe em Ajustes › Rede e
-  NAT e vale para todas as contas; o certificado do servidor é conferido com os do sistema, e um
-  autoassinado é recusado. SRTP se liga por conta; o obrigatório exige TLS.
+- No telemetry. No mandatory external service.
+- "Check for a new version" (Settings › General) is the only contact Sonare makes on its own with an
+  external service, and it is off by default: a GET to the public GitHub API, with no user data. From the
+  response only the version number is used; the link the notice opens is built by Sonare.
+- Sonare only talks to the accounts' SIP servers, to the dialed destinations, to what the user asks for
+  in the tools (DNS, OPTIONS, port test) and to the webhooks the user registered.
+- Webhooks: only `http` and `https`, only to registered URLs, body signed with HMAC-SHA256. The secret is
+  always a variable kept in the keyring, never text in the database. They come off when imported.
+- The SIP ports listen on all interfaces by default; Settings › Network and NAT › Interface restricts it.
+- Automatic recording starts off. Recordings stay only on the computer.
+- The default is UDP, with no encryption on signaling or media. TLS is chosen in Settings › Network and
+  NAT and applies to all accounts; the server certificate is checked against the system's, and a
+  self-signed one is refused. SRTP is turned on per account; the mandatory mode requires TLS.
 
-## Entrada de fora
+## Input from outside
 
-- Arquivo importado (contas, contatos, scripts, configuração) tem limite de tamanho e é validado campo a
-  campo; JSON aninhado demais é recusado. Conta importada entra desligada, sem atendimento automático,
-  e a mensagem avisa quando ela traz proxy.
-- A importação geral (Ajustes) lê o `.zip` sem extrair nada para o disco e recusa caminho absoluto,
-  `..`, barra invertida, nome repetido, arquivo acima de 4 MB (medido ao descomprimir, não pelo
-  cabeçalho), mais de 16 MB no total, formato de versão desconhecida e TOML inválido. Contas,
-  contatos, scripts e preferências passam pelos mesmos validadores das telas. Nada que chega ganha
-  poder: o novo entra desligado, e conta, webhook e script que já existiam e mudaram de destino são
-  desligados, para uma senha ou um evento não ir a outro lugar sem o usuário ver. Antes de gravar
-  há uma cópia da configuração atual e um ensaio numa cópia do banco.
-- O que chega da rede tem teto: 5000 chamadas no histórico (as mais antigas saem, com a gravação), 500
-  mensagens por interlocutor e 20 000 no total. Avisos de chamada e de mensagem são limitados por tempo.
-- `sonare sip:...` e o socket de instância única (só em 127.0.0.1) preenchem o discador e nunca discam.
-  O socket exige um segredo guardado num arquivo com permissão 0600 na pasta de dados.
-- Apagar do histórico pede confirmação e remove a gravação, só se ela estiver na pasta de gravações.
-- SQL sempre literal e parametrizado.
+- An imported file (accounts, contacts, scripts, configuration) has a size limit and is validated field
+  by field; JSON nested too deeply is refused. An imported account comes in off, without automatic
+  answer, and the message warns when it carries a proxy.
+- The general import (Settings) reads the `.zip` without extracting anything to disk and refuses an
+  absolute path, `..`, a backslash, a repeated name, a file over 4 MB (measured when decompressing, not
+  by the header), more than 16 MB in total, an unknown format version and invalid TOML. Accounts,
+  contacts, scripts and preferences go through the same validators as the screens. Nothing that arrives
+  gains power: a new item comes in off, and an account, webhook or script that already existed and has
+  changed destination is turned off, so that a password or an event does not go to another place without
+  the user seeing it. Before writing, there is a copy of the current configuration and a rehearsal on a
+  copy of the database.
+- What arrives from the network has a ceiling: 5000 calls in the history (the oldest leave, with their
+  recording), 500 messages per contact and 20,000 in total. Call and message notices are rate-limited.
+- `sonare sip:...` and the single-instance socket (127.0.0.1 only) fill in the dialer and never dial.
+  The socket requires a secret kept in a file with 0600 permission in the data folder.
+- Deleting from the history asks for confirmation and removes the recording, only if it is in the
+  recordings folder.
+- SQL is always literal and parameterized.
 
 ## Scripts
 
-- Só discam para destinos autorizados pelo usuário. Usuário e host são comparados em separado, `*` não
-  cruza o `@`, e destino com `;`, `?` ou mais de um `@` é recusado.
-- Uma execução por vez, com teto de chamadas e de duração.
-- Valores com `${variável}` são validados de novo depois de resolvidos.
-- Falar e Ouvir rodam só com a voz e o modelo que o usuário escolheu em Ajustes: o Piper recebe o caminho
-  do `.onnx` (nunca um nome, que ele baixaria) e o Whisper abre com `local_files_only`. O áudio e o texto
-  ouvido ficam no computador, e o texto só aparece no log da execução.
-- Arquivo de áudio só entra pelo seletor de arquivo; script importado perde os caminhos e nunca entra
-  ativo nem fixado.
+- They only dial destinations the user has authorized. User and host are compared separately, `*` does
+  not cross the `@`, and a destination with `;`, `?` or more than one `@` is refused.
+- One run at a time, with a ceiling on calls and duration.
+- Values with `${variable}` are validated again after they are resolved.
+- Speak and Listen run only with the voice and the model the user chose in Settings: Piper receives the
+  path to the `.onnx` (never a name, which it would download) and Whisper opens with `local_files_only`.
+  The audio and the heard text stay on the computer, and the text only appears in the run log.
+- An audio file only enters through the file picker; an imported script loses its paths and never comes
+  in active or pinned.
 
-## Relatar um problema
+## Reporting a problem
 
-Abra uma issue sem detalhes exploráveis e peça um canal privado.
+Open an issue without exploitable details and ask for a private channel.

@@ -269,6 +269,7 @@
   "Numbers": "Números",
   "The Expires requested in REGISTER.": "O Expires pedido no REGISTER.",
   "The file is not a list of accounts": "O arquivo não é uma lista de contas",
+  "The file is nested too deep for a list of accounts": "O arquivo tem níveis demais para uma lista de contas",
   "The file is too large for a settings file": "O arquivo é grande demais para uma configuração",
   "The file is too large for a list of accounts": "O arquivo é grande demais para uma lista de contas",
   "The header has no number column (number, phone, uri...)": "O cabeçalho não tem coluna de número (número, telefone, uri...)",
