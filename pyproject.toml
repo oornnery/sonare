@@ -1,6 +1,6 @@
 [project]
 name = "sonare"
-version = "0.0.11"
+version = "0.0.12"
 description = "Softphone SIP desktop com diagnóstico de chamadas"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -11,11 +11,11 @@ dependencies = [
     "pyardor[qt]>=0.0.36,<0.0.37",
     "pygobject>=3.58.2 ; sys_platform == 'linux'",
     "pystray>=0.19.5",
-    "simple-phone>=0.1.28",
+    "simple-phone>=0.1.29",
 ]
 
 [project.optional-dependencies]
-voz = ["simple-phone[stt,tts]>=0.1.28"]  # Falar e Ouvir nos scripts: Piper e faster-whisper
+voz = ["simple-phone[stt,tts]>=0.1.29"]  # Falar e Ouvir nos scripts: Piper e faster-whisper
 
 [project.scripts]
 sonare = "sonare.app:main"

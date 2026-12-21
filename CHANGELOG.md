@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.11 · ainda sem release
+## 0.0.12 · ainda sem release
+
+- simple-phone 0.1.29: fechar e reabrir a mesma conta rápido funciona direto; saiu o contorno do
+  Sonare.
+
+## 0.0.11
 
 - Código em inglês: textos da interface, comentários, docstrings, logs e erros técnicos. O
   português passou a ser o catálogo `locale/pt-BR`.

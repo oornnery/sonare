@@ -6,7 +6,7 @@ Estado em 0.0.1.
 simple-phone e do PySide6, mas nenhum teste.
 
 Estados: **feito** (com teste automático), **parcial**, **falta**, **bloqueado** (depende de outra
-biblioteca). A engine é o simple-phone 0.1.28.
+biblioteca). A engine é o simple-phone 0.1.29.
 
 ## Contas
 

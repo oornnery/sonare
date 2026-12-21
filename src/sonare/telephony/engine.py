@@ -96,7 +96,6 @@ class SipEngine:
         self._recording: dict[str, str] = {}  # recording now
         self._recorded: dict[str, str] = {}  # the latest recording of each call
         self._accounts: dict[str, Account] = {}  # open accounts, for the dialing rules
-        self._closing: dict[str, asyncio.Future[None]] = {}  # accounts closing now
         self._paced: dict[str, float] = {}  # when each account may dial again (CPS)
         # what runs around a ringing call, by (call, 'ring' | 'auto')
         self._tasks: dict[tuple[str, str], asyncio.Task[Any] | None] = {}
@@ -325,7 +324,6 @@ class SipEngine:
         anchor, self._anchor = self._anchor, None
         self._phones.clear()
         self._accounts.clear()
-        self._closing.clear()
         self._calls.clear()
         self._scripted.clear()
         self._tasks.clear()
@@ -340,8 +338,6 @@ class SipEngine:
     async def _open(self, account: Account, password: str | None) -> None:
         if self._anchor is None:
             raise PhoneError('The SIP engine is not running')
-        if (closing := self._closing.get(account.id)) is not None:
-            await asyncio.shield(closing)
         try:
             phone = await self._anchor.account(
                 password=password,
@@ -396,13 +392,7 @@ class SipEngine:
         phone = self._phones.pop(account_id, None)
         self._accounts.pop(account_id, None)
         if phone is not None:
-            # commands run together: whoever reopens the account waits for this close to finish
-            closing = self._closing[account_id] = asyncio.ensure_future(phone.close())
-            try:
-                await closing
-            finally:
-                if self._closing.get(account_id) is closing:
-                    del self._closing[account_id]
+            await phone.close()  # simple-phone 0.1.29: account() waits for a close in progress
 
     async def _register(self, account_id: str) -> None:
         try:
