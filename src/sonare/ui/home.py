@@ -28,6 +28,7 @@ from sonare.fmt import clock, measured
 from sonare.i18n import t
 from sonare.state import Sonare
 from sonare.tools import metrics
+from sonare.tools.panel import dashboard
 from sonare.ui.home_cards import alerts_card, mode_card, quality_card
 from sonare.ui.home_lists import RECENT, accounts_card, outcome, recent_card
 
@@ -108,6 +109,8 @@ def home(s: Sonare):
                 for card in column:
                     with Column(key=f'home-card-{card}'):
                         yield from cards[card](s, corner(s))
+    if not d.home_editing:
+        yield from dashboard(s)
 
 
 def personalize_button():

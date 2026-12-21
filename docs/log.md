@@ -1,5 +1,25 @@
 # Work log
 
+## 2026-12-21 · 0.0.14: Home and Dashboard in one, calculators, AppImage
+
+Done:
+
+- The Dashboard page is gone: its statistics sit under the Home cards.
+- Accounts: import with no id or no password (the password becomes a `${LABEL_PASSWORD}` secret variable);
+  edit several accounts at once.
+- Settings: Export, Import and Open config.toml at the bottom of the section list; a Variables page;
+  "Check now" for a new version.
+- Tools › Calculators: bandwidth per codec; trunks for a load (Erlang B).
+- Global shortcuts (off by default): answer, hang up and show the window. Not on Wayland.
+- Releases carry a Linux AppImage and a portable Windows `.zip` besides the `.msi`. Nothing is signed.
+- Quit no longer freezes the window while the engine stops.
+- 620 tests.
+
+Not checked:
+
+- The AppImage: never built on GitHub or run on another machine; only its unpacked folder started locally.
+- The `.zip` and the `.msi` on Windows; quit on Windows; global shortcuts with another app in focus.
+
 ## 2026-12-21 · 0.0.12: simple-phone 0.1.30, English as default
 
 Done:

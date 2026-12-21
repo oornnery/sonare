@@ -9,7 +9,7 @@ uv run task fmt
 
 ## Como o código se organiza
 
-Por funcionalidade. Cada área é um pacote com o seu estado e as suas telas:
+Um pacote por área, com o seu estado e as suas telas:
 
 | Pacote               | Estado (`state.py`)              | Telas (`views.py`)              |
 | -------------------- | -------------------------------- | ------------------------------- |
@@ -18,11 +18,11 @@ Por funcionalidade. Cada área é um pacote com o seu estado e as suas telas:
 | `sonare/settings/`   | `SettingsState` (`s.prefs`)      | Ajustes por seção               |
 | `sonare/automation/` | `AutomationState`                | `automation`                    |
 | `sonare/logs/`       | `LogsState`                      | `logs`                          |
-| `sonare/tools/`      | `ToolsState`                     | `tools`, `dashboard`            |
+| `sonare/tools/`      | `ToolsState`                     | `tools`                         |
 | `sonare/desk/`       | `DeskState`                      | `ui/home.py`, `ui/history.py`   |
 | `sonare/` (raiz)     | `state.Sonare`                   | `ui/views.py`, `ui/messages.py` |
 
-O núcleo é compartilhado e pequeno: `telephony/` (modelos, engine, plano de discagem), `storage.py`,
+Núcleo compartilhado: `telephony/` (modelos, engine, plano de discagem), `storage.py`,
 `vault.py`, `journal.py`, `runtime.py`, `actions.py`.
 
 ## Regras de uma área

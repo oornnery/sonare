@@ -1,7 +1,6 @@
 # Especificação
 
-O que o Sonare é, para quem, e o que ele não é. O estado de cada item está na
-[matriz de funcionalidades](feature-matrix.md).
+Estado dos itens: [matriz de funcionalidades](feature-matrix.md).
 
 ## Produto
 

@@ -18,6 +18,7 @@ from ardor import Field, confirm, navigate, open_file, save_file, toast
 from sonare.accounts.form import AccountForm, build, form_of, rule_form, rule_of
 from sonare.i18n import t
 from sonare.runtime import rt
+from sonare.settings import variables as vars_mod
 from sonare.storage import account_from
 from sonare.telephony.audio import is_wav
 from sonare.telephony.models import (
@@ -402,24 +403,34 @@ class AccountsMixin:
         open_file(AccountsMixin.read_accounts, types=(t('JSON (*.json)'),))
 
     def read_accounts(self, paths: tuple[str, ...]) -> None:
+        from sonare.accounts.importing import import_rows  # late: it imports this module
+
         try:
             data = read_json_list(Path(paths[0]))
         except (OSError, ValueError, RecursionError) as exc:
             toast(t('Import refused'), description=str(exc), tone='destructive')
             return
-        added = imported_accounts(data)
-        for account in added:
-            rt().store.save_account(account)
+        added, waiting = import_rows(data)
         self.accounts = (*self.accounts, *(AccountView(a) for a in added))
+        for account in added:
+            self._has_password(account.id, account.register)
+        self.prefs.variables = vars_mod.load(rt().store)
         skipped = len(data) - len(added)
         notes = [t('{n} ignored for invalid data.', n=skipped)] if skipped else []
         proxied = [a.label for a in added if a.proxy]
         if proxied:
             names = ', '.join(proxied)
             notes.append(t('Check the outbound proxy of: {names}.', names=names))
-        notes.append(
-            t('They come in disabled, without a password and without answering on their own.')
-        )
+        if any(a.register for a in added):
+            notes.append(t('They come in disabled and without answering on their own.'))
+        else:
+            notes.append(
+                t('They come in disabled, without a password and without answering on their own.')
+            )
+        if waiting:
+            notes.append(
+                t('{n} wait for a password variable: fill it in Settings > Variables.', n=waiting)
+            )
         toast(
             t('{n} accounts imported', n=len(added)),
             description=' '.join(notes),

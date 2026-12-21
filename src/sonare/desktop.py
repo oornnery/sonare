@@ -27,9 +27,9 @@ BARS = (0.35, 0.7, 1.0, 0.55, 0.3)  # the waveform of the app icon
 
 @dataclass(frozen=True)
 class DesktopAction:
-    """A request from the tray or a notification: show, answer, reject, dnd or quit."""
+    """A request from the tray, a notification or a global shortcut."""
 
-    name: Literal['show', 'answer', 'reject', 'dnd', 'quit']
+    name: Literal['show', 'answer', 'hangup', 'reject', 'dnd', 'quit']
     ref: str = ''
 
 

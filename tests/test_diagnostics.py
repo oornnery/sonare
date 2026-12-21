@@ -317,7 +317,8 @@ def test_exported_accounts_have_no_password_and_import_back_disabled(desk, tmp_p
     imported = desk.state.accounts[-1].account
     assert (imported.server, imported.user, imported.enabled) == ('pbx.test', '1001', False)
     assert imported.id != account.id
-    assert desk.services.vault.get(imported.id) is None
+    # no password comes in: only the name of the variable that will hold it
+    assert desk.services.vault.get(imported.id) == '${_1001_PBX_TEST_PASSWORD}'
 
 
 def test_invalid_import_is_refused_and_bad_entries_are_skipped(desk, tmp_path) -> None:

@@ -7,7 +7,9 @@ Softphone SIP para desktop com diagnóstico de chamadas, em Python. In English:
 
 ## Instalar
 
-Windows: o `.msi` da [última release](https://github.com/oornnery/sonare/releases/latest).
+Baixe da [última release](https://github.com/oornnery/sonare/releases/latest): o `.msi` ou o `.zip`
+portátil para Windows, o `.AppImage` para Linux. Não são assinados, então o Windows avisa antes de
+abrir.
 
 Pelo código, com Python 3.14+ e [uv](https://docs.astral.sh/uv/):
 
@@ -23,18 +25,28 @@ Mais em [installation.md](installation.md).
 
 | Área        | O que tem                                                                       |
 | ----------- | ------------------------------------------------------------------------------- |
-| Contas      | Várias ao mesmo tempo: registro, por IP ou local; dial plan, regras, keep alive |
+| Contas      | Várias ao mesmo tempo: registro, por IP ou local; importa e edita em lote       |
 | Chamadas    | Espera, mudo, DTMF, gravação, transferência cega e assistida, conferência       |
 | Histórico   | Cada chamada com a escada SIP, o log e o relatório RTP, ao vivo ou encerrada    |
 | Contatos    | Importa CSV e vCard, BLF, mensagens SIP                                         |
 | Scripts     | Chamadas de teste em fluxo: modelos, gatilhos, entradas, resumo com gráficos    |
-| Ferramentas | Logs com a causa provável, OPTIONS, inspetores de URI e SDP, DNS, painel        |
+| Ferramentas | Logs com a causa provável, OPTIONS, inspetores de URI e SDP, DNS, calculadoras  |
 | Ajustes     | Variáveis, áudio, rede e NAT, gravação, webhooks; exportar e importar num .zip  |
-| Interface   | Inglês e português, claro e escuro, paleta de comandos (Ctrl+K), bandeja        |
+| Interface   | Inglês e português, temas, paleta (Ctrl+K), bandeja, atalhos globais            |
 
 ![Uma chamada no Histórico, com a escada SIP](../images/history.png)
 
 ![Scripts](../images/scripts.png)
+
+## Temas
+
+Claro, escuro ou o do sistema, com um tom de base e uma cor de destaque.
+
+| Escuro, violeta                         | Escuro, azul                               |
+| --------------------------------------- | ------------------------------------------ |
+| ![Início](../images/home-dark.png)      | ![Ajustes](../images/settings-blue.png)    |
+| **Claro, verde**                        | **Escuro, laranja**                        |
+| ![Scripts](../images/scripts-green.png) | ![Histórico](../images/history-orange.png) |
 
 O que está pronto, parcial ou sem teste: [feature-matrix.md](feature-matrix.md).
 

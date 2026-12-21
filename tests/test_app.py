@@ -151,10 +151,10 @@ def test_failed_command_becomes_a_toast(desk) -> None:
     assert desk.ui.toasts[-1] == 'A engine SIP recusou o comando'
 
 
-def test_closing_the_app_stops_the_engine(desk) -> None:
-    desk.ui.close()
+def test_closing_the_window_does_not_wait_for_the_engine(desk) -> None:
+    desk.ui.close()  # `main` stops the engine after the window is gone
 
-    assert ('stop',) in desk.engine.commands
+    assert ('stop',) not in desk.engine.commands
 
 
 def test_quit_closes_the_app_when_no_call_is_up(desk) -> None:

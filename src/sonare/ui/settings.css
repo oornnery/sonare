@@ -1,7 +1,28 @@
 /* Settings. */
 .st-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 1.5rem; align-items: start; }
-.st-nav { display: flex; flex-direction: column; gap: 0.25rem; }
-.st-nav > .ui-separator { margin: 0.5rem 0; }
+.st-nav {
+  display: flex; flex-direction: column; gap: 0.25rem;
+  position: sticky; top: 0; align-self: start; min-height: calc(100vh - 14rem);
+}
+/* Export, Import and config.toml sit at the foot of the nav, under a thin separator. */
+.st-nav-foot { display: flex; flex-direction: column; gap: 0.25rem; margin-top: auto; }
+.st-nav-foot > .ui-separator { margin: 0.5rem 0; }
+
+/* Hover underlines the label; pressed darkens the fill; no border and no colour change. */
+.st-nav .ui-button { cursor: pointer; text-underline-offset: 4px; }
+.st-nav .ui-button:hover { text-decoration: underline; }
+.st-nav .ui-button:active { background: var(--muted); }
+
+/* Variables: one table, a grid per row; hover is a neutral fill. */
+.st-vars { display: flex; flex-direction: column; gap: 0.25rem; }
+.st-var {
+  display: grid; align-items: center; gap: 0.75rem; padding: 0.375rem 0.5rem;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) 5rem 6.5rem;
+  border-radius: calc(var(--radius) - 2px);
+}
+.st-var:not(.st-var-head):hover { background: var(--accent); }
+.st-var-head { padding-top: 0; padding-bottom: 0; }
+.st-var-name { display: flex; flex-direction: column; min-width: 0; }
 
 /* The save bar sits at the content foot; the right side is free for the phone button. */
 .st-bar {
@@ -16,7 +37,10 @@
 
 @media (max-width: 1000px) {
   .st-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .st-nav { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0.25rem; }
-  .st-nav > * { flex: none; width: auto !important; }
-  .st-nav > .ui-separator { width: 1px !important; height: 1.5rem; margin: 0 0.25rem; }
+  .st-nav { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0.25rem; position: static; min-height: 0; }
+  .st-nav > *, .st-nav-foot > * { flex: none; width: auto !important; }
+  .st-nav-foot { display: contents; }
+  .st-nav-foot > .ui-separator { width: 1px !important; height: 1.5rem; margin: 0 0.25rem; }
+  .st-var { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 6.5rem; }
+  .st-var > .ui-badge { display: none; }
 }

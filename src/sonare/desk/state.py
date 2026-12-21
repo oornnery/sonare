@@ -16,7 +16,7 @@ from sonare.folder import open_folder
 from sonare.i18n import t
 from sonare.paths import data_dir
 from sonare.runtime import rt
-from sonare.telephony.models import UpdateFound
+from sonare.telephony.models import UpdateChecked, UpdateFound
 
 if TYPE_CHECKING:
     from sonare.telephony.models import Event
@@ -37,7 +37,9 @@ class DeskState(State):
     start_minimized: bool = False  # the window opens minimized
     close_to_tray: bool = False  # closing hides the window in the tray (stored across sessions)
     check_updates: bool = False  # asks GitHub for a newer version at startup (off by default)
+    global_keys: bool = False  # answer, hang up and show from any app (stored across sessions)
     update: UpdateFound | None = None  # the newer release found, shown on Home
+    update_state: str = ''  # of a check the user asked for: '', checking, current, failed
     autostart: bool = (
         False  # the app starts with the system (the file or key is the source of truth)
     )
@@ -73,6 +75,8 @@ class DeskState(State):
         self.check_updates = rt().store.get('check_updates') == '1'
         if self.check_updates:
             updates.check(rt().engine.events.put)
+        if rt().store.get('global_keys') == '1':
+            self.set_global_keys(True)
         if self.on_top:
             window('on_top')
         if self.start_minimized:
@@ -82,6 +86,9 @@ class DeskState(State):
         """The shell only reads the root state; the new-version notice is its own."""
         if isinstance(event, UpdateFound):
             self.update = event
+        elif isinstance(event, UpdateChecked):
+            self.update = event.found or self.update
+            self.update_state = 'failed' if event.failed else ('' if event.found else 'current')
 
     def hides_on_close(self) -> bool:
         """Closing the window only hides it, and only if there is a tray to bring it back."""
@@ -148,11 +155,29 @@ class DeskState(State):
         if on:
             updates.check(rt().engine.events.put)
         else:
-            self.update = None
+            self.update, self.update_state = None, ''
+
+    def check_now(self) -> None:
+        """One check, on demand: the only network use besides the opt-in switch."""
+        self.update_state = 'checking'
+        updates.check(rt().engine.events.put, asked=True)
 
     def open_update(self) -> None:
         if self.update is not None:
             webbrowser.open(self.update.url)
+
+    def set_global_keys(self, on: bool) -> None:
+        """Turns the global shortcuts on; where the system refuses (Wayland), it stays off."""
+        keys = rt().hotkeys
+        if keys is None:
+            return
+        if on and not keys.start():
+            toast(t('This system does not let an app read keys globally'), tone='warning')
+            on = False
+        if not on:
+            keys.stop()
+        self.global_keys = on
+        rt().store.set('global_keys', '1' if on else '0')
 
     def set_close_to_tray(self, on: bool) -> None:
         self.close_to_tray = on

@@ -56,18 +56,28 @@ The folder holds `sonare.db` (accounts without passwords, history, contacts, mes
 
 ## Packages
 
-A `vX.Y.Z` tag runs the `publish` workflow. It checks the project, builds the Windows installer (`.msi`,
-with Briefcase), the wheel and the sdist, and opens a GitHub Release with the files and `SHA256SUMS`. A
-test run built the installer, but nobody has installed it on Windows yet. There is no AppImage or AUR
-package.
+A `vX.Y.Z` tag runs the `publish` workflow. It checks the project, builds the files below and opens a
+GitHub Release with them and `SHA256SUMS`.
 
-To build the installer by hand, on Windows:
+| File                | What it is                                                                          |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| `.msi`              | Windows installer (Briefcase). It does not open the app after installing            |
+| `.zip`              | Portable Windows build: unzip and run                                               |
+| `.AppImage`         | Linux: a standalone Python with Sonare installed, packed with appimagetool          |
+| wheel and sdist     | From `uv build`                                                                     |
+
+Nothing is signed. Windows SmartScreen warns: choose "More info", then "Run anyway".
+
+Not checked: a test run built the `.msi`, and nobody has installed it or run the `.zip` on Windows. The
+AppImage was never built on GitHub or run on another machine; only its unpacked folder was started locally.
+There is no AUR package.
+
+By hand:
 
 ```bash
-uvx --python 3.14 briefcase package windows -p msi
+uvx --python 3.14 briefcase package windows -p msi   # on Windows; -p zip for the portable build
+packaging/appimage.sh                                # on Linux; needs uv, curl and the PyGObject build libraries
 ```
-
-The wheel and the sdist come from `uv build`.
 
 ## License
 

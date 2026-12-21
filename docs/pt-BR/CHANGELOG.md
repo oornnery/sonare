@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.0.14
+
+- Teclado do telefone: teclas planas, sem borda e maiores; as teclas e o botão redondo crescem sob
+  o ponteiro.
+- Início e Painel viraram uma página só: as estatísticas ficam abaixo dos cartões do Início.
+- Contas: importa arquivos sem id ou sem senha (cria uma variável secreta `${NOME_PASSWORD}` para
+  preencher depois); edita várias contas de uma vez.
+- Ajustes: Exportar, Importar e Abrir config.toml no fim da lista de seções; página de Variáveis
+  nova; "Verificar agora" para versão nova.
+- Ferramentas › Calculadoras: banda por codec e troncos para uma carga (Erlang B).
+- Atalhos globais (desligados por padrão): atender, desligar e mostrar a janela de qualquer app.
+- AppImage para Linux e zip portátil para Windows em cada release.
+- Sair não congela mais a janela enquanto o motor SIP para.
+- Linhas, abas e itens de menu sublinham sob o ponteiro e afundam ao clicar.
+- Corrigido: "Contas prontas" contava só as registradas; MOS por conta e por destino mostravam
+  um cartão vazio; Ajustes › Voz pedia para instalar um extra já instalado.
+
 ## 0.0.13
 
 A primeira release com arquivos: instalador de Windows (.msi), wheel e sdist.

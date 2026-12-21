@@ -163,7 +163,6 @@ def test_close_to_tray_closes_normally_when_the_tray_is_gone(desk) -> None:
 
     assert desk.ui.try_close() is True
     assert 'hide' not in window_actions(desk)
-    assert ('stop',) in desk.engine.commands
 
 
 def test_close_without_the_option_closes_the_app(desk) -> None:
@@ -177,3 +176,41 @@ def test_tray_quit_really_quits_even_with_close_to_tray_on(desk) -> None:
     enable_close_to_tray(desk)
     desk.emit(DesktopAction('quit'))
     assert desk.ui.transport.closed  # quit_app really closes
+
+
+def open_general(desk) -> None:
+    desk.ui.navigate('settings')
+    desk.ui.click('section-general')
+
+
+class FakeHotkeys:
+    def __init__(self, works: bool) -> None:
+        self.works, self.on = works, False
+
+    def start(self) -> bool:
+        self.on = self.works
+        return self.works
+
+    def stop(self) -> None:
+        self.on = False
+
+
+def test_global_shortcuts_stay_off_where_the_system_refuses_them(desk) -> None:
+    desk.services.hotkeys = FakeHotkeys(works=False)
+    open_general(desk)
+    desk.ui.change('opt-global-keys', True)
+
+    assert desk.state.desk.global_keys is False
+    assert desk.store.get('global_keys') == '0'
+
+
+def test_global_shortcuts_turn_on_and_act_only_on_a_call(desk) -> None:
+    desk.services.hotkeys = FakeHotkeys(works=True)
+    open_general(desk)
+    desk.ui.change('opt-global-keys', True)
+    assert desk.services.hotkeys.on is True
+    assert desk.store.get('global_keys') == '1'
+
+    desk.emit(DesktopAction('answer'), DesktopAction('hangup'))  # no call: nothing to do
+
+    assert not [c for c in desk.engine.commands if c[0] in ('answer', 'hangup')]

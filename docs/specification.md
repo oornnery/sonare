@@ -1,7 +1,6 @@
 # Specification
 
-What Sonare is, who it is for, and what it is not. The state of each item is in the
-[feature matrix](feature-matrix.md).
+Item states: [feature matrix](feature-matrix.md).
 
 ## Product
 

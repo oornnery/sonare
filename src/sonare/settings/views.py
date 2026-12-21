@@ -28,15 +28,11 @@ from ardor import (
 from sonare import autostart, i18n
 from sonare.desk.state import DeskState, tray_running
 from sonare.i18n import t
-from sonare.settings.integrations import (
-    env_dialog,
-    hook_dialog,
-    variable_dialog,
-    variables,
-    webhooks,
-)
+from sonare.settings.integrations import hook_dialog, webhooks
 from sonare.settings.prefs import RECORD_FIELDS, record_name
 from sonare.settings.state import SettingsState
+from sonare.settings.updates_view import check_updates_row
+from sonare.settings.variables_view import env_dialog, variable_dialog, variables
 from sonare.settings.voice import voice
 from sonare.state import SYSTEM_DEVICE, Sonare
 from sonare.telephony.models import TRANSPORTS
@@ -69,11 +65,7 @@ SECTIONS = {
     'variables': (
         t('Variables'),
         'variable',
-        t(
-            'Used in numbers, headers, webhooks and scripts: use ${nome}. Each '
-            'environment keeps its own value: switch Lab to Production without '
-            'touching the scripts.'
-        ),
+        t('Use ${name} in numbers, headers, webhooks and scripts; each environment has its own.'),
     ),
     'audio': (
         t('Audio'),
@@ -154,29 +146,42 @@ def nav(p: SettingsState):
             justify='start',
             width='100%',
         )
-    yield Separator()
-    yield Button(
-        t('Export...'),
-        icon='download',
-        variant='ghost',
-        size='sm',
-        justify='start',
-        width='100%',
-        on_click=Sonare.export_config,
-        tooltip=t('Saves the settings to a .zip, without passwords'),
-        key='export-config',
-    )
-    yield Button(
-        t('Import...'),
-        icon='upload',
-        variant='ghost',
-        size='sm',
-        justify='start',
-        width='100%',
-        on_click=Sonare.import_config,
-        tooltip=t('Brings the settings from an exported .zip'),
-        key='import-config',
-    )
+    with Element('div', classes='st-nav-foot'):
+        yield Separator()
+        for label, icon, handler, tip, key in config_actions(p):
+            yield Button(
+                label,
+                icon=icon,
+                variant='ghost',
+                size='sm',
+                justify='start',
+                width='100%',
+                on_click=handler,
+                tooltip=tip,
+                key=key,
+            )
+
+
+def config_actions(p: SettingsState):
+    """Export, import and the editable `config.toml`; Reload shows once the file was opened."""
+    yield (
+        t('Export...'), 'download', Sonare.export_config,
+        t('Saves the settings to a .zip, without passwords'), 'export-config',
+    )  # fmt: skip
+    yield (
+        t('Import...'), 'upload', Sonare.import_config,
+        t('Brings the settings from an exported .zip'), 'import-config',
+    )  # fmt: skip
+    yield (
+        t('Open config.toml'), 'file-cog', Sonare.open_config_toml,
+        t('Writes the settings, without passwords, and opens the file in your editor'),
+        'open-config',
+    )  # fmt: skip
+    if p.config_opened:
+        yield (
+            t('Reload config.toml'), 'refresh-cw', Sonare.reload_config_toml,
+            t('Reads the file back, asking before anything changes'), 'reload-config',
+        )  # fmt: skip
 
 
 def section_actions(p: SettingsState):
@@ -596,16 +601,27 @@ def window_card(d: DeskState):
             on_change=DeskState.set_check_updates,
             description=t(
                 'Asks GitHub for the latest version when Sonare opens, and shows it on Home. '
-                'Off, nothing is asked.'
+                'Off, nothing is asked until you press Check now.'
             ),
             key='opt-updates',
         )
+        yield from check_updates_row(d)
         yield Switch(
             d.on_top,
             t('Always on top'),
             on_change=DeskState.set_on_top,
             description=t('Keeps the window above the others.'),
             key='opt-on-top',
+        )
+        yield Switch(
+            d.global_keys,
+            t('Global shortcuts'),
+            on_change=DeskState.set_global_keys,
+            description=t(
+                'Ctrl+Alt+A answers, Ctrl+Alt+H hangs up and Ctrl+Alt+S shows the window, '
+                'from any app. Not available on Wayland.'
+            ),
+            key='opt-global-keys',
         )
 
 

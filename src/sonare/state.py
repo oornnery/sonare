@@ -23,6 +23,7 @@ from ardor import (
 )
 
 from sonare import actions
+from sonare.accounts.bulk import BulkForm
 from sonare.accounts.form import AccountForm, RuleForm
 from sonare.accounts.handlers import (
     ACCOUNT_KEY,
@@ -117,6 +118,7 @@ class Sonare(AccountsMixin, CommandsMixin, ConfigMixin, State):
     account_search: Field = Field()
     account_tab: str = 'all'  # all, ready, failed, off
     account_kind: str = 'all'  # all, register, ip, local, nopass, dnd
+    bulk: BulkForm = BulkForm()  # accounts picked in the list for bulk edit
     prefs: SettingsState = SettingsState()
     contacts: ContactsState = ContactsState()
     messages: MessagesState = MessagesState()
@@ -160,12 +162,11 @@ class Sonare(AccountsMixin, CommandsMixin, ConfigMixin, State):
         """On closing the window: with 'close to tray', it only hides it and Sonare carries on.
 
         In `quit_app()` `keep_open()` does not apply: the window closes and `main` stops the engine.
+        Nothing here blocks: stopping PJSIP takes seconds and would freeze the closing window.
         """
         if self.desk.hides_on_close():
             keep_open()
             window('hide')
-            return
-        rt().engine.stop()
 
     def quit(self) -> None:
         """Quit from the menu: with a call in progress it asks first, because quitting hangs up."""
@@ -466,9 +467,14 @@ class Sonare(AccountsMixin, CommandsMixin, ConfigMixin, State):
         match action.name:
             case 'show':
                 self._raise()
-            case 'answer':
-                self.answer(action.ref)
+            case 'answer':  # a global shortcut has no call: it answers the one ringing
+                if action.ref:
+                    self.answer(action.ref)
+                else:
+                    self.answer_ringing()
                 self._raise()
+            case 'hangup':
+                self.hangup_live()
             case 'reject':
                 self.reject(action.ref)
             case 'dnd':

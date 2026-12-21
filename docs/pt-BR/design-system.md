@@ -5,7 +5,7 @@ O Sonare usa os componentes e os tokens do Ardor (estilo shadcn). O que é próp
 
 ## Princípios
 
-- **Densidade compacta** (`density='compact'`): é uma ferramenta de trabalho.
+- **Densidade compacta** (`density='compact'`).
 - **Uma ação primária por tela**: Ligar, Nova conta, Salvar. O resto é `ghost` ou `outline`.
 - **Ícone com dica**: botão só de ícone sempre tem `tooltip=`.
 - **Cor carrega estado, não enfeite**: verde registrado ou 2xx, amarelo tocando ou em andamento,

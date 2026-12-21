@@ -10,6 +10,9 @@
   many secrets stayed in the keyring.
 - There is no "export with passphrase". The standard library has no authenticated cipher to encrypt passwords
   in a file.
+- A password written as `${NAME}` is a reference, not a secret. The secret stays in the keyring, as the
+  variable's value. A stored password that is exactly one `${NAME}` is replaced by that value when the
+  account opens. Imports use this for passwords turned into `${LABEL_PASSWORD}`.
 - The SIP authentication headers (`Authorization`, `Proxy-Authorization`) are hidden in the engine, before a
   message reaches the session journal or SQLite.
 
@@ -25,11 +28,11 @@ A report still contains numbers, IP addresses and Call-IDs. Check it before shar
 ## Network
 
 - No telemetry. No required external service.
-- "Check for a new version" (Settings › General) is the only automatic contact with an external service. It is
-  off by default. It sends a GET to the public GitHub API with no user data, and only the version number is
-  read. The link in the notice is built by Sonare.
-- Sonare talks only to the accounts' SIP servers, the dialed destinations, the tools the user runs (DNS,
-  OPTIONS, port test), and the webhooks the user registered.
+- The new-version check ("Check for a new version", off by default, and "Check now", both in Settings ›
+  General) is the only network use besides SIP. It sends a GET to the public GitHub API with no user data, and
+  only the version number is read. The link in the notice is built by Sonare.
+- Besides that, Sonare talks only to the accounts' SIP servers, the dialed destinations, the tools the user
+  runs (DNS, OPTIONS, port test), and the webhooks the user registered.
 - Webhooks: `http` and `https` only, to registered URLs. The body is signed with HMAC-SHA256. The secret is a
   variable kept in the keyring, never in the database. Webhooks are turned off on import.
 - SIP ports listen on all interfaces by default. Settings › Network and NAT › Interface restricts them.

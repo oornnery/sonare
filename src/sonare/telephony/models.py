@@ -411,6 +411,14 @@ class UpdateFound:
     url: str
 
 
+@dataclass(frozen=True)
+class UpdateChecked:
+    """The answer to a check the user asked for: a newer release, nothing newer, or no answer."""
+
+    found: UpdateFound | None = None
+    failed: bool = False
+
+
 type Event = (
     EngineStarted
     | EngineFailed
@@ -434,4 +442,5 @@ type Event = (
     | WebhookSent
     | OpenRequested
     | UpdateFound
+    | UpdateChecked
 )

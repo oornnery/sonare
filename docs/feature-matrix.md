@@ -1,6 +1,6 @@
 # Feature matrix
 
-Status as of 0.0.13.
+Status as of 0.0.14.
 
 **Platforms**: everything below was tested only on Linux. Windows x86_64 and macOS arm64 have
 simple-phone and PySide6 wheels, but no tests.
@@ -10,28 +10,30 @@ library). The engine is simple-phone 0.1.31.
 
 ## Accounts
 
-| Feature                                                            | State   | Tests                          | Limitations                                                           |
-| ------------------------------------------------------------------ | ------- | ------------------------------ | --------------------------------------------------------------------- |
-| Several simultaneous accounts: Registration, By IP, Local          | done    | `test_engine`, `test_accounts` | 64 accounts per process                                               |
-| Register and unregister                                            | partial | `test_app` (events)            | No test against a real registrar                                      |
-| Direct call by IP or URI                                           | done    | `test_app`                     |                                                                       |
-| List with search, filters by state and by type                     | done    | `test_accounts`                |                                                                       |
-| Test (REGISTER again and OPTIONS)                                  | done    | `test_accounts`                | Without credentials: 401/407 means "alive"                            |
-| Do not disturb per account and for all; default account; duplicate | done    | `test_accounts`                |                                                                       |
-| Import and export JSON                                             | done    | `test_diagnostics`             | No passwords; imported off and without auto-answer                    |
-| Page editor, with dialing preview                                  | done    | `test_accounts`                |                                                                       |
-| Dial plan, rules, prefix and suffix                                | done    | `test_units`                   |                                                                       |
-| Extra headers with `${var}`, call limit, calls per second          | done    | `test_accounts`                |                                                                       |
-| Busy if on a call, auto-answer                                     | done    | `test_diagnostics`             |                                                                       |
-| Answer after N s (0 to 30), canceled if the call ends first        | done    | `test_incoming`, `test_engine` | Rings during the wait                                                 |
-| DTMF mode per account: RFC 4733, SIP INFO or in-band               | done    | `test_incoming`, `test_engine` | In-band depends on real audio, not checked                            |
-| Ringtone per account: default, silent or a WAV                     | partial | `test_incoming`, `test_engine` | Real audio not checked; a WAV that is gone falls back to default      |
-| Codecs in the account editor                                       | done    | `test_incoming`                | Of the endpoint: it is the Settings list, applies to all              |
-| Keep alive by OPTIONS, with latency                                | done    | `test_accounts`                |                                                                       |
-| Local SIP port per account                                         | done    | `test_engine`                  |                                                                       |
-| Transport, STUN, public IP, bind, User-Agent per account           | blocked |                                | They belong to the endpoint: they live in Settings                    |
-| AMD and RTT per account                                            | missing |                                | Not yet hooked up to the account                                      |
-| TLS                                                                | partial |                                | Registration tested on Linux; missing a call with SRTP and a real PBX |
+| Feature                                                            | State   | Tests                          | Limitations                                                                                |
+| ------------------------------------------------------------------ | ------- | ------------------------------ | ------------------------------------------------------------------------------------------ |
+| Several simultaneous accounts: Registration, By IP, Local          | done    | `test_engine`, `test_accounts` | 64 accounts per process                                                                    |
+| Register and unregister                                            | partial | `test_app` (events)            | No test against a real registrar                                                           |
+| Direct call by IP or URI                                           | done    | `test_app`                     |                                                                                            |
+| List with search, filters by state and by type                     | done    | `test_accounts`                |                                                                                            |
+| Test (REGISTER again and OPTIONS)                                  | done    | `test_accounts`                | Without credentials: 401/407 means "alive"                                                 |
+| Do not disturb per account and for all; default account; duplicate | done    | `test_accounts`                |                                                                                            |
+| Import and export JSON                                             | done    | `test_diagnostics`             | Export has no passwords; imported off and without auto-answer                              |
+| Import with no id or no password                                   | done    | `test_accounts`                | The password becomes a secret variable `${LABEL_PASSWORD}`, filled in Settings > Variables |
+| Bulk edit of selected accounts                                     | done    | `test_accounts`                | Server, domain, port, password, on/off                                                     |
+| Page editor, with dialing preview                                  | done    | `test_accounts`                |                                                                                            |
+| Dial plan, rules, prefix and suffix                                | done    | `test_units`                   |                                                                                            |
+| Extra headers with `${var}`, call limit, calls per second          | done    | `test_accounts`                |                                                                                            |
+| Busy if on a call, auto-answer                                     | done    | `test_diagnostics`             |                                                                                            |
+| Answer after N s (0 to 30), canceled if the call ends first        | done    | `test_incoming`, `test_engine` | Rings during the wait                                                                      |
+| DTMF mode per account: RFC 4733, SIP INFO or in-band               | done    | `test_incoming`, `test_engine` | In-band depends on real audio, not checked                                                 |
+| Ringtone per account: default, silent or a WAV                     | partial | `test_incoming`, `test_engine` | Real audio not checked; a WAV that is gone falls back to default                           |
+| Codecs in the account editor                                       | done    | `test_incoming`                | Of the endpoint: it is the Settings list, applies to all                                   |
+| Keep alive by OPTIONS, with latency                                | done    | `test_accounts`                |                                                                                            |
+| Local SIP port per account                                         | done    | `test_engine`                  |                                                                                            |
+| Transport, STUN, public IP, bind, User-Agent per account           | blocked |                                | They belong to the endpoint: they live in Settings                                         |
+| AMD and RTT per account                                            | missing |                                | Not yet hooked up to the account                                                           |
+| TLS                                                                | partial |                                | Registration tested on Linux; missing a call with SRTP and a real PBX                      |
 
 ## Calls and audio
 
@@ -54,31 +56,32 @@ library). The engine is simple-phone 0.1.31.
 | Devices, gain, test tone, echo, codec order               | partial | `test_settings`                     | Real audio not checked; no level meter                                                                                                              |
 | Network change warning                                    | partial |                                     | Manual, by button                                                                                                                                   |
 | System notification, tray                                 | done    | `desktop.py`                        | On Wayland the tray needs PyGObject                                                                                                                 |
+| Quit while the engine stops                               | partial |                                     | The window does not wait for the engine; not checked on Windows                                                                                     |
 
 ## Home and History
 
-| Feature                                                     | State   | Tests                                   | Limitations                                            |
-| ----------------------------------------------------------- | ------- | --------------------------------------- | ------------------------------------------------------ |
-| Home: day summary, recents, accounts, keep alive, contacts  | done    | `test_desk`, `test_home`                | Customizing changes order, column and hides            |
-| Warnings on Home, each with its fix button                  | done    | `test_home_cards`                       | Disk: 1 GiB; only Linux and Windows measure the folder |
-| Quality on Home: MOS, jitter, loss, codecs, 24 h and 7 days | done    | `test_home_cards`                       | Jitter and loss come from the call's stored RTP        |
-| Mode on Home: Do not disturb, Auto-answer, Record           | done    | `test_home_cards`                       | The first two belong to the outgoing account           |
-| Scripts pinned on Home                                      | done    | `test_automation`                       |                                                        |
-| Persistent history with search and filters                  | done    | `test_desk`, `test_units`               | Cap of 5000 calls                                      |
-| Notes and tags per call, in search and in the list          | done    | `test_history_notes`                    | 4000 characters; 20 tags of 32                         |
-| Scripts filter: calls dialed by a script                    | done    | `test_history_notes`, `test_automation` | Only those the script dialed; answered ones are not    |
-| Period: Today, Yesterday, 7 days, 30 days, All and dates    | done    | `test_history_notes`                    | Local day, from midnight to midnight                   |
-| Clear history: older than 7, 30, 90 days or everything      | done    | `test_history_notes`                    | No safety copy; deletes the recordings                 |
-| Copy call summary                                           | done    | `test_history_notes`                    | Plain text, without notes                              |
-| Ongoing call at the top of the list                         | done    | `test_desk`                             |                                                        |
-| Call card: metrics and controls                             | done    | `test_desk`, `test_diagnostics`         | No AMD                                                 |
-| Signaling and RTP stored per call                           | done    | `test_diagnostics`                      |                                                        |
-| SIP ladder: raw, headers, SDP, differences                  | done    | `test_diagnostics`                      | Only what the engine saw; no RTP or DTMF lines         |
-| PDD and "Ended by" on the call card                         | done    | `test_player`                           | From the engine; from the SIP trace on old calls       |
-| RTP report: TX and RX, charts                               | done    | `test_diagnostics`                      | TX side depends on the other side's RTCP               |
-| Export ladder, messages and report                          | done    | `test_diagnostics`                      | No credentials; with numbers and IPs                   |
-| Dashboard: rates, MOS and charts by period                  | done    | `test_tools`                            | In the side menu, below History                        |
-| PCAP                                                        | missing |                                         | See ADR 0003                                           |
+| Feature                                                       | State   | Tests                                   | Limitations                                            |
+| ------------------------------------------------------------- | ------- | --------------------------------------- | ------------------------------------------------------ |
+| Home: day summary, recents, accounts, keep alive, contacts    | done    | `test_desk`, `test_home`                | Customizing changes order, column and hides            |
+| Warnings on Home, each with its fix button                    | done    | `test_home_cards`                       | Disk: 1 GiB; only Linux and Windows measure the folder |
+| Quality on Home: MOS, jitter, loss, codecs, 24 h and 7 days   | done    | `test_home_cards`                       | Jitter and loss come from the call's stored RTP        |
+| Mode on Home: Do not disturb, Auto-answer, Record             | done    | `test_home_cards`                       | The first two belong to the outgoing account           |
+| Scripts pinned on Home                                        | done    | `test_automation`                       |                                                        |
+| Persistent history with search and filters                    | done    | `test_desk`, `test_units`               | Cap of 5000 calls                                      |
+| Notes and tags per call, in search and in the list            | done    | `test_history_notes`                    | 4000 characters; 20 tags of 32                         |
+| Scripts filter: calls dialed by a script                      | done    | `test_history_notes`, `test_automation` | Only those the script dialed; answered ones are not    |
+| Period: Today, Yesterday, 7 days, 30 days, All and dates      | done    | `test_history_notes`                    | Local day, from midnight to midnight                   |
+| Clear history: older than 7, 30, 90 days or everything        | done    | `test_history_notes`                    | No safety copy; deletes the recordings                 |
+| Copy call summary                                             | done    | `test_history_notes`                    | Plain text, without notes                              |
+| Ongoing call at the top of the list                           | done    | `test_desk`                             |                                                        |
+| Call card: metrics and controls                               | done    | `test_desk`, `test_diagnostics`         | No AMD                                                 |
+| Signaling and RTP stored per call                             | done    | `test_diagnostics`                      |                                                        |
+| SIP ladder: raw, headers, SDP, differences                    | done    | `test_diagnostics`                      | Only what the engine saw; no RTP or DTMF lines         |
+| PDD and "Ended by" on the call card                           | done    | `test_player`                           | From the engine; from the SIP trace on old calls       |
+| RTP report: TX and RX, charts                                 | done    | `test_diagnostics`                      | TX side depends on the other side's RTCP               |
+| Export ladder, messages and report                            | done    | `test_diagnostics`                      | No credentials; with numbers and IPs                   |
+| Statistics under the Home cards: rates, MOS, charts by period | done    | `test_tools`                            | Replaces the Dashboard page, removed in 0.0.14         |
+| PCAP                                                          | missing |                                         | See ADR 0003                                           |
 
 ## Contacts and messages
 
@@ -124,6 +127,7 @@ library). The engine is simple-phone 0.1.31.
 | Logs: AMD                                                              | blocked |              | The engine does not deliver it                                     |
 | Logs: scrolling up pauses                                              | blocked |              | Ardor does not report scrolling                                    |
 | Standalone OPTIONS                                                     | done    | `test_tools` | Results only in memory                                             |
+| Calculators: bandwidth per codec; trunks for a load (Erlang B)         | done    | `test_tools` |                                                                    |
 | URI, SDP and message inspectors                                        | done    | `test_tools` | Does not check Content-Length                                      |
 | SIP code reference                                                     | done    | `test_tools` |                                                                    |
 | Dial plan tester                                                       | done    | `test_tools` |                                                                    |
@@ -133,33 +137,35 @@ library). The engine is simple-phone 0.1.31.
 
 ## Settings
 
-| Feature                                                                   | State   | Tests                          | Limitations                                    |
-| ------------------------------------------------------------------------- | ------- | ------------------------------ | ---------------------------------------------- |
-| Variables with environments and secrets in the vault                      | done    | `test_settings`                | No `${env.X}`                                  |
-| Network and NAT: ports, interface, transport, User-Agent, STUN, public IP | done    | `test_settings`, `test_engine` | Changing restarts the engine                   |
-| Recording: when, folder, name, retention                                  | done    | `test_settings`                |                                                |
-| Webhooks with HMAC-SHA256                                                 | done    | `test_settings`                |                                                |
-| Appearance: theme, color, radius, scale                                   | done    | `test_settings`                |                                                |
-| Export and import the configuration as .zip (TOML)                        | done    | `test_bundle`, `test_settings` | Merges by id, deletes nothing, copy made first |
-| Passwords encrypted in the .zip                                           | missing |                                | No encryption library among the dependencies   |
+| Feature                                                                           | State   | Tests                          | Limitations                                                                               |
+| --------------------------------------------------------------------------------- | ------- | ------------------------------ | ----------------------------------------------------------------------------------------- |
+| Variables with environments and secrets in the vault                              | done    | `test_settings`                | No `${env.X}`; Environment card and table with inline values                              |
+| Network and NAT: ports, interface, transport, User-Agent, STUN, public IP         | done    | `test_settings`, `test_engine` | Changing restarts the engine                                                              |
+| Recording: when, folder, name, retention                                          | done    | `test_settings`                |                                                                                           |
+| Webhooks with HMAC-SHA256                                                         | done    | `test_settings`                |                                                                                           |
+| Appearance: theme, color, radius, scale                                           | done    | `test_settings`                |                                                                                           |
+| Export and import the configuration as .zip (TOML); open and reload `config.toml` | done    | `test_bundle`, `test_settings` | Merges by id, deletes nothing, copy made first; buttons at the bottom of the section list |
+| Passwords encrypted in the .zip                                                   | missing |                                | No encryption library among the dependencies                                              |
 
 ## Platform
 
-| Feature                                                                                      | State   | Tests                             | Limitations                                                                                                                  |
-| -------------------------------------------------------------------------------------------- | ------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Menu, collapsible bar, Ctrl+K, shortcuts                                                     | done    | `test_desk`, visual               |                                                                                                                              |
-| Palette: pages, Settings sections, active call                                               | done    | `test_commands`                   | What is typed without matching a command becomes "Call <text>" (the same path as the dialer)                                 |
-| Call shortcuts: answer, hang up, mute, hold, transfer, redial                                | done    | `test_commands`                   | Act on the active call; without a call, nothing                                                                              |
-| Menus: File, View, Call, Help; About; Reconnect accounts                                     | done    | `test_commands`                   | Full screen and Always on top only in the app window, no test in the window                                                  |
-| Window in Settings › General: start with the system, minimized, close to tray, always on top | partial | `test_home_cards`, `test_desktop` | Windows only by code, no test; macOS does not; close to tray only with the tray active, no test in the native window         |
-| Zoom (Ctrl+=, Ctrl+-, Ctrl+0)                                                                | done    | `test_commands`                   | Steps through the scales of the Appearance panel: 90, 100, 110, 125                                                          |
-| Languages: mechanism and catalogs                                                            | partial | `test_i18n`                       | English is the default; Ardor's fixed texts (palette footer, base colors) still in English in pt-BR; applies on next startup |
-| Single instance                                                                              | done    | `test_units`                      |                                                                                                                              |
-| `sip:` and `tel:` from the command line                                                      | done    | `test_units`, `test_diagnostics`  | Only fills the dialer                                                                                                        |
-| Passwords in the system vault                                                                | done    | `test_app`, `test_units`          | Real vault without automated test                                                                                            |
-| Global shortcuts                                                                             | missing |                                   |                                                                                                                              |
-| Optional AI                                                                                  | missing |                                   | Not started                                                                                                                  |
-| Release by tag (`publish` workflow)                                                          | partial |                                   | Checked in a test run; the first real release is 0.0.13                                                                      |
-| Windows installer (.msi, Briefcase)                                                          | partial |                                   | Built on GitHub; never installed or opened on Windows                                                                        |
-| New version notice                                                                           | done    | `test_updates`                    | Off by default; only notifies and opens the page, does not install                                                           |
-| AppImage, AUR                                                                                | missing |                                   |                                                                                                                              |
+| Feature                                                                                      | State   | Tests                             | Limitations                                                                                                                        |
+| -------------------------------------------------------------------------------------------- | ------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Menu, collapsible bar, Ctrl+K, shortcuts                                                     | done    | `test_desk`, visual               |                                                                                                                                    |
+| Palette: pages, Settings sections, active call                                               | done    | `test_commands`                   | What is typed without matching a command becomes "Call <text>" (the same path as the dialer)                                       |
+| Call shortcuts: answer, hang up, mute, hold, transfer, redial                                | done    | `test_commands`                   | Act on the active call; without a call, nothing                                                                                    |
+| Menus: File, View, Call, Help; About; Reconnect accounts                                     | done    | `test_commands`                   | Full screen and Always on top only in the app window, no test in the window                                                        |
+| Window in Settings › General: start with the system, minimized, close to tray, always on top | partial | `test_home_cards`, `test_desktop` | Windows only by code, no test; macOS does not; close to tray only with the tray active, no test in the native window               |
+| Zoom (Ctrl+=, Ctrl+-, Ctrl+0)                                                                | done    | `test_commands`                   | Steps through the scales of the Appearance panel: 90, 100, 110, 125                                                                |
+| Languages: mechanism and catalogs                                                            | partial | `test_i18n`                       | English is the default; Ardor's fixed texts (palette footer, base colors) still in English in pt-BR; applies on next startup       |
+| Single instance                                                                              | done    | `test_units`                      |                                                                                                                                    |
+| `sip:` and `tel:` from the command line                                                      | done    | `test_units`, `test_diagnostics`  | Only fills the dialer                                                                                                              |
+| Passwords in the system vault                                                                | done    | `test_app`, `test_units`          | Real vault without automated test                                                                                                  |
+| Global shortcuts: answer, hang up, show the window (Settings > General)                      | partial | `test_desktop`                    | Off by default; not on Wayland; uses pynput; never tried with other apps in focus                                                  |
+| Optional AI                                                                                  | missing |                                   | Not started                                                                                                                        |
+| Release by tag (`publish` workflow)                                                          | partial |                                   | Checked in a test run; the first real release is 0.0.13                                                                            |
+| Windows installer (.msi, Briefcase)                                                          | partial |                                   | Built on GitHub; never installed or opened on Windows; does not open the app after installing; not code-signed (SmartScreen warns) |
+| Portable Windows .zip                                                                        | partial |                                   | Built on GitHub; never run on Windows; not code-signed                                                                             |
+| New version notice, "Check now" and Help > Check for updates                                 | done    | `test_updates`                    | Notice off by default; only notifies and opens the page, does not install                                                          |
+| Linux AppImage (`packaging/appimage.sh`)                                                     | partial |                                   | Never built on GitHub nor run on another machine; only the unpacked folder started locally                                         |
+| AUR                                                                                          | missing |                                   |                                                                                                                                    |

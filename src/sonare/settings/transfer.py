@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from ardor import confirm, open_file, save_file, toast
+from ardor import confirm, open_file, open_path, save_file, toast
 
 from sonare import i18n
 from sonare.accounts.handlers import AccountView, initial_status
@@ -66,6 +66,22 @@ class ConfigMixin:
             ),
             tone='success',
         )
+
+    def open_config_toml(self) -> None:
+        """Writes the settings, as in an export, to `config.toml` in the data folder and opens it
+        in the system editor."""
+        target = bundle.config_path()
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(bundle.config_text(rt().store), encoding='utf-8')
+            open_path(target)
+            self.prefs.config_opened = True
+        except (OSError, ValueError) as exc:
+            toast(t('Could not open config.toml'), description=str(exc), tone='destructive')
+
+    def reload_config_toml(self) -> None:
+        """Reads `config.toml` back: the same checks and the same question as an import."""
+        self.check_config(str(bundle.config_path()))
 
     def import_config(self) -> None:
         open_file(ConfigMixin.check_config, types=TYPES)

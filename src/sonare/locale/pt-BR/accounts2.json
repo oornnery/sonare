@@ -1,0 +1,15 @@
+{
+  "They come in disabled and without answering on their own.": "Entram desligadas e sem atender sozinhas.",
+  "{n} wait for a password variable: fill it in Settings > Variables.": "{n} aguardam uma variável de senha: preencha em Ajustes > Variáveis.",
+  "Turn on": "Ligar",
+  "Turn off": "Desligar",
+  "Fill in at least one field.": "Preencha ao menos um campo.",
+  "{n} accounts changed · reconnecting": "{n} contas alteradas · reconectando",
+  "{n} selected": "{n} selecionadas",
+  "Select all": "Selecionar todas",
+  "Edit selected": "Editar selecionadas",
+  "Edit {n} accounts": "Editar {n} contas",
+  "Only the filled fields change. Empty keeps the value of each account.": "Só os campos preenchidos mudam. Vazio mantém o valor de cada conta.",
+  "A password, or ${NAME} for a secret variable in Settings > Variables.": "Uma senha, ou ${NAME} para uma variável secreta em Ajustes > Variáveis.",
+  "Apply to {n} accounts": "Aplicar a {n} contas"
+}

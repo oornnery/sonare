@@ -12,3 +12,6 @@
 .home-editing [data-key^="home-card-"].dragging { opacity: 0.4; }
 .home-editing .home-col { min-height: 6rem; }
 .home-grip { color: var(--muted-foreground); }
+
+/* Statistics charts shrink with their column instead of widening the page. */
+.stats-charts > * { min-width: 0; overflow: hidden; }

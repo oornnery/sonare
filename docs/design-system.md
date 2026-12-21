@@ -5,7 +5,7 @@ Sonare uses the Ardor components and tokens (shadcn style). Its own CSS lives in
 
 ## Principles
 
-- **Compact density** (`density='compact'`). It is a work tool.
+- **Compact density** (`density='compact'`).
 - **One primary action per screen**: Call, New account, Save. The rest is `ghost` or `outline`.
 - **Icon with a tooltip**: an icon-only button always has `tooltip=`.
 - **Color carries state, not decoration**: green for registered or 2xx, yellow for ringing or in progress,

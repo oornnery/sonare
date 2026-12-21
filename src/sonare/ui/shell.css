@@ -81,3 +81,13 @@ body { background: var(--sidebar); }
 .bars { display: flex; align-items: flex-end; gap: 2px; height: 1.5rem; padding: 0 0.75rem 0.5rem; }
 .bar { flex: 1; max-width: 6px; min-height: 2px; border-radius: 1px; background: var(--muted-foreground); }
 .bar.bad { background: var(--destructive); }
+
+/* Feedback on what reacts: the label underlines under the pointer and the row dips when pressed. */
+.ui-nav-item, .ui-item.clickable, .ui-tab { cursor: pointer; }
+.ui-nav-item:hover .ui-nav-label, .ui-item.clickable:hover .ui-item-title,
+.ui-tab:hover:not([aria-selected='true']) {
+  text-decoration: underline; text-underline-offset: 0.25em;
+}
+.ui-nav-item:active, .ui-item.clickable:active, .ui-tab:active, .ui-button:active {
+  transform: scale(0.98);
+}

@@ -9,7 +9,7 @@ uv run task fmt
 
 ## Code layout
 
-Organized by feature. Each area is a package with its own state and screens:
+One package per area, with its state and screens:
 
 | Package              | State (`state.py`)               | Screens (`views.py`)            |
 | -------------------- | -------------------------------- | ------------------------------- |
@@ -18,11 +18,11 @@ Organized by feature. Each area is a package with its own state and screens:
 | `sonare/settings/`   | `SettingsState` (`s.prefs`)      | Settings by section             |
 | `sonare/automation/` | `AutomationState`                | `automation`                    |
 | `sonare/logs/`       | `LogsState`                      | `logs`                          |
-| `sonare/tools/`      | `ToolsState`                     | `tools`, `dashboard`            |
+| `sonare/tools/`      | `ToolsState`                     | `tools`                         |
 | `sonare/desk/`       | `DeskState`                      | `ui/home.py`, `ui/history.py`   |
 | `sonare/` (root)     | `state.Sonare`                   | `ui/views.py`, `ui/messages.py` |
 
-The shared core: `telephony/` (models, engine, dial plan), `storage.py`, `vault.py`, `journal.py`,
+Shared core: `telephony/` (models, engine, dial plan), `storage.py`, `vault.py`, `journal.py`,
 `runtime.py`, `actions.py`.
 
 ## Rules for an area

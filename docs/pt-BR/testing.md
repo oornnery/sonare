@@ -4,7 +4,7 @@
 uv run task check
 ```
 
-602 testes em 0.0.13.
+619 testes em 0.0.14.
 
 ## Camadas
 
@@ -16,8 +16,7 @@ uv run task check
 | Idiomas     | `tests/test_i18n.py`          | Todo texto marcado tem tradução, com os mesmos campos              |
 | Visual      | manual                        | A janela nativa aberta com `--screenshot`, olhada tela por tela    |
 
-A engine falsa (`tests/conftest.py`) guarda os comandos que a interface manda e deixa o teste
-injetar eventos. Assim cada teste diz: "com este evento, a tela fica assim e este comando sai".
+A engine falsa (`tests/conftest.py`) guarda os comandos que a interface manda e deixa o teste injetar eventos.
 
 ## Regras
 

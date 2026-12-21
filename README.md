@@ -7,7 +7,9 @@ Desktop SIP softphone with call diagnostics, written in Python. Em português:
 
 ## Install
 
-Windows: the `.msi` from the [latest release](https://github.com/oornnery/sonare/releases/latest).
+Download from the [latest release](https://github.com/oornnery/sonare/releases/latest): the `.msi`
+or the portable `.zip` for Windows, the `.AppImage` for Linux. They are not signed, so Windows
+warns before running them.
 
 From source, with Python 3.14+ and [uv](https://docs.astral.sh/uv/):
 
@@ -23,18 +25,28 @@ More in [docs/installation.md](docs/installation.md).
 
 | Area      | What you get                                                                         |
 | --------- | ------------------------------------------------------------------------------------ |
-| Accounts  | Several at once: registration, by IP or local; dial plan, dial rules, keep alive     |
+| Accounts  | Several at once: registration, by IP or local; bulk import and edit, dial rules      |
 | Calls     | Hold, mute, DTMF, recording, blind and attended transfer, conference                 |
 | History   | Every call with its SIP ladder, log and RTP report, live or ended                    |
 | Contacts  | CSV and vCard import, BLF, SIP messages                                              |
 | Scripts   | Test calls as flows: templates, triggers, inputs, a summary with charts              |
-| Tools     | Logs with the probable cause, OPTIONS, URI and SDP inspectors, DNS, a dashboard      |
+| Tools     | Logs with the probable cause, OPTIONS, URI and SDP inspectors, DNS, calculators      |
 | Settings  | Variables, audio, network and NAT, recording, webhooks; export and import as a .zip  |
-| Interface | English and Portuguese, light and dark, command palette (Ctrl+K), tray               |
+| Interface | English and Portuguese, themes, command palette (Ctrl+K), tray, global shortcuts     |
 
 ![A call in History, with its SIP ladder](docs/images/history.png)
 
 ![Scripts](docs/images/scripts.png)
+
+## Themes
+
+Light, dark or the system's, with a base tone and an accent colour.
+
+| Dark, violet                              | Dark, blue                                 |
+| ----------------------------------------- | ------------------------------------------ |
+| ![Home](docs/images/home-dark.png)        | ![Settings](docs/images/settings-blue.png) |
+| **Light, green**                          | **Dark, orange**                           |
+| ![Scripts](docs/images/scripts-green.png) | ![History](docs/images/history-orange.png) |
 
 What is done, partial or untested: [docs/feature-matrix.md](docs/feature-matrix.md).
 

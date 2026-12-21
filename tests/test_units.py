@@ -161,3 +161,15 @@ def test_sip_trace_from_the_engine_has_no_digest_response() -> None:
         call_id='x', raw=REGISTER_WITH_DIGEST,
     )  # fmt: skip
     assert 'abc123' not in engine_module._sip(message).raw
+
+
+def test_only_a_password_that_is_one_reference_is_replaced() -> None:
+    values = {'ALFA_PASSWORD': 's3cret'}
+
+    assert engine_module.real_password('${ALFA_PASSWORD}', values) == 's3cret'
+    assert (
+        engine_module.real_password('pa${ss}word', values) == 'pa${ss}word'
+    )  # a real password, kept as typed
+    assert engine_module.real_password(None, values) is None
+    with pytest.raises(ValueError, match='ALFA2'):
+        engine_module.real_password('${ALFA2}', values)

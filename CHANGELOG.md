@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.14
+
+- Phone keypad: flat keys without borders, larger; keys and the round button grow under the pointer.
+- Home and Dashboard are one page: the statistics sit under the Home cards.
+- Accounts: import files with no id or no password (a `${NAME_PASSWORD}` secret variable is created
+  to fill later); edit several accounts at once.
+- Settings: Export, Import and Open config.toml at the bottom of the section list; a new Variables
+  page; "Check now" for a new version.
+- Tools › Calculators: bandwidth per codec and trunks for a load (Erlang B).
+- Global shortcuts (off by default): answer, hang up and show the window from any app.
+- Linux AppImage and a portable Windows zip in each release.
+- Quit no longer freezes the window while the SIP engine stops.
+- Rows, tabs and menu entries underline under the pointer and dip when pressed.
+- Fixed: "Accounts ready" counted only registered accounts; MOS by account and by destination
+  showed an empty card; Settings › Voice asked to install an extra that was already installed.
+
 ## 0.0.13
 
 The first release with files: Windows installer (.msi), wheel and sdist.

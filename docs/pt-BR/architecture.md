@@ -1,6 +1,6 @@
 # Arquitetura
 
-Um monólito com quatro partes. Cada seta é a única ligação entre as duas pontas.
+Um monólito. Cada seta é a única ligação entre as duas pontas.
 
 ```mermaid
 flowchart LR
@@ -13,30 +13,30 @@ flowchart LR
     ST --> VA[vault.py: cofre do sistema]
 ```
 
-| Módulo                | Responsabilidade                                                                  |
-| --------------------- | --------------------------------------------------------------------------------- |
-| `telephony/models.py` | Conta, chamada, registro de histórico e os eventos. Não conhece UI nem SIP        |
-| `telephony/engine.py` | O único módulo que importa o simple-phone. Comandos entram, eventos saem          |
-| `telephony/dialplan`  | Do texto digitado até o destino discável                                          |
-| `state.py`            | O estado do Ardor e os handlers: aplica eventos, valida e despacha comandos       |
-| `ui/`                 | Moldura, telefone flutuante, Início, Histórico e Mensagens. Só leem o estado      |
-| `desk/`               | Estado da moldura: discador aberto, filtros do Histórico, buscas do Início        |
-| `accounts/`           | Lista de contas, editor em página e os handlers de conta                          |
-| `settings/`           | Ajustes por seção, variáveis, webhooks e o .zip de configuração (TOML)            |
-| `diagnostics/`        | Escada SIP, relatório RTP e as exportações sem credenciais                        |
-| `logs/`               | A tela de Logs: linhas por tipo e conta, causa provável                           |
-| `contacts/`           | Contatos, BLF, correio de voz e mensagens, com as suas tabelas                    |
-| `tools/`              | Ferramentas e o painel                                                            |
-| `automation/`         | Scripts de teste: catálogo de passos, executor, editor de fluxo e execuções       |
-| `i18n.py`, `locale/`  | Idioma da interface: português no código, um catálogo JSON por idioma             |
-| `journal.py`          | Sinalização, RTP e logs da sessão, em memória e com teto                          |
-| `instance.py`         | Uma janela por usuário; entrega de `sip:` e `tel:` à que já existe                |
-| `storage.py`          | SQLite: contas, histórico, preferências. Nunca senhas                             |
-| `vault.py`            | Senhas no cofre do sistema, ou só na sessão                                       |
-| `runtime.py`          | Onde os handlers acham banco, cofre e engine (o estado do Ardor é copiado)        |
+| Módulo                | Responsabilidade                                                             |
+| --------------------- | ---------------------------------------------------------------------------- |
+| `telephony/models.py` | Conta, chamada, registro de histórico e os eventos. Não conhece UI nem SIP   |
+| `telephony/engine.py` | O único módulo que importa o simple-phone. Comandos entram, eventos saem     |
+| `telephony/dialplan`  | Do texto digitado até o destino discável                                     |
+| `state.py`            | O estado do Ardor e os handlers: aplica eventos, valida e despacha comandos  |
+| `ui/`                 | Moldura, telefone flutuante, Início, Histórico e Mensagens. Só leem o estado |
+| `desk/`               | Estado da moldura: discador aberto, filtros do Histórico, buscas do Início   |
+| `accounts/`           | Lista de contas, editor em página e os handlers de conta                     |
+| `settings/`           | Ajustes por seção, variáveis, webhooks e o .zip de configuração (TOML)       |
+| `diagnostics/`        | Escada SIP, relatório RTP e as exportações sem credenciais                   |
+| `logs/`               | A tela de Logs: linhas por tipo e conta, causa provável                      |
+| `contacts/`           | Contatos, BLF, correio de voz e mensagens, com as suas tabelas               |
+| `tools/`              | Ferramentas e calculadoras                                                   |
+| `automation/`         | Scripts de teste: catálogo de passos, executor, editor de fluxo e execuções  |
+| `i18n.py`, `locale/`  | Idioma da interface: português no código, um catálogo JSON por idioma        |
+| `journal.py`          | Sinalização, RTP e logs da sessão, em memória e com teto                     |
+| `instance.py`         | Uma janela por usuário; entrega de `sip:` e `tel:` à que já existe           |
+| `storage.py`          | SQLite: contas, histórico, preferências. Nunca senhas                        |
+| `vault.py`            | Senhas no cofre do sistema, ou só na sessão                                  |
+| `runtime.py`          | Onde os handlers acham banco, cofre e engine (o estado do Ardor é copiado)   |
 
-Cada pacote de funcionalidade tem o seu sub-estado (`boot()` e `on_event(evento)`), chamado pelo estado
-raiz. As decisões maiores estão em [adr/](adr/).
+Cada pacote de funcionalidade tem um sub-estado (`boot()` e `on_event(evento)`), chamado pelo estado raiz.
+As decisões maiores estão em [adr/](adr/).
 
 ## Threads
 
@@ -45,6 +45,8 @@ raiz. As decisões maiores estão em [adr/](adr/).
 - `ardor-worker`: a thread de eventos do Ardor. Um timer de 100 ms (`Sonare.pump`) esvazia a fila da engine
   e aplica os eventos ao estado. Várias atualizações no mesmo intervalo viram uma renderização.
 - O SQLite é usado só pela `ardor-worker`.
+- Ao sair, o handler de fechar não espera a engine. O `main()` a para depois que a janela some. Não conferido
+  no Windows.
 
 ## Decisões
 
