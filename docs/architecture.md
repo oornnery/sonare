@@ -35,16 +35,15 @@ flowchart LR
 | `vault.py`            | Passwords in the system vault, or only in the session                               |
 | `runtime.py`          | Where the handlers find the database, vault and engine (the Ardor state is copied)  |
 
-Each feature package has its own sub-state (`boot()` and `on_event(event)`), called by the
-root state. The major decisions are in [adr/](adr/).
+Each feature package has its own sub-state (`boot()` and `on_event(event)`), called by the root state. The
+major decisions are in [adr/](adr/).
 
 ## Threads
 
-- `sonare-sip`: an asyncio loop with the `AsyncPhone`. Commands arrive through
-  `run_coroutine_threadsafe` and return at once. A failure becomes the `CommandFailed` event;
-  never an exception raised in the caller.
-- `ardor-worker`: the Ardor event thread. A 100 ms timer (`Sonare.pump`) empties the engine queue
-  and applies the events to the state. Several updates in the same interval become one render.
+- `sonare-sip`: an asyncio loop with the `AsyncPhone`. Commands arrive through `run_coroutine_threadsafe`
+  and return at once. A failure becomes the `CommandFailed` event, never an exception raised in the caller.
+- `ardor-worker`: the Ardor event thread. A 100 ms timer (`Sonare.pump`) empties the engine queue and applies
+  the events to the state. Updates in the same interval become one render.
 - SQLite is used only by `ardor-worker`.
 
 ## Decisions
@@ -56,17 +55,15 @@ root state. The major decisions are in [adr/](adr/).
 | Timer instead of `background()` for events               | A never-ending background task blocks Ardor's `Tester`; the timer also groups updates                          |
 | An ended call does not come back                         | The engine ignores late events for a call that already has a final report                                      |
 | Registration state only from final events                | PJSUA answers the 401/407 challenge on its own; what arrives is already the result                             |
-| GPL-2.0-or-later license                                 | It is simple-phone's license, which embeds PJSIP                                                               |
 
 ## Known limits
 
-- Transport, STUN, public address, interface (bind), User-Agent and echo canceller apply to the
-  whole endpoint, not per account: simple-phone refuses a second account with different values.
-  They live in Settings and changing them restarts the engine. Codecs change without a restart and
-  apply from the next call. Saving, turning off or removing an account closes only that account.
-- Settings offers only the transports the simple-phone build has (`capabilities()`, read when the
-  engine starts). A saved transport that has disappeared stays visible so it can be changed.
-- The tray and system notifications come from `pystray` and `desktop-notifier`; on Linux the tray
-  needs AppIndicator.
-- The language is read once, at startup: changing it in Settings takes effect the next time Sonare
-  opens.
+- Transport, STUN, public address, interface (bind), User-Agent and echo canceller apply to the whole endpoint,
+  not per account: simple-phone refuses a second account with different values. They live in Settings, and
+  changing them restarts the engine. Codecs change without a restart and apply from the next call. Saving,
+  turning off or removing an account closes only that account.
+- Settings offers only the transports the simple-phone build has (`capabilities()`, read when the engine
+  starts). A saved transport that has disappeared stays visible, so it can be changed.
+- The tray and system notifications come from `pystray` and `desktop-notifier`. On Linux the tray needs
+  AppIndicator.
+- The language is read once, at startup. Changing it in Settings takes effect the next time Sonare opens.

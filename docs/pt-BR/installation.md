@@ -71,7 +71,7 @@ uvx --python 3.14 briefcase package windows -p msi
 
 O wheel e o sdist saem de `uv build`.
 
-## Licenças
+## Licença
 
-Sonare: GPL-2.0-or-later, por causa do PJSIP que o simple-phone embute. Ardor, PySide6 (LGPL),
-keyring (MIT) e as demais dependências mantêm as suas licenças; `uv tree` lista todas.
+O Sonare é GPL-2.0-or-later, porque embute o PJSIP pelo simple-phone. As outras dependências mantêm as
+suas licenças; `uv tree` lista todas.

@@ -69,7 +69,7 @@ Stat(t('Missed', ctx='plural'), n)  # mesmo inglês, outra tradução
   Sem nenhum deles (ou com o sistema em outro idioma que não o português), vale o inglês. Os testes fixam `pt-BR`.
 - Desde o Ardor 0.0.32 todo texto embutido nele é inglês. O que o usuário vê e o Ardor deixa trocar passa por
   `t()`: `Appearance(labels=)` (`LOOK_LABELS`), `label=` do `Menubar`, `no=`/`cancel=` de `confirm` e `prompt`,
-  `submit_label=` da paleta, `aria_label=` do `Switch`. Falta o que o Ardor não deixa trocar (veja a nota no fim).
+  `submit_label=` da paleta, `aria_label=` do `Switch`. Falta o que o Ardor não deixa trocar.
 
 ## Ardor: o que não é óbvio
 

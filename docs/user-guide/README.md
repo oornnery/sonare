@@ -2,140 +2,133 @@
 
 ## Home
 
-The day's summary (calls, answered, missed, failed, time on the line, average MOS), the pinned scripts, the
-recent calls, the accounts (the Keep alive tab shows the state, the latency and the last 30 OPTIONS of each
-account, sends an OPTIONS right away and turns on the monitor) and the contacts. Clicking an account selects
-it for the next calls.
+The day's summary: calls, answered, missed, failed, time on the line, average MOS. Also the pinned scripts,
+recent calls, accounts and contacts. Clicking an account selects it for the next calls.
 
-Three cards handle what needs attention. **Customize** lets you drag each one to another position or column,
-hide it and bring it back, like the others.
+- **Keep alive** tab: each account's state, latency and last 30 OPTIONS. It sends an OPTIONS right away and
+  turns on the monitor.
 
-- **Alerts**: only real problems, each with the button that leads to the fix: the engine stopped
-  (Reconnect), accounts with failure or no registration (opens Accounts already filtered), the recordings
-  folder without write permission or with less than 1 GiB free (opens Settings › Recording) and Do not
-  disturb turned on (Turn off). With no problems, it shows "All good".
-- **Quality**: of the answered calls in the last 24 hours or 7 days, the average MOS, the received jitter
-  and loss (read from the RTP saved for each call), how many fell below the MOS alert of Settings › General
-  (3.5 if it is off) and the best and worst codec by MOS. "—" when there is no measurement; the worst codec
-  only appears with two or more codecs.
-- **Mode**: Do not disturb and Auto answer of the outgoing account, Record all calls, and Do not disturb on
-  all accounts (the same as the bell in the header). The first two stay off on the direct call, which has no
-  account.
+Three cards show what needs attention. **Customize** drags each card to another position or column, and hides
+or shows it.
+
+- **Alerts**: real problems only, each with the button that fixes it: engine stopped (Reconnect); accounts with
+  a failure or no registration (opens Accounts, filtered); recordings folder not writable or under 1 GiB free
+  (opens Settings › Recording); Do not disturb on (Turn off). With no problems it shows "All good".
+- **Quality**: for answered calls in the last 24 hours or 7 days, the average MOS, received jitter and loss (from
+  each call's saved RTP), how many fell below the MOS alert in Settings › General (3.5 if off), and the best and
+  worst codec by MOS. "—" when there is no measurement. The worst codec appears only with two or more codecs.
+- **Mode**: Do not disturb and Auto answer (of the outgoing account), Record all calls, and Do not disturb on all
+  accounts (the same as the bell in the header). The first two are off on the direct call, which has no account.
 
 ## Phone
 
-The round button in the corner (Ctrl+D) opens the dialer: choose where to call from ("Direct" or an account),
-type the number or URI and press Enter. The Contacts tab calls with one click. Ctrl+R repeats the last call.
+The round button in the corner (Ctrl+D) opens the dialer. Choose where to call from ("Direct" or an account),
+type the number or URI, and press Enter. The Contacts tab calls with one click. Ctrl+R repeats the last call.
 
-An incoming call appears on any screen with **Answer** and **Decline**; the arrow next to Decline chooses the
-code: Busy (486) or Unavailable (480). While the call rings, the account's ringtone (Accounts > edit > Features)
-repeats until you answer, decline or the caller gives up. It does not ring with Do not disturb, with auto
-answer right away or with the account's ringtone set to Silent. With "Key tones" on (the default; turn it off
-in Settings > Audio), each key of the dialer plays its DTMF tone right away; with "Early media (183)", the
-caller hears their audio before you answer.
+An incoming call appears on any screen with **Answer** and **Decline**. The arrow next to Decline picks the code:
+Busy (486) or Unavailable (480). The account's ringtone (Accounts > edit > Features) repeats while the call rings,
+until you answer, decline, or the caller gives up. It does not ring with Do not disturb, with auto answer right
+away, or with the ringtone set to Silent.
+
+"Key tones" is on by default (turn it off in Settings > Audio). Each dialer key then plays its DTMF tone right away.
+"Early media (183)" lets the caller be heard before you answer.
 
 ## History
 
-On the left, the list with search by number, Call-ID, account, note or tag and the filters All, Missed,
-Failed and Scripts (the calls a script dialed, with the "script" badge on the row), account, period and
-direction. The period has All (the default), Today, Yesterday, 7 days and 30 days, which count today, and
-"Dates…", with start and end. Calls in progress stay at the top. On the right, the chosen call: timer, codec,
-MOS, jitter, RTT, loss, PDD and "Ended by", the controls (Mute, Hold, Keypad, Transfer, Hang up and the "…")
-and the tabs SIP Ladder, Log, RTP Report and Notes. An ended call has "Call again" and, if there is one, the
-recording.
+On the left, the list. Search by number, Call-ID, account, note or tag. Filters: All, Missed, Failed, Scripts (calls
+a script dialed, with a "script" badge on the row), account, period and direction. Period: All (the default), Today,
+Yesterday, 7 days, 30 days (these count today), or "Dates…" for a start and end. Calls in progress stay at the top.
 
-- **PDD** (post-dial delay): the time from the INVITE sent to the first 180 or 183, only on calls made. "—"
-  if the call did not ring on the other side or was received.
-- **Ended by**: who sent the BYE or the CANCEL ("You" or "Other side") or, on a declined call, which side the
-  error code came from, such as "Other side (486)". Both come from the saved SIP trace; "—" when the trace does
-  not say.
-- **Recording**: below the numbers there is the browser player embedded in the page (`<audio>`): play and
-  pause, position bar, time, volume and menu. It only opens files from the recordings folder (the default one
-  and the one chosen in Settings › Recording; after changing the folder, reopen Sonare to play the new ones).
-  In `--web` mode the server does not serve `Range`: jumping to another point of a very long recording may not
-  work.
-- **Notes**: a text of up to 4000 characters and up to 20 tags of up to 32 characters, separated by commas.
-  **Save** keeps it with the call; the tags appear on the list row and the search finds them, and so do the
-  notes.
-- **Copy summary** (in the "…"): who, account, direction, start, duration, result, codec, MOS, jitter, loss and
-  Call-ID, as plain text. What was not measured does not go in.
-- **Clear history** (the trash icon on the list): choose to delete the calls older than 7, 30 or 90 days, or
-  all. The signaling, the RTP, the notes and the recording of each one leave the computer. There is no backup
-  and no way to undo.
+On the right, the chosen call: timer, codec, MOS, jitter, RTT, loss, PDD and "Ended by". Controls: Mute, Hold, Keypad,
+Transfer, Hang up and "…". Tabs: SIP Ladder, Log, RTP Report and Notes. An ended call has "Call again" and its
+recording, if there is one.
+
+- **PDD** (post-dial delay): time from the INVITE sent to the first 180 or 183. Only on calls made. "—" if the call
+  did not ring on the other side, or was received.
+- **Ended by**: who sent the BYE or CANCEL ("You" or "Other side"). On a declined call, the side the error code came
+  from, such as "Other side (486)". Both come from the saved SIP trace. "—" when the trace does not say.
+- **Recording**: a browser player (`<audio>`) under the numbers: play and pause, position bar, time, volume, menu. It
+  opens only files in the recordings folder (the default one, or the one in Settings › Recording). After a folder
+  change, reopen Sonare to play the new ones. In `--web` mode the server does not serve `Range`, so jumping to a
+  point in a very long recording may fail.
+- **Notes**: up to 4000 characters and up to 20 tags of up to 32 characters, separated by commas. **Save** keeps
+  them. Tags show on the list row. Search finds tags and notes.
+- **Copy summary** (in "…"): who, account, direction, start, duration, result, codec, MOS, jitter, loss and Call-ID,
+  as plain text. Unmeasured values are left out.
+- **Clear history** (the trash icon on the list): delete the calls older than 7, 30 or 90 days, or all of them. The
+  signaling, RTP, notes and recording of each call leave the computer. There is no backup and no undo.
 
 ## Contacts and messages
 
-Contacts with several labeled numbers, favorites, preferred account and notes; import of vCard and CSV (Google,
-Outlook and Sonare's own). "Monitor" shows the extension's state (BLF) when the server reports it. Inside the
-contact: Details (numbers, last call, last message, notes), Messages and Calls. The Message button opens the
-conversation; "Open in Messages" goes to the Messages page and "View in History" filters History by the
-contact's number. The tabs show how many messages are unread.
+Contacts have several labeled numbers, favorites, a preferred account and notes. Import vCard and CSV (Google,
+Outlook and Sonare's own). "Monitor" shows the extension's state (BLF) when the server reports it. A contact has
+Details (numbers, last call, last message, notes), Messages and Calls. The Message button opens the conversation.
+"Open in Messages" goes to the Messages page. "View in History" filters History by the contact's number. The tabs
+show how many messages are unread.
 
-The Messages page lists all conversations, with search (name, number or text), an "Unread" filter, the time of
-the last message and the unread count, which also appears as a badge on the Messages item of the side bar ("99+"
-from 100; a dot on the collapsed bar). Message text is plain: `*`, `#` and backticks appear as they came, with no
-Markdown. These are SIP MESSAGE, outside a call: each message shows the time and whether it was delivered, and
-those of each day sit under a label (Today, Yesterday, the date). Enter sends and Shift+Enter breaks the line. One
-that was not delivered shows the reason and "Try again". In the conversation, "View contact" leads to the contact;
-outside the address book, "Save contact" creates one. In a narrow window the list or the conversation appears,
-with the arrow to go back.
+The Messages page lists all conversations. Search by name, number or text, or use the "Unread" filter. Each row shows
+the time of the last message and the unread count. The unread count also appears as a badge on the Messages item of
+the side bar ("99+" from 100; a dot on the collapsed bar).
+
+Message text is plain: `*`, `#` and backticks show as typed, with no Markdown. These are SIP MESSAGEs, sent outside a
+call. Each message shows its time and whether it was delivered. Messages are grouped by day under a label (Today,
+Yesterday, the date). Enter sends, and Shift+Enter breaks the line. An undelivered message shows the reason and "Try
+again". In a conversation, "View contact" opens the contact. For a number outside the address book, "Save contact"
+creates one. In a narrow window, the list or the conversation shows, with an arrow to go back.
 
 ## Accounts
 
-See [user flows](../user-flows.md). Exporting accounts generates a JSON with no passwords; the general export in
-Settings is a different one.
+See [user flows](../user-flows.md). Exporting accounts writes JSON with no passwords. The general export in Settings is
+a different file.
 
-In an account's editor:
+In the account editor:
 
-- **Codecs**: the same list as Settings > Audio. Drag to change the order; it takes effect right away and for all
-  accounts, because simple-phone only accepts codecs for the whole endpoint (changing it reconnects). With none
-  chosen, PCMA and PCMU apply.
-- **DTMF**: how the digits go out on the call: RFC 4733 (the most accepted), SIP INFO or in-band (tones in the audio
-  itself).
-- **Ringtone**: the app's own (generated by Sonare), Silent or a WAV file of yours. If the file goes missing, the
-  app's ringtone applies.
-- **Answer after (s)**, from 0 to 30: with "Auto answer" on, the call rings for that time and is then answered; if
-  the caller gives up before, nothing is answered. 0 answers right away.
+- **Codecs**: the same list as Settings > Audio. Drag to reorder. The order applies at once to all accounts, because
+  simple-phone accepts codecs only for the whole endpoint, so changing it reconnects. With none chosen, PCMA and PCMU
+  apply.
+- **DTMF**: how digits are sent on the call: RFC 4733 (the most accepted), SIP INFO, or in-band (tones in the audio).
+- **Ringtone**: Sonare's own (generated), Silent, or a WAV file of yours. If the file is missing, Sonare's ringtone applies.
+- **Answer after (s)**, 0 to 30: with "Auto answer" on, the call rings for that long, then is answered. If the caller
+  gives up first, nothing is answered. 0 answers right away.
 
-When importing accounts, an unknown DTMF goes back to RFC 4733 and a WAV that does not exist goes back to the app's
+On import, an unknown DTMF mode goes back to RFC 4733, and a WAV file that does not exist goes back to Sonare's
 ringtone.
 
 ## Scripts
 
-Test flows built from steps (call, wait, DTMF, check quality, repeat...). They run by hand, by interval, by cron,
-when a call arrives, when an account registers or after another script, and they only dial authorized
-destinations.
+Test flows made of steps: call, wait, DTMF, check quality, repeat, and so on. They run by hand, by interval, by cron,
+when a call arrives, when an account registers, or after another script. They dial only authorized destinations.
 
 ### Triggers
 
 | Mode      | When it runs                                                                                                    |
 | --------- | --------------------------------------------------------------------------------------------------------------- |
-| Register  | Once each time the chosen account (or any one) registers; renewing the registration does not count              |
+| Register  | Once each time the chosen account (or any one) registers. Renewing the registration does not count              |
 | After     | After the named script ends (and passed, unless you turn that off), waiting N seconds                           |
 
-In **After**, an empty script field makes the script run after Sonare opens. Whoever is waiting its turn stays in
-the queue: only one run goes at a time. A chain of **After** that goes past 5 scripts in a row, for a loop (A after
-B, B after A), does not run forever.
+In **After**, an empty script field runs the script after Sonare opens. A script waiting its turn stays in the queue:
+only one run goes at a time. A chain of **After** that goes past 5 scripts in a row (A after B, B after A) stops, so a
+loop does not run forever.
 
 ### Speak and Listen
 
 Steps from the Audio group, for the open call:
 
 - **Speak** says the text (accepts `${variable}`) with the Piper voice chosen in Settings › Voice.
-- **Listen** waits up to 60 s for the other side's next speech, transcribes it with Whisper and stores the text in the
-  variable (default `fala`). With **Must contain** (no capitals or accents) the step fails if the phrase does not come,
-  or goes to the label of **If it does not contain, go to**. The heard text appears only in the run log, on this
-  computer.
+- **Listen** waits up to 60 s for the other side's next speech, transcribes it with Whisper, and stores the text in
+  the variable (default `fala`). With **Must contain** (no capitals or accents), the step fails if the phrase does not
+  come, or goes to the label set in **If it does not contain, go to**. The heard text appears only in the run log, on
+  this computer.
 
-Both need the `voz` extra (`uv sync --extra voz`) and a model that **you** downloaded: Sonare never downloads
-anything. Without the extra the steps appear in the editor with the warning "Install Sonare with the voz extra" and
-the run fails at that step, with the same message.
+Both need the `voz` extra (`uv sync --extra voz`) and a model that **you** downloaded. Sonare never downloads
+anything. Without the extra, the steps show the warning "Install Sonare with the voz extra", and the run fails at that
+step with the same message.
 
 ## Logs and Tools
 
-- **Logs**: All, Errors, SIP, RTP and DTMF; search, account filter, pause, copy and clear. The chosen line shows the
+- **Logs**: All, Errors, SIP, RTP and DTMF. Search, account filter, pause, copy and clear. The chosen line shows the
   whole SIP message and the likely cause of the error.
-- **Tools**: OPTIONS, URI and SDP and message inspectors, SIP codes, DNS, dial plan.
+- **Tools**: OPTIONS, URI, SDP and message inspectors, SIP codes, DNS, dial plan.
 
 ## Settings
 
@@ -152,25 +145,25 @@ the run fails at that step, with the same message.
 
 ### Window (Settings › General)
 
-These take effect right away, without Save, and are kept on this computer.
+These take effect at once, without Save, and are kept on this computer.
 
-- **Start with the system**: on Linux it writes `~/.config/autostart/sonare.desktop` (or the `XDG_CONFIG_HOME`) and
-  turning it off deletes the file; on Windows it uses the user's Run key. On macOS it does not work yet and the switch
+- **Start with the system**: on Linux it writes `~/.config/autostart/sonare.desktop` (or under `XDG_CONFIG_HOME`);
+  turning it off deletes the file. On Windows it uses the user's Run key. On macOS it does not work yet, and the switch
   stays off.
-- **Check for a new version**: off by default. On, Sonare asks GitHub for the latest version each time it opens; if
-  there is a newer one, a notice appears on Home with the Download button, which opens the version's page in the
-  browser. Nothing is installed on its own.
+- **Check for a new version**: off by default. When on, Sonare asks GitHub for the latest version each time it opens.
+  If there is a newer one, a notice appears on Home with a Download button, which opens the version's page in the
+  browser. Nothing installs on its own.
 - **Start minimized**: on opening, the window is minimized once.
-- **Close to tray**: closing the window only hides it and Sonare stays active (calls, registration). It only turns on
-  if the tray icon is active; otherwise the switch stays off and says why. "Open Sonare" in the tray, a click on the
-  notification and Answer bring the window back; "Quit" in the tray really closes it.
-- **Always on top**: the same item of the View menu; now it is kept and reapplied on opening.
+- **Close to tray**: closing the window only hides it, and Sonare stays active (calls, registration). It turns on only
+  if the tray icon is active. Otherwise the switch stays off and says why. "Open Sonare" in the tray, a click on the
+  notification, and Answer bring the window back. "Quit" in the tray really closes it.
+- **Always on top**: the same item as in the View menu. It is now kept and reapplied on opening.
 
-Without "Close to tray" on, closing the window quits Sonare.
+Without "Close to tray", closing the window quits Sonare.
 
 ### Export and import the configuration
 
-**Export...** (in the Settings menu) writes a single `.zip` with everything that is configuration:
+**Export...** (Settings menu) writes one `.zip` with everything that is configuration:
 
 | File                | Content                                                                                                              |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -179,31 +172,31 @@ Without "Close to tray" on, closing the window quits Sonare.
 | `contacts.toml`     | Contacts                                                                                                             |
 | `scripts/<id>.json` | One script per file, the same JSON as Scripts > Export                                                               |
 
-The files are TOML and you can open and edit them by hand. **No password goes in the file**: those of the accounts and
-the values of secret-type variables stay in this machine's keyring, and the export's notice says how many stayed out.
-On the other machine, type the passwords again. The recording folder does not go either (it is a path on this machine).
-History, messages, recordings and the authorized destinations of the scripts are not part of the configuration.
+The files are TOML, and you can open and edit them by hand. **No password goes in the file.** Account passwords and
+secret-type variable values stay in this machine's keyring. The export's notice says how many stayed out. Type the
+passwords again on the other machine. The recording folder is not exported, since it is a path on this machine.
+History, messages, recordings and the authorized destinations of scripts are not part of the configuration.
 
-**Import...** reads the `.zip`, validates everything and shows the summary before writing. You confirm:
+**Import...** reads the `.zip`, validates everything, and shows a summary before writing. You confirm:
 
-- **Merges, does not replace**: what has the same id (account, webhook, script, variable) or the same number (contact)
-  is updated; what is new comes in; nothing is deleted.
-- What is new comes in **off** (account, webhook, script). An account, webhook or script that already existed and changed
-  its server, URL or steps also turns off: turn on again the ones you recognize. The on switches and the automatic answer
-  of those that already existed stay as they are here.
+- **Merges, does not replace**: items with the same id (account, webhook, script, variable) or the same number
+  (contact) are updated. New items come in. Nothing is deleted.
+- New accounts, webhooks and scripts come in **off**. An existing one whose server, URL or steps changed also turns
+  off, so turn on again the ones you recognize. The on switches and the automatic answer of existing items stay as they
+  are here.
 - An imported contact does not subscribe to presence or BLF.
 - Before writing, Sonare keeps a copy of the current configuration in `backups/` (in the data folder), in the same
-  format, and rehearses the write on a copy of the database. A corrupted file, one too large, with a suspicious path, of a
-  newer format or with an invalid preference is refused without changing anything. An invalid item (an account with a wrong
-  field, for example) is left out and appears listed in the summary.
-- The `.zip` of JSON from versions 0.0.x is still accepted.
+  format, and rehearses the write on a copy of the database. A corrupted file, one that is too large, one with a
+  suspicious path, one of a newer format, or one with an invalid preference is refused without changing anything. An
+  invalid item (an account with a wrong field, for example) is left out and listed in the summary.
+- `.zip` files of JSON from versions 0.0.x are still accepted.
 
 The imported language takes effect at the next opening.
 
 ## Shortcuts
 
-Ctrl+/ (or Help > Shortcuts) shows this list. The call keys act on the active call: the answered one, otherwise the one
-ringing, otherwise the most recent. With no call, they do nothing.
+Ctrl+/ (or Help > Shortcuts) shows this list. Call keys act on the active call: the answered one, otherwise the ringing
+one, otherwise the most recent. With no call, they do nothing.
 
 | Shortcut                 | Action                                              |
 | ------------------------ | --------------------------------------------------- |
@@ -226,31 +219,31 @@ ringing, otherwise the most recent. With no call, they do nothing.
 | Ctrl+H                   | Hold                                                |
 | Ctrl+T                   | Transfer (asks for the destination)                 |
 
-The zoom moves through the scales of the Appearance panel (90%, 100%, 110% and 125%) and is saved.
+The zoom moves through the Appearance panel's scales (90%, 100%, 110%, 125%), and the choice is saved.
 
 ## Command palette
 
-Ctrl+K (or the search button in the header) opens the palette; type to filter and Enter runs it.
+Ctrl+K (or the search button in the header) opens the palette. Type to filter, and press Enter to run an item.
 
 - **Go to**: each page and each Settings section (Settings › Audio, Network and NAT, Recording...).
-- **Phone**: Call a number..., Open the phone and Redial. While there is a call, also Answer (if ringing), Hang up,
-  Mute, Hold, Keypad and Transfer.
-- **Actions**: New account, New contact, New script, import and export, Reconnect accounts, Shortcuts, About Sonare
+- **Phone**: Call a number..., Open the phone, Redial. During a call, also Answer (if ringing), Hang up, Mute, Hold,
+  Keypad and Transfer.
+- **Actions**: New account, New contact, New script, import and export, Reconnect accounts, Shortcuts, About Sonare,
   and Quit.
 
-Ardor does not pass the text typed in the palette to the application, so it does not offer "Call" with what you typed.
-Type "call" and choose **Call a number...**: a dialog asks for the number, extension or SIP URI and Enter calls through
-the outgoing account, like the dialer.
+Ardor does not pass the text typed in the palette to the app, so the palette cannot offer "Call" with what you typed.
+Type "call" and choose **Call a number...**. A dialog asks for the number, extension or SIP URI. Enter calls through the
+outgoing account, as the dialer does.
 
 ## Menus
 
-- **File**: New account, New contact, New script, Import contacts, import and export accounts or everything,
-  **Reconnect accounts** (restarts the engine with the same preferences; the accounts reopen and register again; with a
-  call in progress, it asks first because the calls drop), Settings and Quit.
-- **View**: the pages, side bar, theme, Zoom in, Zoom out, Normal zoom, Full screen and Always on top (app window only;
-  it is saved).
+- **File**: New account, New contact, New script, Import contacts, import and export of accounts or everything,
+  **Reconnect accounts** (restarts the engine with the same preferences; accounts reopen and register again; with a call
+  in progress, it asks first because the call drops), Settings, Quit.
+- **View**: the pages, side bar, theme, Zoom in, Zoom out, Normal zoom, Full screen, and Always on top (app window only;
+  saved).
 - **Call**: Open the phone, Repeat the last, See the calls, Answer, Hang up, Mute, Hold, Keypad (opens the dialer on the
-  keys) and Transfer, which are off with no call, and the Do not disturb, Auto answer and Record modes (the first two
-  apply to the outgoing account).
-- **Help**: Shortcuts and **About Sonare**, with the versions of Sonare and simple-phone, the one of Python, the system
-  and the data folder.
+  keys) and Transfer. The call items are off with no call. Also the Do not disturb, Auto answer and Record modes (the
+  first two apply to the outgoing account).
+- **Help**: Shortcuts and **About Sonare**, with the versions of Sonare and simple-phone, Python, the system, and the
+  data folder.
