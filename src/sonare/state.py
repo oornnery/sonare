@@ -51,6 +51,7 @@ from sonare.telephony import dialplan
 from sonare.telephony.audio import ring_file, write_tone
 from sonare.telephony.models import (
     DIRECT,
+    TRANSPORTS,
     AccountFailed,
     AccountOpened,
     AudioDevice,
@@ -88,6 +89,7 @@ class Sonare(AccountsMixin, CommandsMixin, ConfigMixin, State):
     engine: str = 'starting'  # starting, running, failed
     engine_detail: str = ''
     codecs: tuple[str, ...] = ()
+    transports: tuple[str, ...] = TRANSPORTS  # the ones the engine build has
     devices: tuple[AudioDevice, ...] = ()
     accounts: tuple[AccountView, ...] = ()
     calls: tuple[CallInfo, ...] = ()
@@ -254,6 +256,7 @@ class Sonare(AccountsMixin, CommandsMixin, ConfigMixin, State):
 
     def _started(self, event: EngineStarted) -> None:
         self.engine, self.codecs = 'running', event.codecs
+        self.transports = event.transports
         self.engine_detail = f'simple-phone {event.version}'
         self.accounts = tuple(  # after reconnecting, everything registers again
             replace(v, status=initial_status(v.account), detail='', local='') for v in self.accounts

@@ -339,3 +339,14 @@ def test_open_folder_asks_the_system_to_open_the_recordings_folder(desk, tmp_pat
 
     assert desk.ui.opened == [('open', str(folder.resolve()))]
     assert folder.is_dir()
+
+
+def test_transport_picker_offers_only_what_the_engine_build_has(desk) -> None:
+    from sonare.telephony.models import EngineStarted
+
+    desk.emit(EngineStarted((), '0.1.29', ('udp', 'tcp')))
+    desk.ui.navigate('settings')
+    desk.ui.click('Rede e NAT')
+
+    values = [o['value'] for o in desk.ui.find('transport').props['options']]
+    assert values == ['udp', 'tcp']

@@ -39,6 +39,7 @@ from sonare.settings.prefs import RECORD_FIELDS, record_name
 from sonare.settings.state import SettingsState
 from sonare.settings.voice import voice
 from sonare.state import SYSTEM_DEVICE, Sonare
+from sonare.telephony.models import TRANSPORTS
 
 DEFAULT_CODECS = ('PCMA', 'PCMU')  # what simple-phone offers without a list (auto)
 # the texts of the Ardor Appearance panel (in English, unless said otherwise)
@@ -403,7 +404,7 @@ def network(s: Sonare):
         )
         yield ToggleGroup(
             SettingsState.transport,
-            [('udp', 'UDP'), ('tcp', 'TCP'), ('tls', 'TLS')],
+            [(x, x.upper()) for x in TRANSPORTS if x in s.transports or x == p.transport],
             required=True,
             label=t('Transport'),
             key='transport',

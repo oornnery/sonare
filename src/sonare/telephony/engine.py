@@ -309,14 +309,13 @@ class SipEngine:
             except PhoneError:  # most often the SIP port is busy: any free port will do
                 anchor = await phone(0).__aenter__()
             codecs = tuple(codec['id'] for codec in await anchor.codecs())
+            transports = (await anchor.capabilities()).transports
         except (PhoneError, ValueError) as exc:
             self.events.put(EngineFailed(str(exc)))
             return
         self._anchor = anchor
         self._listen(anchor)
-        # shortcut: simple-phone 0.1.25 does not say which transports the build has; swap for
-        # capabilities() once published. Until then, a missing transport fails on account open.
-        self.events.put(EngineStarted(codecs, __version__))
+        self.events.put(EngineStarted(codecs, __version__, transports))
         for account, password in accounts:
             await self._open(account, password)
 

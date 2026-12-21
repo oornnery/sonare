@@ -252,6 +252,7 @@ class AudioDevice:
 class EngineStarted:
     codecs: tuple[str, ...]
     version: str
+    transports: tuple[str, ...] = TRANSPORTS  # what this simple-phone build supports
 
 
 @dataclass(frozen=True)
