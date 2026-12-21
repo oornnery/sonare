@@ -3,22 +3,20 @@
 A ordem segue a especificação. O estado de cada item está na
 [matriz de funcionalidades](feature-matrix.md).
 
-| Fase            | Estado em 0.0.1                                                               |
-| --------------- | ----------------------------------------------------------------------------- |
-| 0 Discovery     | Feita                                                                         |
-| 1 Fundação      | Feita                                                                         |
-| 2 Telefonia     | Feita; áudio real e registro num servidor real sem conferência                |
-| 3 Produtividade | Feita, menos bandeja e notificação do sistema (dependem do Ardor)             |
-| 4 Engenharia    | Feita, menos PCAP                                                             |
-| 5 Automação     | Motor, editor de fluxo em cartões, modelos, gatilhos e resumo; sem arrastar   |
-| 6 IA opcional   | Não começada                                                                  |
-| 7 Distribuição  | Wheel, CI e release por tag; sem instaladores                                 |
+| Fase            | Estado em 0.0.12                                                                     |
+| --------------- | ------------------------------------------------------------------------------------ |
+| 0 Discovery     | Feita                                                                                |
+| 1 Fundação      | Feita                                                                                |
+| 2 Telefonia     | Feita; áudio real e registro num servidor real sem conferência                       |
+| 3 Produtividade | Feita                                                                                |
+| 4 Engenharia    | Feita, menos PCAP                                                                    |
+| 5 Automação     | Motor, editor de fluxo em cartões, modelos, gatilhos e resumo; sem arrastar no fluxo |
+| 6 IA opcional   | Não começada                                                                         |
+| 7 Distribuição  | Wheel e sdist; sem CI (repositório privado) e sem instaladores                       |
 
 ## Próximos
 
-1. Terminar a tradução da interface (pt-BR e inglês).
-2. Testar com um PBX de verdade e com áudio real, em Linux, Windows e macOS.
-3. No Ardor: bandeja, notificação do sistema e ícone da janela.
-4. Testar TLS com SRTP numa ligação completa contra um PBX.
-5. Instaladores: AppImage e AUR no Linux, instalador no Windows.
-6. IA opcional, sempre local ou com consentimento explícito.
+1. Testar com um PBX de verdade e com áudio real, em Linux, Windows e macOS.
+2. Testar TLS com SRTP numa ligação completa contra um PBX.
+3. Instaladores: AppImage e AUR no Linux, instalador no Windows.
+4. IA opcional, sempre local ou com consentimento explícito.

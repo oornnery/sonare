@@ -1,6 +1,6 @@
 # Matriz de funcionalidades
 
-Estado em 0.0.1.
+Estado em 0.0.12.
 
 **Plataformas**: tudo abaixo foi testado só em Linux. Windows x86_64 e macOS arm64 têm wheel do
 simple-phone e do PySide6, mas nenhum teste.
@@ -74,7 +74,7 @@ biblioteca). A engine é o simple-phone 0.1.30.
 | Cartão da chamada: métricas e controles                        | feito   | `test_desk`, `test_diagnostics`         | Sem AMD                                         |
 | Sinalização e RTP guardados por chamada                        | feito   | `test_diagnostics`                      |                                                 |
 | Ladder SIP: bruta, cabeçalhos, SDP, diferenças                 | feito   | `test_diagnostics`                      | Só o que a engine viu; sem linhas de RTP e DTMF |
-| PDD e "Encerrada por" no cartão da chamada                     | feito   | `test_player`                           | Do rastro SIP; PDD só em chamada feita          |
+| PDD e "Encerrada por" no cartão da chamada                     | feito   | `test_player`                           | Da engine; do rastro SIP nas chamadas antigas   |
 | Relatório RTP: TX e RX, gráficos                               | feito   | `test_diagnostics`                      | Lado TX depende do RTCP do outro lado           |
 | Exportar escada, mensagens e relatório                         | feito   | `test_diagnostics`                      | Sem credenciais; com números e IPs              |
 | Painel (página `dashboard`)                                    | parcial | `test_tools`                            | Ainda sem link na interface                     |
@@ -105,10 +105,10 @@ biblioteca). A engine é o simple-phone 0.1.30.
 | Lista com busca, filtros, fixar, ativo, rodar, última vez  | feito     | `test_automation` |                                                                                     |
 | Editor de fluxo em cartões, blocos, propriedades, desfazer | feito     | `test_automation` |                                                                                     |
 | Arrastar para o fluxo, zoom e organizar                    | bloqueado |                   | O Ardor não tem canvas de nós                                                       |
-| 24 tipos de passo e 10 modelos                             | feito     | `test_automation` |                                                                                     |
+| 26 tipos de passo e 10 modelos                             | feito     | `test_automation` |                                                                                     |
 | Gatilhos manual, intervalo, cron e chamada recebida        | feito     | `test_automation` | Só com Ativo ligado                                                                 |
 | Gatilhos "registro" e "depois de" (script ou abertura)     | feito     | `test_voice`      | Uma execução por vez, os outros esperam; cadeia até 5                               |
-| Passos notificar e webhook                                 | falta     |                   |                                                                                     |
+| Passos notificar e webhook                                 | feito     | `test_automation` | O webhook falha a etapa se a resposta não for 2xx                                   |
 | Entradas perguntadas ao rodar                              | feito     | `test_automation` |                                                                                     |
 | Resumo por número, gráficos e CSV                          | feito     | `test_automation` |                                                                                     |
 | Ouvir (STT) e falar (TTS), em Ajustes › Voz                | parcial   | `test_voice`      | Extra `voz`; modelo e voz do usuário, nada é baixado; só testado com motores falsos |
@@ -156,7 +156,7 @@ biblioteca). A engine é o simple-phone 0.1.30.
 | Instância única                                                                                     | feito   | `test_units`                      |                                                                                                                            |
 | `sip:` e `tel:` pela linha de comando                                                               | feito   | `test_units`, `test_diagnostics`  | Só preenche o discador                                                                                                     |
 | Senhas no cofre do sistema                                                                          | feito   | `test_app`, `test_units`          | Cofre real sem teste automático                                                                                            |
-| Atalhos globais, iniciar com o sistema                                                              | falta   |                                   |                                                                                                                            |
+| Atalhos globais                                                                                     | falta   |                                   |                                                                                                                            |
 | IA opcional                                                                                         | falta   |                                   | Não começada                                                                                                               |
-| CI e release por tag                                                                                | parcial |                                   | Os workflows nunca rodaram                                                                                                 |
+| CI e release por tag                                                                                | falta   |                                   | Repositório privado, sem CI                                                                                                |
 | Instaladores, AppImage, AUR                                                                         | falta   |                                   | Só wheel e sdist                                                                                                           |

@@ -1,5 +1,26 @@
 # Registro de trabalho
 
+## 2026-12-21 · 0.0.12: simple-phone 0.1.30, inglês como padrão
+
+Feito:
+
+- Código, logs e erros em inglês; pt-BR virou catálogo (`locale/pt-BR`), com `ctx` para gênero e número.
+- simple-phone 0.1.30 (PJSIP 2.18): codecs trocados sem reiniciar, PDD e "encerrada por" vindos da
+  engine, transportes de Ajustes filtrados por `capabilities()`.
+- Passos Notificar e Webhook; cartões do Início arrastáveis; bandeja e notificação do sistema.
+- Repositório privado no GitHub, sem CI; `master` só por PR.
+
+Achados:
+
+- O wheel de Linux do simple-phone tem TLS e SRTP; a documentação dizia que não. Registro por TLS
+  conferido com um servidor local: certificado autoassinado é recusado e aparece só como 503.
+- SRTP obrigatório sem TLS não disca (`PJSIP_ESESSIONINSECURE`).
+
+Não conferido:
+
+- Áudio real e PBX real com a 0.1.30; ligação completa com TLS e SRTP; Windows e macOS.
+- A página Painel (`dashboard`) segue sem link na interface.
+
 ## 2026-12-20 · telas refeitas, idiomas, chamadas reais
 
 Feito:
