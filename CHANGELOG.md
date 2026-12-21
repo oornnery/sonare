@@ -2,6 +2,8 @@
 
 ## 0.0.12 · ainda sem release
 
+- Painel no menu lateral (taxa de sucesso, MOS, gráficos por período).
+- Logs mostra os erros e avisos do PJSIP; um certificado TLS recusado aparece com a causa.
 - Ajustes › Rede só oferece os transportes que a simple-phone instalada suporta.
 - pt-BR: gênero e número certos ("Todas as chamadas", "Todos os scripts", conta "Desligada").
 - Extra `voz` só no Python abaixo de 3.15, até o ONNX Runtime publicar a wheel.

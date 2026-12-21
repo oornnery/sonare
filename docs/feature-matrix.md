@@ -57,28 +57,28 @@ biblioteca). A engine é o simple-phone 0.1.30.
 
 ## Início e Histórico
 
-| Funcionalidade                                                 | Estado  | Testes                                  | Limitações                                      |
-| -------------------------------------------------------------- | ------- | --------------------------------------- | ----------------------------------------------- |
-| Início: resumo do dia, recentes, contas, keep alive, contatos  | feito   | `test_desk`, `test_home`                | Personalizar muda ordem, coluna e esconde       |
-| Avisos no Início, cada um com o botão do conserto              | feito   | `test_home_cards`                       | Disco: 1 GiB; só Linux e Windows medem a pasta  |
-| Qualidade no Início: MOS, jitter, perda, codecs, 24 h e 7 dias | feito   | `test_home_cards`                       | Jitter e perda vêm do RTP guardado da chamada   |
-| Modo no Início: Não perturbe, Atender automático, Gravar       | feito   | `test_home_cards`                       | Os dois primeiros são da conta de saída         |
-| Scripts fixados no Início                                      | feito   | `test_automation`                       |                                                 |
-| Histórico persistente com busca e filtros                      | feito   | `test_desk`, `test_units`               | Teto de 5000 chamadas                           |
-| Notas e etiquetas por chamada, na busca e na lista             | feito   | `test_history_notes`                    | 4000 caracteres; 20 etiquetas de 32             |
-| Filtro Scripts: chamadas discadas por um script                | feito   | `test_history_notes`, `test_automation` | Só as que o script discou; as atendidas não     |
-| Período: Hoje, Ontem, 7 dias, 30 dias, Tudo e datas            | feito   | `test_history_notes`                    | Dia local, de meia-noite a meia-noite           |
-| Limpar o histórico: mais antigas que 7, 30, 90 dias ou tudo    | feito   | `test_history_notes`                    | Sem cópia de segurança; apaga as gravações      |
-| Copiar resumo da chamada                                       | feito   | `test_history_notes`                    | Texto simples, sem notas                        |
-| Chamada em andamento no topo da lista                          | feito   | `test_desk`                             |                                                 |
-| Cartão da chamada: métricas e controles                        | feito   | `test_desk`, `test_diagnostics`         | Sem AMD                                         |
-| Sinalização e RTP guardados por chamada                        | feito   | `test_diagnostics`                      |                                                 |
-| Ladder SIP: bruta, cabeçalhos, SDP, diferenças                 | feito   | `test_diagnostics`                      | Só o que a engine viu; sem linhas de RTP e DTMF |
-| PDD e "Encerrada por" no cartão da chamada                     | feito   | `test_player`                           | Da engine; do rastro SIP nas chamadas antigas   |
-| Relatório RTP: TX e RX, gráficos                               | feito   | `test_diagnostics`                      | Lado TX depende do RTCP do outro lado           |
-| Exportar escada, mensagens e relatório                         | feito   | `test_diagnostics`                      | Sem credenciais; com números e IPs              |
-| Painel (página `dashboard`)                                    | parcial | `test_tools`                            | Ainda sem link na interface                     |
-| PCAP                                                           | falta   |                                         | Ver ADR 0003                                    |
+| Funcionalidade                                                 | Estado | Testes                                  | Limitações                                      |
+| -------------------------------------------------------------- | ------ | --------------------------------------- | ----------------------------------------------- |
+| Início: resumo do dia, recentes, contas, keep alive, contatos  | feito  | `test_desk`, `test_home`                | Personalizar muda ordem, coluna e esconde       |
+| Avisos no Início, cada um com o botão do conserto              | feito  | `test_home_cards`                       | Disco: 1 GiB; só Linux e Windows medem a pasta  |
+| Qualidade no Início: MOS, jitter, perda, codecs, 24 h e 7 dias | feito  | `test_home_cards`                       | Jitter e perda vêm do RTP guardado da chamada   |
+| Modo no Início: Não perturbe, Atender automático, Gravar       | feito  | `test_home_cards`                       | Os dois primeiros são da conta de saída         |
+| Scripts fixados no Início                                      | feito  | `test_automation`                       |                                                 |
+| Histórico persistente com busca e filtros                      | feito  | `test_desk`, `test_units`               | Teto de 5000 chamadas                           |
+| Notas e etiquetas por chamada, na busca e na lista             | feito  | `test_history_notes`                    | 4000 caracteres; 20 etiquetas de 32             |
+| Filtro Scripts: chamadas discadas por um script                | feito  | `test_history_notes`, `test_automation` | Só as que o script discou; as atendidas não     |
+| Período: Hoje, Ontem, 7 dias, 30 dias, Tudo e datas            | feito  | `test_history_notes`                    | Dia local, de meia-noite a meia-noite           |
+| Limpar o histórico: mais antigas que 7, 30, 90 dias ou tudo    | feito  | `test_history_notes`                    | Sem cópia de segurança; apaga as gravações      |
+| Copiar resumo da chamada                                       | feito  | `test_history_notes`                    | Texto simples, sem notas                        |
+| Chamada em andamento no topo da lista                          | feito  | `test_desk`                             |                                                 |
+| Cartão da chamada: métricas e controles                        | feito  | `test_desk`, `test_diagnostics`         | Sem AMD                                         |
+| Sinalização e RTP guardados por chamada                        | feito  | `test_diagnostics`                      |                                                 |
+| Ladder SIP: bruta, cabeçalhos, SDP, diferenças                 | feito  | `test_diagnostics`                      | Só o que a engine viu; sem linhas de RTP e DTMF |
+| PDD e "Encerrada por" no cartão da chamada                     | feito  | `test_player`                           | Da engine; do rastro SIP nas chamadas antigas   |
+| Relatório RTP: TX e RX, gráficos                               | feito  | `test_diagnostics`                      | Lado TX depende do RTCP do outro lado           |
+| Exportar escada, mensagens e relatório                         | feito  | `test_diagnostics`                      | Sem credenciais; com números e IPs              |
+| Painel: taxas, MOS e gráficos por período                      | feito  | `test_tools`                            | No menu lateral, abaixo do Histórico            |
+| PCAP                                                           | falta  |                                         | Ver ADR 0003                                    |
 
 ## Contatos e mensagens
 
@@ -116,19 +116,20 @@ biblioteca). A engine é o simple-phone 0.1.30.
 
 ## Logs e ferramentas
 
-| Funcionalidade                                                          | Estado    | Testes       | Limitações                                   |
-| ----------------------------------------------------------------------- | --------- | ------------ | -------------------------------------------- |
-| Logs: Tudo, Erros, SIP, RTP, DTMF; busca; conta; pausar; copiar; limpar | feito     | `test_logs`  | Últimas 500 linhas na tela                   |
-| Mensagem SIP inteira, causa provável, Ver a chamada                     | feito     | `test_logs`  |                                              |
-| Logs: AMD e PJSIP bruto                                                 | bloqueado |              | A engine não entrega                         |
-| Logs: rolar para cima pausa                                             | bloqueado |              | O Ardor não avisa a rolagem                  |
-| OPTIONS avulso                                                          | feito     | `test_tools` | Resultados só na memória                     |
-| Inspetores de URI, SDP e mensagem                                       | feito     | `test_tools` | Não confere Content-Length                   |
-| Referência de códigos SIP                                               | feito     | `test_tools` |                                              |
-| Testador do plano de discagem                                           | feito     | `test_tools` |                                              |
-| DNS A/AAAA, SRV e teste TCP                                             | feito     | `test_tools` | Sem SRV no Windows                           |
-| Diagnóstico de NAT                                                      | parcial   |              | Precisa de um servidor STUN salvo; sem teste |
-| Editor de mensagens SIP arbitrárias                                     | falta     |              | Fora de propósito: risco de abuso            |
+| Funcionalidade                                                          | Estado    | Testes       | Limitações                                                 |
+| ----------------------------------------------------------------------- | --------- | ------------ | ---------------------------------------------------------- |
+| Logs: Tudo, Erros, SIP, RTP, DTMF; busca; conta; pausar; copiar; limpar | feito     | `test_logs`  | Últimas 500 linhas na tela                                 |
+| Mensagem SIP inteira, causa provável, Ver a chamada                     | feito     | `test_logs`  |                                                            |
+| Logs: erros e avisos do PJSIP (origem `pjsip`)                          | feito     | `test_logs`  | Só níveis 1 e 2; é onde aparece o certificado TLS recusado |
+| Logs: AMD                                                               | bloqueado |              | A engine não entrega                                       |
+| Logs: rolar para cima pausa                                             | bloqueado |              | O Ardor não avisa a rolagem                                |
+| OPTIONS avulso                                                          | feito     | `test_tools` | Resultados só na memória                                   |
+| Inspetores de URI, SDP e mensagem                                       | feito     | `test_tools` | Não confere Content-Length                                 |
+| Referência de códigos SIP                                               | feito     | `test_tools` |                                                            |
+| Testador do plano de discagem                                           | feito     | `test_tools` |                                                            |
+| DNS A/AAAA, SRV e teste TCP                                             | feito     | `test_tools` | Sem SRV no Windows                                         |
+| Diagnóstico de NAT                                                      | parcial   |              | Precisa de um servidor STUN salvo; sem teste               |
+| Editor de mensagens SIP arbitrárias                                     | falta     |              | Fora de propósito: risco de abuso                          |
 
 ## Ajustes
 

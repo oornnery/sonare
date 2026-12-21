@@ -107,9 +107,12 @@ def code_of(text: str) -> int | None:
 def probable(text: str, code: int | None = None, level: str = 'info') -> str:
     """The explanation of the line, or '' when there is nothing to say (requests, success
     responses)."""
+    named = level in ('error', 'warning') and next(
+        (cause for pattern, cause in PATTERNS if pattern.search(text)), ''
+    )
+    if named:  # "503 (SSL certificate verification error)": the text says more than the code
+        return named
     code = code if code is not None else code_of(text)
     if code is not None:
         return CODES.get(code) or (CLASSES.get(code // 100, '') if code >= 400 else '')
-    if level not in ('error', 'warning'):
-        return ''
-    return next((cause for pattern, cause in PATTERNS if pattern.search(text)), '')
+    return ''

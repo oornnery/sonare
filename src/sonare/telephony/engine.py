@@ -12,6 +12,7 @@ import asyncio
 import contextlib
 import logging
 import queue
+import re
 import threading
 import time
 from dataclasses import replace
@@ -64,6 +65,8 @@ log = logging.getLogger(__name__)
 STOP_TIMEOUT_S = 15
 BUSY_HERE = 486
 EARLY_MEDIA = 183
+NATIVE_LOG = 2  # PJSIP's own log: errors and warnings only
+_NATIVE_PREFIX = re.compile(r'^[\d:.]+\s+\S+\s+\.*')  # time, source file, depth dots
 # only the address text shown on the account; the real bind is Settings > Network
 ANY_INTERFACE = '0.0.0.0'  # noqa: S104  # nosec B104
 
@@ -266,7 +269,7 @@ class SipEngine:
         except (PhoneError, ValueError, LookupError) as exc:
             self.events.put(CommandFailed(action, str(exc)))
         except Exception as exc:
-            log.exception('comando %s falhou', action)
+            log.exception('command %s failed', action)
             self.events.put(CommandFailed(action, f'{type(exc).__name__}: {exc}'))
 
     # ------------------------------------------------------------ lifecycle (engine loop)
@@ -282,7 +285,7 @@ class SipEngine:
             local_port=port,
             rtp_port=c.rtp_port,
             amd=False,
-            log_level=0,
+            log_level=NATIVE_LOG,
             user_agent=c.user_agent or self.user_agent,
             media=media,
             speaker=media == 'mic',
@@ -611,6 +614,9 @@ class SipEngine:
                 put(MwiChanged(account_id, event.waiting, event.body.strip()))
             case AsyncPhone.Warning():
                 put(LogSeen('warning', 'engine', event.text))
+            case AsyncPhone.Log():  # the only place a refused TLS certificate is named
+                level = 'error' if event.level <= 1 else 'warning'
+                put(LogSeen(level, 'pjsip', _NATIVE_PREFIX.sub('', event.text)))
             case _:
                 pass
 
