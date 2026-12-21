@@ -1,22 +1,22 @@
 # Roadmap
 
-A ordem segue a especificação. O estado de cada item está na
-[matriz de funcionalidades](feature-matrix.md).
+The order follows the specification. The state of each item is in the
+[feature matrix](feature-matrix.md).
 
-| Fase            | Estado em 0.0.12                                                                     |
+| Phase           | State in 0.0.12                                                                      |
 | --------------- | ------------------------------------------------------------------------------------ |
-| 0 Discovery     | Feita                                                                                |
-| 1 Fundação      | Feita                                                                                |
-| 2 Telefonia     | Feita; áudio real e registro num servidor real sem conferência                       |
-| 3 Produtividade | Feita                                                                                |
-| 4 Engenharia    | Feita, menos PCAP                                                                    |
-| 5 Automação     | Motor, editor de fluxo em cartões, modelos, gatilhos e resumo; sem arrastar no fluxo |
-| 6 IA opcional   | Não começada                                                                         |
-| 7 Distribuição  | Wheel, sdist e workflow do instalador de Windows (ainda sem rodar)                   |
+| 0 Discovery     | Done                                                                                 |
+| 1 Foundation    | Done                                                                                 |
+| 2 Telephony     | Done; real audio and registration on a real server not checked                       |
+| 3 Productivity  | Done                                                                                 |
+| 4 Engineering   | Done, except PCAP                                                                    |
+| 5 Automation    | Engine, card flow editor, templates, triggers and summary; no dragging in the flow   |
+| 6 Optional AI   | Not started                                                                          |
+| 7 Distribution  | Wheel, sdist and the Windows installer workflow (not yet run)                        |
 
-## Próximos
+## Next
 
-1. Testar com um PBX de verdade e com áudio real, em Linux, Windows e macOS.
-2. Testar TLS com SRTP numa ligação completa contra um PBX.
-3. Rodar o workflow `publish` e instalar o `.msi` num Windows; depois AppImage e AUR.
-4. IA opcional, sempre local ou com consentimento explícito.
+1. Test with a real PBX and with real audio, on Linux, Windows and macOS.
+2. Test TLS with SRTP in a full call against a PBX.
+3. Run the `publish` workflow and install the `.msi` on Windows; then AppImage and AUR.
+4. Optional AI, always local or with explicit consent.

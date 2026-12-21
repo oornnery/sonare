@@ -1,126 +1,131 @@
-# Desenvolvimento
+# Development
 
 ```bash
 uv sync
-uv run sonare            # abre a janela
+uv run sonare            # opens the window
 uv run task check        # ruff, rumdl, ty, bandit, pip-audit, pytest
 uv run task fmt
 ```
 
-## Como o código se organiza
+## How the code is organized
 
-Por funcionalidade. Cada área é um pacote com o seu estado e as suas telas:
+By feature. Each area is a package with its own state and its own screens:
 
-| Pacote               | Estado (`state.py`)              | Telas (`views.py`)              |
+| Package              | State (`state.py`)               | Screens (`views.py`)            |
 | -------------------- | -------------------------------- | ------------------------------- |
 | `sonare/contacts/`   | `ContactsState`, `MessagesState` | `contacts`                      |
-| `sonare/accounts/`   | `AccountsMixin` (em `Sonare`)    | lista e editor de conta         |
-| `sonare/settings/`   | `SettingsState` (`s.prefs`)      | Ajustes por seção               |
+| `sonare/accounts/`   | `AccountsMixin` (in `Sonare`)    | account list and editor         |
+| `sonare/settings/`   | `SettingsState` (`s.prefs`)      | Settings by section             |
 | `sonare/automation/` | `AutomationState`                | `automation`                    |
 | `sonare/logs/`       | `LogsState`                      | `logs`                          |
 | `sonare/tools/`      | `ToolsState`                     | `tools`, `dashboard`            |
 | `sonare/desk/`       | `DeskState`                      | `ui/home.py`, `ui/history.py`   |
-| `sonare/` (raiz)     | `state.Sonare`                   | `ui/views.py`, `ui/messages.py` |
+| `sonare/` (root)     | `state.Sonare`                   | `ui/views.py`, `ui/messages.py` |
 
-O núcleo é compartilhado e pequeno: `telephony/` (modelos, engine, plano de discagem), `storage.py`,
+The core is shared and small: `telephony/` (models, engine, dial plan), `storage.py`,
 `vault.py`, `journal.py`, `runtime.py`, `actions.py`.
 
-## Regras de uma área
+## Rules for an area
 
-- O estado da área é um `ardor.State` que mora num campo de `Sonare` (`s.contacts`, `s.tools`...). Os
-  handlers são métodos dessa classe: `Button(on_click=ContactsState.add)`. O Ardor acha o sub-estado pela
-  classe.
-- `boot(self)` roda uma vez ao abrir. `on_event(self, event)` recebe cada evento da engine
-  (`telephony/models.py`, tipo `Event`). Os dois já rodam dentro de um handler: pode atribuir em `self` e
-  chamar `toast()`.
-- Um sub-estado não enxerga o estado raiz. O que precisar de fora vem de `sonare.runtime.rt()`:
-  `rt().store` (SQLite; `rt().store.db` é a conexão), `rt().engine` (comandos), `rt().journal`
-  (sinalização, RTP e logs na memória), `rt().vault`. Para discar: `sonare.actions.dial(texto)`, que levanta
-  `ValueError` com a mensagem para o usuário.
-- A tela recebe o estado raiz: `def contacts(s: Sonare)`, e lê `s.contacts`. Importe `Sonare` só sob
-  `TYPE_CHECKING`.
-- Tabelas próprias: a área cria com `CREATE TABLE IF NOT EXISTS` no seu `boot`, num módulo seu. Consultas
-  sempre com parâmetros e SQL literal (o bandit recusa SQL montado por f-string ou concatenação).
-- Nada de SIP nem de disco durante a renderização. A tela só lê o estado.
-- Comandos da engine voltam na hora; o resultado chega depois como evento em `on_event`.
-- Dado ausente aparece como "—" (`sonare.fmt.measured`), nunca como zero.
-- Nenhum botão sem ação, nenhum dado fictício. O que não der para fazer fica fora da tela e entra em
-  `docs/feature-matrix.md` como "falta" ou "bloqueado".
+- The area's state is an `ardor.State` that lives in a field of `Sonare` (`s.contacts`, `s.tools`...).
+  The handlers are methods of that class: `Button(on_click=ContactsState.add)`. Ardor finds the
+  sub-state by its class.
+- `boot(self)` runs once when the app opens. `on_event(self, event)` receives each engine event
+  (`telephony/models.py`, type `Event`). Both already run inside a handler: you can assign to `self`
+  and call `toast()`.
+- A sub-state cannot see the root state. Whatever it needs from outside comes from
+  `sonare.runtime.rt()`: `rt().store` (SQLite; `rt().store.db` is the connection), `rt().engine`
+  (commands), `rt().journal` (signaling, RTP and logs in memory), `rt().vault`. To dial:
+  `sonare.actions.dial(text)`, which raises `ValueError` with the message for the user.
+- The screen receives the root state: `def contacts(s: Sonare)`, and reads `s.contacts`. Import
+  `Sonare` only under `TYPE_CHECKING`.
+- Own tables: the area creates them with `CREATE TABLE IF NOT EXISTS` in its `boot`, in a module of
+  its own. Queries always use parameters and literal SQL (bandit rejects SQL built by f-string or
+  concatenation).
+- No SIP and no disk during rendering. The screen only reads the state.
+- Engine commands return at once; the result arrives later as an event in `on_event`.
+- Missing data shows as "—" (`sonare.fmt.measured`), never as zero.
+- No button without an action, no made-up data. What cannot be done stays off the screen and goes
+  into `docs/feature-matrix.md` as "missing" or "blocked".
 
-## Idiomas
+## Languages
 
-O texto no código é o inglês; logs, erros técnicos e comentários também. `from sonare.i18n import t`:
+The text in the code is English; logs, technical errors and comments too. `from sonare.i18n import t`:
 
 ```python
 Button(t('New account'))
 Text(t('{n} calls', n=len(records)))
-Stat(t('Missed', ctx='plural'), n)  # mesmo inglês, outra tradução
+Stat(t('Missed', ctx='plural'), n)  # same English, another translation
 ```
 
-- Marque com `t()` tudo o que o usuário lê; não marque `key=`, ícones, classes nem texto técnico SIP.
-- A tradução fica em `src/sonare/locale/<código>/*.json`, um objeto `{"texto em inglês": "tradução"}`
-  com os mesmos `{campos}`. O que faltar aparece em inglês. Com `ctx=`, a chave é `contexto|texto`.
-- `tests/test_i18n.py` falha se um texto marcado não tem tradução, se sobra chave no catálogo ou se os
-  campos não batem.
-- Para acrescentar um idioma: crie `locale/<código>/`, copie os JSON de `locale/pt-BR/`, traduza os valores
-  e ponha o nome em `i18n.NAMES`.
-- Logs, mensagens de erro técnico e nomes de comando da engine não passam por `t()`: ficam em inglês.
-- O idioma vem do que Ajustes › Geral gravou, de `SONARE_LANG` ou do sistema, nessa ordem, e vale desde a abertura.
-  Sem nenhum deles (ou com o sistema em outro idioma que não o português), vale o inglês. Os testes fixam `pt-BR`.
-- Desde o Ardor 0.0.32 todo texto embutido nele é inglês. O que o usuário vê e o Ardor deixa trocar passa por
-  `t()`: `Appearance(labels=)` (`LOOK_LABELS`), `label=` do `Menubar`, `no=`/`cancel=` de `confirm` e `prompt`,
-  `submit_label=` da paleta, `aria_label=` do `Switch`. Falta o que o Ardor não deixa trocar (veja a nota no fim).
+- Mark with `t()` everything the user reads; do not mark `key=`, icons, classes or technical SIP text.
+- The translation lives in `src/sonare/locale/<code>/*.json`, one object `{"English text": "translation"}`
+  with the same `{fields}`. Whatever is missing shows in English. With `ctx=`, the key is `context|text`.
+- `tests/test_i18n.py` fails if a marked text has no translation, if the catalog has a leftover key, or
+  if the fields do not match.
+- To add a language: create `locale/<code>/`, copy the JSON files from `locale/pt-BR/`, translate the
+  values and add the name to `i18n.NAMES`.
+- Logs, technical error messages and engine command names do not go through `t()`: they stay in English.
+- The language comes from what Settings › General saved, from `SONARE_LANG` or from the system, in that
+  order, and applies from startup. With none of them (or with the system in a language other than
+  Portuguese), English applies. The tests pin `pt-BR`.
+- Since Ardor 0.0.32 all text built into Ardor is English. What the user sees and Ardor lets you change
+  goes through `t()`: `Appearance(labels=)` (`LOOK_LABELS`), the `label=` of `Menubar`, the `no=`/`cancel=`
+  of `confirm` and `prompt`, the palette's `submit_label=`, the `Switch`'s `aria_label=`. What Ardor does
+  not let you change is missing (see the note at the end).
 
-## Ardor: o que não é óbvio
+## Ardor: what is not obvious
 
-- O estado é um dataclass congelado; listas são tuplas de dataclasses congeladas. `Field` é o texto de um
-  `Input`: `Input(s.contacts.name)`; para limpar, `self.name = Field()`.
-- `Switch(ContactsState.favorite)` e `Select(ContactsState.kind, opções)` ligam direto num campo da classe.
-- `on_click=Handler, value=x` chama `handler(self, x)`; `on_change` chama `handler(self, valor)`.
-- `Button` não aceita filhos: só `text` e `icon`. Botão só com ícone leva `tooltip=`.
-- Props de layout: `gap`, `pad`, `grow`, `width`, `height`, `align`, `justify`. Não existe `max_width`.
-- Dê `key=` estável a tudo o que se repete numa lista e ao que os testes clicam.
-- Sub-view (função geradora) não vai como argumento de um componente: use o bloco
+- The state is a frozen dataclass; lists are tuples of frozen dataclasses. `Field` is the text of an
+  `Input`: `Input(s.contacts.name)`; to clear it, `self.name = Field()`.
+- `Switch(ContactsState.favorite)` and `Select(ContactsState.kind, options)` bind straight to a field of
+  the class.
+- `on_click=Handler, value=x` calls `handler(self, x)`; `on_change` calls `handler(self, value)`.
+- `Button` does not accept children: only `text` and `icon`. An icon-only button takes `tooltip=`.
+- Layout props: `gap`, `pad`, `grow`, `width`, `height`, `align`, `justify`. There is no `max_width`.
+- Give a stable `key=` to everything that repeats in a list and to what the tests click.
+- A sub-view (generator function) does not go as a component argument: use the block
   `with Card(): yield sub_view(s)`.
-- Em `Html(t"...")`, `{{` é chave literal: um dicionário de estilo se escreve `style={ {'left': x} }`.
-- Efeitos só dentro de handler: `toast`, `confirm`, `prompt`, `open_file`, `save_file`, `copy`, `every`,
+- In `Html(t"...")`, `{{` is a literal brace: a style dictionary is written `style={ {'left': x} }`.
+- Effects only inside a handler: `toast`, `confirm`, `prompt`, `open_file`, `save_file`, `copy`, `every`,
   `navigate`.
-- As assinaturas estão em `.venv/lib/python3.15/site-packages/ardor/` (README do projeto:
-  <https://github.com/oornnery/ardor>). O pacote no PyPI é `pyardor` (`import ardor`); a versão vai fixada em
-  `pyproject.toml`. Ícones: nomes do Lucide; um nome errado dá erro com sugestões.
-- Itens de menu e da paleta levam `key=` (`item('new-contact', ...)` em `ui/commands.py`): o evento é
-  `item:<chave>`, não a posição. Os testes acham o item pelo texto e mandam `item["i"]`.
-- A paleta liga para o que se digita: `CommandPalette(on_submit=Sonare.dial_typed, submit_label=...)`. A linha só
-  aparece quando nenhum comando casa com o texto.
-- Painéis lado a lado são `Resizable(stack_below=...)` (`desk/panes.py`): mais estreito que isso o Ardor empilha
-  os painéis, tira o divisor e põe a classe `stacked`, que o CSS de cada página usa. A largura é a da área da
-  página, não a da janela. O telefone fixo é um `SidePanel`; a largura fica em `dock_width` e no banco.
-- Abrir uma pasta no sistema: `sonare.folder.open_folder` (cria a pasta antes; `open_path` exige que exista).
-  `focus_window()` traz a janela para a frente; escondida na bandeja ela precisa de `window('show')` antes
-  (`Sonare._raise`).
-- Fechar para a bandeja: `App(on_close=Sonare.shutdown)` chama `keep_open()` e `window('hide')` quando
-  `DeskState.hides_on_close()` (opção ligada e `Tray.running`); `quit_app()` ignora o `keep_open()`. O
-  `Tester` testa com `try_close()` (devolve `False` se o app ficou aberto).
-- Gravação no player: `media_url(arquivo)` dentro de um `<audio>` (`ui/player.py`). `App(media=...)` é fixo ao
-  montar (`app.media_folders`: a pasta padrão e a de Ajustes), então uma pasta trocada depois só toca ao
-  reabrir. Em `--web` não há `Range`; na janela nativa a URL é `file://`.
-- `NavItem(badge=)` mostra as não lidas no item Mensagens (`views.unread`); `ChatMessage(markdown=False)`
-  mostra o corpo do SIP MESSAGE como texto puro; `Text(truncate=True)` e a descrição do `Item` mostram o texto
-  inteiro no hover, então as prévias só são cortadas a 400 caracteres (`PREVIEW`).
-- Textos fixos no JavaScript do Ardor não passam por `t()`: o rodapé da paleta ("move", "open", "close"),
-  "No results", o `aria-label` da alça do `SidePanel` e do botão de copiar do `Code`, e os nomes das cores base
-  do painel Aparência. Ficam em inglês em qualquer idioma até o Ardor aceitá-los como props.
+- The signatures are in `.venv/lib/python3.15/site-packages/ardor/` (project README:
+  <https://github.com/oornnery/ardor>). The PyPI package is `pyardor` (`import ardor`); the version is
+  pinned in `pyproject.toml`. Icons: Lucide names; a wrong name gives an error with suggestions.
+- Menu and palette items take `key=` (`item('new-contact', ...)` in `ui/commands.py`): the event is
+  `item:<key>`, not the position. The tests find the item by its text and send `item["i"]`.
+- The palette reacts to what is typed: `CommandPalette(on_submit=Sonare.dial_typed, submit_label=...)`.
+  The line only appears when no command matches the text.
+- Side-by-side panes are `Resizable(stack_below=...)` (`desk/panes.py`): narrower than that, Ardor stacks
+  the panes, removes the divider and adds the `stacked` class, which each page's CSS uses. The width is
+  that of the page area, not the window. The fixed phone is a `SidePanel`; its width is in `dock_width`
+  and in the database.
+- To open a folder in the system: `sonare.folder.open_folder` (creates the folder first; `open_path`
+  requires it to exist). `focus_window()` brings the window to the front; hidden in the tray, it needs
+  `window('show')` first (`Sonare._raise`).
+- Close to tray: `App(on_close=Sonare.shutdown)` calls `keep_open()` and `window('hide')` when
+  `DeskState.hides_on_close()` (option on and `Tray.running`); `quit_app()` ignores `keep_open()`. The
+  `Tester` tests with `try_close()` (returns `False` if the app stayed open).
+- Recording playback: `media_url(file)` inside an `<audio>` (`ui/player.py`). `App(media=...)` is fixed at
+  mount (`app.media_folders`: the default folder and the one from Settings), so a folder changed later only
+  plays after reopening. In `--web` there is no `Range`; in the native window the URL is `file://`.
+- `NavItem(badge=)` shows the unread count on the Messages item (`views.unread`); `ChatMessage(markdown=False)`
+  shows the SIP MESSAGE body as plain text; `Text(truncate=True)` and the `Item` description show the full
+  text on hover, so previews are only cut at 400 characters (`PREVIEW`).
+- Fixed texts in Ardor's JavaScript do not go through `t()`: the palette footer ("move", "open", "close"),
+  "No results", the `aria-label` of the `SidePanel` handle and of the `Code` copy button, and the names of
+  the base colors in the Appearance panel. They stay in English in any language until Ardor accepts them as props.
 
-## Testes
+## Tests
 
-`tests/conftest.py` dá a fixture `desk`: a aplicação montada sem janela (`desk.ui` é o `Tester` do Ardor),
-com banco em memória e uma engine falsa. `desk.engine.commands` guarda os comandos pedidos;
-`desk.emit(evento, ...)` entrega eventos como a engine faria. Veja `tests/test_app.py`.
+`tests/conftest.py` provides the `desk` fixture: the app mounted without a window (`desk.ui` is Ardor's
+`Tester`), with an in-memory database and a fake engine. `desk.engine.commands` stores the requested commands;
+`desk.emit(event, ...)` delivers events the way the engine would. See `tests/test_app.py`.
 
-- `desk.ui.navigate('contacts')`, `desk.ui.click(key_ou_texto)`, `desk.ui.type(key, texto)`,
-  `desk.ui.change(key, valor)`, `desk.ui.texts()`, `desk.ui.toasts`, `desk.ui.answer('yes')`.
-- Nome do teste diz o comportamento: `test_ended_call_survives_in_the_history`.
-- Lógica pura (parsers, regras) ganha teste de unidade sem a interface.
+- `desk.ui.navigate('contacts')`, `desk.ui.click(key_or_text)`, `desk.ui.type(key, text)`,
+  `desk.ui.change(key, value)`, `desk.ui.texts()`, `desk.ui.toasts`, `desk.ui.answer('yes')`.
+- The test name says the behavior: `test_ended_call_survives_in_the_history`.
+- Pure logic (parsers, rules) gets a unit test without the interface.
 
-Um teste headless não garante o visual. Antes de dar uma tela por pronta, abra a janela:
-`uv run python -m sonare --screenshot /caminho/tela.png --size 1440x900` (Linux com Qt).
+A headless test does not guarantee the look. Before calling a screen done, open the window:
+`uv run python -m sonare --screenshot /path/screen.png --size 1440x900` (Linux with Qt).

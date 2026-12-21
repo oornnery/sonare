@@ -1,58 +1,59 @@
 # Design system
 
-O Sonare usa os componentes e os tokens do Ardor (estilo shadcn). O que é próprio está em
-`ui/shell.css`, `diagnostics/ladder.css` e `automation/flow.css`, sempre com as variáveis de cor do Ardor.
+Sonare uses the Ardor components and tokens (shadcn style). What is its own lives in
+`ui/shell.css`, `diagnostics/ladder.css` and `automation/flow.css`, always with the Ardor color
+variables.
 
-## Princípios
+## Principles
 
-- **Densidade compacta** (`density='compact'`): é uma ferramenta de trabalho.
-- **Uma ação primária por tela**: Ligar, Nova conta, Salvar. O resto é `ghost` ou `outline`.
-- **Ícone com dica**: botão só de ícone sempre tem `tooltip=`.
-- **Cor carrega estado, não enfeite**: verde registrado ou 2xx, amarelo tocando ou em andamento,
-  vermelho 4xx a 6xx ou falha.
-- **Seleção é um fundo neutro**: a linha escolhida ganha `var(--muted)`. Nunca borda ou faixa lateral
-  colorida.
-- **Monoespaçada para o que se copia**: URI, Call-ID, código SIP, mensagem bruta.
-- **Vazio explicado**: toda lista vazia diz o que vai aparecer ali e como.
+- **Compact density** (`density='compact'`): it is a work tool.
+- **One primary action per screen**: Call, New account, Save. The rest is `ghost` or `outline`.
+- **Icon with a tooltip**: an icon-only button always has `tooltip=`.
+- **Color carries state, not decoration**: green for registered or 2xx, yellow for ringing or in
+  progress, red for 4xx to 6xx or failure.
+- **Selection is a neutral fill**: the chosen row gets `var(--muted)`. Never a colored border or side
+  stripe.
+- **Monospace for what gets copied**: URI, Call-ID, SIP code, raw message.
+- **Empty state explained**: every empty list says what will appear there and how.
 
-## Espaçamento
+## Spacing
 
-Uma escala só, no app inteiro (`ui/shell.css` sobrescreve o padrão do Ardor):
+One scale for the whole app (`ui/shell.css` overrides the Ardor default):
 
-| Onde                              | Valor          |
-| --------------------------------- | -------------- |
-| Dentro de um cartão               | 1rem           |
-| Entre os blocos de um cartão      | 0.75rem        |
-| Entre cartões e colunas da página | 1rem           |
-| Entre controles de um mesmo grupo | 0.5rem         |
-| Linha de lista                    | 0.5rem 0.75rem |
+| Where                                 | Value          |
+| ------------------------------------- | -------------- |
+| Inside a card                         | 1rem           |
+| Between the blocks of a card          | 0.75rem        |
+| Between cards and columns of the page | 1rem           |
+| Between controls of the same group    | 0.5rem         |
+| List row                              | 0.5rem 0.75rem |
 
-## Classes de `ui/shell.css`
+## Classes in `ui/shell.css`
 
-| Classe                     | Uso                                                                   |
-| -------------------------- | --------------------------------------------------------------------- |
-| `.pane-head`, `.pane-bar`  | Cabeçalho de filtros e barra de contagem de um cartão sem padding     |
-| `.pane-body`               | Corpo rolável desse cartão                                            |
-| `.list`, `.list.inset`     | Lista de linhas compactas; `inset` alinha o texto ao título do cartão |
-| `.pair`                    | Dois controles lado a lado, com a mesma largura                       |
-| `.panel`                   | Painel com borda dentro de um cartão (escada SIP)                     |
-| `.call-head`, `.big-timer` | Cabeçalho da chamada e o cronômetro                                   |
-| `.metrics`, `.metric`      | Faixa de métricas (codec, MOS, jitter, RTT, perda)                    |
-| `.dialer`, `.fab-timer`    | Telefone flutuante e o cronômetro ao lado do botão                    |
+| Class                      | Use                                                                    |
+| -------------------------- | ---------------------------------------------------------------------- |
+| `.pane-head`, `.pane-bar`  | Filter header and count bar of a card without padding                  |
+| `.pane-body`               | Scrollable body of that card                                           |
+| `.list`, `.list.inset`     | List of compact rows; `inset` aligns the text with the card title      |
+| `.pair`                    | Two controls side by side, with the same width                         |
+| `.panel`                   | Bordered panel inside a card (SIP ladder)                              |
+| `.call-head`, `.big-timer` | Call header and the timer                                              |
+| `.metrics`, `.metric`      | Metrics strip (codec, MOS, jitter, RTT, loss)                          |
+| `.dialer`, `.fab-timer`    | Floating phone and the timer next to the button                        |
 
-## Moldura
+## Frame
 
-Menu (Arquivo, Exibir, Chamada, Ajuda), barra lateral recolhível (Ctrl+B) com as páginas e o resumo das
-contas, cabeçalho com voltar, avançar, busca (Ctrl+K), estado da engine e tema, barra de estado embaixo.
-O telefone é um botão redondo no canto, com o discador num painel (Ctrl+D). A chamada que toca aparece
-no topo de qualquer tela.
+Menu (File, View, Call, Help), collapsible sidebar (Ctrl+B) with the pages and the account summary,
+header with back, forward, search (Ctrl+K), engine status and theme, status bar at the bottom. The
+phone is a round button in the corner, with the dialer in a panel (Ctrl+D). The ringing call appears
+at the top of any screen.
 
-## Tema
+## Theme
 
-Claro, escuro ou o do sistema; Ajustes › Aparência muda cor base, destaque, raio e escala.
+Light, dark or the system one; Settings › Appearance changes base color, accent, radius and scale.
 
-## Acessibilidade
+## Accessibility
 
-- Os componentes do Ardor trazem foco visível, papéis ARIA e navegação por teclado.
-- Estado nunca é só cor: há sempre texto ao lado do ponto colorido.
-- Não conferido: leitor de tela e contraste medido.
+- The Ardor components have visible focus, ARIA roles and keyboard navigation.
+- State is never only color: there is always text next to the colored dot.
+- Not checked: screen reader and measured contrast.

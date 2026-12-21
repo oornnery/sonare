@@ -2,147 +2,149 @@
 
 ## 0.0.12
 
-- Aviso de versão nova, desligado por padrão (Ajustes › Geral): mostra no Início e abre a página.
-- Instalador de Windows (.msi) e release pelo GitHub a cada tag `vX.Y.Z` (workflow `publish`).
-- Painel no menu lateral (taxa de sucesso, MOS, gráficos por período).
-- Logs mostra os erros e avisos do PJSIP; um certificado TLS recusado aparece com a causa.
-- Ajustes › Rede só oferece os transportes que a simple-phone instalada suporta.
-- pt-BR: gênero e número certos ("Todas as chamadas", "Todos os scripts", conta "Desligada").
-- simple-phone 0.1.31: motor SIP novo (PJSIP 2.18, desde a 0.1.30); nada muda no uso do Sonare.
-- Extra `voz` instala em qualquer Python; no 3.15 vem sem os motores de voz, até o ONNX Runtime
-  publicar a wheel.
-- Ferramentas › Engine mostra os transportes do build. A documentação dizia que não havia TLS; há.
-- simple-phone 0.1.29: fechar e reabrir a mesma conta rápido funciona direto; saiu o contorno do
-  Sonare.
+- Documentation in English first, with screenshots in the README; the Portuguese one lives in
+  `docs/pt-BR/`.
+- The direct account's label follows the interface language (it showed in Portuguese under English).
+- An accounts file nested too deep is refused on any Python build.
+- New version notice, off by default (Settings › General): shows on Home and opens the release page.
+- Windows installer (.msi) and a GitHub release for each `vX.Y.Z` tag (`publish` workflow).
+- Dashboard in the side menu (success rate, MOS, charts by period).
+- Logs shows the PJSIP errors and warnings; a refused TLS certificate shows with its cause.
+- Settings › Network only offers the transports the installed simple-phone supports.
+- pt-BR: right gender and number ("Todas as chamadas", "Todos os scripts", account "Desligada").
+- simple-phone 0.1.31: new SIP engine (PJSIP 2.18, since 0.1.30); nothing changes in how Sonare is used.
+- The `voz` extra installs on any Python; on 3.15 it comes without the voice engines, until ONNX Runtime
+  publishes the wheel.
+- Tools › Engine shows the transports in the build. The documentation said there was no TLS; there is.
+- simple-phone 0.1.29: closing and reopening the same account quickly works directly; the Sonare
+  workaround is gone.
 
 ## 0.0.11
 
-- Código em inglês: textos da interface, comentários, docstrings, logs e erros técnicos. O
-  português passou a ser o catálogo `locale/pt-BR`.
-- `t(texto, ctx=...)`: o mesmo inglês com traduções diferentes ("Perdida" num selo, "Perdidas" no
-  total; "Chamada" e "Ligar").
-- Logs, erros técnicos e nomes de comando da engine sempre em inglês, qualquer que seja o
-  idioma da tela (origens: account, call, register, command, ringtone, recording).
-- Scripts: passos Notificar (notificação do sistema) e Webhook (POST com JSON, assinado com
-  HMAC quando há segredo; a etapa falha se a resposta não for 2xx).
-- Início: no Personalizar, os cartões se arrastam entre as colunas, no lugar das setas.
-- Escada SIP estreita: a seta mostra só o método (o endereço fica na mensagem), sem texto
-  cortado.
-- Scripts: o gatilho Registro mostra o nome da conta, não o id.
-- Contatos: o cartão Monitorados mostra uma bolinha com o estado, sem repetir o número e sem
-  quebrar a linha.
-- Histórico em janela estreita: a escada SIP e a mensagem, uma sob a outra, têm altura própria
-  e o detalhe rola, em vez de as duas se espremerem na mesma altura.
-- simple-phone 0.1.28: mudar os codecs vale da próxima chamada, sem reconectar nem derrubar
-  chamadas; PDD e "Encerrada por" vêm do simple-phone (certos também entre duas contas do mesmo
-  app) e ficam guardados no histórico; a faixa de RTP de cada conta é a do simple-phone.
+- English code: interface texts, comments, docstrings, logs and technical errors. Portuguese became the
+  `locale/pt-BR` catalog.
+- `t(text, ctx=...)`: the same English with different translations ("Missed" on a badge, "Missed" in the
+  total; "Call" as a noun and as a verb).
+- Logs, technical errors and engine command names always in English, whatever the screen language
+  (origins: account, call, register, command, ringtone, recording).
+- Scripts: Notify steps (system notification) and Webhook (POST with JSON, signed with HMAC when there is
+  a secret; the step fails if the response is not 2xx).
+- Home: in Customize, cards are dragged between columns, in place of the arrows.
+- Narrow SIP ladder: the arrow shows only the method (the address stays in the message), no cut text.
+- Scripts: the Registration trigger shows the account name, not the id.
+- Contacts: the Monitored card shows a dot with the state, without repeating the number and without
+  breaking the line.
+- History in a narrow window: the SIP ladder and the message, one under the other, have their own height
+  and the detail scrolls, instead of both being squeezed into the same height.
+- simple-phone 0.1.28: changing codecs takes effect from the next call, without reconnecting or dropping
+  calls; PDD and "Ended by" come from simple-phone (correct even between two accounts of the same app) and
+  are kept in the history; each account's RTP range is the one from simple-phone.
 
-## 0.0.10 · ainda sem release
+## 0.0.10 · unreleased
 
-- Ardor 0.0.36: contagem de não lidas em Mensagens na barra lateral, Fechar para a bandeja,
-  gravação tocando na própria página, mensagens SIP em texto puro, nome inteiro ao passar o mouse.
-- simple-phone 0.1.26: salvar, desligar ou remover uma conta fecha só ela; as chamadas das outras
-  contas seguem.
+- Ardor 0.0.36: unread count in Messages in the side bar, Close to tray, recording playing on its own page,
+  SIP messages as plain text, full name on hover.
+- simple-phone 0.1.26: saving, hanging up or removing an account closes only that one; the calls of the
+  other accounts continue.
 
-## 0.0.9 · ainda sem release
+## 0.0.9 · unreleased
 
-- Ardor 0.0.32 (`pyardor`): Ctrl+K liga para o que foi digitado, itens de menu com chave, Abrir
-  pasta (gravações e dados), avisos embaixo no meio, divisórias que empilham sozinhas, telefone
-  fixo com largura salva, Logs pausam ao rolar para cima, painel Aparência traduzido.
-- Inglês é o idioma padrão; português segue nos Ajustes.
-- Chamadas antigas pela conta direta mostram o rótulo no idioma atual.
+- Ardor 0.0.32 (`pyardor`): Ctrl+K calls what was typed, menu items with keys, Open folder (recordings and
+  data), alerts at the bottom center, dividers that stack on their own, fixed phone with saved width, Logs
+  pause when scrolling up, Appearance panel translated.
+- English is the default language; Portuguese stays in Settings.
+- Old calls through the direct account show the label in the current language.
 
-## 0.0.8 · ainda sem release
+## 0.0.8 · unreleased
 
-- Contatos e Mensagens: mesmo cabeçalho de lista, busca e filtro Não lidas em Mensagens, contagem
-  de não lidas, balões nos dois lados com dia e hora, mensagem não entregue com motivo e Tentar de
-  novo, links entre contato, conversa e Histórico.
-- Correções: conta de envio errada, não lidas contadas na conversa aberta, conversa apagada que
-  ficava aberta, contato com número sem host tratado como desconhecido.
-- Janela estreita: o painel aberto enche a altura, sem moldura dupla na conversa.
+- Contacts and Messages: same list header, search and Unread filter in Messages, unread count, bubbles on
+  both sides with day and time, undelivered message with its reason and Try again, links between contact,
+  conversation and History.
+- Fixes: wrong sending account, unread counted in the open conversation, deleted conversation that stayed
+  open, contact with a number without a host treated as unknown.
+- Narrow window: the open panel fills the height, no double frame in the conversation.
 
-## 0.0.7 · ainda sem release
+## 0.0.7 · unreleased
 
-- Scripts: passos Falar (TTS) e Ouvir (STT, com "deve conter"), gatilhos Registro e Depois de.
-- Ajustes › Voz: voz do Piper, modelo do Whisper e idioma; nada é baixado sozinho.
-- Extra opcional `voz` (`simple-phone[stt,tts]`).
-- Bandeja no Linux só com AppIndicator.
+- Scripts: Speak (TTS) and Listen (STT, with "must contain") steps, Registration and After triggers.
+- Settings › Voice: Piper voice, Whisper model and language; nothing is downloaded on its own.
+- Optional `voz` extra (`simple-phone[stt,tts]`).
+- Tray on Linux only with AppIndicator.
 
-## 0.0.6 · ainda sem release
+## 0.0.6 · unreleased
 
-- Gravação: player com tocar, pausar, parar e posição.
-- Chamada: PDD e "Encerrada por" na faixa, no relatório e no resumo.
-- Início: cartões Avisos, Qualidade e Modo.
-- Ajustes › Geral: iniciar com o sistema (Linux e Windows), iniciar minimizado, sempre no topo salvo.
-- Discador: tom nas teclas ligado de fábrica, tocado na hora pela tela.
-- Histórico: filtro de direção com "Ambas", sem cortar.
+- Recording: player with play, pause, stop and position.
+- Call: PDD and "Ended by" in the strip, in the report and in the summary.
+- Home: Alerts, Quality and Mode cards.
+- Settings › General: start with the system (Linux and Windows), start minimized, always on top saved.
+- Dialer: key tones on by default, played instantly by the screen.
+- History: direction filter with "Both", no cut text.
 
-## 0.0.5 · ainda sem release
+## 0.0.5 · unreleased
 
-- Histórico: notas e etiquetas por chamada (entram na busca), filtro Scripts, período (Hoje, Ontem,
-  7 e 30 dias, datas), limpar por idade e Copiar resumo.
-- Atalhos de chamada (Ctrl+Enter, Ctrl+E, Ctrl+M, Ctrl+H, Ctrl+T, Ctrl+Shift+R, Ctrl+N, Ctrl+F), lista
-  de Atalhos tirada das teclas reais.
-- Ctrl+K: Ligar para um número, comandos da chamada ao vivo e seções de Ajustes.
-- Menus: Novo contato e script, Importar contatos, Reconectar contas, zoom, tela cheia, sempre no
-  topo, menu Chamada completo e Sobre o Sonare.
-- Bandeja no Wayland pelo PyGObject (precisa do AppIndicator do sistema).
+- History: notes and tags per call (they enter the search), Scripts filter, period (Today, Yesterday, 7 and
+  30 days, dates), clear by age and Copy summary.
+- Call shortcuts (Ctrl+Enter, Ctrl+E, Ctrl+M, Ctrl+H, Ctrl+T, Ctrl+Shift+R, Ctrl+N, Ctrl+F), Shortcuts list
+  taken from the real keys.
+- Ctrl+K: Call a number, live call commands and Settings sections.
+- Menus: New contact and script, Import contacts, Reconnect accounts, zoom, full screen, always on top,
+  complete Call menu and About Sonare.
+- Tray on Wayland through PyGObject (needs the system AppIndicator).
 
-## 0.0.4 · ainda sem release
+## 0.0.4 · unreleased
 
-- Cabeçalho: sino de Não perturbe em todas as contas (mostra quantas estão), claro/escuro e tema em
-  botões separados.
-- Chamada: ao ligar ou atender, o Histórico abre na chamada com a escada; Ligar vira Desligar.
-- Divisórias arrastáveis em Contatos, Histórico, Mensagens, Logs e entre escada e mensagem SIP; o
-  tamanho fica salvo. O telefone fixo na lateral alarga arrastando o canto.
-- Histórico: mensagem SIP com realce (linha inicial, cabeçalhos, SDP), avatar e margens alinhados,
-  chamada encerrada só com os botões que funcionam.
-- Contas: codecs no editor, método de DTMF (RFC 4733, SIP INFO, na banda), toque de chamada
-  (padrão, mudo ou WAV), atender depois de N segundos. Salvar uma conta aberta não falha mais.
-- Chamada recebida: recusar com 486 ou 480, mídia antecipada (183), tom nas teclas, notificação do
-  sistema com Atender e Recusar, ícone na bandeja (Abrir, Não perturbe, Sair).
-- Exportar e importar tudo num arquivo só, com `config.toml`, contatos e scripts; valida antes, faz
-  cópia de segurança e não leva senhas. Também no menu Arquivo.
-- Scripts: modelos só no Novo script. Mensagens, Logs e Ferramentas com o cabeçalho das outras
-  páginas. Avisos embaixo, no meio, sem cobrir botões.
-- Idioma: o escolhido em Ajustes vence o `SONARE_LANG`; ao trocar, o app oferece fechar.
+- Header: Do not disturb bell on all accounts (shows how many are on), light/dark and theme in separate
+  buttons.
+- Call: when calling or answering, History opens on the call with the ladder; Call becomes Hang up.
+- Dividers that can be dragged in Contacts, History, Messages, Logs and between the ladder and the SIP
+  message; the size is kept. The fixed phone on the side widens by dragging the corner.
+- History: SIP message with highlighting (start line, headers, SDP), aligned avatar and margins, ended call
+  with only the buttons that work.
+- Accounts: codecs in the editor, DTMF method (RFC 4733, SIP INFO, in-band), call ringtone (default, silent
+  or WAV), answer after N seconds. Saving an open account no longer fails.
+- Incoming call: decline with 486 or 480, early media (183), key tones, system notification with Answer and
+  Decline, tray icon (Open, Do not disturb, Quit).
+- Export and import everything in a single file, with `config.toml`, contacts and scripts; validates first,
+  makes a safety copy and carries no passwords. Also in the File menu.
+- Scripts: templates only in New script. Messages, Logs and Tools with the same header as the other pages.
+  Alerts at the bottom, in the center, without covering buttons.
+- Language: the one chosen in Settings wins over `SONARE_LANG`; when changed, the app offers to close.
 
-## 0.0.3 · ainda sem release
+## 0.0.3 · unreleased
 
-- Histórico: escada e mensagem SIP lado a lado (uma embaixo da outra em cartão estreito), mensagem em
-  Tabela ou Raw com copiar, linhas de RTP e DTMF, botões da chamada sempre visíveis, gravar à vista e
-  relatório RTP que não espreme em janela estreita.
-- Telefone: DND, Auto e Gravar abaixo do Ligar, botão de mensagem, modo fixo na lateral e cronômetro
-  no cabeçalho.
-- Aparência: o botão de tema abre o painel com modo, cor base, destaque, raio, escala e animações.
-- Início: Personalizar (ordem, coluna e cartões escondidos), nome do contato nos recentes, estado e
-  conta de saída no cartão de contas, Ctrl+1…9 troca a conta de saída.
-- Sair no menu Arquivo, na busca e em Ctrl+Q; pergunta antes se houver chamada.
-- Ajustes, editor de conta e editor de script: barra de salvar sempre visível.
-- Contatos, Contas, Scripts e Logs: telas que não quebram em janela estreita; logs mais densos, com
-  copiar e "Ver a chamada"; zoom no editor de script.
-- Botões e campos lisos em todo o app.
+- History: ladder and SIP message side by side (one under the other in a narrow card), message in Table or
+  Raw with copy, RTP and DTMF lines, call buttons always visible, record in sight and an RTP report that does
+  not squeeze in a narrow window.
+- Phone: DND, Auto and Record below Call, message button, fixed mode on the side and timer in the header.
+- Appearance: the theme button opens the panel with mode, base color, accent, radius, scale and animations.
+- Home: Customize (order, column and hidden cards), contact name in recents, state and outgoing account on
+  the accounts card, Ctrl+1…9 switches the outgoing account.
+- Quit in the File menu, in search and in Ctrl+Q; asks first if there is a call.
+- Settings, account editor and script editor: save bar always visible.
+- Contacts, Accounts, Scripts and Logs: screens that do not break in a narrow window; denser logs, with copy
+  and "See the call"; zoom in the script editor.
+- Flat buttons and fields across the whole app.
 
-## 0.0.2 · ainda sem release
+## 0.0.2 · unreleased
 
-- Início: aba Keep alive com estado, latência, histórico de OPTIONS, botão de OPTIONS agora e chave do monitor por conta.
+- Home: Keep alive tab with state, latency, OPTIONS history, OPTIONS now button and per-account monitor
+  switch.
 
-## 0.0.1 · ainda sem release
+## 0.0.1 · unreleased
 
-Primeira versão.
+First version.
 
-- Contas SIP: Registro, Por IP e Local, várias ao mesmo tempo; chamada direta por IP ou URI; dial plan,
-  regras de discagem, headers extras, keep alive, teste por OPTIONS, duplicar, importar e exportar sem
-  senhas.
-- Chamadas: telefone flutuante, atender, recusar, espera, mudo, DTMF, transferência cega e assistida,
-  conferência, gravação, ganho e escolha de dispositivos.
-- Histórico em SQLite com a sinalização e as estatísticas RTP de cada chamada: escada SIP, log e
-  relatório RTP ao lado da lista.
-- Contatos (CSV e vCard) com BLF, mensagens SIP e chamadas por contato; página de Mensagens.
-- Scripts de teste com editor de fluxo, modelos, gatilhos, entradas e resumo.
-- Logs com causa provável, ferramentas e painel.
-- Ajustes por seção: variáveis, áudio, rede e NAT, gravação, webhooks (HMAC-SHA256), aparência;
-  configuração exportada em .zip sem senhas.
-- Idiomas: português no código e catálogos de tradução por pasta.
-- Senhas no cofre do sistema; nada sai do computador sem o usuário pedir.
-- Uma só janela por usuário; `sonare sip:...` e `tel:...` preenchem o discador.
+- SIP accounts: Registration, By IP and Local, several at the same time; direct call by IP or URI; dial plan,
+  dialing rules, extra headers, keep alive, OPTIONS test, duplicate, import and export without passwords.
+- Calls: floating phone, answer, decline, hold, mute, DTMF, blind and assisted transfer, conference,
+  recording, gain and device choice.
+- History in SQLite with the signaling and RTP statistics of each call: SIP ladder, log and RTP report next
+  to the list.
+- Contacts (CSV and vCard) with BLF, SIP messages and calls per contact; Messages page.
+- Test scripts with a flow editor, templates, triggers, inputs and summary.
+- Logs with likely cause, tools and dashboard.
+- Settings by section: variables, audio, network and NAT, recording, webhooks (HMAC-SHA256), appearance;
+  configuration exported as .zip without passwords.
+- Languages: Portuguese in the code and translation catalogs per folder.
+- Passwords in the system keyring; nothing leaves the computer without the user asking.
+- Only one window per user; `sonare sip:...` and `tel:...` fill in the dialer.

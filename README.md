@@ -1,71 +1,92 @@
 # Sonare
 
-Softphone SIP para desktop, em Python. Faz e recebe chamadas com várias contas ao mesmo tempo e guarda o
-histórico no próprio computador. A interface é do [Ardor](https://github.com/oornnery/ardor) (pacote `pyardor` no PyPI) e a engine SIP
-é o [simple-phone](https://github.com/oornnery/simple-phone), que traz o PJSIP compilado.
+A desktop SIP softphone in Python. It makes and receives calls on several accounts at once and keeps
+the history on your own computer. The interface is [Ardor](https://github.com/oornnery/ardor) (the
+`pyardor` package on PyPI) and the SIP engine is
+[simple-phone](https://github.com/oornnery/simple-phone), which ships PJSIP compiled.
 
-Versão 0.0.12. O que existe, o que falta e o que nunca foi testado com um servidor de verdade está em
-[docs/feature-matrix.md](docs/feature-matrix.md).
+Version 0.0.12. What exists, what is missing and what was never tested against a real server is in
+[docs/feature-matrix.md](docs/feature-matrix.md). Em português: [docs/pt-BR/](docs/pt-BR/README.md).
 
-## Rodar
+![Home: today's numbers, call quality, alerts, accounts and contacts](docs/images/home.png)
 
-Precisa de Python 3.14 ou mais novo e do [uv](https://docs.astral.sh/uv/). No Linux, o áudio usa ALSA.
+## Run
+
+Needs Python 3.14 or newer and [uv](https://docs.astral.sh/uv/). On Linux, audio uses ALSA.
 
 ```bash
 uv sync
 uv run sonare
 ```
 
-Os passos **Falar** e **Ouvir** dos scripts (voz do Piper, transcrição com Whisper) são um extra:
+The **Speak** and **Listen** script steps (Piper voice, Whisper transcription) are an extra:
 
 ```bash
 uv sync --extra voz
 ```
 
-O extra traz só os programas (cerca de 400 MB). A voz `.onnx` e o modelo Whisper você baixa e escolhe em
-Ajustes › Voz: o Sonare não baixa nada sozinho. No Python 3.15 o extra instala sem os motores de voz: use o 3.14.
+The extra brings only the programs (about 400 MB). You download the `.onnx` voice and the Whisper
+model yourself and pick them in Settings › Voice: Sonare downloads nothing on its own. On Python 3.15
+the extra installs without the voice engines: use 3.14.
 
-## O que já faz
+## What it does
 
-- Contas SIP de três tipos (Registro, Por IP e Local), várias ao mesmo tempo, cada uma com o seu estado,
-  dial plan, regras de discagem e keep alive por OPTIONS.
-- Chamada direta para um IP ou uma URI, sem conta nenhuma (`1002@10.0.0.5`).
-- Telefone flutuante (Ctrl+D) em qualquer tela: teclado, contatos, repetir a última chamada (Ctrl+R).
-- Atender, recusar, desligar, espera, mudo, DTMF, gravação, transferência cega e assistida e conferência,
-  em várias chamadas simultâneas.
-- Histórico em SQLite: a lista à esquerda e, à direita, a chamada com a escada SIP, o log e o relatório
-  RTP, ao vivo ou encerrada. Valor não medido aparece como travessão, nunca como zero.
-- Contatos (CSV e vCard) com BLF, mensagens SIP e as chamadas de cada um; página de Mensagens.
-- Scripts de teste: editor de fluxo, modelos, gatilhos (manual, intervalo, cron, chamada recebida, registro,
-  depois de), entradas perguntadas ao rodar, Falar e Ouvir na chamada e resumo por número.
-- Logs com filtro, busca e a causa provável de cada erro; ferramentas (OPTIONS, inspetores de URI e SDP,
-  DNS, códigos SIP).
-- Ajustes por seção: variáveis com ambientes, áudio, rede e NAT, gravação, webhooks assinados, aparência;
-  exportar e importar a configuração num .zip de arquivos TOML (e scripts em JSON), sem senhas.
-- Interface em inglês (o padrão) e português, com catálogos de tradução por idioma (`src/sonare/locale/`).
-- `sonare sip:1002@pbx` abre com o destino no discador; uma só janela por usuário.
-- Bandeja e notificações do sistema; "Fechar para a bandeja" esconde a janela em vez de encerrar; selo de mensagens não lidas na barra lateral.
-- Temas claro, escuro e do sistema; barra lateral recolhível (Ctrl+B); paleta de comandos (Ctrl+K), que também liga para o número ou a URI SIP digitados.
+- SIP accounts of three kinds (Registration, By IP and Local), several at once, each with its own
+  state, dial plan, dial rules and keep alive by OPTIONS.
+- Direct call to an IP or a URI, with no account at all (`1002@10.0.0.5`).
+- Floating phone (Ctrl+D) on any screen: keypad, contacts, redial the last call (Ctrl+R).
+- Answer, decline, hang up, hold, mute, DTMF, recording, blind and attended transfer and conference,
+  on several calls at once.
+- History in SQLite: the list on the left and, on the right, the call with its SIP ladder, log and
+  RTP report, live or ended. A value that was not measured shows as a dash, never as zero.
 
-## Privacidade
+![History: a call with its metrics, SIP ladder and the selected message](docs/images/history.png)
 
-As senhas ficam no cofre do sistema operacional (via `keyring`) ou, se você preferir, só na memória até
-fechar o programa. Nunca vão para o banco, para os logs nem para o que se exporta; a resposta de autenticação SIP é
-ocultada antes de a sinalização ser guardada. Não há telemetria nem serviço externo.
-O padrão é UDP, sem criptografia; TLS e SRTP se ligam em Ajustes e na conta. Detalhes em
-[docs/security.md](docs/security.md).
+- Contacts (CSV and vCard) with BLF, SIP messages and each one's calls; a Messages page.
 
-## Desenvolvimento
+![Contacts](docs/images/contacts.png)
+
+- Test scripts: flow editor, templates, triggers (manual, interval, cron, incoming call,
+  registration, after), inputs asked at run time, Speak and Listen on the call and a summary per
+  number.
+
+![Scripts](docs/images/scripts.png)
+
+- Logs with filter, search and the probable cause of each error; tools (OPTIONS, URI and SDP
+  inspectors, DNS, SIP codes); a Dashboard with rates, MOS and charts per period.
+- Settings by section: variables with environments, audio, network and NAT, recording, signed
+  webhooks, appearance; export and import the configuration as a .zip of TOML files (and scripts in
+  JSON), without passwords.
+- Interface in English (the default) and Portuguese, with one translation catalog per language
+  (`src/sonare/locale/`).
+- `sonare sip:1002@pbx` opens with the destination in the dialer; one window per user.
+- System tray and notifications; "Close to tray" hides the window instead of quitting; unread
+  message badge in the sidebar.
+- Light, dark and system themes; collapsible sidebar (Ctrl+B); command palette (Ctrl+K), which also
+  calls the number or SIP URI you type.
+
+## Privacy
+
+Passwords stay in the operating system's vault (through `keyring`) or, if you prefer, only in memory
+until the program closes. They never go to the database, the logs or anything exported; the SIP
+authentication response is hidden before the signaling is stored. There is no telemetry and no
+external service. The only contact Sonare can make on its own is the new-version check, which is off
+by default. The default transport is UDP, unencrypted; TLS and SRTP are turned on in Settings and on
+the account. Details in [docs/security.md](docs/security.md).
+
+## Development
 
 ```bash
 uv run task check   # ruff, rumdl, ty, bandit, pip-audit, pytest
 uv run task fmt
 ```
 
-Guia de uso em [docs/user-guide/](docs/user-guide/README.md), instalação em
-[docs/installation.md](docs/installation.md), arquitetura em [docs/architecture.md](docs/architecture.md),
-andamento em [docs/log.md](docs/log.md).
+User guide in [docs/user-guide/](docs/user-guide/README.md), installation in
+[docs/installation.md](docs/installation.md), architecture in
+[docs/architecture.md](docs/architecture.md), progress in [docs/log.md](docs/log.md), changes in
+[CHANGELOG.md](CHANGELOG.md). The docs are written in English first; `docs/pt-BR/` is the Portuguese
+translation, updated in the same change.
 
-## Licença
+## License
 
-GPL-2.0-or-later, a mesma do simple-phone, que embute o PJSIP. O Ardor é MIT.
+GPL-2.0-or-later, the same as simple-phone, which embeds PJSIP. Ardor is MIT.

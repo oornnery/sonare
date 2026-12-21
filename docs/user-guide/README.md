@@ -1,255 +1,256 @@
-# Guia do usuário
+# User guide
 
-## Início
+## Home
 
-O resumo do dia (chamadas, atendidas, perdidas, falhas, tempo em linha, MOS médio), os scripts fixados,
-as chamadas recentes, as contas (a aba Keep alive mostra o estado, a latência e os últimos 30 OPTIONS de cada conta, manda um OPTIONS na hora e liga o monitor) e os contatos. Clicar numa conta a escolhe para
-as próximas chamadas.
+The day's summary (calls, answered, missed, failed, time on the line, average MOS), the pinned scripts, the
+recent calls, the accounts (the Keep alive tab shows the state, the latency and the last 30 OPTIONS of each
+account, sends an OPTIONS right away and turns on the monitor) and the contacts. Clicking an account selects
+it for the next calls.
 
-Três cartões cuidam do que pede atenção. **Personalizar** deixa arrastar cada um para outra posição ou coluna, esconde
-e traz de volta, como os outros.
+Three cards handle what needs attention. **Customize** lets you drag each one to another position or column,
+hide it and bring it back, like the others.
 
-- **Avisos**: só problemas de verdade, cada um com o botão que leva ao conserto: a engine parou
-  (Reconectar), contas com falha ou sem registro (abre Contas já filtrada), a pasta das gravações sem
-  permissão de escrita ou com menos de 1 GiB livre (abre Ajustes › Gravação) e o Não perturbe ligado
-  (Desligar). Sem problemas, mostra "Tudo certo".
-- **Qualidade**: das chamadas atendidas nas últimas 24 horas ou 7 dias, o MOS médio, o jitter e a perda
-  recebidos (lidos do RTP guardado de cada chamada), quantas ficaram abaixo do alerta de MOS de Ajustes ›
-  Geral (3,5 se estiver desligado) e o melhor e o pior codec pelo MOS. "—" quando não há medida; o pior
-  codec só aparece com dois ou mais codecs.
-- **Modo**: Não perturbe e Atender automático da conta de saída, Gravar todas e o Não perturbe em todas
-  as contas (o mesmo do sino do cabeçalho). Os dois primeiros ficam desligados na chamada direta, que
-  não tem conta.
+- **Alerts**: only real problems, each with the button that leads to the fix: the engine stopped
+  (Reconnect), accounts with failure or no registration (opens Accounts already filtered), the recordings
+  folder without write permission or with less than 1 GiB free (opens Settings › Recording) and Do not
+  disturb turned on (Turn off). With no problems, it shows "All good".
+- **Quality**: of the answered calls in the last 24 hours or 7 days, the average MOS, the received jitter
+  and loss (read from the RTP saved for each call), how many fell below the MOS alert of Settings › General
+  (3.5 if it is off) and the best and worst codec by MOS. "—" when there is no measurement; the worst codec
+  only appears with two or more codecs.
+- **Mode**: Do not disturb and Auto answer of the outgoing account, Record all calls, and Do not disturb on
+  all accounts (the same as the bell in the header). The first two stay off on the direct call, which has no
+  account.
 
-## Telefone
+## Phone
 
-O botão redondo no canto (Ctrl+D) abre o discador: escolha por onde ligar ("Direto" ou uma conta),
-digite o número ou a URI e pressione Enter. A aba Contatos liga com um clique. Ctrl+R repete a última
-chamada.
+The round button in the corner (Ctrl+D) opens the dialer: choose where to call from ("Direct" or an account),
+type the number or URI and press Enter. The Contacts tab calls with one click. Ctrl+R repeats the last call.
 
-Chamada recebida aparece em qualquer tela com **Atender** e **Recusar**; a seta ao lado de Recusar
-escolhe o código: Ocupado (486) ou Indisponível (480). Enquanto a chamada toca, o toque da conta
-(Contas > editar > Recursos) repete até você atender, recusar ou quem ligou desistir. Não toca com
-Não perturbe, com atendimento automático na hora nem com o toque da conta em Silencioso. Com "Tom nas
-teclas" ligado (o padrão; desliga em Ajustes > Áudio), cada tecla do discador toca o seu tom DTMF na hora; com "Mídia antecipada
-(183)", quem liga já ouve o seu áudio antes de você atender.
+An incoming call appears on any screen with **Answer** and **Decline**; the arrow next to Decline chooses the
+code: Busy (486) or Unavailable (480). While the call rings, the account's ringtone (Accounts > edit > Features)
+repeats until you answer, decline or the caller gives up. It does not ring with Do not disturb, with auto
+answer right away or with the account's ringtone set to Silent. With "Key tones" on (the default; turn it off
+in Settings > Audio), each key of the dialer plays its DTMF tone right away; with "Early media (183)", the
+caller hears their audio before you answer.
 
-## Histórico
+## History
 
-À esquerda, a lista com busca por número, Call-ID, conta, nota ou etiqueta e os filtros Todas,
-Perdidas, Falhas e Scripts (as chamadas que um script discou, com o selo "script" na linha), conta,
-período e direção. O período tem Tudo (o padrão), Hoje, Ontem, 7 dias e 30 dias, que contam o dia de
-hoje, e "Datas…", com início e fim. As chamadas em andamento ficam no topo. À direita, a
-chamada escolhida: cronômetro, codec, MOS, jitter, RTT, perda, PDD e "Encerrada por", os controles
-(Mudo, Espera, Teclado, Transferir, Desligar e o "…") e as abas Ladder SIP, Log, Relatório RTP e
-Notas. Chamada encerrada tem "Ligar de novo" e, se houver, a gravação.
+On the left, the list with search by number, Call-ID, account, note or tag and the filters All, Missed,
+Failed and Scripts (the calls a script dialed, with the "script" badge on the row), account, period and
+direction. The period has All (the default), Today, Yesterday, 7 days and 30 days, which count today, and
+"Dates…", with start and end. Calls in progress stay at the top. On the right, the chosen call: timer, codec,
+MOS, jitter, RTT, loss, PDD and "Ended by", the controls (Mute, Hold, Keypad, Transfer, Hang up and the "…")
+and the tabs SIP Ladder, Log, RTP Report and Notes. An ended call has "Call again" and, if there is one, the
+recording.
 
-- **PDD** (post-dial delay): o tempo do INVITE enviado ao primeiro 180 ou 183, só nas chamadas feitas.
-  "—" se a chamada não tocou do outro lado ou foi recebida.
-- **Encerrada por**: quem mandou o BYE ou o CANCEL ("Você" ou "Outro lado") ou, numa chamada recusada,
-  de que lado veio o código de erro, como "Outro lado (486)". Os dois saem do rastro SIP guardado;
-  "—" quando o rastro não diz.
-- **Gravação**: abaixo dos números há o player do navegador embutido na página (`<audio>`): tocar e
-  pausar, barra de posição, tempo, volume e menu. Só abre arquivos da pasta de gravações (a padrão e a
-  escolhida em Ajustes › Gravação; depois de trocar a pasta, reabra o Sonare para tocar as novas). No modo
-  `--web` o servidor não atende `Range`: ir a outro ponto de uma gravação muito longa pode não funcionar.
-- **Notas**: um texto de até 4000 caracteres e até 20 etiquetas de até 32 caracteres, separadas por
-  vírgula. **Salvar** guarda com a chamada; as etiquetas aparecem na linha da lista e a busca as
-  encontra, e as notas também.
-- **Copiar resumo** (no "…"): quem, conta, direção, início, duração, resultado, codec, MOS, jitter,
-  perda e Call-ID, em texto simples. O que não foi medido não entra.
-- **Limpar o histórico** (a lixeira da lista): escolha apagar as chamadas mais antigas que 7, 30 ou 90
-  dias, ou tudo. Saem do computador a sinalização, o RTP, as notas e a gravação de cada uma. Não há
-  cópia de segurança nem como desfazer.
+- **PDD** (post-dial delay): the time from the INVITE sent to the first 180 or 183, only on calls made. "—"
+  if the call did not ring on the other side or was received.
+- **Ended by**: who sent the BYE or the CANCEL ("You" or "Other side") or, on a declined call, which side the
+  error code came from, such as "Other side (486)". Both come from the saved SIP trace; "—" when the trace does
+  not say.
+- **Recording**: below the numbers there is the browser player embedded in the page (`<audio>`): play and
+  pause, position bar, time, volume and menu. It only opens files from the recordings folder (the default one
+  and the one chosen in Settings › Recording; after changing the folder, reopen Sonare to play the new ones).
+  In `--web` mode the server does not serve `Range`: jumping to another point of a very long recording may not
+  work.
+- **Notes**: a text of up to 4000 characters and up to 20 tags of up to 32 characters, separated by commas.
+  **Save** keeps it with the call; the tags appear on the list row and the search finds them, and so do the
+  notes.
+- **Copy summary** (in the "…"): who, account, direction, start, duration, result, codec, MOS, jitter, loss and
+  Call-ID, as plain text. What was not measured does not go in.
+- **Clear history** (the trash icon on the list): choose to delete the calls older than 7, 30 or 90 days, or
+  all. The signaling, the RTP, the notes and the recording of each one leave the computer. There is no backup
+  and no way to undo.
 
-## Contatos e mensagens
+## Contacts and messages
 
-Contatos com vários números rotulados, favoritos, conta preferida e notas; importação de vCard e de CSV
-(Google, Outlook e o do Sonare). "Monitorar" mostra o estado do ramal (BLF) quando o servidor informa.
-Dentro do contato: Detalhes (números, última chamada, última mensagem, notas), Mensagens e Chamadas. O
-botão Mensagem abre a conversa; "Abrir em Mensagens" leva à página Mensagens e "Ver no Histórico" filtra o
-Histórico pelo número do contato. As abas mostram quantas mensagens não foram lidas.
+Contacts with several labeled numbers, favorites, preferred account and notes; import of vCard and CSV (Google,
+Outlook and Sonare's own). "Monitor" shows the extension's state (BLF) when the server reports it. Inside the
+contact: Details (numbers, last call, last message, notes), Messages and Calls. The Message button opens the
+conversation; "Open in Messages" goes to the Messages page and "View in History" filters History by the
+contact's number. The tabs show how many messages are unread.
 
-A página Mensagens lista todas as conversas, com busca (nome, número ou texto), filtro "Não lidas",
-a hora da última mensagem e a contagem de não lidas, que também aparece como selo no item Mensagens da
-barra lateral ("99+" a partir de 100; um ponto na barra recolhida). O texto das mensagens é puro: `*`, `#` e
-crases aparecem como vieram, sem Markdown. São SIP MESSAGE, fora de chamada: cada mensagem mostra
-a hora, se foi entregue, e as de cada dia ficam sob um rótulo (Hoje, Ontem, a data). Enter envia e
-Shift+Enter quebra a linha. A que não foi entregue mostra o motivo e "Tentar de novo". Na conversa, "Ver
-contato" leva ao contato; fora da agenda, "Salvar contato" cria um. Em janela estreita aparece a lista
-ou a conversa, com a seta para voltar.
+The Messages page lists all conversations, with search (name, number or text), an "Unread" filter, the time of
+the last message and the unread count, which also appears as a badge on the Messages item of the side bar ("99+"
+from 100; a dot on the collapsed bar). Message text is plain: `*`, `#` and backticks appear as they came, with no
+Markdown. These are SIP MESSAGE, outside a call: each message shows the time and whether it was delivered, and
+those of each day sit under a label (Today, Yesterday, the date). Enter sends and Shift+Enter breaks the line. One
+that was not delivered shows the reason and "Try again". In the conversation, "View contact" leads to the contact;
+outside the address book, "Save contact" creates one. In a narrow window the list or the conversation appears,
+with the arrow to go back.
 
-## Contas
+## Accounts
 
-Veja [fluxos de uso](../user-flows.md). Exportar contas gera um JSON sem senhas; a exportação geral de Ajustes é outra.
+See [user flows](../user-flows.md). Exporting accounts generates a JSON with no passwords; the general export in
+Settings is a different one.
 
-No editor de uma conta:
+In an account's editor:
 
-- **Codecs**: a mesma lista de Ajustes > Áudio. Arraste para mudar a ordem; vale na hora e para todas as
-  contas, porque o simple-phone só aceita codecs no endpoint inteiro (mexer reconecta). Sem nenhum
-  escolhido, valem PCMA e PCMU.
-- **DTMF**: como os dígitos saem na chamada: RFC 4733 (o mais aceito), SIP INFO ou in-band (tons no
-  próprio áudio).
-- **Toque**: o do app (gerado pelo Sonare), Silencioso ou um arquivo WAV seu. Se o arquivo sumir, vale o
-  toque do app.
-- **Atender depois de (s)**, de 0 a 30: com "Atender automaticamente" ligado, a chamada toca esse tempo
-  e então é atendida; se quem ligou desistir antes, nada é atendido. 0 atende na hora.
+- **Codecs**: the same list as Settings > Audio. Drag to change the order; it takes effect right away and for all
+  accounts, because simple-phone only accepts codecs for the whole endpoint (changing it reconnects). With none
+  chosen, PCMA and PCMU apply.
+- **DTMF**: how the digits go out on the call: RFC 4733 (the most accepted), SIP INFO or in-band (tones in the audio
+  itself).
+- **Ringtone**: the app's own (generated by Sonare), Silent or a WAV file of yours. If the file goes missing, the
+  app's ringtone applies.
+- **Answer after (s)**, from 0 to 30: with "Auto answer" on, the call rings for that time and is then answered; if
+  the caller gives up before, nothing is answered. 0 answers right away.
 
-Ao importar contas, um DTMF desconhecido volta para RFC 4733 e um WAV que não existe volta para o toque
-do app.
+When importing accounts, an unknown DTMF goes back to RFC 4733 and a WAV that does not exist goes back to the app's
+ringtone.
 
 ## Scripts
 
-Fluxos de teste montados com passos (ligar, esperar, DTMF, verificar qualidade, repetir...). Rodam à mão,
-por intervalo, por cron, quando chega uma chamada, quando uma conta registra ou depois de outro script, e
-só discam para destinos autorizados.
+Test flows built from steps (call, wait, DTMF, check quality, repeat...). They run by hand, by interval, by cron,
+when a call arrives, when an account registers or after another script, and they only dial authorized
+destinations.
 
-### Gatilhos
+### Triggers
 
-| Modo      | Quando roda                                                                                         |
-| --------- | --------------------------------------------------------------------------------------------------- |
-| Registro  | Uma vez cada vez que a conta escolhida (ou qualquer uma) registra; renovar o registro não conta     |
-| Depois de | Depois que o script nomeado termina (e passou, a menos que você desligue), esperando N segundos     |
+| Mode      | When it runs                                                                                                    |
+| --------- | --------------------------------------------------------------------------------------------------------------- |
+| Register  | Once each time the chosen account (or any one) registers; renewing the registration does not count              |
+| After     | After the named script ends (and passed, unless you turn that off), waiting N seconds                           |
 
-Em **Depois de**, o campo do script vazio faz o script rodar depois que o Sonare abre. Quem estiver
-esperando a vez fica na fila: só uma execução roda por vez. Uma cadeia de **Depois de** para depois de
-5 scripts seguidos, para um laço (A depois de B, B depois de A) não rodar para sempre.
+In **After**, an empty script field makes the script run after Sonare opens. Whoever is waiting its turn stays in
+the queue: only one run goes at a time. A chain of **After** that goes past 5 scripts in a row, for a loop (A after
+B, B after A), does not run forever.
 
-### Falar e Ouvir
+### Speak and Listen
 
-Passos do grupo Áudio, para a chamada aberta:
+Steps from the Audio group, for the open call:
 
-- **Falar** diz o texto (aceita `${variável}`) com a voz do Piper escolhida em Ajustes › Voz.
-- **Ouvir** espera até 60 s pela próxima fala do outro lado, transcreve com o Whisper e guarda o texto
-  na variável (padrão `fala`). Em **Deve conter** (sem maiúsculas nem acentos) o passo falha se a frase
-  não vier, ou vai para o rótulo de **Se não conter, ir para**. O texto ouvido aparece só no log da
-  execução, neste computador.
+- **Speak** says the text (accepts `${variable}`) with the Piper voice chosen in Settings › Voice.
+- **Listen** waits up to 60 s for the other side's next speech, transcribes it with Whisper and stores the text in the
+  variable (default `fala`). With **Must contain** (no capitals or accents) the step fails if the phrase does not come,
+  or goes to the label of **If it does not contain, go to**. The heard text appears only in the run log, on this
+  computer.
 
-Os dois pedem o extra `voz` (`uv sync --extra voz`) e um modelo que **você** baixou: o Sonare nunca baixa
-nada. Sem o extra os passos aparecem no editor com o aviso "Instale o Sonare com o extra voz" e a
-execução falha nesse passo, com a mesma mensagem.
+Both need the `voz` extra (`uv sync --extra voz`) and a model that **you** downloaded: Sonare never downloads
+anything. Without the extra the steps appear in the editor with the warning "Install Sonare with the voz extra" and
+the run fails at that step, with the same message.
 
-## Logs e Ferramentas
+## Logs and Tools
 
-- **Logs**: Tudo, Erros, SIP, RTP e DTMF; busca, filtro por conta, pausar, copiar e limpar. A linha
-  escolhida mostra a mensagem SIP inteira e a causa provável do erro.
-- **Ferramentas**: OPTIONS, inspetores de URI, SDP e mensagem, códigos SIP, DNS, plano de discagem.
+- **Logs**: All, Errors, SIP, RTP and DTMF; search, account filter, pause, copy and clear. The chosen line shows the
+  whole SIP message and the likely cause of the error.
+- **Tools**: OPTIONS, URI and SDP and message inspectors, SIP codes, DNS, dial plan.
 
-## Ajustes
+## Settings
 
-| Seção      | O que guarda                                                                                                         |
-| ---------- | -------------------------------------------------------------------------------------------------------------------- |
-| Variáveis  | `${nome}` para números, headers, webhooks e scripts; ambientes; segredos no cofre                                    |
-| Áudio      | Dispositivos, ganhos, tom de teste, cancelador de eco, codecs, tom nas teclas, mídia antecipada                      |
-| Rede e NAT | Portas SIP e RTP, interface, transporte, User-Agent, STUN, endereço público                                          |
-| Gravação   | Quando gravar, pasta, nome do arquivo, retenção (automática desligada por padrão)                                    |
-| Voz        | Arquivo `.onnx` da voz do Piper (Falar), modelo Whisper e idioma da fala (Ouvir)                                     |
-| Webhooks   | POST JSON assinado com HMAC-SHA256 para as URLs cadastradas                                                          |
-| Geral      | Idioma, janela (iniciar com o sistema, minimizado, fechar para a bandeja, sempre no topo), keep alive, alerta de MOS |
-| Aparência  | Tema, cor base, destaque, raio, escala                                                                               |
+| Section         | What it keeps                                                                                            |
+| --------------- | -------------------------------------------------------------------------------------------------------- |
+| Variables       | `${name}` for numbers, headers, webhooks and scripts; environments; secrets in the keyring               |
+| Audio           | Devices, gains, test tone, echo canceller, codecs, key tones, early media                                |
+| Network and NAT | SIP and RTP ports, interface, transport, User-Agent, STUN, public address                                |
+| Recording       | When to record, folder, file name, retention (automatic off by default)                                  |
+| Voice           | Piper `.onnx` voice file (Speak), Whisper model and speech language (Listen)                             |
+| Webhooks        | JSON POST signed with HMAC-SHA256 to the registered URLs                                                 |
+| General         | Language, window (start with the system, minimized, close to tray, always on top), keep alive, MOS alert |
+| Appearance      | Theme, base color, accent, radius, scale                                                                 |
 
-### Janela (Ajustes › Geral)
+### Window (Settings › General)
 
-Valem na hora, sem Salvar, e ficam guardadas neste computador.
+These take effect right away, without Save, and are kept on this computer.
 
-- **Iniciar com o sistema**: no Linux grava `~/.config/autostart/sonare.desktop` (ou o `XDG_CONFIG_HOME`)
-  e desligar apaga o arquivo; no Windows usa a chave Run do usuário. No macOS ainda não funciona e a
-  chave fica desligada.
-- **Procurar versão nova**: desligada por padrão. Ligada, o Sonare pergunta ao GitHub qual é a última
-  versão cada vez que abre; se houver uma mais nova, aparece um aviso no Início com o botão Baixar, que
-  abre a página da versão no navegador. Nada é instalado sozinho.
-- **Iniciar minimizado**: ao abrir, a janela é minimizada uma vez.
-- **Fechar para a bandeja**: fechar a janela só a esconde e o Sonare segue ativo (chamadas, registro). Só
-  liga se o ícone da bandeja está ativo; senão a chave fica desligada e diz por quê. "Abrir o Sonare" na
-  bandeja, o clique na notificação e Atender trazem a janela de volta; "Sair" da bandeja encerra de verdade.
-- **Sempre no topo**: o mesmo item do menu Exibir; agora fica guardado e é reaplicado ao abrir.
+- **Start with the system**: on Linux it writes `~/.config/autostart/sonare.desktop` (or the `XDG_CONFIG_HOME`) and
+  turning it off deletes the file; on Windows it uses the user's Run key. On macOS it does not work yet and the switch
+  stays off.
+- **Check for a new version**: off by default. On, Sonare asks GitHub for the latest version each time it opens; if
+  there is a newer one, a notice appears on Home with the Download button, which opens the version's page in the
+  browser. Nothing is installed on its own.
+- **Start minimized**: on opening, the window is minimized once.
+- **Close to tray**: closing the window only hides it and Sonare stays active (calls, registration). It only turns on
+  if the tray icon is active; otherwise the switch stays off and says why. "Open Sonare" in the tray, a click on the
+  notification and Answer bring the window back; "Quit" in the tray really closes it.
+- **Always on top**: the same item of the View menu; now it is kept and reapplied on opening.
 
-Sem "Fechar para a bandeja" ligado, fechar a janela encerra o Sonare.
+Without "Close to tray" on, closing the window quits Sonare.
 
-### Exportar e importar a configuração
+### Export and import the configuration
 
-**Exportar...** (no menu de Ajustes) grava um só `.zip` com tudo o que é configuração:
+**Export...** (in the Settings menu) writes a single `.zip` with everything that is configuration:
 
-| Arquivo             | Conteúdo                                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------------------- |
-| `manifest.toml`     | Formato, versão do formato, versão do Sonare, data                                                |
-| `config.toml`       | Preferências, aparência, idioma, telefone fixo, disposição do Início, contas, variáveis, webhooks |
-| `contacts.toml`     | Contatos                                                                                          |
-| `scripts/<id>.json` | Um script por arquivo, o mesmo JSON de Scripts > Exportar                                         |
+| File                | Content                                                                                                              |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `manifest.toml`     | Format, format version, Sonare version, date                                                                         |
+| `config.toml`       | Preferences, appearance, language, fixed phone, Home layout, accounts, variables, webhooks                           |
+| `contacts.toml`     | Contacts                                                                                                             |
+| `scripts/<id>.json` | One script per file, the same JSON as Scripts > Export                                                               |
 
-Os arquivos são TOML e dá para abri-los e editá-los à mão. **Senha nenhuma vai no arquivo**: as das
-contas e os valores das variáveis do tipo segredo ficam no cofre desta máquina, e o aviso da
-exportação diz quantos ficaram de fora. Na outra máquina, digite as senhas de novo. A pasta de
-gravação também não vai (é um caminho desta máquina). Histórico, mensagens, gravações e destinos
-autorizados dos scripts não fazem parte da configuração.
+The files are TOML and you can open and edit them by hand. **No password goes in the file**: those of the accounts and
+the values of secret-type variables stay in this machine's keyring, and the export's notice says how many stayed out.
+On the other machine, type the passwords again. The recording folder does not go either (it is a path on this machine).
+History, messages, recordings and the authorized destinations of the scripts are not part of the configuration.
 
-**Importar...** lê o `.zip`, valida tudo e mostra o resumo antes de gravar. Você confirma:
+**Import...** reads the `.zip`, validates everything and shows the summary before writing. You confirm:
 
-- **Junta, não substitui**: o que tem o mesmo id (conta, webhook, script, variável) ou o mesmo número
-  (contato) é atualizado; o que é novo entra; nada é apagado.
-- O que é novo entra **desligado** (conta, webhook, script). Conta, webhook ou script que já existia e
-  mudou de servidor, de URL ou de passos fica desligado também: ligue de novo o que reconhecer. As
-  chaves de ligar e o atendimento automático de quem já existia continuam como estão aqui.
-- Contato importado não assina presença nem BLF.
-- Antes de gravar, o Sonare guarda uma cópia da configuração atual em `backups/` (na pasta de dados),
-  no mesmo formato, e ensaia a gravação numa cópia do banco. Um arquivo corrompido, grande demais, com
-  caminho suspeito, de formato mais novo ou com preferência inválida é recusado sem mudar nada. Item
-  inválido (uma conta com campo errado, por exemplo) fica de fora e aparece listado no resumo.
-- O `.zip` de JSON das versões 0.0.x ainda é aceito.
+- **Merges, does not replace**: what has the same id (account, webhook, script, variable) or the same number (contact)
+  is updated; what is new comes in; nothing is deleted.
+- What is new comes in **off** (account, webhook, script). An account, webhook or script that already existed and changed
+  its server, URL or steps also turns off: turn on again the ones you recognize. The on switches and the automatic answer
+  of those that already existed stay as they are here.
+- An imported contact does not subscribe to presence or BLF.
+- Before writing, Sonare keeps a copy of the current configuration in `backups/` (in the data folder), in the same
+  format, and rehearses the write on a copy of the database. A corrupted file, one too large, with a suspicious path, of a
+  newer format or with an invalid preference is refused without changing anything. An invalid item (an account with a wrong
+  field, for example) is left out and appears listed in the summary.
+- The `.zip` of JSON from versions 0.0.x is still accepted.
 
-O idioma importado vale na próxima abertura.
+The imported language takes effect at the next opening.
 
-## Atalhos
+## Shortcuts
 
-Ctrl+/ (ou Ajuda > Atalhos) mostra esta lista. As teclas de chamada agem sobre a chamada ativa: a
-atendida, senão a que está tocando, senão a mais recente. Sem chamada, não fazem nada.
+Ctrl+/ (or Help > Shortcuts) shows this list. The call keys act on the active call: the answered one, otherwise the one
+ringing, otherwise the most recent. With no call, they do nothing.
 
-| Atalho                   | Ação                                              |
-| ------------------------ | ------------------------------------------------- |
-| Ctrl+K                   | Buscar ou ligar (a paleta de comandos)            |
-| Ctrl+B                   | Recolher a barra lateral                          |
-| Ctrl+/                   | Mostrar os atalhos                                |
-| Ctrl+F                   | Buscar na página (vai para o campo de busca dela) |
-| Ctrl+N                   | Novo contato                                      |
-| Ctrl+= · Ctrl+- · Ctrl+0 | Aumentar, diminuir e voltar o zoom ao normal      |
-| F11                      | Tela cheia (só na janela do app)                  |
-| Esc                      | Fechar a janela ou a busca                        |
-| Ctrl+Q                   | Sair                                              |
-| Ctrl+D                   | Abrir o telefone                                  |
-| Ctrl+R, Ctrl+Shift+R     | Repetir a última chamada                          |
-| Ctrl+1…9                 | Escolher a conta de saída                         |
-| Enter                    | Ligar para o número digitado                      |
-| Ctrl+Enter               | Atender a chamada que toca                        |
-| Ctrl+E                   | Desligar                                          |
-| Ctrl+M                   | Mudo                                              |
-| Ctrl+H                   | Espera                                            |
-| Ctrl+T                   | Transferir (pergunta o destino)                   |
+| Shortcut                 | Action                                              |
+| ------------------------ | --------------------------------------------------- |
+| Ctrl+K                   | Search or call (the command palette)                |
+| Ctrl+B                   | Collapse the side bar                               |
+| Ctrl+/                   | Show the shortcuts                                  |
+| Ctrl+F                   | Search the page (goes to its search field)          |
+| Ctrl+N                   | New contact                                         |
+| Ctrl+= · Ctrl+- · Ctrl+0 | Zoom in, zoom out and reset the zoom to normal      |
+| F11                      | Full screen (app window only)                       |
+| Esc                      | Close the window or the search                      |
+| Ctrl+Q                   | Quit                                                |
+| Ctrl+D                   | Open the phone                                      |
+| Ctrl+R, Ctrl+Shift+R     | Repeat the last call                                |
+| Ctrl+1…9                 | Choose the outgoing account                         |
+| Enter                    | Call the typed number                               |
+| Ctrl+Enter               | Answer the ringing call                             |
+| Ctrl+E                   | Hang up                                             |
+| Ctrl+M                   | Mute                                                |
+| Ctrl+H                   | Hold                                                |
+| Ctrl+T                   | Transfer (asks for the destination)                 |
 
-O zoom anda pelas escalas do painel Aparência (90%, 100%, 110% e 125%) e fica salvo.
+The zoom moves through the scales of the Appearance panel (90%, 100%, 110% and 125%) and is saved.
 
-## Paleta de comandos
+## Command palette
 
-Ctrl+K (ou o botão de busca do cabeçalho) abre a paleta; digite para filtrar e Enter executa.
+Ctrl+K (or the search button in the header) opens the palette; type to filter and Enter runs it.
 
-- **Ir para**: cada página e cada seção de Ajustes (Ajustes › Áudio, Rede e NAT, Gravação...).
-- **Telefone**: Ligar para um número..., Abrir o telefone e Rediscar. Enquanto há uma chamada,
-  também Atender (se estiver tocando), Desligar, Mudo, Espera, Teclado e Transferir.
-- **Ações**: Nova conta, Novo contato, Novo script, importar e exportar, Reconectar contas,
-  Atalhos, Sobre o Sonare e Sair.
+- **Go to**: each page and each Settings section (Settings › Audio, Network and NAT, Recording...).
+- **Phone**: Call a number..., Open the phone and Redial. While there is a call, also Answer (if ringing), Hang up,
+  Mute, Hold, Keypad and Transfer.
+- **Actions**: New account, New contact, New script, import and export, Reconnect accounts, Shortcuts, About Sonare
+  and Quit.
 
-O Ardor não entrega à aplicação o texto digitado na paleta, então ela não oferece "Ligar para" o que
-você digitou. Digite "ligar" e escolha **Ligar para um número...**: um diálogo pede o número, o ramal
-ou a URI SIP e Enter liga pela conta de saída, como o discador.
+Ardor does not pass the text typed in the palette to the application, so it does not offer "Call" with what you typed.
+Type "call" and choose **Call a number...**: a dialog asks for the number, extension or SIP URI and Enter calls through
+the outgoing account, like the dialer.
 
 ## Menus
 
-- **Arquivo**: Nova conta, Novo contato, Novo script, Importar contatos, importar e exportar contas
-  ou tudo, **Reconectar contas** (reinicia a engine com as mesmas preferências; as contas reabrem e
-  registram de novo; com chamada em curso, pergunta antes porque as chamadas caem), Ajustes e Sair.
-- **Exibir**: as páginas, barra lateral, tema, Aumentar o zoom, Diminuir o zoom, Zoom normal, Tela
-  cheia e Sempre no topo (só na janela do app; fica guardado).
-- **Chamada**: Abrir o telefone, Repetir a última, Ver as chamadas, Atender, Desligar, Mudo, Espera,
-  Teclado (abre o discador nas teclas) e Transferir, que ficam desligados sem chamada, e os modos
-  Não perturbe, Atender automático e Gravar (os dois primeiros valem para a conta de saída).
-- **Ajuda**: Atalhos e **Sobre o Sonare**, com as versões do Sonare e do simple-phone, a do Python,
-  o sistema e a pasta de dados.
+- **File**: New account, New contact, New script, Import contacts, import and export accounts or everything,
+  **Reconnect accounts** (restarts the engine with the same preferences; the accounts reopen and register again; with a
+  call in progress, it asks first because the calls drop), Settings and Quit.
+- **View**: the pages, side bar, theme, Zoom in, Zoom out, Normal zoom, Full screen and Always on top (app window only;
+  it is saved).
+- **Call**: Open the phone, Repeat the last, See the calls, Answer, Hang up, Mute, Hold, Keypad (opens the dialer on the
+  keys) and Transfer, which are off with no call, and the Do not disturb, Auto answer and Record modes (the first two
+  apply to the outgoing account).
+- **Help**: Shortcuts and **About Sonare**, with the versions of Sonare and simple-phone, the one of Python, the system
+  and the data folder.

@@ -1,44 +1,44 @@
-# Testes
+# Testing
 
 ```bash
 uv run task check
 ```
 
-590 testes em 0.0.12.
+590 tests in 0.0.12.
 
-## Camadas
+## Layers
 
-| Camada      | Onde                          | O que prova                                                        |
-| ----------- | ----------------------------- | ------------------------------------------------------------------ |
-| Unidade     | `tests/test_units.py` e afins | Funções puras: plano de discagem, parsers, métricas, exportações   |
-| Interface   | fixture `desk`                | A app inteira sem janela (Tester do Ardor) sobre uma engine falsa  |
-| Engine real | `test_engine`, marca `sip`    | PJSIP de verdade: contas locais se ligam, sem servidor             |
-| Idiomas     | `tests/test_i18n.py`          | Todo texto marcado tem tradução, com os mesmos campos              |
-| Visual      | manual                        | A janela nativa aberta com `--screenshot`, olhada tela por tela    |
+| Layer       | Where                         | What it proves                                                           |
+| ----------- | ----------------------------- | ------------------------------------------------------------------------ |
+| Unit        | `tests/test_units.py` and kin | Pure functions: dial plan, parsers, metrics, exports                     |
+| Interface   | `desk` fixture                | The whole app without a window (Ardor's Tester) over a fake engine       |
+| Real engine | `test_engine`, `sip` marker   | Real PJSIP: local accounts call each other, no server                    |
+| Languages   | `tests/test_i18n.py`          | Every marked text has a translation, with the same fields                |
+| Visual      | manual                        | The native window opened with `--screenshot`, looked at screen by screen |
 
-A engine falsa (`tests/conftest.py`) guarda os comandos que a interface manda e deixa o teste
-injetar eventos. Assim cada teste diz: "com este evento, a tela fica assim e este comando sai".
+The fake engine (`tests/conftest.py`) records the commands the interface sends and lets the test inject
+events. So each test says: "with this event, the screen looks like this and this command goes out".
 
-## Regras
+## Rules
 
-- Um teste por comportamento novo; um teste de regressão por defeito corrigido.
-- O nome do teste diz o comportamento.
-- Teste não escreve na pasta real do usuário: banco em memória, cofre em memória, gravações em
+- One test per new behavior; one regression test per fixed bug.
+- The test name says the behavior.
+- A test never writes to the user's real folder: database in memory, keyring in memory, recordings in
   `tmp_path`.
-- Os testes leem a interface em português (`SONARE_LANG=pt-BR`).
-- Teste que usa diálogo de arquivo espera 50 ms depois do clique: o Tester entrega a resposta por
-  outra thread.
-- Item de menu se escolhe pelo índice: `desk.ui.send(key, f'item:{i}')` (veja `menu()` nos testes).
+- The tests read the interface in Portuguese (`SONARE_LANG=pt-BR`).
+- A test that uses a file dialog waits 50 ms after the click: the Tester delivers the answer on another
+  thread.
+- A menu item is chosen by index: `desk.ui.send(key, f'item:{i}')` (see `menu()` in the tests).
 
-## Conferido à mão com a engine real
+## Checked by hand with the real engine
 
-Três contas locais no mesmo processo, sem servidor e sem áudio: chamada atendida com DTMF, espera,
-mudo e gravação; recusa (486); cancelamento pelo chamador (487); MESSAGE entregue; OPTIONS;
-transferência cega; conferência de duas chamadas.
+Three local accounts in the same process, with no server and no audio: call answered with DTMF, hold,
+mute and recording; refusal (486); cancellation by the caller (487); MESSAGE delivered; OPTIONS; blind
+transfer; conference of two calls.
 
-## O que os testes não cobrem
+## What the tests do not cover
 
-- Áudio real (microfone e alto-falante): a mídia dos testes é silenciosa.
-- Registro, autenticação e NAT contra um servidor SIP de verdade.
-- Windows e macOS.
-- O cofre real do sistema.
+- Real audio (microphone and speaker): the test media is silent.
+- Registration, authentication and NAT against a real SIP server.
+- Windows and macOS.
+- The real system keyring.

@@ -87,7 +87,7 @@ def _account_value(key: str, value: Any) -> Any:
     return value
 
 
-DIRECT_TEXT = 'Direto (IP ou URI)'
+DIRECT_TEXT = 'Direct (IP or URI)'
 
 
 class Store:
