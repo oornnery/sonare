@@ -2,6 +2,8 @@
 
 ## 0.0.12 · ainda sem release
 
+- Aviso de versão nova, desligado por padrão (Ajustes › Geral): mostra no Início e abre a página.
+- Instalador de Windows (.msi) e release pelo GitHub a cada tag `vX.Y.Z` (workflow `publish`).
 - Painel no menu lateral (taxa de sucesso, MOS, gráficos por período).
 - Logs mostra os erros e avisos do PJSIP; um certificado TLS recusado aparece com a causa.
 - Ajustes › Rede só oferece os transportes que a simple-phone instalada suporta.

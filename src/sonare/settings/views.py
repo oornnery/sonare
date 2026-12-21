@@ -591,6 +591,16 @@ def window_card(d: DeskState):
             key='opt-tray',
         )
         yield Switch(
+            d.check_updates,
+            t('Check for a new version'),
+            on_change=DeskState.set_check_updates,
+            description=t(
+                'Asks GitHub for the latest version when Sonare opens, and shows it on Home. '
+                'Off, nothing is asked.'
+            ),
+            key='opt-updates',
+        )
+        yield Switch(
             d.on_top,
             t('Always on top'),
             on_change=DeskState.set_on_top,

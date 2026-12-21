@@ -24,6 +24,9 @@ Um relatório ainda contém números, endereços IP e Call-IDs. Olhe antes de co
 ## Rede
 
 - Nenhuma telemetria. Nenhum serviço externo obrigatório.
+- "Procurar versão nova" (Ajustes › Geral) é o único contato que o Sonare faz sozinho com um serviço
+  externo, e vem desligado: um GET à API pública do GitHub, sem dado do usuário. Da resposta só se usa
+  o número da versão; o link que o aviso abre é montado pelo Sonare.
 - O Sonare só fala com os servidores SIP das contas, com os destinos discados, com o que o usuário pede
   nas ferramentas (DNS, OPTIONS, teste de porta) e com os webhooks que ele cadastrou.
 - Webhooks: só `http` e `https`, só para URLs cadastradas, corpo assinado com HMAC-SHA256. O segredo é

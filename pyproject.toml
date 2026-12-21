@@ -77,3 +77,16 @@ type = "ty check"
 sec = "bandit -q -r src && pip-audit"
 test = "pytest"
 check = "task lint && task type && task sec && task test"
+
+[tool.briefcase]
+project_name = "Sonare"
+bundle = "io.github.oornnery"
+url = "https://github.com/oornnery/sonare"
+authors = [{ name = "Sonare", email = "noreply@github.com" }]
+
+[tool.briefcase.app.sonare]
+formal_name = "Sonare"
+description = "Desktop SIP softphone with call diagnostics"
+long_description = "Open-source SIP softphone for calls, contacts, messages, call diagnostics and test scripts."
+sources = ["src/sonare"]
+icon = "packaging/sonare"

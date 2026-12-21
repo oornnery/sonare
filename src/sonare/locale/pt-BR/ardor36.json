@@ -1,6 +1,11 @@
 {
   "Closing the window only hides it; Sonare keeps running in the tray.": "Fechar a janela só a esconde; o Sonare segue na bandeja.",
   "Close to tray": "Fechar para a bandeja",
+  "Check for a new version": "Procurar versão nova",
+  "Asks GitHub for the latest version when Sonare opens, and shows it on Home. Off, nothing is asked.": "Pergunta ao GitHub qual é a última versão quando o Sonare abre, e mostra no Início. Desligado, nada é perguntado.",
+  "Sonare {version} is available": "O Sonare {version} está disponível",
+  "You have {version}": "Você tem a {version}",
+  "Download": "Baixar",
   "Needs the system tray, which is not running.": "Precisa da bandeja do sistema, que não está ativa.",
   "Reopen Sonare to play recordings from the new folder": "Reabra o Sonare para ouvir as gravações da nova pasta"
 }

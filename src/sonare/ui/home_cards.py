@@ -13,6 +13,7 @@ from weakref import WeakKeyDictionary
 
 from ardor import Button, Card, Element, Grid, Icon, Item, Row, Stat, Switch, Tabs, Text, navigate
 
+from sonare import __version__
 from sonare.desk.state import DeskState
 from sonare.fmt import measured
 from sonare.i18n import t
@@ -56,6 +57,17 @@ def existing(path: Path) -> Path:
 
 def problems(s: Sonare) -> list[Problem]:
     found = [*engine_problem(s), *account_problems(s), *disk_problems()]
+    if (update := s.desk.update) is not None:
+        found.append(
+            Problem(
+                'update',
+                'download',
+                t('Sonare {version} is available', version=update.version),
+                t('You have {version}', version=__version__),
+                t('Download'),
+                DeskState.open_update,
+            )
+        )
     if n := sum(v.account.dnd for v in s.accounts):
         detail = t('On {n} accounts', n=n)
         found.append(
