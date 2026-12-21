@@ -33,7 +33,6 @@ As telas são as mesmas para os dois: a sinalização de uma chamada está no pr
 ## Fora do escopo desta versão
 
 - Vídeo.
-- TLS e SRTP sobre TLS (os wheels publicados do simple-phone não trazem TLS).
 - Captura PCAP: a sinalização vem dos eventos da engine, não da rede.
 - Bandeja e notificação do sistema: o Ardor ainda não tem.
 - Recursos de IA (transcrição, síntese, assistente).

@@ -52,7 +52,7 @@ Ajustes › Voz: o Sonare não baixa nada sozinho. Os pacotes ainda não têm wh
 As senhas ficam no cofre do sistema operacional (via `keyring`) ou, se você preferir, só na memória até
 fechar o programa. Nunca vão para o banco, para os logs nem para o que se exporta; a resposta de autenticação SIP é
 ocultada antes de a sinalização ser guardada. Não há telemetria nem serviço externo.
-Sinalização e mídia vão sem criptografia: os wheels do simple-phone não têm TLS. Detalhes em
+O padrão é UDP, sem criptografia; TLS e SRTP se ligam em Ajustes e na conta. Detalhes em
 [docs/security.md](docs/security.md).
 
 ## Desenvolvimento

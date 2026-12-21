@@ -10,28 +10,28 @@ biblioteca). A engine é o simple-phone 0.1.30.
 
 ## Contas
 
-| Funcionalidade                                                        | Estado    | Testes                         | Limitações                                            |
-| --------------------------------------------------------------------- | --------- | ------------------------------ | ----------------------------------------------------- |
-| Várias contas simultâneas: Registro, Por IP, Local                    | feito     | `test_engine`, `test_accounts` | 64 contas por processo                                |
-| Registrar e remover o registro                                        | parcial   | `test_app` (eventos)           | Sem teste contra um registrar de verdade              |
-| Chamada direta por IP ou URI                                          | feito     | `test_app`                     |                                                       |
-| Lista com busca, filtros por estado e por tipo                        | feito     | `test_accounts`                |                                                       |
-| Testar (REGISTER de novo e OPTIONS)                                   | feito     | `test_accounts`                | Sem credenciais: 401/407 quer dizer "vivo"            |
-| Não perturbe por conta e em todas; conta padrão; duplicar             | feito     | `test_accounts`                |                                                       |
-| Importar e exportar JSON                                              | feito     | `test_diagnostics`             | Sem senhas; entram desligadas e sem auto-atender      |
-| Editor em página, com prévia de discagem                              | feito     | `test_accounts`                |                                                       |
-| Dial plan, regras, prefixo e sufixo                                   | feito     | `test_units`                   |                                                       |
-| Headers extras com `${var}`, limite de chamadas, chamadas por segundo | feito     | `test_accounts`                |                                                       |
-| Ocupado se em chamada, auto-atender                                   | feito     | `test_diagnostics`             |                                                       |
-| Atender depois de N s (0 a 30), cancelado se a chamada acaba antes    | feito     | `test_incoming`, `test_engine` | Toca durante a espera                                 |
-| Modo DTMF por conta: RFC 4733, SIP INFO ou in-band                    | feito     | `test_incoming`, `test_engine` | O in-band depende do áudio real, não conferido        |
-| Toque por conta: padrão, silencioso ou um WAV                         | parcial   | `test_incoming`, `test_engine` | Áudio real não conferido; WAV que sumiu cai no padrão |
-| Codecs no editor da conta                                             | feito     | `test_incoming`                | Do endpoint: é a lista de Ajustes, vale para todas    |
-| Keep alive por OPTIONS, com latência                                  | feito     | `test_accounts`                |                                                       |
-| Porta SIP local por conta                                             | feito     | `test_engine`                  |                                                       |
-| Transporte, STUN, IP público, bind, User-Agent por conta              | bloqueado |                                | São do endpoint: ficam em Ajustes                     |
-| AMD e RTT por conta                                                   | falta     |                                | Ainda não ligados na conta                            |
-| TLS                                                                   | bloqueado |                                | Fora dos wheels publicados do simple-phone            |
+| Funcionalidade                                                        | Estado    | Testes                         | Limitações                                                          |
+| --------------------------------------------------------------------- | --------- | ------------------------------ | ------------------------------------------------------------------- |
+| Várias contas simultâneas: Registro, Por IP, Local                    | feito     | `test_engine`, `test_accounts` | 64 contas por processo                                              |
+| Registrar e remover o registro                                        | parcial   | `test_app` (eventos)           | Sem teste contra um registrar de verdade                            |
+| Chamada direta por IP ou URI                                          | feito     | `test_app`                     |                                                                     |
+| Lista com busca, filtros por estado e por tipo                        | feito     | `test_accounts`                |                                                                     |
+| Testar (REGISTER de novo e OPTIONS)                                   | feito     | `test_accounts`                | Sem credenciais: 401/407 quer dizer "vivo"                          |
+| Não perturbe por conta e em todas; conta padrão; duplicar             | feito     | `test_accounts`                |                                                                     |
+| Importar e exportar JSON                                              | feito     | `test_diagnostics`             | Sem senhas; entram desligadas e sem auto-atender                    |
+| Editor em página, com prévia de discagem                              | feito     | `test_accounts`                |                                                                     |
+| Dial plan, regras, prefixo e sufixo                                   | feito     | `test_units`                   |                                                                     |
+| Headers extras com `${var}`, limite de chamadas, chamadas por segundo | feito     | `test_accounts`                |                                                                     |
+| Ocupado se em chamada, auto-atender                                   | feito     | `test_diagnostics`             |                                                                     |
+| Atender depois de N s (0 a 30), cancelado se a chamada acaba antes    | feito     | `test_incoming`, `test_engine` | Toca durante a espera                                               |
+| Modo DTMF por conta: RFC 4733, SIP INFO ou in-band                    | feito     | `test_incoming`, `test_engine` | O in-band depende do áudio real, não conferido                      |
+| Toque por conta: padrão, silencioso ou um WAV                         | parcial   | `test_incoming`, `test_engine` | Áudio real não conferido; WAV que sumiu cai no padrão               |
+| Codecs no editor da conta                                             | feito     | `test_incoming`                | Do endpoint: é a lista de Ajustes, vale para todas                  |
+| Keep alive por OPTIONS, com latência                                  | feito     | `test_accounts`                |                                                                     |
+| Porta SIP local por conta                                             | feito     | `test_engine`                  |                                                                     |
+| Transporte, STUN, IP público, bind, User-Agent por conta              | bloqueado |                                | São do endpoint: ficam em Ajustes                                   |
+| AMD e RTT por conta                                                   | falta     |                                | Ainda não ligados na conta                                          |
+| TLS                                                                   | parcial   |                                | Registro testado no Linux; falta uma ligação com SRTP e um PBX real |
 
 ## Chamadas e áudio
 

@@ -11,7 +11,7 @@
 | Chamada completa, sem áudio              | NAT. Tente STUN em Ajustes › Rede e NAT; veja no Relatório RTP                                               |
 | Áudio só num sentido                     | Endereço privado no SDP. Ferramentas → SDP aponta; configure o endereço público                              |
 | Senha some ao reabrir                    | Não há cofre do sistema: a senha ficou só em memória                                                         |
-| TLS não aparece nos transportes          | Os wheels do simple-phone não têm TLS                                                                        |
+| TLS não aparece nos transportes          | O build do simple-phone não tem TLS: veja Ferramentas › Engine                                               |
 | Trocou de rede e as contas caíram        | Ajustes › Rede e NAT → "A rede mudou"                                                                        |
 | Segunda janela não abre                  | É de propósito: uma só por usuário. Apague o arquivo `instance` na pasta de dados se sobrou de um travamento |
 

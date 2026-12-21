@@ -30,8 +30,9 @@ Um relatório ainda contém números, endereços IP e Call-IDs. Olhe antes de co
   sempre uma variável guardada no cofre, nunca texto no banco. Entram desligados quando importados.
 - As portas SIP escutam em todas as interfaces por padrão; Ajustes › Rede e NAT › Interface restringe.
 - Gravação automática começa desligada. As gravações ficam só no computador.
-- Os wheels do simple-phone não têm TLS: sinalização e mídia vão sem criptografia. Use numa rede
-  em que isso é aceitável, ou atrás de uma VPN.
+- O padrão é UDP, sem criptografia na sinalização nem na mídia. TLS se escolhe em Ajustes › Rede e
+  NAT e vale para todas as contas; o certificado do servidor é conferido com os do sistema, e um
+  autoassinado é recusado. SRTP se liga por conta; o obrigatório exige TLS.
 
 ## Entrada de fora
 

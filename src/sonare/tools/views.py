@@ -60,11 +60,6 @@ OPTIONS_NOTE = t(
     'PJSUA sends OPTIONS without credentials: a 401 or 407 from a PBX means '
     '"alive, but asks for authentication".'
 )
-TRANSPORTS_NOTE = t(
-    'The installed simple-phone does not report the build transports (UDP, TCP, '
-    'TLS); a missing transport only shows up as an error when the account '
-    'opens.'
-)
 
 
 def tools(s: Sonare):
@@ -249,9 +244,12 @@ def report_view(r: Report):
 def engine_tab(s: Sonare):
     with Card(pad=3, title=t('SIP engine'), icon='cpu'):
         yield DescriptionList(
-            {t('State'): ENGINE[s.engine][0], t('Version'): s.engine_detail or '—'}
+            {
+                t('State'): ENGINE[s.engine][0],
+                t('Version'): s.engine_detail or '—',
+                t('Transports'): ', '.join(x.upper() for x in s.transports),
+            }
         )
-        yield Text(TRANSPORTS_NOTE, size='sm', muted=True)
     with Card(pad=3, title=t('Codecs, in priority order'), icon='audio-lines'):
         if not s.codecs:
             yield Text(t('The engine has not reported the codecs yet.'), size='sm', muted=True)

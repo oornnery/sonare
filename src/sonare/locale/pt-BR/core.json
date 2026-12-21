@@ -27,7 +27,7 @@
   "The offered session is not accepted.": "A sessão oferecida não é aceita.",
   "Attended transfer needs exactly two answered calls": "A transferência assistida precisa de exatamente duas chamadas atendidas",
   "Transfer failed": "A transferência falhou",
-  "The installed simple-phone does not report the build transports (UDP, TCP, TLS); a missing transport only shows up as an error when the account opens.": "A versão instalada do simple-phone não informa os transportes do build (UDP, TCP, TLS); um transporte ausente só aparece como erro ao abrir a conta.",
+  "Transports": "Transportes",
   "Open the phone": "Abrir o telefone",
   "Incompatible Accept.": "Accept incompatível.",
   "Accepts sip:, sips: and tel:, also in the form \"Name\" <sip:...>.": "Aceita sip:, sips: e tel:, também na forma \"Nome\" <sip:...>.",

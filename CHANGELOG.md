@@ -6,6 +6,7 @@
 - pt-BR: gênero e número certos ("Todas as chamadas", "Todos os scripts", conta "Desligada").
 - Extra `voz` só no Python abaixo de 3.15, até o ONNX Runtime publicar a wheel.
 - simple-phone 0.1.30: motor SIP novo (PJSIP 2.18); nada muda no uso do Sonare.
+- Ferramentas › Engine mostra os transportes do build. A documentação dizia que não havia TLS; há.
 - simple-phone 0.1.29: fechar e reabrir a mesma conta rápido funciona direto; saiu o contorno do
   Sonare.
 

@@ -19,6 +19,6 @@ A ordem segue a especificação. O estado de cada item está na
 1. Terminar a tradução da interface (pt-BR e inglês).
 2. Testar com um PBX de verdade e com áudio real, em Linux, Windows e macOS.
 3. No Ardor: bandeja, notificação do sistema e ícone da janela.
-4. No simple-phone: publicar `capabilities()` e wheels com TLS.
+4. Testar TLS com SRTP numa ligação completa contra um PBX.
 5. Instaladores: AppImage e AUR no Linux, instalador no Windows.
 6. IA opcional, sempre local ou com consentimento explícito.
