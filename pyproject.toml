@@ -5,6 +5,7 @@ description = "Softphone SIP desktop com diagnóstico de chamadas"
 readme = "README.md"
 requires-python = ">=3.14"
 license = "GPL-2.0-or-later"
+license-files = ["LICENSE"]
 dependencies = [
     "desktop-notifier>=6.3.0",
     "keyring>=25",
