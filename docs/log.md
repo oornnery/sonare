@@ -1,5 +1,13 @@
 # Work log
 
+## 2026-12-21 · 0.0.18: the audit exception
+
+- 0.0.17 was tagged but not released: CVE-2026-137940 (Pillow `ImageMath`) was published between
+  the local check and the workflow; every Pillow up to 13.0.0 is affected and none is fixed.
+- Did: `pip-audit --ignore-vuln CVE-2026-137940`, the owner's decision. Pillow comes with pystray
+  and only draws the tray icon; neither uses `ImageMath`.
+- Left: remove the exception when a fixed Pillow is out.
+
 ## 2026-12-21 · 0.0.17: the published AppImage checked
 
 - Checked: the 0.0.16 AppImage from the release (checksum OK) opens and stays up; pages open; a

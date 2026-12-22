@@ -1,6 +1,6 @@
 [project]
 name = "sonare"
-version = "0.0.17"
+version = "0.0.18"
 description = "Softphone SIP desktop com diagnóstico de chamadas"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -76,7 +76,9 @@ style = "aligned"
 fmt = "ruff format . && ruff check . --fix && rumdl fmt ."
 lint = "ruff format --check . && ruff check . && rumdl check ."
 type = "ty check"
-sec = "bandit -q -r src && pip-audit"
+# CVE-2026-137940: Pillow ImageMath, in every version and with no fix yet; Sonare and pystray do not
+# use ImageMath. Remove the exception when a fixed Pillow is out.
+sec = "bandit -q -r src && pip-audit --ignore-vuln CVE-2026-137940"
 test = "pytest"
 check = "task lint && task type && task sec && task test"
 
