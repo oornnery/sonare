@@ -1,6 +1,6 @@
 # Feature matrix
 
-Status as of 0.0.23.
+Status as of 0.0.24.
 
 States: **done** (with automated test), **partial**, **missing**, **blocked** (depends on another
 library). The engine is simple-phone 0.1.34.
@@ -29,7 +29,7 @@ library). The engine is simple-phone 0.1.34.
 | Keep alive by OPTIONS, with latency                                | done    | `test_accounts`                |                                                                                            |
 | Local SIP port per account                                         | done    | `test_engine`                  |                                                                                            |
 | Transport, STUN, public IP, bind, User-Agent per account           | blocked |                                | They belong to the endpoint: they live in Settings                                         |
-| AMD and RTT per account                                            | missing |                                | Not yet hooked up to the account                                                           |
+| AMD and RTT per account                                            | partial | `test_accounts`, `test_engine` | The AMD verdict and the text received go to Logs; no screen to type RTT                    |
 | TLS                                                                | partial |                                |                                                                                            |
 
 ## Calls and audio
@@ -161,7 +161,7 @@ library). The engine is simple-phone 0.1.34.
 | Global shortcuts: answer, hang up, show the window (Settings > General)                      | partial | `test_desktop`                    | Off by default; not on Wayland; uses pynput                                                                                  |
 | Optional AI                                                                                  | missing |                                   | Not started                                                                                                                  |
 | Release by tag (`publish` workflow)                                                          | partial |                                   |                                                                                                                              |
-| Windows installer (.msi, Briefcase)                                                          | partial |                                   | Does not open the app after installing; not code-signed (SmartScreen warns)                                                  |
+| Windows installer (.msi, Briefcase)                                                          | partial |                                   | Not code-signed (SmartScreen warns)                                                                                          |
 | Portable Windows .zip                                                                        | partial |                                   | Not code-signed                                                                                                              |
 | New version notice, "Check now" and Help > Check for updates                                 | done    | `test_updates`                    | Notice off by default; only notifies and opens the page, does not install                                                    |
 | Linux AppImage (`packaging/appimage.sh`)                                                     | partial |                                   |                                                                                                                              |

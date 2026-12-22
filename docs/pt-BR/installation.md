@@ -62,12 +62,12 @@ Lá ficam `sonare.db` (contas sem senha, histórico, contatos, mensagens, automa
 Uma tag `vX.Y.Z` roda o workflow `publish`. Ele confere o projeto, gera os arquivos abaixo e abre uma
 GitHub Release com eles e o `SHA256SUMS`.
 
-| Arquivo             | O que é                                                                               |
-| ------------------- | ------------------------------------------------------------------------------------- |
-| `.msi`              | Instalador de Windows (Briefcase). Não abre o app depois de instalar                  |
-| `.zip`              | Windows portátil: descompacte e rode                                                  |
-| `.AppImage`         | Linux: um Python isolado com o Sonare instalado, empacotado com o appimagetool        |
-| wheel e sdist       | Saem de `uv build`                                                                    |
+| Arquivo       | O que é                                                                        |
+| ------------- | ------------------------------------------------------------------------------ |
+| `.msi`        | Instalador de Windows (Briefcase). A última tela oferece abrir o Sonare        |
+| `.zip`        | Windows portátil: descompacte e rode                                           |
+| `.AppImage`   | Linux: um Python isolado com o Sonare instalado, empacotado com o appimagetool |
+| wheel e sdist | Saem de `uv build`                                                             |
 
 Nada é assinado. O SmartScreen do Windows avisa: escolha "Mais informações" e depois "Executar assim mesmo".
 

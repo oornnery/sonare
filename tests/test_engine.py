@@ -22,6 +22,7 @@ from sonare.telephony.models import (
     EngineConfig,
     EngineStarted,
     Event,
+    LogSeen,
     SipSeen,
 )
 
@@ -106,6 +107,27 @@ def test_open_account_reports_its_address_and_routes_numbers_by_its_rules() -> N
         assert wait_for(engine, AccountOpened).address.endswith(':15091')
     finally:
         engine.stop()
+
+
+def test_amd_and_rtt_of_the_account_reach_simple_phone(engine: SipEngine) -> None:
+    dave = Account(
+        id='dave', label='Dave', server='127.0.0.1', user='dave', register=False,
+        amd=True, rtt=True,
+    )  # fmt: skip
+    engine.open_account(dave, None)
+    wait_for(engine, AccountOpened, lambda e: e.account_id == 'dave')
+
+    on, off = engine._phones['dave'].settings, engine._phones['alice'].settings
+    assert (on.amd, on.text) == (True, True)
+    assert (off.amd, off.text) == (False, False)
+
+    deadline = time.monotonic() + 10
+    while 'bob' not in engine._phones and time.monotonic() < deadline:
+        time.sleep(0.05)
+    engine.dial('dave', engine._phones['bob'].uri)
+    engine.answer(wait_for(engine, CallChanged, lambda e: e.call.incoming).call.ref)
+    verdict = wait_for(engine, LogSeen, lambda e: e.text.startswith('AMD: '))
+    assert 'bob' in verdict.text
 
 
 def test_call_event_without_a_call_is_ignored_instead_of_raising() -> None:

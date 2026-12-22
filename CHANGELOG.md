@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.24
+
+- Accounts: two new options, off by default. **Detect who answered (AMD)** writes the verdict of a
+  made call to Logs; **Real-time text (RTT)** offers a text stream and shows what arrived in Logs
+  when the call ends.
+- The Windows installer's last page offers to open Sonare.
+
 ## 0.0.23
 
 - Scripts: drag a step card onto another to reorder the flow.

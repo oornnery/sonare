@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.24
+
+- Contas: duas opções novas, desligadas por padrão. **Detectar quem atendeu (AMD)** escreve em
+  Logs o veredito de uma chamada feita; **Texto em tempo real (RTT)** oferece um canal de texto e
+  mostra em Logs o que chegou, quando a chamada termina.
+- A última tela do instalador de Windows oferece abrir o Sonare.
+
 ## 0.0.23
 
 - Scripts: arraste o cartão de um passo sobre outro para reordenar o fluxo.

@@ -1,6 +1,6 @@
 # Matriz de funcionalidades
 
-Estado em 0.0.23.
+Estado em 0.0.24.
 
 Estados: **feito** (com teste automático), **parcial**, **falta**, **bloqueado** (depende de outra
 biblioteca). A engine é o simple-phone 0.1.34.
@@ -29,7 +29,7 @@ biblioteca). A engine é o simple-phone 0.1.34.
 | Keep alive por OPTIONS, com latência                                  | feito     | `test_accounts`                |                                                                                         |
 | Porta SIP local por conta                                             | feito     | `test_engine`                  |                                                                                         |
 | Transporte, STUN, IP público, bind, User-Agent por conta              | bloqueado |                                | São do endpoint: ficam em Ajustes                                                       |
-| AMD e RTT por conta                                                   | falta     |                                | Ainda não ligados na conta                                                              |
+| AMD e RTT por conta                                                   | parcial   | `test_accounts`, `test_engine` | O veredito do AMD e o texto recebido vão para Logs; sem tela para digitar RTT           |
 | TLS                                                                   | parcial   |                                |                                                                                         |
 
 ## Chamadas e áudio
@@ -161,7 +161,7 @@ biblioteca). A engine é o simple-phone 0.1.34.
 | Atalhos globais: atender, desligar, mostrar a janela (Ajustes > Geral)                              | parcial | `test_desktop`                    | Desligados por padrão; não no Wayland; usa o pynput                                                                        |
 | IA opcional                                                                                         | falta   |                                   | Não começada                                                                                                               |
 | Release por tag (workflow `publish`)                                                                | parcial |                                   |                                                                                                                            |
-| Instalador de Windows (.msi, Briefcase)                                                             | parcial |                                   | Não abre o app depois de instalar; sem assinatura (o SmartScreen avisa)                                                    |
+| Instalador de Windows (.msi, Briefcase)                                                             | parcial |                                   | Sem assinatura (o SmartScreen avisa)                                                                                       |
 | Zip portátil de Windows                                                                             | parcial |                                   | Sem assinatura                                                                                                             |
 | Aviso de versão nova, "Verificar agora" e Ajuda > Verificar atualizações                            | feito   | `test_updates`                    | Aviso desligado por padrão; só avisa e abre a página, não instala                                                          |
 | AppImage de Linux (`packaging/appimage.sh`)                                                         | parcial |                                   |                                                                                                                            |

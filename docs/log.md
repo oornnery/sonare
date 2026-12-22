@@ -1,5 +1,13 @@
 # Work log
 
+## 2026-12-22 · 0.0.24: issues 16 and 18
+
+- Did: `Account.amd` and `Account.rtt` (off by default) go to simple-phone as `amd=` and `text=`.
+  `Call.Amd` becomes a log line; the RTT received becomes one line when the call ends.
+- Did: `installer_completion_launch_app = true` for the Briefcase MSI.
+- Checked: `task check`; `pytest -m sip`, with a real call that logs the AMD verdict.
+- Left: the MSI option is only known from Briefcase's docs; no screen to type RTT.
+
 ## 2026-12-22 · 0.0.23: issues 12 and 22
 
 - Bug: the SIGTRAP without a display was Chromium's GPU process on Qt's `offscreen` platform, not

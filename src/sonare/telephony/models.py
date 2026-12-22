@@ -75,6 +75,8 @@ class Account:
     description: str = ''  # free text, shown in the account list
     accept_transfers: bool = True  # accepts a received REFER
     follow_redirects: bool = False  # follows 3xx by itself
+    amd: bool = False  # tells who answered a made call: human, machine, voicemail...
+    rtt: bool = False  # offers real-time text (RFC 4103) on the calls
     busy_if_in_call: bool = False  # 486 when the account already has a call
     monitor: bool = False  # periodic OPTIONS to the server (latency, up or not)
     max_calls: int = 4  # simultaneous calls on this account
