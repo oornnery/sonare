@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from sonare import instance
+from sonare import instance, paths
 from sonare.fmt import clock, measured, party
 from sonare.settings import prefs, variables
 from sonare.storage import Store
@@ -173,3 +173,49 @@ def test_only_a_password_that_is_one_reference_is_replaced() -> None:
     assert engine_module.real_password(None, values) is None
     with pytest.raises(ValueError, match='ALFA2'):
         engine_module.real_password('${ALFA2}', values)
+
+
+@pytest.fixture
+def profile_root(tmp_path, monkeypatch):
+    monkeypatch.setenv('XDG_DATA_HOME', str(tmp_path))
+    monkeypatch.setenv('APPDATA', str(tmp_path))
+    paths.active_profile.cache_clear()
+    yield tmp_path / 'sonare'
+    paths.active_profile.cache_clear()
+
+
+def test_a_profile_has_its_own_data_folder_and_the_default_is_the_root(profile_root) -> None:
+    assert paths.data_dir() == profile_root
+    assert paths.profiles() == ['default']
+
+    paths.use_profile('work')
+    paths.active_profile.cache_clear()  # the next start
+
+    assert paths.active_profile() == 'work'
+    assert paths.data_dir() == profile_root / 'profiles' / 'work'
+    assert paths.profiles() == ['default', 'work']
+
+
+def test_the_profile_of_a_run_does_not_change_when_the_next_is_chosen(profile_root) -> None:
+    assert paths.active_profile() == 'default'
+    paths.use_profile('work')
+    assert paths.data_dir() == profile_root  # still this run's
+
+
+def test_a_profile_name_cannot_leave_the_profiles_folder(profile_root) -> None:
+    for bad in ('../x', 'a/b', '', '.hidden', 'x' * 40):
+        with pytest.raises(ValueError, match=r'^.{0,40}$'):
+            paths.use_profile(bad)
+    assert not (profile_root / 'profiles').exists()
+
+
+def test_an_unknown_profile_in_the_file_falls_back_to_the_default(profile_root) -> None:
+    profile_root.mkdir()
+    (profile_root / 'profile').write_text('gone')
+    assert paths.active_profile() == 'default'
+
+
+def test_the_vault_keeps_each_profile_apart() -> None:
+    plain, work = Vault(persistent=False), Vault(persistent=False, prefix='profile:work:')
+    plain.set('acc', 'one', remember=False)
+    assert work.get('acc') is None

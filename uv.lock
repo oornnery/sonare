@@ -1077,14 +1077,15 @@ wheels = [
 
 [[package]]
 name = "pyardor"
-version = "0.0.36"
+version = "0.0.40"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pywebview" },
+    { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/36/54/6b7b97c3888f4f4cff0cda5fac5d88218d916102bcbff1dda3f834798828/pyardor-0.0.36.tar.gz", hash = "sha256:2ffb4cd152bd8b9aac13f02e7bc8fc9c8ca0abac532e7df726eea0c2cad5b3cc", size = 1530361, upload-time = "2026-12-20T23:17:32.574Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4e/0c/40309bff938cb3605e5d8526c286d62ae892447355c8893449eaa7458fd5/pyardor-0.0.40.tar.gz", hash = "sha256:031837f3ba1f6d8382ecc7f772e1337a7602cc3247f1ed60dce5ce7045144c63", size = 2879919, upload-time = "2026-12-21T23:25:02.575Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f0/be/0e0413bd01e57d3beb516c0b429af96477ccea7acac745f0c54240537c41/pyardor-0.0.36-py3-none-any.whl", hash = "sha256:f818e33732444e2765634c9dcde8cb7ccde22f694d9ae37271fec6c6f75e04d9", size = 1564202, upload-time = "2026-12-20T23:17:31.02Z" },
+    { url = "https://files.pythonhosted.org/packages/38/24/04340ac6880e450ed7acdd30526657a8d9629bcbbeb272930f93933dc5fd/pyardor-0.0.40-py3-none-any.whl", hash = "sha256:b8968b792517d9e54f18b38154911e24a3447b649364ae8a06bdb8a21d81ff04", size = 3025509, upload-time = "2026-12-21T23:25:00.956Z" },
 ]
 
 [package.optional-dependencies]
@@ -1630,7 +1631,7 @@ wheels = [
 
 [[package]]
 name = "sonare"
-version = "0.0.15"
+version = "0.0.16"
 source = { editable = "." }
 dependencies = [
     { name = "desktop-notifier" },
@@ -1662,7 +1663,7 @@ dev = [
 requires-dist = [
     { name = "desktop-notifier", specifier = ">=6.3.0" },
     { name = "keyring", specifier = ">=25" },
-    { name = "pyardor", extras = ["qt"], specifier = ">=0.0.36,<0.0.37" },
+    { name = "pyardor", extras = ["qt"], specifier = ">=0.0.40,<0.0.41" },
     { name = "pygobject", marker = "sys_platform == 'linux'", specifier = ">=3.58.2" },
     { name = "pynput", specifier = ">=1.8.2" },
     { name = "pystray", specifier = ">=0.19.5" },
@@ -1856,6 +1857,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz", hash = "sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5", size = 113555, upload-time = "2026-07-02T08:40:05.92Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl", hash = "sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8", size = 45571, upload-time = "2026-07-02T08:40:04.659Z" },
+]
+
+[[package]]
+name = "tzdata"
+version = "2026.6"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz", hash = "sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d", size = 201017, upload-time = "2026-10-28T09:57:09.137Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl", hash = "sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec", size = 348210, upload-time = "2026-10-28T09:57:07.276Z" },
 ]
 
 [[package]]

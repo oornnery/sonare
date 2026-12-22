@@ -42,11 +42,11 @@ More in [docs/installation.md](docs/installation.md).
 
 Light, dark or the system's, with a base tone and an accent colour.
 
-| Dark, violet                              | Dark, blue                                 |
-| ----------------------------------------- | ------------------------------------------ |
-| ![Home](docs/images/home-dark.png)        | ![Settings](docs/images/settings-blue.png) |
-| **Light, green**                          | **Dark, orange**                           |
-| ![Scripts](docs/images/scripts-green.png) | ![History](docs/images/history-orange.png) |
+| Light, violet                             | Dark, blue                                   |
+| ----------------------------------------- | -------------------------------------------- |
+| ![Home](docs/images/home-light.png)       | ![Settings](docs/images/settings-blue.png)   |
+| **Dark, green**                           | **Dark, orange**                             |
+| ![Scripts](docs/images/scripts-green.png) | ![Accounts](docs/images/accounts-orange.png) |
 
 What is done, partial or untested: [docs/feature-matrix.md](docs/feature-matrix.md).
 

@@ -13,7 +13,8 @@ SERVICE = 'sonare'
 
 
 class Vault:
-    def __init__(self, *, persistent: bool = True) -> None:
+    def __init__(self, *, persistent: bool = True, prefix: str = '') -> None:
+        self._prefix = prefix  # keeps the secrets of one profile apart from another's
         self.persistent = persistent  # False: never touches the vault (tests, or the user's choice)
         self._session: dict[str, str] = {}
 
@@ -23,7 +24,7 @@ class Vault:
         if not self.persistent:
             return None
         try:
-            return keyring.get_password(SERVICE, account_id)
+            return keyring.get_password(SERVICE, self._prefix + account_id)
         except KeyringError:
             log.warning('system keyring unavailable; the password must be typed again')
             return None
@@ -36,7 +37,7 @@ class Vault:
             self._forget(account_id)
             return False
         try:
-            keyring.set_password(SERVICE, account_id, password)
+            keyring.set_password(SERVICE, self._prefix + account_id, password)
         except KeyringError:
             log.warning('system keyring unavailable; the password lasts only for this session')
             return False
@@ -50,7 +51,7 @@ class Vault:
         if not self.persistent:
             return
         try:
-            if keyring.get_password(SERVICE, account_id) is not None:
-                keyring.delete_password(SERVICE, account_id)
+            if keyring.get_password(SERVICE, self._prefix + account_id) is not None:
+                keyring.delete_password(SERVICE, self._prefix + account_id)
         except KeyringError:
             log.warning('system keyring unavailable; nothing to delete')

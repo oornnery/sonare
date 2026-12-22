@@ -42,11 +42,11 @@ Mais em [installation.md](installation.md).
 
 Claro, escuro ou o do sistema, com um tom de base e uma cor de destaque.
 
-| Escuro, violeta                         | Escuro, azul                               |
-| --------------------------------------- | ------------------------------------------ |
-| ![Início](../images/home-dark.png)      | ![Ajustes](../images/settings-blue.png)    |
-| **Claro, verde**                        | **Escuro, laranja**                        |
-| ![Scripts](../images/scripts-green.png) | ![Histórico](../images/history-orange.png) |
+| Claro, violeta                          | Escuro, azul                             |
+| --------------------------------------- | ---------------------------------------- |
+| ![Início](../images/home-light.png)     | ![Ajustes](../images/settings-blue.png)  |
+| **Escuro, verde**                       | **Escuro, laranja**                      |
+| ![Scripts](../images/scripts-green.png) | ![Contas](../images/accounts-orange.png) |
 
 O que está pronto, parcial ou sem teste: [feature-matrix.md](feature-matrix.md).
 

@@ -1,6 +1,6 @@
 # Feature matrix
 
-Status as of 0.0.15.
+Status as of 0.0.16.
 
 **Platforms**: everything below was tested only on Linux. Windows x86_64 and macOS arm64 have
 simple-phone and PySide6 wheels, but no tests.

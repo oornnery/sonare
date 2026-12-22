@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.16
+
+- Perfis: conjuntos separados de contas, contatos, ajustes, histórico e gravações, trocados pelo
+  menu do nome do app. As senhas no cofre do sistema ficam separadas por perfil.
+- Histórico: um endereço longo é cortado em vez de passar por cima da hora.
+- Imagens do README com contas e dados, o escuro primeiro.
+- Ardor 0.0.40: a janela e a barra de tarefas mostram o ícone do Sonare; os números seguem o idioma
+  da interface; fechar a janela não trava mais quando havia mensagem a caminho da página.
+
 ## 0.0.15
 
 - Início: as estatísticas são cartões como os outros (sucesso e qualidade, códigos SIP finais,

@@ -7,6 +7,14 @@ recent calls, accounts and contacts. Clicking an account selects it for the next
 
 The statistics are cards too: success and quality, final SIP codes and MOS by day, with one period switch at the top. **Customize** drags any card and **Add** brings in the ones left out (MOS by account, MOS by destination). The app name in the sidebar opens a menu with the everyday commands.
 
+## Profiles
+
+A profile is a separate set of accounts, contacts, settings, history and recordings: one for work,
+one for a test lab. **Profile** in the app-name menu lists them; **New profile** creates one.
+Changing profile closes Sonare and opens it again on the other, so hang up first. The language is
+the same for all of them. The default profile is the data folder itself; the others are in
+`profiles/<name>` inside it. There is no delete in the app: remove the folder.
+
 - **Keep alive** tab: each account's state, latency and last 30 OPTIONS. It sends an OPTIONS right away and
   turns on the monitor.
 

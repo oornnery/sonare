@@ -17,4 +17,4 @@
 .stats-charts > * { min-width: 0; overflow: hidden; }
 
 /* Charts in a card stay compact. */
-[data-key='home-grid'] .ui-chart svg { max-height: 13rem; }
+[data-key='home-grid'] .ui-chart svg { max-height: 20rem; }

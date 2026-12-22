@@ -26,5 +26,12 @@
   "Open data folder": "Abrir a pasta de dados",
   "Customize Home": "Personalizar o Início",
   "Search or run a command": "Buscar ou executar um comando",
-  "Sonare menu": "Menu do Sonare"
+  "Sonare menu": "Menu do Sonare",
+  "Letters, digits, dot, dash or underscore. Each profile keeps its own accounts, settings and history.": "Letras, dígitos, ponto, traço ou sublinhado. Cada perfil guarda as suas contas, ajustes e histórico.",
+  "New profile": "Novo perfil",
+  "work": "trabalho",
+  "Create and switch": "Criar e trocar",
+  "Hang up before changing the profile": "Desligue antes de trocar de perfil",
+  "This name cannot be a profile": "Este nome não pode ser um perfil",
+  "Profile": "Perfil"
 }

@@ -5,6 +5,7 @@ from typing import Any
 
 import pytest
 
+from sonare.state import Sonare
 from sonare.telephony.models import (
     DIRECT,
     AccountFailed,
@@ -171,3 +172,24 @@ def test_quit_asks_first_while_a_call_is_up(desk) -> None:
     assert not desk.ui.transport.closed
     desk.ui.answer('yes')
     assert desk.ui.transport.closed
+
+
+def test_switching_profile_closes_sonare_to_open_it_again_on_the_other(desk, monkeypatch) -> None:
+    chosen = []
+    monkeypatch.setattr('sonare.paths.use_profile', chosen.append)
+    desk.ui.session.submit(desk.ui.session.apply_handler, Sonare.switch_profile, 'work').result()
+    desk.ui.settle()
+
+    assert chosen == ['work']
+    assert desk.services.relaunch is True
+    assert desk.ui.transport.closed
+
+
+def test_profile_does_not_switch_during_a_call(desk, monkeypatch) -> None:
+    monkeypatch.setattr('sonare.paths.use_profile', lambda name: pytest.fail('switched'))
+    desk.emit(CallChanged(call('c1')))
+    desk.ui.session.submit(desk.ui.session.apply_handler, Sonare.switch_profile, 'work').result()
+    desk.ui.settle()
+
+    assert not desk.ui.transport.closed
+    assert desk.ui.toasts[-1] == 'Desligue antes de trocar de perfil'

@@ -19,12 +19,13 @@ from ardor import (
     MenuCheck,
     MenuItem,
     MenuLabel,
+    MenuRadio,
     MenuSeparator,
     Shortcuts,
     navigate,
 )
 
-from sonare import __version__
+from sonare import __version__, paths
 from sonare.desk.state import DeskState
 from sonare.i18n import t
 from sonare.paths import data_dir
@@ -156,6 +157,13 @@ def brand_menu(s: Sonare) -> list[MenuEntry]:
         item('brand-config', t('Open config.toml'), Sonare.open_config_toml, 'file-cog'),
         item('brand-data', t('Open data folder'), DeskState.open_data, 'folder'),
         item('brand-reconnect', t('Reconnect accounts'), Sonare.reconnect, 'refresh-cw'),
+        MenuLabel(t('Profile')),
+        MenuRadio(
+            paths.active_profile(),
+            [(p, t('Default') if p == paths.DEFAULT_PROFILE else p) for p in paths.profiles()],
+            Sonare.switch_profile,
+        ),
+        item('brand-profile', t('New profile'), Sonare.ask_profile, 'plus'),
         MenuLabel(t('View')),
         item('brand-customize', t('Customize Home'), customize_home, 'layout-grid'),
         MenuCheck(t('Always on top'), s.desk.on_top, DeskState.set_on_top, icon='pin'),
