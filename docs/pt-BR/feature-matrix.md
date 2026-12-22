@@ -1,6 +1,6 @@
 # Matriz de funcionalidades
 
-Estado em 0.0.25.
+Estado em 0.0.26.
 
 Estados: **feito** (com teste automático), **parcial**, **falta**, **bloqueado** (depende de outra
 biblioteca). A engine é o simple-phone 0.1.34.
@@ -132,7 +132,11 @@ biblioteca). A engine é o simple-phone 0.1.34.
 | Teste de TLS: certificado, validade, por que foi recusado                   | parcial   | `test_tools`                     | Certificado recusado mostra o motivo, não os campos        |
 | Teste STUN: o endereço visto de fora                                        | feito     | `test_tools`                     | IPv4; não testa se a porta RTP responde                    |
 | Calculadoras: MOS (E-model), timers SIP, digest, sub-rede, tabela de codecs | feito     | `test_tools`                     | O MOS é uma estimativa, para cinco codecs                  |
-| Trace de fora: texto colado ou `.pcap`, como ladder                         | parcial   | `test_diagnostics`, `test_tools` | pcap clássico, SIP sobre UDP e IPv4; sem pcapng, sem TCP   |
+| Trace de fora: texto colado, `.pcap` ou `.pcapng`, como ladder              | feito     | `test_diagnostics`, `test_tools` | UDP e TCP, IPv4 e IPv6; sem TLS, sem fragmentos IP         |
+| Comparar duas chamadas lado a lado                                          | feito     | `test_diagnostics`               | Só chamadas do histórico                                   |
+| Oferta SDP ao lado da resposta                                              | feito     | `test_diagnostics`               | Só áudio                                                   |
+| Pacote da chamada em um `.zip`                                              | feito     | `test_diagnostics`               | Só SIP no `.pcap`; log só desta sessão                     |
+| Aviso de SIP reescrito (SIP ALG)                                            | feito     | `test_diagnostics`               | Pelo Via das respostas                                     |
 | Achados na chamada                                                          | feito     | `test_diagnostics`               |                                                            |
 | Exportar a chamada como cenário SIPp                                        | parcial   | `test_diagnostics`               | Só o lado que enviou                                       |
 | Diagnóstico de NAT                                                          | parcial   |                                  | Precisa de um servidor STUN salvo                          |

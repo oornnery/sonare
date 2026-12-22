@@ -11,6 +11,9 @@
 .ladder-row { cursor: pointer; }
 .ladder-row:hover, .ladder-row.is-selected { background: var(--muted); }
 .ladder-row.is-repeat { opacity: 0.55; }
+/* History > Compare and SDP: the row that differs stands out by weight, and long values wrap */
+.diff-table td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+.diff-table tr.is-different td { font-weight: 600; background: var(--muted); }
 .ladder-time { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted-foreground); padding: 0 0.75rem; align-self: center; line-height: 1rem; }
 .ladder-lanes { position: relative; height: 2.5rem; }
 .ladder-line { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--border); }

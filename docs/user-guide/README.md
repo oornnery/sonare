@@ -155,12 +155,20 @@ says so ("use Python 3.14").
 - **Network** (a tab in Tools): DNS and TCP; **Test TLS** shows the certificate or why it was refused;
   **Test NAT** asks a STUN server you type how it sees this machine.
 - **Trace** (a tab in Tools): paste SIP messages from sngrep, ngrep or an Asterisk log, or open a `.pcap`
-  (classic format, SIP over UDP and IPv4), and see the ladder and what stands out. Nothing leaves this machine.
+  or `.pcapng` (SIP over UDP or TCP, not TLS), and see the ladder and what stands out. Nothing leaves this
+  machine.
+- **Compare** (a tab of an ended call in History): choose another call and see both ladders side by side,
+  with a table of what differs: the answer, the messages, timings, codecs, media address and headers.
 - **Calculators** (a tab in Tools): bandwidth per codec and a table of all codecs, trunks for a load (Erlang B),
   MOS for a given delay, jitter and loss, SIP retransmission timers, the digest response of a 401 or 407, and
   subnets.
 - **Findings**: the Log tab of a call lists what stands out in it: retransmissions, a private address in the
-  SDP sent to a public peer, repeated authentication, the refusal and a slow start of ringing.
+  SDP sent to a public peer, SIP rewritten on the way (the SIP ALG of a router), repeated authentication, the
+  refusal and a slow start of ringing.
+- **SDP** (a tab of a call in History): each offer beside its answer, with what changed standing out.
+- **Export all in a .zip** (the "…" of an ended call): summary, ladder, SIP messages, `.pcap`, report and the
+  log lines around the call. Credentials, notes and tags stay out; numbers and addresses stay in. The log is
+  there only for calls of this session.
 - An ended call also exports as a **SIPp scenario**, a starting point to repeat it outside Sonare.
 
 ## Settings

@@ -38,6 +38,7 @@ from sonare.fmt import clock, party
 from sonare.i18n import t
 from sonare.runtime import rt
 from sonare.state import Sonare
+from sonare.ui.history_compare import compare_tab, sdp_tab
 from sonare.ui.history_notes import notes_tab
 from sonare.ui.history_stats import metrics_row
 from sonare.ui.history_summary import summary_text
@@ -56,9 +57,11 @@ TRACE_STACK_BELOW = '60rem'
 TABS = [
     ('ladder', 'Ladder SIP'),
     ('log', t('Log')),
+    ('sdp', 'SDP'),
     ('rtp', t('RTP report')),
     ('notes', t('Notes')),
 ]
+COMPARE = ('compare', t('Compare'))  # only a call from history has another to stand beside
 
 
 @dataclass(frozen=True)
@@ -300,6 +303,12 @@ def more_items(s: Sonare, x: Shown):
         yield from call_items(s, x.call)
         return
     if x.record is not None:
+        yield MenuItem(
+            t('Export all in a .zip'),
+            DiagState.export_package,
+            value=summary_text(s, x),
+            icon='package',
+        )
         yield MenuItem(t('Export the ladder'), DiagState.export_ladder, icon='file-text')
         yield MenuItem(t('Export the SIP messages'), DiagState.export_sip, icon='file-code')
         yield MenuItem(t('Export as PCAP (SIP only)'), DiagState.export_pcap, icon='network')
@@ -342,7 +351,8 @@ def parties(s: Sonare, x: Shown) -> tuple[tuple[str, str], tuple[str, str]]:
 def detail(s: Sonare, x: Shown):
     d = s.diag
     with Element('div', classes='trace-tabs'):
-        yield Tabs(value=DiagState.tab, tabs=TABS, key='trace-tab')
+        tabs = [*TABS, COMPARE] if x.record and not x.call else TABS
+        yield Tabs(value=DiagState.tab, tabs=tabs, key='trace-tab')
         if d.tab == 'ladder':
             yield Html(
                 t'<span class="legend"><span><i class="lg"></i>SIP</span>'
@@ -356,6 +366,10 @@ def detail(s: Sonare, x: Shown):
             yield from diag.rtp(x.rtp)
     elif d.tab == 'log':
         yield from call_log(x.sip, x.record)
+    elif d.tab == 'sdp':
+        yield from sdp_tab(x.sip)
+    elif d.tab == 'compare' and x.record:
+        yield from compare_tab(s, x.record, x.sip)
     elif not x.sip:
         yield Text(t('No SIP messages for this call.'), size='sm', muted=True)
     else:
