@@ -122,7 +122,8 @@ cada conta. As contas reconectam como depois de uma edição.
 
 Fluxos de teste montados com passos (ligar, esperar, DTMF, verificar qualidade, repetir...). Rodam à mão,
 por intervalo, por cron, quando chega uma chamada, quando uma conta registra ou depois de outro script, e
-só discam para destinos autorizados.
+só discam para destinos autorizados. No editor, arraste o cartão de um passo sobre outro para mudar a
+ordem; o gatilho fica sempre em primeiro.
 
 ### Gatilhos
 

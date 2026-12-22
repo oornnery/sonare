@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.23
+
+- Scripts: arraste o cartão de um passo sobre outro para reordenar o fluxo.
+- Corrigido: num Linux sem display o Sonare termina com uma mensagem que aponta o `--web`, em vez
+  de cair; com `QT_QPA_PLATFORM=offscreen` a janela não cai mais.
+- A bandeja se desliga em silêncio quando não há display.
+- Corrigido: ao sair, a biblioteca da bandeja imprimia um traceback no Linux.
+
 ## 0.0.22
 
 - Corrigido: trocar de perfil reabre o Sonare com as mesmas opções da linha de comando (`--web`, `--port`).

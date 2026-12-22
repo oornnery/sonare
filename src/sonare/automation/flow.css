@@ -108,3 +108,8 @@
   .scr-body:has(.scr-props) .scr-palette { display: none; }
   .scr-props { order: -1; border-left: 0; border-right: 1px solid var(--border); }
 }
+/* Dragging a step: the dragged card fades and a neutral line marks where it lands. */
+.flow-node[draggable='true'] { cursor: grab; }
+.flow-node.dragging { opacity: 0.4; }
+.flow-node.drop-before { box-shadow: 0 -3px 0 var(--foreground); }
+.flow-node.drop-after { box-shadow: 0 3px 0 var(--foreground); }

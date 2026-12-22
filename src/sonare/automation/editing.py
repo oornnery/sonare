@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
@@ -143,6 +144,22 @@ class EditMixin(ScriptsData):
             return tuple(order)
 
         self._edit(swap)
+
+    def drop_step(self, raw: object) -> None:
+        """A card dragged onto another (`ui/flowdrag.js`): `[dragged, target, side]`."""
+        draft = self.work
+        try:
+            dragged, target, side = json.loads(raw if isinstance(raw, str) else '')
+        except ValueError, TypeError:
+            return
+        ids = [] if draft is None else [s.id for s in draft.steps]
+        if draft is None or dragged not in ids[1:] or target not in ids or dragged == target:
+            return  # the trigger stays on top
+        order = [s for s in draft.steps if s.id != dragged]
+        at = [s.id for s in order].index(target) + (side != 'before')
+        order.insert(max(at, 1), draft.steps[ids.index(dragged)])
+        if tuple(order) != draft.steps:
+            self.change(replace(draft, steps=tuple(order)))
 
     def remove(self) -> None:
         self._edit(lambda i, steps: None if i == 0 else (*steps[:i], *steps[i + 1 :]))

@@ -1,11 +1,12 @@
 """The whole UI, without a window, over a fake engine."""
 
+import os
 from dataclasses import replace
 from typing import Any
 
 import pytest
 
-from sonare.app import relaunch_command
+from sonare.app import prepare_display, relaunch_command
 from sonare.state import Sonare
 from sonare.telephony.models import (
     DIRECT,
@@ -205,3 +206,35 @@ def test_reopening_keeps_the_command_line_options(monkeypatch, executable, head)
     monkeypatch.setattr('sys.argv', ['sonare', '--web', '--port', '8799'])
 
     assert relaunch_command() == [*head, '--web', '--port', '8799']
+
+
+@pytest.mark.parametrize('platform', ['', 'wayland;xcb'])
+def test_no_display_ends_with_a_message_that_points_to_web_mode(monkeypatch, platform) -> None:
+    monkeypatch.setattr('sys.platform', 'linux')
+    monkeypatch.setenv('QT_QPA_PLATFORM', platform)
+    for name in ('DISPLAY', 'WAYLAND_DISPLAY'):
+        monkeypatch.delenv(name, raising=False)
+
+    with pytest.raises(SystemExit, match='--web'):
+        prepare_display()
+
+
+def test_offscreen_platform_turns_the_gpu_off(monkeypatch) -> None:
+    monkeypatch.setenv('QT_QPA_PLATFORM', 'offscreen')
+    monkeypatch.setenv('QTWEBENGINE_CHROMIUM_FLAGS', '--no-sandbox')
+    monkeypatch.delenv('QT_QUICK_BACKEND', raising=False)
+
+    prepare_display()
+
+    assert os.environ['QTWEBENGINE_CHROMIUM_FLAGS'] == '--no-sandbox --disable-gpu'
+    assert os.environ['QT_QUICK_BACKEND'] == 'software'
+
+
+def test_a_display_is_left_alone(monkeypatch) -> None:
+    monkeypatch.setenv('DISPLAY', ':0')
+    monkeypatch.delenv('QT_QPA_PLATFORM', raising=False)
+    monkeypatch.delenv('QTWEBENGINE_CHROMIUM_FLAGS', raising=False)
+
+    prepare_display()
+
+    assert 'QTWEBENGINE_CHROMIUM_FLAGS' not in os.environ

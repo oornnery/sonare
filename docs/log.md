@@ -1,5 +1,19 @@
 # Work log
 
+## 2026-12-22 · 0.0.23: issues 12 and 22
+
+- Bug: the SIGTRAP without a display was Chromium's GPU process on Qt's `offscreen` platform, not
+  the tray, notifications or shortcuts (it trapped with the three off) → `prepare_display()` adds
+  `--disable-gpu` and the software backend, as Ardor's headless mode does → `test_app`.
+- Did: no `DISPLAY` or `WAYLAND_DISPLAY` on Linux ends with a message that points to `--web`;
+  `Tray.start` treats any import error of its backend as "no tray".
+- Did: `ui/flowdrag.js` sends `[dragged, target, side]`; `drop_step` moves one step and keeps the
+  trigger first. The cards never move in the page: the flow is redrawn from the state.
+- Bug: pystray's exit callback closes a notification Sonare never shows and D-Bus answers "not
+  found" → `Tray.start` makes that `hide` a no-op → seen with a real Ctrl+C: no traceback.
+- Checked: `task check`; offscreen run stayed up 20 s; no-display run printed the message; a
+  simulated drag in web mode moved the step.
+
 ## 2026-12-22 · 0.0.22: issues 13, 14 and 23
 
 - Did: `relaunch_command()` passes `sys.argv[1:]` again; the `sip:` target is already out of it.
