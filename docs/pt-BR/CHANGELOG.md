@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.21
+
+- Ardor 0.0.42 e simple-phone 0.1.34.
+
 ## 0.0.20
 
 - Ardor 0.0.41. O gráfico "MOS por dia" do Início mostra os valores no eixo Y.

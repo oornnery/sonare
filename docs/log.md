@@ -1,5 +1,12 @@
 # Work log
 
+## 2026-12-22 · 0.0.21: Ardor 0.0.42, simple-phone 0.1.34
+
+- Did: pin `pyardor[qt]>=0.0.42,<0.0.43`; the lock takes simple-phone 0.1.34. No code change.
+- Checked: `task check`, 626 passed; `pytest -m sip`, 18 passed; the 0.0.20 AppImage opened here,
+  every page loaded with no console error.
+- Left: simple-phone 0.1.34 does not carry the TLS refusal reason yet (issue 17).
+
 ## 2026-12-22 · 0.0.20: Ardor 0.0.41
 
 - Did: pin `pyardor[qt]>=0.0.41,<0.0.42`. No code change: the internal imports kept their paths.

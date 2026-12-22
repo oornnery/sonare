@@ -1077,15 +1077,15 @@ wheels = [
 
 [[package]]
 name = "pyardor"
-version = "0.0.41"
+version = "0.0.42"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pywebview" },
     { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/59/e9/dc4539a77529425c20ee05a2fad38385488f92c44bcd32fe14655ee3c1ab/pyardor-0.0.41.tar.gz", hash = "sha256:2eaa7d9bf4d38494dc242431bd045a687478ab96ade1b450639c8d279d025496", size = 2909472, upload-time = "2026-12-22T04:21:39.397Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/88/ee/d48bde843bcd0c9f246fd0ef429ccd9d5ed11837e88c4ea5978203a77bb4/pyardor-0.0.42.tar.gz", hash = "sha256:6b007cc9d8052464dc30991dc02a2606a67d97d7e1cb5bc16fde0de8dd7195f8", size = 2911102, upload-time = "2026-12-22T05:55:51.428Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/51/6d/ddd0e2a53467e6bc27c25bc716ff0850d430038d12a25359fda3a11311d9/pyardor-0.0.41-py3-none-any.whl", hash = "sha256:43c4b44d8edf6d23ac4f12fc0a11c469ec11b684a874656948393c1eca86bff4", size = 3063705, upload-time = "2026-12-22T04:21:37.922Z" },
+    { url = "https://files.pythonhosted.org/packages/50/8d/f1ef79eccad56db101b3758e060981cb71194940bfa1b68a2be47080c0e1/pyardor-0.0.42-py3-none-any.whl", hash = "sha256:bd478f8125bd20d4bb083018ab3418094b345cd70732731ffb65b086d764c7ba", size = 3067309, upload-time = "2026-12-22T05:55:50.039Z" },
 ]
 
 [package.optional-dependencies]
@@ -1598,18 +1598,18 @@ wheels = [
 
 [[package]]
 name = "simple-phone"
-version = "0.1.33"
+version = "0.1.34"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "rich" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ab/23/88d1bd872377fc2da8a5ee9d54b5e7e3dbf39b877513def02d5004dcbe9d/simple_phone-0.1.33-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:8cd505eda7c316cf3580c57d075d45472c9f8fb1d6ad904d5cc66b0e747335a9", size = 4987348, upload-time = "2026-12-22T00:01:01.639Z" },
-    { url = "https://files.pythonhosted.org/packages/af/0a/abff346c755a4f989b92e37d076aa7cf0806c8b444b1bf4dbb11336c13ad/simple_phone-0.1.33-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:c7d429cc81c58cc5d412d1e209c844ff8f2aef3c1f6a5360c73cd669666ae1f2", size = 4955177, upload-time = "2026-12-22T00:01:03.343Z" },
-    { url = "https://files.pythonhosted.org/packages/ad/19/8512c49add60ea19a732f805ba331b41403b9449a57a6bd2876c12b71d6a/simple_phone-0.1.33-cp314-cp314-win_amd64.whl", hash = "sha256:fd5050d5f781c136fbf96e8d7ac996bcbc9676d7ceb82eeb81717ce6d022557b", size = 2554307, upload-time = "2026-12-22T00:01:05.168Z" },
-    { url = "https://files.pythonhosted.org/packages/b1/e4/02ceec57d3e53b21e983e846254f82228ed3a50f2066ebef7f9dfdb8af84/simple_phone-0.1.33-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:60ce02c227aee77a9dda3873cb05df9e1bcffa5409cc011560e55426f507fedc", size = 4987699, upload-time = "2026-12-22T00:01:06.956Z" },
-    { url = "https://files.pythonhosted.org/packages/79/80/9e9237d2f1b9e16a496674cc49cff86c40d6b5529d011728053daeab83b8/simple_phone-0.1.33-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e2602cfeee7d745a5fd8722cdf9db65e4905a0550aec95f693d9f8fce9e73d2c", size = 4955924, upload-time = "2026-12-22T00:01:08.62Z" },
-    { url = "https://files.pythonhosted.org/packages/36/32/80c242e2feda8cf17e0aae122e7ba7604dd774fd0a81364d973be7b845cb/simple_phone-0.1.33-cp315-cp315-win_amd64.whl", hash = "sha256:19e89918a4db8c251383dc4800ddce7ed6018905a5e9a2f96fca2e99ed4a61d0", size = 2554305, upload-time = "2026-12-22T00:01:10.116Z" },
+    { url = "https://files.pythonhosted.org/packages/51/36/4813ba87713595c2f5593b7959dda03ae0f1b68710ff8ba77ae317975a70/simple_phone-0.1.34-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:17e919961612e8e5001080a0973f2a5bb004d7c4d9247924e20da29282659251", size = 4988055, upload-time = "2026-12-22T02:22:02.099Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/6f/9e3862000729b21ca355d91da7377a35768be9c0cc0828fcab71ec49a435/simple_phone-0.1.34-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:37d8cb1287382ca77040cd657eaa8f518d2c3583268aad74237d5ac4122fb84c", size = 4955886, upload-time = "2026-12-22T02:22:03.81Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/f9/2b31f5dc0d7d47659201b833bf44bdc227fac30dd43129786682ba2d3a9a/simple_phone-0.1.34-cp314-cp314-win_amd64.whl", hash = "sha256:172758ca882144b2d23179df9c2ff2d59a759d6fb4a5a892ce640774510c76a1", size = 2555022, upload-time = "2026-12-22T02:22:05.313Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/41/692a59a6b97f269c9f5dcf8b69785eeec2049d77e173983f2012d281176b/simple_phone-0.1.34-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:f73f00a083ba659902257d71e689e5405c5eb46b3d969a421fd4bf24402ff8db", size = 4988413, upload-time = "2026-12-22T02:22:06.751Z" },
+    { url = "https://files.pythonhosted.org/packages/5a/a4/4ca9e9b00adf3c7ca73a508ae489c8003fca037d6224254e9891523645b5/simple_phone-0.1.34-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:650ba047360984178551d1a04acd3d1dbf4b0597da474f663e09fd73c59fd827", size = 4956635, upload-time = "2026-12-22T02:22:08.226Z" },
+    { url = "https://files.pythonhosted.org/packages/cb/18/47d9c76c7b2661ecad9fc6a07c0891dff503894283885337e8cff7e920e3/simple_phone-0.1.34-cp315-cp315-win_amd64.whl", hash = "sha256:6892daabb49aec4e258b4dc97e2404fea6e00eb7aadff0fdd1146820b61e2c70", size = 2555015, upload-time = "2026-12-22T02:22:09.97Z" },
 ]
 
 [package.optional-dependencies]
@@ -1631,7 +1631,7 @@ wheels = [
 
 [[package]]
 name = "sonare"
-version = "0.0.20"
+version = "0.0.21"
 source = { editable = "." }
 dependencies = [
     { name = "desktop-notifier" },
@@ -1663,7 +1663,7 @@ dev = [
 requires-dist = [
     { name = "desktop-notifier", specifier = ">=6.3.0" },
     { name = "keyring", specifier = ">=25" },
-    { name = "pyardor", extras = ["qt"], specifier = ">=0.0.41,<0.0.42" },
+    { name = "pyardor", extras = ["qt"], specifier = ">=0.0.42,<0.0.43" },
     { name = "pygobject", marker = "sys_platform == 'linux'", specifier = ">=3.58.2" },
     { name = "pynput", specifier = ">=1.8.2" },
     { name = "pystray", specifier = ">=0.19.5" },
