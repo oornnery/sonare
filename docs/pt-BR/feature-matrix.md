@@ -1,6 +1,6 @@
 # Matriz de funcionalidades
 
-Estado em 0.0.19.
+Estado em 0.0.20.
 
 Estados: **feito** (com teste automático), **parcial**, **falta**, **bloqueado** (depende de outra
 biblioteca). A engine é o simple-phone 0.1.33.
