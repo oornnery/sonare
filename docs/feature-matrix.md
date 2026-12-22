@@ -1,6 +1,6 @@
 # Feature matrix
 
-Status as of 0.0.24.
+Status as of 0.0.25.
 
 States: **done** (with automated test), **partial**, **missing**, **blocked** (depends on another
 library). The engine is simple-phone 0.1.34.
@@ -46,7 +46,7 @@ library). The engine is simple-phone 0.1.34.
 | Decline with 486 (busy) or 480 (unavailable)              | done    | `test_incoming`, `test_engine`      | Menu next to Decline                                                                        |
 | Several calls at the same time                            | done    | `test_app`                          |                                                                                             |
 | Blind transfer                                            | done    | `test_diagnostics`                  |                                                                                             |
-| Attended transfer                                         | partial | `test_diagnostics` (command)        |                                                                                             |
+| Attended transfer                                         | partial | `test_diagnostics`, `test_engine`   | Works for who transfers; the other two sides do not see their new call                      |
 | Conference                                                | done    | `test_diagnostics`                  | Local mix                                                                                   |
 | Manual and automatic recording                            | done    | `test_diagnostics`, `test_settings` | WAV; automatic off by default                                                               |
 | Listen to a recording: the page's `<audio>` (`media_url`) | partial | `test_player`                       | Only in the recordings folder; in `--web` without `Range` (seeking in a long file may fail) |
@@ -57,28 +57,28 @@ library). The engine is simple-phone 0.1.34.
 
 ## Home and History
 
-| Feature                                                     | State   | Tests                                   | Limitations                                            |
-| ----------------------------------------------------------- | ------- | --------------------------------------- | ------------------------------------------------------ |
-| Home: day summary, recents, accounts, keep alive, contacts  | done    | `test_desk`, `test_home`                | Customizing changes order, column and hides            |
-| Warnings on Home, each with its fix button                  | done    | `test_home_cards`                       | Disk: 1 GiB; only Linux and Windows measure the folder |
-| Quality on Home: MOS, jitter, loss, codecs, 24 h and 7 days | done    | `test_home_cards`                       | Jitter and loss come from the call's stored RTP        |
-| Mode on Home: Do not disturb, Auto-answer, Record           | done    | `test_home_cards`                       | The first two belong to the outgoing account           |
-| Scripts pinned on Home                                      | done    | `test_automation`                       |                                                        |
-| Persistent history with search and filters                  | done    | `test_desk`, `test_units`               | Cap of 5000 calls                                      |
-| Notes and tags per call, in search and in the list          | done    | `test_history_notes`                    | 4000 characters; 20 tags of 32                         |
-| Scripts filter: calls dialed by a script                    | done    | `test_history_notes`, `test_automation` | Only those the script dialed; answered ones are not    |
-| Period: Today, Yesterday, 7 days, 30 days, All and dates    | done    | `test_history_notes`                    | Local day, from midnight to midnight                   |
-| Clear history: older than 7, 30, 90 days or everything      | done    | `test_history_notes`                    | No safety copy; deletes the recordings                 |
-| Copy call summary                                           | done    | `test_history_notes`                    | Plain text, without notes                              |
-| Ongoing call at the top of the list                         | done    | `test_desk`                             |                                                        |
-| Call card: metrics and controls                             | done    | `test_desk`, `test_diagnostics`         | No AMD                                                 |
-| Signaling and RTP stored per call                           | done    | `test_diagnostics`                      |                                                        |
-| SIP ladder: raw, headers, SDP, differences                  | done    | `test_diagnostics`                      | Only what the engine saw; no RTP or DTMF lines         |
-| PDD and "Ended by" on the call card                         | done    | `test_player`                           | From the engine; from the SIP trace on old calls       |
-| RTP report: TX and RX, charts                               | done    | `test_diagnostics`                      | TX side depends on the other side's RTCP               |
-| Export ladder, messages and report                          | done    | `test_diagnostics`                      | No credentials; with numbers and IPs                   |
-| Statistics as Home cards: rates, MOS, charts by period      | done    | `test_tools`                            | Replaces the Dashboard page, removed in 0.0.15         |
-| PCAP                                                        | missing |                                         | See ADR 0003                                           |
+| Feature                                                     | State   | Tests                                   | Limitations                                                  |
+| ----------------------------------------------------------- | ------- | --------------------------------------- | ------------------------------------------------------------ |
+| Home: day summary, recents, accounts, keep alive, contacts  | done    | `test_desk`, `test_home`                | Customizing changes order, column and hides                  |
+| Warnings on Home, each with its fix button                  | done    | `test_home_cards`                       | Disk: 1 GiB; only Linux and Windows measure the folder       |
+| Quality on Home: MOS, jitter, loss, codecs, 24 h and 7 days | done    | `test_home_cards`                       | Jitter and loss come from the call's stored RTP              |
+| Mode on Home: Do not disturb, Auto-answer, Record           | done    | `test_home_cards`                       | The first two belong to the outgoing account                 |
+| Scripts pinned on Home                                      | done    | `test_automation`                       |                                                              |
+| Persistent history with search and filters                  | done    | `test_desk`, `test_units`               | Cap of 5000 calls                                            |
+| Notes and tags per call, in search and in the list          | done    | `test_history_notes`                    | 4000 characters; 20 tags of 32                               |
+| Scripts filter: calls dialed by a script                    | done    | `test_history_notes`, `test_automation` | Only those the script dialed; answered ones are not          |
+| Period: Today, Yesterday, 7 days, 30 days, All and dates    | done    | `test_history_notes`                    | Local day, from midnight to midnight                         |
+| Clear history: older than 7, 30, 90 days or everything      | done    | `test_history_notes`                    | No safety copy; deletes the recordings                       |
+| Copy call summary                                           | done    | `test_history_notes`                    | Plain text, without notes                                    |
+| Ongoing call at the top of the list                         | done    | `test_desk`                             |                                                              |
+| Call card: metrics and controls                             | done    | `test_desk`, `test_diagnostics`         | No AMD                                                       |
+| Signaling and RTP stored per call                           | done    | `test_diagnostics`                      |                                                              |
+| SIP ladder: raw, headers, SDP, differences                  | done    | `test_diagnostics`                      | Only what the engine saw; no RTP or DTMF lines               |
+| PDD and "Ended by" on the call card                         | done    | `test_player`                           | From the engine; from the SIP trace on old calls             |
+| RTP report: TX and RX, charts                               | done    | `test_diagnostics`                      | TX side depends on the other side's RTCP                     |
+| Export ladder, messages and report                          | done    | `test_diagnostics`                      | No credentials; with numbers and IPs                         |
+| Statistics as Home cards: rates, MOS, charts by period      | done    | `test_tools`                            | Replaces the Dashboard page, removed in 0.0.15               |
+| PCAP                                                        | partial | `test_diagnostics`                      | A `.pcap` of the SIP messages; no network capture (ADR 0003) |
 
 ## Contacts and messages
 
@@ -116,21 +116,27 @@ library). The engine is simple-phone 0.1.34.
 
 ## Logs and tools
 
-| Feature                                                                | State   | Tests        | Limitations                                                        |
-| ---------------------------------------------------------------------- | ------- | ------------ | ------------------------------------------------------------------ |
-| Logs: All, Errors, SIP, RTP, DTMF; search; account; pause; copy; clear | done    | `test_logs`  | Last 500 lines on screen                                           |
-| Full SIP message, probable cause, View the call                        | done    | `test_logs`  |                                                                    |
-| Logs: PJSIP errors and warnings (origin `pjsip`)                       | done    | `test_logs`  | Only levels 1 and 2; this is where a refused TLS certificate shows |
-| Logs: AMD                                                              | blocked |              | The engine does not deliver it                                     |
-| Logs: scrolling up pauses                                              | blocked |              | Ardor does not report scrolling                                    |
-| Standalone OPTIONS                                                     | done    | `test_tools` | Results only in memory                                             |
-| Calculators: bandwidth per codec; trunks for a load (Erlang B)         | done    | `test_tools` |                                                                    |
-| URI, SDP and message inspectors                                        | done    | `test_tools` | Does not check Content-Length                                      |
-| SIP code reference                                                     | done    | `test_tools` |                                                                    |
-| Dial plan tester                                                       | done    | `test_tools` |                                                                    |
-| DNS A/AAAA, SRV and TCP test                                           | done    | `test_tools` | No SRV on Windows                                                  |
-| NAT diagnosis                                                          | partial |              | Needs a saved STUN server                                          |
-| Editor for arbitrary SIP messages                                      | missing |              | Out of scope: risk of abuse                                        |
+| Feature                                                                | State   | Tests                            | Limitations                                                        |
+| ---------------------------------------------------------------------- | ------- | -------------------------------- | ------------------------------------------------------------------ |
+| Logs: All, Errors, SIP, RTP, DTMF; search; account; pause; copy; clear | done    | `test_logs`                      | Last 500 lines on screen                                           |
+| Full SIP message, probable cause, View the call                        | done    | `test_logs`                      |                                                                    |
+| Logs: PJSIP errors and warnings (origin `pjsip`)                       | done    | `test_logs`                      | Only levels 1 and 2; this is where a refused TLS certificate shows |
+| Logs: AMD                                                              | blocked |                                  | The engine does not deliver it                                     |
+| Logs: scrolling up pauses                                              | blocked |                                  | Ardor does not report scrolling                                    |
+| Standalone OPTIONS                                                     | done    | `test_tools`                     | Results only in memory                                             |
+| Calculators: bandwidth per codec; trunks for a load (Erlang B)         | done    | `test_tools`                     |                                                                    |
+| URI, SDP and message inspectors                                        | done    | `test_tools`                     | Does not check Content-Length                                      |
+| SIP code reference                                                     | done    | `test_tools`                     |                                                                    |
+| Dial plan tester                                                       | done    | `test_tools`                     |                                                                    |
+| DNS A/AAAA, SRV and TCP test                                           | done    | `test_tools`                     | No SRV on Windows                                                  |
+| TLS test: certificate, validity, why it was refused                    | partial | `test_tools`                     | A refused certificate shows the reason, not its fields             |
+| STUN test: the address seen from outside                               | done    | `test_tools`                     | IPv4; does not test whether the RTP port answers                   |
+| Calculators: MOS (E-model), SIP timers, digest, subnet, codec table    | done    | `test_tools`                     | MOS is an estimate, for five codecs                                |
+| Trace from outside: pasted text or `.pcap`, as a ladder                | partial | `test_diagnostics`, `test_tools` | Classic pcap, SIP over UDP and IPv4; no pcapng, no TCP             |
+| Findings in a call                                                     | done    | `test_diagnostics`               |                                                                    |
+| Export a call as a SIPp scenario                                       | partial | `test_diagnostics`               | The side that sent only                                            |
+| NAT diagnosis                                                          | partial |                                  | Needs a saved STUN server                                          |
+| Editor for arbitrary SIP messages                                      | missing |                                  | Out of scope: risk of abuse                                        |
 
 ## Settings
 

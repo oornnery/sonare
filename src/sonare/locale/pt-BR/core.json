@@ -122,6 +122,7 @@
   "REGISTER Expires too short.": "Expires do REGISTER curto demais.",
   "Export the ladder": "Exportar a escada",
   "Export the SIP messages": "Exportar as mensagens SIP",
+  "Export as PCAP (SIP only)": "Exportar como PCAP (só SIP)",
   "Export accounts": "Exportar contas",
   "Export the report": "Exportar o relatório",
   "Extension required in Require is not supported.": "Extensão exigida em Require não é suportada.",

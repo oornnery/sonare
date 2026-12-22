@@ -78,7 +78,7 @@
   "Calls per second cannot be negative": "Chamadas por segundo não pode ser negativo",
   "Simultaneous calls": "Chamadas simultâneas",
   "Simultaneous calls: from 1 to {n}": "Chamadas simultâneas: de 1 a {n}",
-  "Encrypts the audio. Both sides must accept.": "Cifra o áudio. Os dois lados precisam aceitar.",
+  "Encrypts the audio. Needs TLS transport; both sides must accept.": "Cifra o áudio. Precisa de transporte TLS; os dois lados precisam aceitar.",
   "Codecs": "Codecs",
   "Unrecognized encoding: save the file as UTF-8": "Codificação não reconhecida: salve o arquivo em UTF-8",
   "Failed": "Com falha",

@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from ardor import Field, State, copy, navigate, save_file, toast
 
-from sonare.diagnostics import export
+from sonare.diagnostics import export, pcap, sipp
 from sonare.i18n import t
 from sonare.runtime import rt
 
@@ -106,6 +106,24 @@ class DiagState(State):
 
     def write_sip(self, path: str) -> None:
         self._write(path, export.sip_text(self.messages()))
+
+    def export_pcap(self) -> None:
+        save_file(DiagState.write_pcap, name='sip.pcap', types=('PCAP (*.pcap)',))
+
+    def write_pcap(self, path: str | tuple[str, ...]) -> None:
+        target = Path(path[0] if isinstance(path, tuple) else path)
+        try:
+            target.write_bytes(pcap.sip_pcap(self.messages()))
+        except OSError as exc:
+            toast(t('Could not save'), description=str(exc), tone='destructive')
+            return
+        toast(t('Saved to {name}', name=target.name), tone='success')
+
+    def export_sipp(self) -> None:
+        save_file(DiagState.write_sipp, name='sipp-scenario.xml', types=('XML (*.xml)',))
+
+    def write_sipp(self, path: str) -> None:
+        self._write(path, sipp.scenario(self.messages()))
 
     def export_report(self) -> None:
         save_file(DiagState.write_report, name='relatorio-chamada.json', types=('JSON (*.json)',))

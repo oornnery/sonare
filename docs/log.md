@@ -1,5 +1,45 @@
 # Work log
 
+## 2026-12-22 · 0.0.25: diagnostic tools
+
+- Did: call findings (`diagnostics/findings.py`), trace import from text and `.pcap`
+  (`diagnostics/trace.py`, Tools > Trace), SIPp export (`diagnostics/sipp.py`), TLS and STUN tests
+  (`tools/net.py`), MOS, timers, digest and subnet (`tools/formulas.py`, `tools/sipcalc.py`), codec
+  table. Standard library only.
+- Checked: `task check`, 651 passed. In the app, in web mode: the calculators, and a pasted trace
+  drew the ladder with two findings. `tls_check` against a good, an expired and a self-signed
+  certificate; `stun` against a public server.
+- Left: RTP in the exported pcap and the DTMF event detail need more than simple-phone gives;
+  comparing two calls is not done.
+- Did: pin `pyardor[qt]>=0.0.43,<0.0.44`; the account checkboxes take their name from
+  `Checkbox(aria_label=)` and the CSS that hid the label is gone. Checked: `task check`, 651 passed.
+
+## 2026-12-22 · 0.0.25: issues 19 and 7
+
+- Did: `diagnostics/pcap.py` writes the SIP messages of a call as a `.pcap` (IPv4 and UDP headers
+  made here, credentials out). Why: a real capture needs privilege (ADR 0003); this needs nothing.
+- Did: the SRTP help says it needs TLS; `local_address` moved to `diagnostics/export.py`.
+- Checked: `task check`; `tshark -r` reads the file as SIP (INVITE, 180, 200); on the real engine
+  a call with SRTP and no TLS is refused before any INVITE leaves.
+- Left: issue 7 still needs a PBX with TLS; issue 20 waits for the choice of an encryption library.
+
+## 2026-12-22 · issues 21 and 28
+
+- Did: `packaging/aur/PKGBUILD` for `sonare-bin`, which installs the release AppImage, the desktop
+  entry and the icon. Why: the dependencies are not in the Arch repositories, so nothing is built.
+- Checked: `makepkg -f --nodeps` builds the package with the four files in place; `pip-audit`
+  without the exception still reports Pillow 13.0.0 with no fixed version.
+- Left: publishing to the AUR (needs the owner's AUR account); the hash and `pkgver` change by
+  hand on each release.
+
+## 2026-12-22 · issue 10: attended transfer with three local accounts
+
+- Did: `test_attended_transfer_takes_who_transferred_out_of_both_calls`, on the real engine.
+- Checked: on the wire the transfer completes (REFER, INVITE with Replaces, BYE to who transferred).
+- Bug: the new call of the transferred party and of the target has no `Call` in simple-phone
+  0.1.34, so Sonare shows nothing and cannot hang it up → asked simple-phone for it.
+- Left: issue 10 stays open until that version is in.
+
 ## 2026-12-22 · 0.0.24: issues 16 and 18
 
 - Did: `Account.amd` and `Account.rtt` (off by default) go to simple-phone as `amd=` and `text=`.

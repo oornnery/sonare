@@ -4,18 +4,20 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, replace
+from pathlib import Path
 from typing import TYPE_CHECKING
 from uuid import uuid4
 
-from ardor import Field, State, background, toast
+from ardor import Field, State, background, open_file, toast
 
+from sonare.diagnostics import trace
 from sonare.i18n import t
 from sonare.runtime import rt
 from sonare.telephony.models import DIRECT, CommandFailed, RequestResult
 from sonare.tools import net
 
 if TYPE_CHECKING:
-    from sonare.telephony.models import Event
+    from sonare.telephony.models import Event, SipMsg
 
 KEEP_PROBES = 20
 PERIODS = {
@@ -66,6 +68,28 @@ class ToolsState(State):
     erl_calls: Field = Field('100')
     erl_secs: Field = Field('180')
     erl_block: Field = Field('1')
+    tls: net.TlsReport | None = None
+    stun_server: Field = Field()
+    nat: net.NatReport | None = None
+    trace: Field = Field()  # a pasted trace
+    trace_file: tuple[SipMsg, ...] = ()  # the messages of an opened .pcap
+    trace_name: str = ''
+    mos_codec: str = 'G.711'
+    mos_delay: Field = Field('80')
+    mos_jitter: Field = Field('10')
+    mos_loss: Field = Field('1')
+    t1: Field = Field('500')
+    dg_user: Field = Field()
+    dg_realm: Field = Field()
+    dg_password: Field = Field()
+    dg_method: Field = Field('REGISTER')
+    dg_uri: Field = Field()
+    dg_nonce: Field = Field()
+    dg_qop: Field = Field()
+    dg_nc: Field = Field('00000001')
+    dg_cnonce: Field = Field()
+    dg_algorithm: str = 'MD5'
+    subnet: Field = Field('192.168.1.10/24')
     period: str = '7d'
 
     def boot(self) -> None:
@@ -130,6 +154,55 @@ class ToolsState(State):
 
     def net_failed(self, error: Exception) -> None:
         self.net_error, self.net_busy = t('The test failed: {error}', error=error), False
+
+    def check_tls(self) -> None:
+        try:
+            host, port = net.parse_target(self.host.value, self.port.value)
+        except ValueError as exc:
+            self.net_error = str(exc)
+            return
+        self.net_error, self.net_busy = '', True
+        background(
+            net.tls_check, host, port,
+            on_done=ToolsState.tls_done, on_error=ToolsState.net_failed, key='tools-tls',
+        )  # fmt: skip
+
+    def tls_done(self, report: net.TlsReport) -> None:
+        self.tls, self.net_busy = report, False
+
+    def check_nat(self) -> None:
+        server = self.stun_server.value.strip()
+        if not server or any(c.isspace() for c in server):
+            self.net_error = t('Type a STUN server, like stun.example.com:3478')
+            return
+        self.net_error, self.net_busy = '', True
+        background(
+            net.stun, server,
+            on_done=ToolsState.nat_done, on_error=ToolsState.net_failed, key='tools-nat',
+        )  # fmt: skip
+
+    def nat_done(self, report: net.NatReport) -> None:
+        self.nat, self.net_busy = report, False
+
+    # ------------------------------------------------------------ trace
+
+    def open_trace(self) -> None:
+        open_file(ToolsState.trace_opened, types=('PCAP (*.pcap)',))
+
+    def trace_opened(self, paths: str | tuple[str, ...]) -> None:
+        path = Path(paths[0] if isinstance(paths, tuple) else paths)
+        try:
+            found = trace.parse_pcap(path.read_bytes())
+        except (OSError, ValueError) as exc:
+            toast(t('Could not open'), description=str(exc), tone='destructive')
+            return
+        if not found:
+            toast(t('No SIP over UDP in this file'), tone='warning')
+            return
+        self.trace_file, self.trace_name = found, path.name
+
+    def clear_trace(self) -> None:
+        self.trace_file, self.trace_name, self.trace = (), '', Field()
 
     # ------------------------------------------------------------ engine
 

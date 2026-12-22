@@ -1,0 +1,34 @@
+# Maintainer: oornnery <https://github.com/oornnery>
+# Installs the AppImage of the GitHub release; nothing is built here.
+pkgname=sonare-bin
+pkgver=0.0.24
+pkgrel=1
+pkgdesc='Desktop SIP softphone with call diagnostics'
+arch=('x86_64')
+url='https://github.com/oornnery/sonare'
+license=('GPL-2.0-or-later')
+depends=('fuse2')
+provides=('sonare')
+conflicts=('sonare')
+options=('!strip' '!debug')
+_raw="https://raw.githubusercontent.com/oornnery/sonare/v${pkgver}"
+source=(
+  "Sonare-${pkgver}-x86_64.AppImage::${url}/releases/download/v${pkgver}/Sonare-${pkgver}-x86_64.AppImage"
+  "sonare-${pkgver}.desktop::${_raw}/packaging/sonare.desktop"
+  "sonare-${pkgver}.svg::${_raw}/packaging/sonare.svg"
+)
+noextract=("Sonare-${pkgver}-x86_64.AppImage")
+sha256sums=(
+  'd0bd5b56f94074d127ee82b8181ae67156825f4e8964cdbe443e5f17fa2f0e08'
+  'SKIP'
+  'SKIP'
+)
+
+package() {
+  install -Dm755 "Sonare-${pkgver}-x86_64.AppImage" "${pkgdir}/opt/sonare/Sonare.AppImage"
+  install -d "${pkgdir}/usr/bin"
+  ln -s /opt/sonare/Sonare.AppImage "${pkgdir}/usr/bin/sonare"
+  install -Dm644 "sonare-${pkgver}.desktop" "${pkgdir}/usr/share/applications/sonare.desktop"
+  install -Dm644 "sonare-${pkgver}.svg" \
+    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/sonare.svg"
+}

@@ -24,6 +24,7 @@ from sonare.telephony.models import (
     Event,
     LogSeen,
     SipSeen,
+    TransferProgress,
 )
 
 pytestmark = pytest.mark.sip
@@ -76,6 +77,28 @@ def test_call_between_two_local_accounts_is_answered_and_recorded(engine: SipEng
         wait_for(engine, CallEnded).record.account_id,
     }
     assert records == {'alice', 'bob'}
+
+
+def test_srtp_without_tls_refuses_the_call_instead_of_sending_keys_in_clear(
+    engine: SipEngine,
+) -> None:
+    erin = Account(
+        id='erin', label='Erin', server='127.0.0.1', user='erin', register=False, srtp='optional'
+    )
+    wait_for(engine, AccountOpened, lambda e: e.account_id == 'bob')
+    engine.open_account(erin, None)
+    wait_for(engine, AccountOpened, lambda e: e.account_id == 'erin')
+
+    engine.dial('erin', engine._phones['bob'].uri)
+
+    deadline = time.monotonic() + 5
+    while time.monotonic() < deadline:
+        event = engine.events.get(timeout=5)
+        assert not (isinstance(event, SipSeen) and event.message.method == 'INVITE')
+        if isinstance(event, CommandFailed):
+            assert (event.action, 'secure' in event.error) == ('dial', True)
+            return
+    raise AssertionError('the dial was not refused')
 
 
 def test_command_on_a_finished_call_fails_without_raising(engine: SipEngine) -> None:
@@ -188,6 +211,37 @@ def test_closing_one_account_keeps_the_calls_of_the_others(engine: SipEngine) ->
     while not engine.events.empty():
         seen.append(engine.events.get_nowait())
     assert not any(isinstance(e, CallEnded) for e in seen)
+
+
+def test_attended_transfer_takes_who_transferred_out_of_both_calls(engine: SipEngine) -> None:
+    """Alice calls Bob, Bob consults Carol and completes: Bob, who transferred, is out."""
+    carol = Account(id='carol', label='Carol', server='127.0.0.1', user='carol', register=False)
+    wait_for(engine, AccountOpened, lambda e: e.account_id == 'bob')
+    engine.open_account(carol, None)
+    wait_for(engine, AccountOpened, lambda e: e.account_id == 'carol')
+
+    first = incoming_at_bob(engine)
+    engine.answer(first)
+    wait_for(engine, CallChanged, lambda e: e.call.ref == first and e.call.state == 'CONFIRMED')
+    engine.dial('bob', engine._phones['carol'].uri)
+    ringing = wait_for(engine, CallChanged, lambda e: e.call.account_id == 'carol')
+    engine.answer(ringing.call.ref)
+    consult = wait_for(
+        engine,
+        CallChanged,
+        lambda e: (
+            e.call.account_id == 'bob' and not e.call.incoming and e.call.state == 'CONFIRMED'
+        ),
+    ).call.ref
+
+    engine.attended_transfer(first, consult)
+
+    done = wait_for(engine, TransferProgress, lambda e: e.final)
+    assert (done.ref, done.success) == (first, True)
+    engine.hangup(first)  # what the app does on success
+    wait_for(engine, CallEnded, lambda e: e.record.ref == first)
+    # Carol replaced the consult leg with Alice's new call, so Bob is out of both
+    assert not [c for c in engine._calls.values() if c.phone.account_id == 'bob']
 
 
 # ---------------------------------------------------------------- DTMF, ring, 183, 480, delay

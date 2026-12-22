@@ -126,7 +126,7 @@ def toolbar(s: Sonare, shown: list[AccountView]):
 def checkbox(s: Sonare, account: Account) -> Checkbox:
     return Checkbox(
         account.id in s.bulk.selected,
-        t('Select {label}', label=account.label),  # read by screen readers, hidden in people.css
+        aria_label=t('Select {label}', label=account.label),
         on_change=toggle_selected,
         value=account.id,
         key=f'select-{account.id}',

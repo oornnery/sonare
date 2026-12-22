@@ -52,7 +52,9 @@ período e direção. O período tem Tudo (o padrão), Hoje, Ontem, 7 dias e 30 
 hoje, e "Datas…", com início e fim. As chamadas em andamento ficam no topo. À direita, a
 chamada escolhida: cronômetro, codec, MOS, jitter, RTT, perda, PDD e "Encerrada por", os controles
 (Mudo, Espera, Teclado, Transferir, Desligar e o "…") e as abas Ladder SIP, Log, Relatório RTP e
-Notas. Chamada encerrada tem "Ligar de novo" e, se houver, a gravação.
+Notas. Chamada encerrada tem "Ligar de novo" e, se houver, a gravação. O "…" dela exporta a ladder, as
+mensagens SIP, um `.pcap` e o relatório, tudo sem credenciais. O `.pcap` abre no Wireshark e traz só as
+mensagens SIP que o Sonare viu, não o áudio.
 
 - **PDD** (post-dial delay): o tempo do INVITE enviado ao primeiro 180 ou 183, só nas chamadas feitas.
   "—" se a chamada não tocou do outro lado ou foi recebida.
@@ -156,7 +158,17 @@ não instala nenhum: o aviso diz isso ("use o Python 3.14").
 - **Logs**: Tudo, Erros, SIP, RTP e DTMF; busca, filtro por conta, pausar, copiar e limpar. A linha
   escolhida mostra a mensagem SIP inteira e a causa provável do erro.
 - **Ferramentas**: OPTIONS, inspetores de URI, SDP e mensagem, códigos SIP, DNS, plano de discagem.
-- **Calculadoras** (uma aba de Ferramentas): banda por codec e troncos para uma carga (Erlang B).
+- **Rede** (uma aba de Ferramentas): DNS e TCP; **Testar TLS** mostra o certificado ou por que foi recusado;
+  **Testar NAT** pergunta a um servidor STUN que você digita como ele vê esta máquina.
+- **Trace** (uma aba de Ferramentas): cole mensagens SIP do sngrep, do ngrep ou de um log do Asterisk, ou abra
+  um `.pcap` (formato clássico, SIP sobre UDP e IPv4), e veja a ladder e o que chama atenção. Nada sai desta
+  máquina.
+- **Calculadoras** (uma aba de Ferramentas): banda por codec e uma tabela de todos os codecs, troncos para uma
+  carga (Erlang B), MOS para um atraso, jitter e perda, timers de retransmissão SIP, a resposta digest de um
+  401 ou 407 e sub-redes.
+- **Achados**: a aba Log de uma chamada lista o que chama atenção nela: retransmissões, endereço privado no
+  SDP enviado a um destino público, autenticação repetida, a recusa e demora para começar a chamar.
+- Uma chamada encerrada também exporta como **cenário SIPp**, um ponto de partida para repeti-la fora do Sonare.
 
 ## Ajustes
 

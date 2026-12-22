@@ -8,11 +8,13 @@ from __future__ import annotations
 import ipaddress
 import secrets
 import socket
+import ssl
 import struct
 import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from sonare.i18n import t
 from sonare.tools.sip import valid_host
@@ -230,6 +232,110 @@ def check(host: str, port: int) -> Report:
     except OSError as exc:
         tcp_error = str(exc) or type(exc).__name__
     return Report(host, port, addresses, resolve_error, srv, note, tcp_ms, tcp_error)
+
+
+# ---------------------------------------------------------------- TLS and STUN
+
+
+@dataclass(frozen=True)
+class TlsReport:
+    host: str
+    port: int
+    error: str = ''  # why the certificate or the handshake was refused
+    version: str = ''
+    cipher: str = ''
+    subject: str = ''
+    issuer: str = ''
+    expires: str = ''
+    days_left: int | None = None
+    names: tuple[str, ...] = ()
+
+
+def _name(parts: Any) -> str:
+    """`commonName` of a certificate subject or issuer, else its first field."""
+    pairs = [pair for group in parts or () for pair in group]
+    return next((v for k, v in pairs if k == 'commonName'), pairs[0][1] if pairs else '')
+
+
+def tls_check(host: str, port: int, timeout: float = TIMEOUT_S) -> TlsReport:
+    """Handshake checking the certificate against the system's authorities. Never raises."""
+    context = ssl.create_default_context()
+    try:
+        with (
+            socket.create_connection((host, port), timeout=timeout) as raw,
+            context.wrap_socket(raw, server_hostname=host) as tls,
+        ):
+            cert, cipher = tls.getpeercert() or {}, tls.cipher()
+            version = tls.version() or ''
+    except ssl.SSLCertVerificationError as exc:
+        return TlsReport(host, port, t('Certificate refused: {why}', why=exc.verify_message))
+    except (OSError, ssl.SSLError) as exc:
+        return TlsReport(host, port, str(exc) or type(exc).__name__)
+    expires = str(cert.get('notAfter', ''))
+    left = int((ssl.cert_time_to_seconds(expires) - time.time()) // 86400) if expires else None
+    names = tuple(str(v) for k, v in cert.get('subjectAltName', ()) if k == 'DNS')
+    return TlsReport(
+        host, port, '', version, cipher[0] if cipher else '',
+        _name(cert.get('subject')), _name(cert.get('issuer')), expires, left, names,
+    )  # fmt: skip
+
+
+STUN_PORT = 3478
+STUN_MAGIC = 0x2112A442
+STUN_BINDING, STUN_SUCCESS = 0x0001, 0x0101
+MAPPED, XOR_MAPPED = 0x0001, 0x0020
+IPV4 = 1
+
+
+@dataclass(frozen=True)
+class NatReport:
+    server: str
+    local: str  # the address this machine sent from
+    public: str  # how the STUN server saw it; empty with `error`
+    error: str = ''
+
+    @property
+    def behind_nat(self) -> bool:
+        return bool(self.public) and self.public.rsplit(':', 1)[0] != self.local.rsplit(':', 1)[0]
+
+
+def parse_stun(data: bytes, ident: bytes) -> str:
+    """`ip:port` of the mapped address in a Binding success. Raises `ValueError` otherwise."""
+    if len(data) < 20:
+        raise ValueError(t('Short STUN answer'))
+    kind, size, magic = struct.unpack_from('!HHI', data)
+    if kind != STUN_SUCCESS or magic != STUN_MAGIC or data[8:20] != ident:
+        raise ValueError(t('Not the answer to this STUN request'))
+    offset, end = 20, min(20 + size, len(data))
+    while offset + 4 <= end:
+        attribute, length = struct.unpack_from('!HH', data, offset)
+        value = data[offset + 4 : offset + 4 + length]
+        if attribute in (MAPPED, XOR_MAPPED) and len(value) >= 8 and value[1] == IPV4:
+            port, address = struct.unpack_from('!HI', value, 2)
+            if attribute == XOR_MAPPED:
+                port, address = port ^ (STUN_MAGIC >> 16), address ^ STUN_MAGIC
+            return f'{ipaddress.IPv4Address(address)}:{port}'
+        offset += 4 + length + (-length % 4)
+    raise ValueError(t('The STUN answer has no IPv4 address'))
+
+
+def stun(server: str, timeout: float = TIMEOUT_S) -> NatReport:
+    """Asks a STUN server how it sees this machine. Never raises."""
+    host, _, port = server.strip().rpartition(':') if ':' in server else (server.strip(), '', '')
+    ident = secrets.token_bytes(12)
+    request = struct.pack('!HHI', STUN_BINDING, 0, STUN_MAGIC) + ident
+    local = ''
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+            sock.settimeout(timeout)
+            sock.connect((host, int(port) if port.isdigit() else STUN_PORT))
+            local = '{}:{}'.format(*sock.getsockname())
+            sock.send(request)
+            return NatReport(server, local, parse_stun(sock.recv(2048), ident))
+    except TimeoutError:
+        return NatReport(server, local, '', t('The STUN server did not respond'))
+    except (OSError, ValueError) as exc:
+        return NatReport(server, local, '', str(exc) or type(exc).__name__)
 
 
 def _is_ip(host: str) -> bool:
