@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.21
+
+- Ardor 0.0.42 and simple-phone 0.1.34.
+
 ## 0.0.20
 
 - Ardor 0.0.41. The "MOS by day" chart on Home shows the values on the Y axis.
