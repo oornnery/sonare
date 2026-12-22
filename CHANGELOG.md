@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.16
+
+- Profiles: separate sets of accounts, contacts, settings, history and recordings, switched from
+  the app-name menu. Passwords in the system vault are kept apart per profile.
+- History: a long address is cut instead of running over the time.
+- README pictures with accounts and data, dark first.
+- Ardor 0.0.40: the window and the taskbar show the Sonare icon; numbers follow the interface
+  language; closing the window no longer hangs when a message was on its way to the page.
+
 ## 0.0.15
 
 - Home: the statistics are cards like the others (success and quality, final SIP codes, MOS by

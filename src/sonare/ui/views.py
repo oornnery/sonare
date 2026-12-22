@@ -44,6 +44,7 @@ from sonare import __version__
 from sonare.desk.state import DeskState
 from sonare.fmt import clock, party
 from sonare.i18n import t
+from sonare.paths import DEFAULT_PROFILE, active_profile
 from sonare.settings.state import SettingsState
 from sonare.settings.views import LOOK_LABELS
 from sonare.state import Sonare
@@ -223,7 +224,9 @@ def sidebar(s: Sonare):
                 key='brand',
             )
             if not s.collapsed:
-                yield Text(f'v{__version__}', size='xs', muted=True, cls='brand-version')
+                profile = active_profile()
+                named = '' if profile == DEFAULT_PROFILE else f' · {profile}'
+                yield Text(f'v{__version__}{named}', size='xs', muted=True, cls='brand-version')
         with SidebarGroup(t('Platform')):
             for page, (title, icon) in PAGES.items():
                 yield NavItem(

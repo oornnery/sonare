@@ -15,7 +15,7 @@ import locale
 import os
 from pathlib import Path
 
-from sonare.paths import data_dir
+from sonare.paths import root_dir
 
 SOURCE = DEFAULT = 'en'  # the code's language, and the one used when nothing else is set
 NAMES = {
@@ -23,7 +23,7 @@ NAMES = {
     'en': 'English',
 }  # name of each language in its own language
 _FOLDER = Path(__file__).with_name('locale')
-_CHOICE = data_dir() / 'language'
+_CHOICE = root_dir() / 'language'  # one language for every profile
 
 
 def available() -> list[str]:

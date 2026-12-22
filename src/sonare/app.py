@@ -10,13 +10,14 @@ from pathlib import Path
 
 from ardor import App
 
-from sonare import instance, runtime
+from sonare import i18n, instance, runtime
 from sonare.automation import views as automation
 from sonare.contacts import views as contacts
 from sonare.desktop import Notifier, Tray
 from sonare.diagnostics import views as diagnostics
 from sonare.hotkeys import Hotkeys
 from sonare.logs import views as logs
+from sonare.paths import DEFAULT_PROFILE, active_profile, root_dir
 from sonare.settings import prefs
 from sonare.state import Sonare
 from sonare.storage import Store, data_dir
@@ -60,6 +61,8 @@ def build(services: runtime.Runtime) -> App[Sonare]:
         },
         layout=views.shell,
         title='Sonare',
+        icon=_UI / ('icon.ico' if sys.platform == 'win32' else 'icon.png'),
+        locale=i18n.current,  # numbers follow the interface language
         density='compact',
         toast_position='bottom-center',
         js=[(_UI / name).read_text() for name in ('keytones.js', 'homedrag.js')],
@@ -79,16 +82,24 @@ def build(services: runtime.Runtime) -> App[Sonare]:
     )
 
 
+def relaunch_command() -> list[str]:
+    """How to open Sonare again: through Python, or the packaged app's own executable."""
+    python = Path(sys.executable).stem.lower().startswith('python')
+    return [sys.executable, '-m', 'sonare'] if python else [sys.executable]
+
+
 def main() -> None:
     target = instance.take_target(sys.argv)
-    engine, marker = SipEngine(), data_dir() / 'instance'
+    engine, marker = SipEngine(), root_dir() / 'instance'  # one Sonare at a time, any profile
     server = instance.claim(marker, target, lambda text: engine.events.put(OpenRequested(text)))
     if server is None:
         return  # a Sonare is already open: the destination was handed to it
     if target:
         engine.events.put(OpenRequested(target))
     store = Store(data_dir() / 'sonare.db')
-    services = runtime.Runtime(store, Vault(), engine)
+    profile = active_profile()
+    prefix = '' if profile == DEFAULT_PROFILE else f'profile:{profile}:'
+    services = runtime.Runtime(store, Vault(prefix=prefix), engine)
     if not {'--web', '--screenshot'} & set(sys.argv):  # tray and notification: only with a window
         services.notifier = Notifier(engine.events.put)
         services.tray = Tray(engine.events.put, lambda: any(a.dnd for a in store.accounts()))
@@ -106,5 +117,10 @@ def main() -> None:
             if part is not None:
                 part.stop()
         instance.release(server, marker)
+        if services.relaunch:  # before the slow stop: the exit guard must not cut it
+            from PySide6.QtCore import QProcess
+
+            program, *args = relaunch_command()
+            QProcess.startDetached(program, args)
         services.engine.stop()
         services.store.close()

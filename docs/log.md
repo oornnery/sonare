@@ -1,5 +1,26 @@
 # Work log
 
+## 2026-12-21 · 0.0.16: profiles
+
+Done:
+
+- A profile is its own data folder (`profiles/<name>`; the default is the root). `paths.data_dir()`
+  answers for the profile of this run, read once; the single-instance marker and the language stay
+  in the root.
+- Vault entries of a named profile carry the prefix `profile:<name>:`.
+- Switching writes the name, closes Sonare and starts it again (Qt's detached process, before the
+  engine stops so the exit guard cannot cut it).
+
+Checked: in web mode, New profile created `profiles/work` with its own database and the first run
+closed; the reopened Sonare stayed up on a real display.
+
+Also: Ardor 0.0.36 to 0.0.40 (window icon from `ui/icon.png` or `icon.ico`, `locale=` from the
+interface language); the suite passes unchanged. The window icon was not seen on a real window.
+
+Not checked: Windows and the packaged apps (the reopen uses the app's own executable there);
+the reopen drops command-line flags such as `--web`. A native window without a display crashes
+(SIGTRAP), default profile included: not from this change, not investigated.
+
 ## 2026-12-21 · 0.0.15: statistics as Home cards, drag fixed
 
 Done:

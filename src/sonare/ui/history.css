@@ -81,3 +81,5 @@
 /* Call tags, under the list row. */
 .row-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; padding: 0 0.75rem 0.5rem; }
 .player { width: 100%; height: 2.25rem; }
+/* A long address is cut, not drawn over the time. */
+[data-key^='record-'] .ui-item-title { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

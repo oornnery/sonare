@@ -9,9 +9,10 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ardor import confirm, navigate, toast
+from ardor import confirm, navigate, prompt, quit_app, toast
 from ardor.theme import SCALES
 
+from sonare import paths
 from sonare.i18n import t
 from sonare.runtime import rt
 
@@ -36,6 +37,33 @@ class CommandsMixin:
         def toggle_mute(self, ref: str) -> None: ...
         def ask_transfer(self, ref: str) -> None: ...
         def _dial(self, text: str) -> None: ...
+
+    def ask_profile(self) -> None:
+        prompt(
+            t('Letters, digits, dot, dash or underscore. Each profile keeps its own accounts, '
+              'settings and history.'),
+            type(self).switch_profile,
+            title=t('New profile'),
+            placeholder=t('work'),
+            ok=t('Create and switch'),
+            cancel=t('Cancel'),
+        )  # fmt: skip
+
+    def switch_profile(self, name: str) -> None:
+        """Closes Sonare and opens it again on `name`, created if it does not exist."""
+        name = name.strip()
+        if name == paths.active_profile():
+            return
+        if self.calls:
+            toast(t('Hang up before changing the profile'), tone='warning')
+            return
+        try:
+            paths.use_profile(name)
+        except ValueError, OSError:
+            toast(t('This name cannot be a profile'), tone='destructive')
+            return
+        rt().relaunch = True
+        quit_app()
 
     def ringing_call(self) -> CallInfo | None:
         return next((c for c in self.calls if c.incoming and c.answered_at is None), None)

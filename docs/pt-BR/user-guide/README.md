@@ -8,6 +8,14 @@ OPTIONS na hora e liga o monitor) e os contatos. Clicar numa conta a escolhe par
 
 As estatísticas também são cartões: sucesso e qualidade, códigos SIP finais e MOS por dia, com um seletor de período no topo. **Personalizar** arrasta qualquer cartão e **Adicionar** traz os que ficaram de fora (MOS por conta, MOS por destino). O nome do app na barra lateral abre um menu com os comandos do dia a dia.
 
+## Perfis
+
+Um perfil é um conjunto separado de contas, contatos, ajustes, histórico e gravações: um para o
+trabalho, outro para um laboratório de testes. **Perfil** no menu do nome do app lista os que
+existem; **Novo perfil** cria um. Trocar de perfil fecha o Sonare e abre de novo no outro, então
+desligue antes. O idioma é o mesmo para todos. O perfil padrão é a própria pasta de dados; os
+outros ficam em `profiles/<nome>` dentro dela. Não há excluir no app: apague a pasta.
+
 **Personalizar** arrasta cada cartão para outra posição ou coluna, e o esconde ou traz de volta. Três cartões cuidam do
 que pede atenção:
 
