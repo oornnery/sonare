@@ -83,9 +83,10 @@ def build(services: runtime.Runtime) -> App[Sonare]:
 
 
 def relaunch_command() -> list[str]:
-    """How to open Sonare again: through Python, or the packaged app's own executable."""
+    """How to open Sonare again with the same options: through Python, or the packaged app's
+    own executable. `main()` already took the `sip:` target out of `sys.argv`."""
     python = Path(sys.executable).stem.lower().startswith('python')
-    return [sys.executable, '-m', 'sonare'] if python else [sys.executable]
+    return [sys.executable, *(['-m', 'sonare'] if python else []), *sys.argv[1:]]
 
 
 def main() -> None:

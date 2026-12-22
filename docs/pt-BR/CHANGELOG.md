@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.22
+
+- Corrigido: trocar de perfil reabre o Sonare com as mesmas opções da linha de comando (`--web`, `--port`).
+- Corrigido: dar valor a uma variável secreta registra de novo as contas cuja senha é ela.
+- Contas: o checkbox de cada linha tem nome para leitor de tela.
+
 ## 0.0.21
 
 - Ardor 0.0.42 e simple-phone 0.1.34.

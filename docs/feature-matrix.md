@@ -1,6 +1,6 @@
 # Feature matrix
 
-Status as of 0.0.21.
+Status as of 0.0.22.
 
 States: **done** (with automated test), **partial**, **missing**, **blocked** (depends on another
 library). The engine is simple-phone 0.1.34.

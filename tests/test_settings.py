@@ -10,6 +10,7 @@ import pytest
 from sonare.settings import prefs as prefs_mod
 from sonare.telephony.models import (
     DIRECT,
+    Account,
     CallChanged,
     CallEnded,
     CallInfo,
@@ -101,6 +102,24 @@ def test_secret_variable_lives_only_in_the_vault_and_reaches_the_engine(desk) ->
     assert 'xyz-secreto' not in '\n'.join(desk.store.db.iterdump())
     assert desk.engine.variables == {'token': 'xyz-secreto'}
     assert 'xyz-secreto' not in desk.ui.texts()
+
+
+def test_filling_a_password_variable_reopens_the_accounts_that_use_it(desk) -> None:
+    uses = Account('a1', 'Lab', 'pbx.test', '1001', enabled=True)
+    other = Account('a2', 'Outro', 'pbx.test', '1002', enabled=True)
+    off = Account('a3', 'Desligada', 'pbx.test', '1003', enabled=False)
+    for account, password in ((uses, '${LAB_PASSWORD}'), (other, 'fixa'), (off, '${LAB_PASSWORD}')):
+        desk.store.save_account(account)
+        desk.services.vault.set(account.id, password, remember=True)
+    section(desk, 'variables')
+    desk.ui.click('new-variable')
+    desk.ui.type('var-name', 'LAB_PASSWORD')
+    desk.ui.change('var-kind', 'secret')
+    desk.ui.type('var-value', 'segredo')
+    desk.ui.click('var-save')
+
+    opened = [c for c in desk.engine.commands if c[0] == 'open account']
+    assert [(c[1].id, c[2]) for c in opened] == [('a1', '${LAB_PASSWORD}')]
 
 
 def test_text_variable_has_one_value_per_environment(desk) -> None:

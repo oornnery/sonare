@@ -5,6 +5,7 @@ from typing import Any
 
 import pytest
 
+from sonare.app import relaunch_command
 from sonare.state import Sonare
 from sonare.telephony.models import (
     DIRECT,
@@ -193,3 +194,14 @@ def test_profile_does_not_switch_during_a_call(desk, monkeypatch) -> None:
 
     assert not desk.ui.transport.closed
     assert desk.ui.toasts[-1] == 'Desligue antes de trocar de perfil'
+
+
+@pytest.mark.parametrize(
+    ('executable', 'head'),
+    [('/usr/bin/python3', ['/usr/bin/python3', '-m', 'sonare']), ('/opt/Sonare', ['/opt/Sonare'])],
+)
+def test_reopening_keeps_the_command_line_options(monkeypatch, executable, head) -> None:
+    monkeypatch.setattr('sys.executable', executable)
+    monkeypatch.setattr('sys.argv', ['sonare', '--web', '--port', '8799'])
+
+    assert relaunch_command() == [*head, '--web', '--port', '8799']

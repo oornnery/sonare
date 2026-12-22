@@ -355,6 +355,17 @@ class SettingsState(VoiceForm):
         self.variables = vars_mod.load(store)
         self.var_open = False
         self._publish_variables()
+        if variable.kind == 'secret' and value:
+            self._reopen_with_password(name)
+
+    @staticmethod
+    def _reopen_with_password(name: str) -> None:
+        """The accounts whose password is `${name}` register again with the new value."""
+        services, reference = rt(), f'${{{name}}}'
+        for account in services.store.accounts():
+            stored = services.vault.get(account.id)
+            if account.enabled and stored == reference:
+                services.engine.open_account(account, stored)
 
     def _variable(self, name: str) -> vars_mod.Variable:
         if not vars_mod.NAME.fullmatch(name):

@@ -11,5 +11,6 @@
   "Edit {n} accounts": "Editar {n} contas",
   "Only the filled fields change. Empty keeps the value of each account.": "Só os campos preenchidos mudam. Vazio mantém o valor de cada conta.",
   "A password, or ${NAME} for a secret variable in Settings > Variables.": "Uma senha, ou ${NAME} para uma variável secreta em Ajustes > Variáveis.",
-  "Apply to {n} accounts": "Aplicar a {n} contas"
+  "Apply to {n} accounts": "Aplicar a {n} contas",
+  "Select {label}": "Selecionar {label}"
 }

@@ -31,3 +31,7 @@
 .watched .ui-item-title, .watched .ui-item-description {
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* the row checkbox keeps its name for screen readers; the account label is already beside it */
+[data-key^='select-'] .ui-checkbox-label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
