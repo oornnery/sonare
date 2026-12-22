@@ -13,6 +13,7 @@ from ardor import (
     Field,
     State,
     confirm,
+    current_page,
     every,
     focus_window,
     keep_open,
@@ -66,6 +67,7 @@ from sonare.telephony.models import (
     EngineFailed,
     EngineStarted,
     Event,
+    LevelsSeen,
     LogSeen,
     OpenRequested,
     RegistrationChanged,
@@ -77,6 +79,7 @@ from sonare.telephony.models import (
 from sonare.tools.state import ToolsState
 
 PUMP_SECONDS = 0.1
+LEVEL_SECONDS = 0.25  # how often the open call's level bars move
 DIRECT_LABEL = t(DIRECT_TEXT)
 DTMF_KEYS = frozenset('0123456789*#')
 UNAVAILABLE = 480  # "Temporarily Unavailable": the refusal for whoever does not want to answer now
@@ -105,6 +108,7 @@ class Sonare(AccountsMixin, CommandsMixin, ConfigMixin, State):
     now: float = 0.0  # clock for durations; only ticks while there is a call
     mic_gain: int = 100  # % applied to answered calls
     speaker_gain: int = 100
+    levels: LevelsSeen | None = None  # the latest measure of the open call
     capture: int = SYSTEM_DEVICE
     playback: int = SYSTEM_DEVICE
     auto_record: bool = False  # starts off: recording is the user's choice
@@ -146,6 +150,7 @@ class Sonare(AccountsMixin, CommandsMixin, ConfigMixin, State):
         self.outgoing = saved if any(a.id == saved and a.enabled for a in accounts) else DIRECT
         every(PUMP_SECONDS, Sonare.pump)
         every(MONITOR_SECONDS, Sonare.monitor_tick)
+        every(LEVEL_SECONDS, Sonare.ask_levels)
         for part in self._parts():
             part.boot()
         opened = [(a, vault.get(a.id)) for a in accounts if a.enabled]
@@ -234,6 +239,9 @@ class Sonare(AccountsMixin, CommandsMixin, ConfigMixin, State):
                 journal.log('info', 'sip', f'{arrow} {message.peer} {message.first_line}')
             case RtpSeen():
                 journal.add_rtp(event.ref, event.sample)
+            case LevelsSeen():
+                self.levels = event
+                return  # a field of its own: the journal has nothing new
             case LogSeen():
                 journal.log(event.level, event.source, event.text)
             case DtmfSeen():
@@ -293,7 +301,7 @@ class Sonare(AccountsMixin, CommandsMixin, ConfigMixin, State):
             'call',
             f'{"From" if call.incoming else "To"} {call.remote} ({where})',
         )
-        if not call.incoming:
+        if not call.incoming or call.transferred:
             self._show_live(call)
             return
         self._incoming(call)
@@ -614,6 +622,15 @@ class Sonare(AccountsMixin, CommandsMixin, ConfigMixin, State):
         self.conference = ()
 
     # ------------------------------------------------------------ audio
+
+    def ask_levels(self) -> None:
+        """Only for the call open in the History: nobody sees the bars of the others."""
+        if not self.calls or current_page() != 'history':
+            return
+        calls, chosen = self._answered_calls(), self.diag.selected
+        call = next((c for c in calls if not chosen or c.call_id == chosen), None)
+        if call is not None:
+            rt().engine.levels(call.ref)
 
     def set_mic_gain(self, percent: float) -> None:
         self.mic_gain = int(percent)

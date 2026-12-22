@@ -163,8 +163,14 @@ class CallInfo:
     answered_at: float | None = None
     held: bool = False
     muted: bool = False
-    recording: str = ''  # the WAV being recorded (received audio); empty: no recording
+    recording: str = ''  # the WAV being recorded (both sides); empty: no recording
     call_id: str = ''  # the SIP Call-ID: the key of the signaling trace
+    transferred: bool = False  # a transfer started it: the engine answers it, nobody has to
+
+    @property
+    def ringing(self) -> bool:
+        """Waits for the user to answer or reject it."""
+        return self.incoming and self.answered_at is None and not self.transferred
 
 
 @dataclass(frozen=True)
@@ -187,7 +193,7 @@ class CallRecord:
     answer_time: float | None = None
     id: int = 0  # the history row; 0 before saving
     account_label: str = ''
-    recording: str = ''  # WAV with the received audio, when there was a recording
+    recording: str = ''  # the WAV, when there was a recording: the other side left, this one right
     notes: str = ''  # what the user wrote down (History > Notes)
     tags: str = ''  # the tags, comma separated
     script: str = ''  # id of the script that dialed the call; empty if the user did
@@ -306,6 +312,15 @@ class SipSeen:
 class RtpSeen:
     ref: str
     sample: RtpSample
+
+
+@dataclass(frozen=True)
+class LevelsSeen:
+    """How loud each side is now, 0 to 100."""
+
+    ref: str
+    received: int
+    sent: int
 
 
 @dataclass(frozen=True)
@@ -431,6 +446,7 @@ type Event = (
     | CommandFailed
     | SipSeen
     | RtpSeen
+    | LevelsSeen
     | DtmfSeen
     | TransferProgress
     | LogSeen

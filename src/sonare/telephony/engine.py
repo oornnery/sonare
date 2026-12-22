@@ -43,6 +43,7 @@ from sonare.telephony.models import (
     EngineFailed,
     EngineStarted,
     Event,
+    LevelsSeen,
     LogSeen,
     MessageReceived,
     MwiChanged,
@@ -106,6 +107,7 @@ class SipEngine:
         self._playing: asyncio.Task[None] | None = None  # the recording playing on the speaker
         self._held: set[str] = set()
         self._muted: set[str] = set()
+        self._transferred: set[str] = set()  # calls that a transfer started
         self._recording: dict[str, str] = {}  # recording now
         self._recorded: dict[str, str] = {}  # the latest recording of each call
         self._accounts: dict[str, Account] = {}  # open accounts, for the dialing rules
@@ -215,8 +217,12 @@ class SipEngine:
         self._submit('conference', self._pair, ref, other_ref, 'conference', on)
 
     def record(self, ref: str, path: str | None) -> None:
-        """Records the received audio to a WAV; `None` stops."""
+        """Records both sides to a stereo WAV; `None` stops."""
         self._submit('record', self._record, ref, path)
+
+    def levels(self, ref: str) -> None:
+        """Asks how loud each side is now; the answer comes as `LevelsSeen`."""
+        self._submit('levels', self._levels, ref)
 
     def gain(self, ref: str, microphone: float, speaker: float) -> None:
         self._submit('volume', self._on_call, ref, 'gain', microphone, speaker)
@@ -510,12 +516,19 @@ class SipEngine:
 
     async def _record(self, ref: str, path: str | None) -> None:
         call = self._call(ref)
-        await call.record(path)
+        await call.record(path, mix='stereo')  # left: the other side; right: this one
         if path is not None:
             self._recording[ref] = self._recorded[ref] = path
         else:
             self._recording.pop(ref, None)
         self._changed(call)
+
+    async def _levels(self, ref: str) -> None:
+        call = self._calls.get(ref)
+        with contextlib.suppress(PhoneError):  # the call ended meanwhile: nothing to measure
+            if call is not None:
+                level = await call.levels()
+                self.events.put(LevelsSeen(ref, level['rx'], level['tx']))
 
     async def _request(
         self, account_id: str, method: str, target: str, body: str, key: str
@@ -604,6 +617,9 @@ class SipEngine:
             case Call.MediaChanged():
                 (self._held.add if event.held else self._held.discard)(call.ref)
                 self._changed(call)
+            case AsyncPhone.Transferred():
+                self._transferred.add(call.ref)
+                self._changed(call)
             case AsyncPhone.Incoming() | Call.StateChanged():
                 self._changed(call)
             case Call.Sip() | AsyncPhone.Sip():
@@ -645,12 +661,14 @@ class SipEngine:
         self.events.put(CallChanged(self._info(call)))
 
     def _info(self, call: Call) -> CallInfo:
+        transferred = call.ref in self._transferred
+        first = 'INCOMING' if call.incoming and not transferred else 'CALLING'
         return CallInfo(
             ref=call.ref,
             account_id=call.phone.account_id,
             incoming=call.incoming,
             remote=call.remote_uri or call.destination or '',
-            state=call.state or ('INCOMING' if call.incoming else 'CALLING'),
+            state=call.state or first,
             code=call.code or 0,
             reason=call.reason or '',
             started_at=self._started[call.ref],
@@ -659,6 +677,7 @@ class SipEngine:
             muted=call.ref in self._muted,
             recording=self._recording.get(call.ref, ''),
             call_id=call.call_id or '',
+            transferred=transferred,
         )
 
     def _ended(self, call: Call, event: Any) -> None:
@@ -667,6 +686,7 @@ class SipEngine:
         self._calls.pop(call.ref, None)
         self._held.discard(call.ref)
         self._muted.discard(call.ref)
+        self._transferred.discard(call.ref)
         self._drop(call.ref, 'ring', 'auto')
         self._recording.pop(call.ref, None)
         recording = self._recorded.pop(call.ref, '')

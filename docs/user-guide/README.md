@@ -45,12 +45,14 @@ away, or with the ringtone set to Silent.
 
 ## History
 
-On the left, the list. Search by number, Call-ID, account, note or tag. Filters: All, Missed, Failed, Scripts (calls
-a script dialed, with a "script" badge on the row), account, period and direction. Period: All (the default), Today,
-Yesterday, 7 days, 30 days (these count today), or "Dates…" for a start and end. Calls in progress stay at the top.
+On the left, the list. Search by number, Call-ID, account, note or tag. Tabs: All, Missed, Failures and Scripts (calls
+a script dialed, with a "script" badge on the row). **Filters** holds account, period and direction, and says how many
+are on. Period: All (the default), Today, Yesterday, 7 days, 30 days (these count today), or "Dates…" for a start and
+end. Calls in progress stay at the top. The download icon saves the calls in the list as a CSV.
 
-On the right, the chosen call: timer, codec, MOS, jitter, RTT, loss, PDD and "Ended by". Controls: Mute, Hold, Keypad,
-Transfer, Hang up and "…". Tabs: SIP Ladder, Log, RTP Report and Notes. An ended call has "Call again" and its
+On the right, the chosen call: timer, codec, MOS, jitter, RTT, loss, PDD and "Ended by". During the call, two bars show
+how loud the microphone and the other side are, and **Volume** changes both. Controls: Mute, Hold, Keypad, Transfer,
+Hang up and "…". Tabs: SIP Ladder, Log, RTP Report and Notes. An ended call has "Call again" and its
 recording, if there is one. Its "…" exports the ladder, the SIP messages, a `.pcap` and the report, all without
 credentials. The `.pcap` opens in Wireshark and holds only the SIP messages Sonare saw, not the audio.
 
@@ -58,10 +60,11 @@ credentials. The `.pcap` opens in Wireshark and holds only the SIP messages Sona
   did not ring on the other side, or was received.
 - **Ended by**: who sent the BYE or CANCEL ("You" or "Other side"). On a declined call, the side the error code came
   from, such as "Other side (486)". Both come from the saved SIP trace. "—" when the trace does not say.
-- **Recording**: a browser player (`<audio>`) under the numbers: play and pause, position bar, time, volume, menu. It
-  opens only files in the recordings folder (the default one, or the one in Settings › Recording). After a folder
-  change, reopen Sonare to play the new ones. In `--web` mode the server does not serve `Range`, so jumping to a
-  point in a very long recording may fail.
+- **Recording**: a player under the numbers, with one track for You and one for the Other side. Click a track to jump to
+  that point, and the speaker icon to mute that side. Recordings from before 0.0.27 have a single track. It opens only
+  files in the recordings folder (the default one, or the one in Settings › Recording). After a folder change, reopen
+  Sonare to play the new ones. In `--web` mode the server does not serve `Range`, so jumping to a point in a very long
+  recording may fail.
 - **Notes**: up to 4000 characters and up to 20 tags of up to 32 characters, separated by commas. **Save** keeps
   them. Tags show on the list row. Search finds tags and notes.
 - **Copy summary** (in "…"): who, account, direction, start, duration, result, codec, MOS, jitter, loss and Call-ID,
@@ -92,7 +95,8 @@ creates one. In a narrow window, the list or the conversation shows, with an arr
 See [user flows](../user-flows.md). Exporting accounts writes JSON with no passwords. The general export in Settings is
 a different file.
 
-In the account editor:
+A new account needs only the server, the user and the password. Everything else is under **Advanced**, which says how
+many options differ from the default. In Advanced:
 
 - **Codecs**: the same list as Settings > Audio. Drag to reorder. The order applies at once to all accounts, because
   simple-phone accepts codecs only for the whole endpoint, so changing it reconnects. With none chosen, PCMA and PCMU
@@ -218,7 +222,7 @@ Without "Close to tray", closing the window quits Sonare. The window closes at o
 
 ### Export and import the configuration
 
-**Export...**, **Import...** and **Open config.toml** sit at the bottom of the Settings section list.
+**Export...** and **Import...** sit at the bottom of the Settings section list. **config.toml** is a section of its own.
 
 **Export...** writes one `.zip` with everything that is configuration:
 
@@ -250,10 +254,18 @@ History, messages, recordings and the authorized destinations of scripts are not
 
 The imported language takes effect at the next opening.
 
-**Open config.toml** writes the same `config.toml` as an export (no passwords, no secret values) to the data folder and
-opens it in your editor. Once it was opened, **Reload config.toml** appears: it reads the file back through the same
-checks and the same summary and question as an import, so what you edited is merged, never deleted, and what is new or
-moved comes in off.
+### Edit config.toml
+
+Settings › **config.toml** (or **Edit config.toml** in the menu under the app name) shows the same `config.toml` as an export, with no passwords and
+no secret values. Edit it there and use **Save** or Ctrl+S. A line with an error is marked, and Save waits until it is
+fixed.
+
+Saving works like an import: the same checks, the same question and the same backup. What you edited is merged. Deleting
+a line deletes nothing, and turning an account on or off happens in Accounts. If a setting changed on another page
+meanwhile, **Discard** loads the text again.
+
+**Open in another app** writes the file to the data folder and opens it in your editor. **Reload config.toml** then
+reads it back.
 
 ## Shortcuts
 

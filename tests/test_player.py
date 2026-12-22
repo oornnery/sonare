@@ -11,6 +11,7 @@ import pytest
 from sonare.app import media_folders
 from sonare.diagnostics import timing
 from sonare.telephony.models import DIRECT, CallEnded, SipSeen
+from sonare.telephony.waveform import peaks
 from test_diagnostics import RECORD, msg
 from test_history import tree
 
@@ -124,9 +125,35 @@ def test_player_is_an_audio_element_loading_the_recording_through_media_url(desk
     path = wav_in(desk.folder / 'recordings')
     open_recorded(desk, path)
     html = str(desk.ui.find('player').props['html'])
-    assert html.startswith('<audio ')
-    assert ' controls' in html
+    assert '<audio ' in html
     assert f'src="{Path(path).as_uri()}"' in html  # FakeTransport returns the file's file://
+    assert html.count('class="rec-wave"') == 1  # an older recording: one channel, one track
+    assert 'data-side=' not in html
+
+
+def test_a_stereo_recording_has_a_track_per_side_with_its_own_shape(desk) -> None:
+    folder = desk.folder / 'recordings'
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / 'both.wav'
+    with wave.open(str(path), 'wb') as out:
+        out.setnchannels(2)
+        out.setsampwidth(2)
+        out.setframerate(8000)
+        # the other side (left) speaks in the first second, this one (right) in the second
+        out.writeframes(struct.pack('<hh', 16384, 0) * 8000 + struct.pack('<hh', 0, -8192) * 8000)
+    other, you = peaks(path)
+    assert (other[0], other[-1], you[0], you[-1]) == (0.5, 0.0, 0.0, 0.25)
+    open_recorded(desk, str(path))
+    html = str(desk.ui.find('player').props['html'])
+    assert html.index('data-side="1"') < html.index('data-side="0"')
+    assert 'Outro lado' in html
+
+
+def test_a_file_that_is_not_a_16_bit_wav_draws_nothing(tmp_path) -> None:
+    text = tmp_path / 'text.wav'
+    text.write_text('no audio')
+    assert peaks(text) == ()
+    assert peaks(tmp_path / 'gone.wav') == ()
 
 
 def test_player_refuses_a_recording_outside_the_recordings_folder(desk) -> None:

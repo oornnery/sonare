@@ -21,7 +21,6 @@ from ardor import (
     Input,
     MenuItem,
     MenuSeparator,
-    PageHeader,
     Row,
     Tabs,
     Text,
@@ -38,6 +37,7 @@ from sonare.automation.flow import FLOW_CSS, icon
 from sonare.automation.model import AUTOMATIC
 from sonare.automation.running import running
 from sonare.automation.state import AutomationState
+from sonare.desk.panes import page_top
 from sonare.i18n import t
 
 if TYPE_CHECKING:
@@ -87,7 +87,7 @@ def last_text(a: AutomationState, script: Script) -> tuple[str, str]:
 
 
 def script_list(a: AutomationState):
-    yield PageHeader(
+    yield from page_top(
         t('Scripts'),
         *list_actions(),
         description=t('Call scripts: run from the button or on their own, by trigger.'),

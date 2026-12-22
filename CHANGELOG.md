@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.0.27
+
+- Every page has a title at the top, with its actions beside it. Table rows answer to the mouse, and the
+  keypad digits show their letters.
+- Accounts: a new account asks for server, user and password. The rest is under **Advanced**, which says
+  how many options you changed.
+- Recordings keep each side on its own channel. In History, the player draws one track per side: click to
+  jump, mute the side you want.
+- History: during a call, bars show how loud each side is, and **Volume** is beside them. Account, period
+  and direction moved into **Filters**. The list can be saved as a CSV.
+- Settings: edit **config.toml** inside Sonare. Errors are marked on the line, and saving asks first and
+  keeps a copy.
+- Attended transfer: the call a transfer starts now shows in Sonare, on both sides, with its ladder
+  and Hang up. It does not ring, because it arrives already answered.
+- Accounts: a TLS connection that is refused shows the reason in the account, like an invalid
+  certificate, instead of only 503.
+- simple-phone 0.1.35.
+
 ## 0.0.26
 
 - History: new **Compare** tab on an ended call. Choose another call and see both ladders side by

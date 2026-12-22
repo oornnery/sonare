@@ -17,7 +17,6 @@ from ardor import (
     Grid,
     Input,
     List,
-    PageHeader,
     Row,
     Scroll,
     Select,
@@ -25,7 +24,7 @@ from ardor import (
     ToggleGroup,
 )
 
-from sonare.desk.panes import panes
+from sonare.desk.panes import page_top, panes
 from sonare.diagnostics.export import sanitize, stamp
 from sonare.diagnostics.state import DiagState
 from sonare.i18n import t
@@ -69,7 +68,7 @@ def logs(s: Sonare):
         and (not lg.account or ((tag := tags.get(x)) is not None and tag.account_id == lg.account))
     )
     options = [(k, f'{v} ({errors})' if k == 'error' and errors else v) for k, v in FILTERS.items()]
-    yield PageHeader(
+    yield from page_top(
         t('Logs'),
         description=t('What the engine and the accounts said, with the whole SIP message.'),
     )

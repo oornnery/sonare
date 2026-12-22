@@ -31,6 +31,7 @@ from sonare.vault import Vault
 _UI = Path(__file__).parent / 'ui'
 EXIT_GUARD_S = 20  # longer than the engine's own stop timeout
 _CSS_FILES = ('history', 'dialer', 'appearance', 'settings', 'people', 'home', 'panes', 'chat')
+_JS_FILES = ('keytones', 'homedrag', 'flowdrag', 'player')
 _PAGE_CSS = [(_UI / f'{name}.css').read_text(encoding='utf-8') for name in _CSS_FILES]
 
 
@@ -65,7 +66,7 @@ def build(services: runtime.Runtime) -> App[Sonare]:
         locale=i18n.current,  # numbers follow the interface language
         density='compact',
         toast_position='bottom-center',
-        js=[(_UI / name).read_text() for name in ('keytones.js', 'homedrag.js', 'flowdrag.js')],
+        js=[(_UI / f'{name}.js').read_text(encoding='utf-8') for name in _JS_FILES],
         css=[
             diagnostics.LADDER_CSS,
             views.SHELL_CSS,

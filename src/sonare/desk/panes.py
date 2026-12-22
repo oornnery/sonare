@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ardor import Column, Input, Resizable, Row, Separator, Text
+from ardor import Column, Input, PageHeader, Resizable, Row, Separator, Text
 
 from sonare.desk import layout
 from sonare.desk.state import DeskState
@@ -31,6 +31,12 @@ def panes(
         key=f'panes-{page}',
         **props,
     ).on('change', DeskState.resize, page)
+
+
+def page_top(title: str, *actions: Any, description: str, **props: Any):
+    """The top of every page: title, description, actions at the right and a line below."""
+    yield PageHeader(title, *actions, description=description, cls='page-top', **props)
+    yield Separator()
 
 
 def list_head(search: Any, placeholder: str, count: str, extra: Any = None, *, key: str):

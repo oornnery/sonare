@@ -46,13 +46,16 @@ teclas" ligado (o padrão; desliga em Ajustes > Áudio), cada tecla do discador 
 
 ## Histórico
 
-À esquerda, a lista com busca por número, Call-ID, conta, nota ou etiqueta e os filtros Todas,
-Perdidas, Falhas e Scripts (as chamadas que um script discou, com o selo "script" na linha), conta,
-período e direção. O período tem Tudo (o padrão), Hoje, Ontem, 7 dias e 30 dias, que contam o dia de
-hoje, e "Datas…", com início e fim. As chamadas em andamento ficam no topo. À direita, a
-chamada escolhida: cronômetro, codec, MOS, jitter, RTT, perda, PDD e "Encerrada por", os controles
-(Mudo, Espera, Teclado, Transferir, Desligar e o "…") e as abas Ladder SIP, Log, Relatório RTP e
-Notas. Chamada encerrada tem "Ligar de novo" e, se houver, a gravação. O "…" dela exporta a ladder, as
+À esquerda, a lista com busca por número, Call-ID, conta, nota ou etiqueta e as abas Todas,
+Perdidas, Falhas e Scripts (as chamadas que um script discou, com o selo "script" na linha). **Filtros**
+guarda conta, período e direção, e diz quantos estão ligados. O período tem Tudo (o padrão), Hoje, Ontem,
+7 dias e 30 dias, que contam o dia de hoje, e "Datas…", com início e fim. As chamadas em andamento ficam
+no topo. O ícone de baixar salva as chamadas da lista em CSV.
+
+À direita, a chamada escolhida: cronômetro, codec, MOS, jitter, RTT, perda, PDD e "Encerrada por", os
+controles (Mudo, Espera, Teclado, Transferir, Desligar e o "…") e as abas Ladder SIP, Log, Relatório RTP
+e Notas. Durante a chamada, duas barras mostram o nível do microfone e do outro lado, e **Volume** muda os
+dois. Chamada encerrada tem "Ligar de novo" e, se houver, a gravação. O "…" dela exporta a ladder, as
 mensagens SIP, um `.pcap` e o relatório, tudo sem credenciais. O `.pcap` abre no Wireshark e traz só as
 mensagens SIP que o Sonare viu, não o áudio.
 
@@ -61,8 +64,9 @@ mensagens SIP que o Sonare viu, não o áudio.
 - **Encerrada por**: quem mandou o BYE ou o CANCEL ("Você" ou "Outro lado") ou, numa chamada recusada,
   de que lado veio o código de erro, como "Outro lado (486)". Os dois saem do rastro SIP guardado;
   "—" quando o rastro não diz.
-- **Gravação**: abaixo dos números há o player do navegador embutido na página (`<audio>`): tocar e
-  pausar, barra de posição, tempo, volume e menu. Só abre arquivos da pasta de gravações (a padrão e a
+- **Gravação**: um player abaixo dos números, com uma faixa para Você e outra para o Outro lado. Clique
+  numa faixa para ir àquele ponto e no ícone de som para silenciar aquele lado. Gravações de antes da
+  0.0.27 têm uma faixa só. Só abre arquivos da pasta de gravações (a padrão e a
   escolhida em Ajustes › Gravação; depois de trocar a pasta, reabra o Sonare para tocar as novas). No modo
   `--web` o servidor não atende `Range`: ir a outro ponto de uma gravação muito longa pode não funcionar.
 - **Notas**: um texto de até 4000 caracteres e até 20 etiquetas de até 32 caracteres, separadas por
@@ -95,7 +99,8 @@ ou a conversa, com a seta para voltar.
 
 Veja [fluxos de uso](../user-flows.md). Exportar contas gera um JSON sem senhas; a exportação geral de Ajustes é outra.
 
-No editor de uma conta:
+Uma conta nova só pede servidor, usuário e senha. O resto fica em **Avançado**, que diz quantas opções
+diferem do padrão. Em Avançado:
 
 - **Codecs**: a mesma lista de Ajustes > Áudio. Arraste para mudar a ordem; vale na hora e para todas as
   contas, porque o simple-phone só aceita codecs no endpoint inteiro (mexer reconecta). Sem nenhum
@@ -225,7 +230,7 @@ Sem "Fechar para a bandeja" ligado, fechar a janela encerra o Sonare. A janela f
 
 ### Exportar e importar a configuração
 
-**Exportar...**, **Importar...** e **Abrir config.toml** ficam no fim da lista de seções de Ajustes.
+**Exportar...** e **Importar...** ficam no fim da lista de seções de Ajustes. **config.toml** é uma seção própria.
 
 **Exportar...** grava um só `.zip` com tudo o que é configuração:
 
@@ -258,10 +263,18 @@ autorizados dos scripts não fazem parte da configuração.
 
 O idioma importado vale na próxima abertura.
 
-**Abrir config.toml** grava o mesmo `config.toml` de uma exportação (sem senhas, sem valores de segredos) na pasta de
-dados e o abre no seu editor. Depois de aberto, aparece **Recarregar config.toml**: lê o arquivo de volta com as mesmas
-verificações, o mesmo resumo e a mesma pergunta de uma importação. O que você editou entra por mescla, nada é apagado, e
-o que é novo ou mudou de destino entra desligado.
+### Editar o config.toml
+
+Ajustes › **config.toml** (ou **Editar config.toml** no menu sob o nome do app) mostra o mesmo `config.toml` de uma
+exportação, sem senhas e sem valores de segredos. Edite ali e use **Salvar** ou Ctrl+S. A linha com erro fica marcada, e
+o Salvar espera ela ser corrigida.
+
+Salvar funciona como uma importação: as mesmas verificações, a mesma pergunta e a mesma cópia. O que você editou entra
+por mescla. Apagar uma linha não apaga nada, e ligar ou desligar uma conta é em Contas. Se uma opção mudou em outra
+página enquanto isso, **Descartar** carrega o texto de novo.
+
+**Abrir em outro app** grava o arquivo na pasta de dados e o abre no seu editor. **Recarregar config.toml** então o lê
+de volta.
 
 ## Atalhos
 

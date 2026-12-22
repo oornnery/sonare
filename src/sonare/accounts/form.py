@@ -77,6 +77,25 @@ class AccountForm(State):
     register_expires: Field = Field('300')
     local_port: Field = Field()
     error: str = ''
+    advanced: bool = False  # the Advanced section is open
+
+
+ESSENTIAL = {
+    'open', 'id', 'label', 'kind', 'server', 'port', 'user', 'password', 'clear_password',
+    'probe', 'error', 'advanced',
+}  # fmt: skip
+
+
+def changed_options(f: AccountForm) -> int:
+    """How many options under Advanced differ from a new account."""
+    new = AccountForm()
+
+    def value(form: AccountForm, name: str) -> object:
+        found = getattr(form, name)
+        return found.value.strip() if isinstance(found, Field) else found
+
+    names = AccountForm.__annotations__.keys() - ESSENTIAL
+    return sum(value(f, name) != value(new, name) for name in names)
 
 
 def rule_form(rule: DialRule) -> RuleForm:

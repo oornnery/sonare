@@ -1,9 +1,9 @@
 # Feature matrix
 
-Status as of 0.0.26.
+Status as of 0.0.27.
 
 States: **done** (with automated test), **partial**, **missing**, **blocked** (depends on another
-library). The engine is simple-phone 0.1.34.
+library). The engine is simple-phone 0.1.35.
 
 ## Accounts
 
@@ -34,26 +34,26 @@ library). The engine is simple-phone 0.1.34.
 
 ## Calls and audio
 
-| Feature                                                   | State   | Tests                               | Limitations                                                                                 |
-| --------------------------------------------------------- | ------- | ----------------------------------- | ------------------------------------------------------------------------------------------- |
-| Floating phone: keypad, contacts, redial                  | done    | `test_desk`, `test_app`             | Keypad without the letters under the numbers                                                |
-| Place, answer, decline, hang up                           | done    | `test_engine`, `test_desk`          |                                                                                             |
-| Hold and mute                                             | done    | `test_engine`, `test_desk`          |                                                                                             |
-| DTMF                                                      | done    | `test_desk`, `test_engine`          | The method belongs to the account (see Accounts)                                            |
-| Ringing for incoming calls, looping until answered        | partial | `test_incoming`, `test_engine`      | No ringing with silent media                                                                |
-| Tone on dialer keys (Settings > Audio)                    | partial | `test_incoming`, `test_engine`      | Off by default                                                                              |
-| Early media: 183 with SDP before answer                   | done    | `test_incoming`, `test_engine`      | Settings > Audio; off by default                                                            |
-| Decline with 486 (busy) or 480 (unavailable)              | done    | `test_incoming`, `test_engine`      | Menu next to Decline                                                                        |
-| Several calls at the same time                            | done    | `test_app`                          |                                                                                             |
-| Blind transfer                                            | done    | `test_diagnostics`                  |                                                                                             |
-| Attended transfer                                         | partial | `test_diagnostics`, `test_engine`   | Works for who transfers; the other two sides do not see their new call                      |
-| Conference                                                | done    | `test_diagnostics`                  | Local mix                                                                                   |
-| Manual and automatic recording                            | done    | `test_diagnostics`, `test_settings` | WAV; automatic off by default                                                               |
-| Listen to a recording: the page's `<audio>` (`media_url`) | partial | `test_player`                       | Only in the recordings folder; in `--web` without `Range` (seeking in a long file may fail) |
-| Devices, gain, test tone, echo, codec order               | partial | `test_settings`                     | No level meter                                                                              |
-| Network change warning                                    | partial |                                     | Manual, by button                                                                           |
-| System notification, tray                                 | done    | `desktop.py`                        | On Wayland the tray needs PyGObject                                                         |
-| Quit while the engine stops                               | partial |                                     | The window does not wait for the engine                                                     |
+| Feature                                            | State   | Tests                               | Limitations                                                                                 |
+| -------------------------------------------------- | ------- | ----------------------------------- | ------------------------------------------------------------------------------------------- |
+| Floating phone: keypad, contacts, redial           | done    | `test_desk`, `test_app`             | Keypad without the letters under the numbers                                                |
+| Place, answer, decline, hang up                    | done    | `test_engine`, `test_desk`          |                                                                                             |
+| Hold and mute                                      | done    | `test_engine`, `test_desk`          |                                                                                             |
+| DTMF                                               | done    | `test_desk`, `test_engine`          | The method belongs to the account (see Accounts)                                            |
+| Ringing for incoming calls, looping until answered | partial | `test_incoming`, `test_engine`      | No ringing with silent media                                                                |
+| Tone on dialer keys (Settings > Audio)             | partial | `test_incoming`, `test_engine`      | Off by default                                                                              |
+| Early media: 183 with SDP before answer            | done    | `test_incoming`, `test_engine`      | Settings > Audio; off by default                                                            |
+| Decline with 486 (busy) or 480 (unavailable)       | done    | `test_incoming`, `test_engine`      | Menu next to Decline                                                                        |
+| Several calls at the same time                     | done    | `test_app`                          |                                                                                             |
+| Blind transfer                                     | done    | `test_diagnostics`                  |                                                                                             |
+| Attended transfer                                  | done    | `test_engine`, `test_desk`          |                                                                                             |
+| Conference                                         | done    | `test_diagnostics`                  | Local mix                                                                                   |
+| Manual and automatic recording                     | done    | `test_diagnostics`, `test_settings` | WAV; automatic off by default                                                               |
+| Listen to a recording, one track per side          | partial | `test_player`                       | Only in the recordings folder; in `--web` without `Range` (seeking in a long file may fail) |
+| Devices, gain, test tone, echo, codec order        | partial | `test_settings`                     | Levels and volume during the call                                                           |
+| Network change warning                             | partial |                                     | Manual, by button                                                                           |
+| System notification, tray                          | done    | `desktop.py`                        | On Wayland the tray needs PyGObject                                                         |
+| Quit while the engine stops                        | partial |                                     | The window does not wait for the engine                                                     |
 
 ## Home and History
 
@@ -144,15 +144,15 @@ library). The engine is simple-phone 0.1.34.
 
 ## Settings
 
-| Feature                                                                           | State   | Tests                          | Limitations                                                                               |
-| --------------------------------------------------------------------------------- | ------- | ------------------------------ | ----------------------------------------------------------------------------------------- |
-| Variables with environments and secrets in the vault                              | done    | `test_settings`                | No `${env.X}`; Environment card and table with inline values                              |
-| Network and NAT: ports, interface, transport, User-Agent, STUN, public IP         | done    | `test_settings`, `test_engine` | Changing restarts the engine                                                              |
-| Recording: when, folder, name, retention                                          | done    | `test_settings`                |                                                                                           |
-| Webhooks with HMAC-SHA256                                                         | done    | `test_settings`                |                                                                                           |
-| Appearance: theme, color, radius, scale                                           | done    | `test_settings`                |                                                                                           |
-| Export and import the configuration as .zip (TOML); open and reload `config.toml` | done    | `test_bundle`, `test_settings` | Merges by id, deletes nothing, copy made first; buttons at the bottom of the section list |
-| Passwords encrypted in the .zip                                                   | missing |                                | No encryption library among the dependencies                                              |
+| Feature                                                                                             | State   | Tests                          | Limitations                                                  |
+| --------------------------------------------------------------------------------------------------- | ------- | ------------------------------ | ------------------------------------------------------------ |
+| Variables with environments and secrets in the vault                                                | done    | `test_settings`                | No `${env.X}`; Environment card and table with inline values |
+| Network and NAT: ports, interface, transport, User-Agent, STUN, public IP                           | done    | `test_settings`, `test_engine` | Changing restarts the engine                                 |
+| Recording: when, folder, name, retention                                                            | done    | `test_settings`                |                                                              |
+| Webhooks with HMAC-SHA256                                                                           | done    | `test_settings`                |                                                              |
+| Appearance: theme, color, radius, scale                                                             | done    | `test_settings`                |                                                              |
+| Export and import the configuration as .zip (TOML); edit `config.toml` in the app or in another one | done    | `test_bundle`, `test_settings` | Merges by id, deletes nothing, copy made first               |
+| Passwords encrypted in the .zip                                                                     | missing |                                | No encryption library among the dependencies                 |
 
 ## Platform
 

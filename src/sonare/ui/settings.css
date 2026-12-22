@@ -24,6 +24,9 @@
 .st-var-head { padding-top: 0; padding-bottom: 0; }
 .st-var-name { display: flex; flex-direction: column; min-width: 0; }
 
+/* config.toml: the editor takes what the window leaves. */
+.st-config { height: max(20rem, calc(100vh - 29rem)) !important; }
+
 /* The save bar sits at the content foot; the right side is free for the phone button. */
 .st-bar {
   position: sticky; z-index: 5;

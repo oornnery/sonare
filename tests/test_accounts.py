@@ -40,6 +40,23 @@ def run(desk, handler, *args) -> None:
     desk.ui.settle()
 
 
+def test_advanced_starts_closed_counts_changes_and_opens_on_an_error(desk) -> None:
+    def section():
+        return desk.ui.find('f-advanced').props
+
+    desk.ui.navigate('accounts')
+    desk.ui.click('Nova conta')
+    desk.ui.type('f-server', 'pbx.test')
+    assert section()['title'] == 'Avançado'  # the essentials do not count
+    assert not section()['open']
+    desk.ui.type('f-proxy', 'edge.test')
+    assert section()['title'] == 'Avançado · 1 opção alterada'
+    desk.ui.type('f-port', 'x')
+    desk.ui.click('f-save')
+    assert desk.state.accounts == ()
+    assert section()['open']
+
+
 def test_filters_count_and_narrow_the_list(desk) -> None:
     first = add(desk, **{'f-label': 'Recepção'})
     second = add(desk, **{'f-label': 'Tronco'})

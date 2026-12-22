@@ -15,7 +15,6 @@ from ardor import (
     Empty,
     Item,
     MenuItem,
-    PageHeader,
     Row,
     Scroll,
     Text,
@@ -28,7 +27,7 @@ from sonare.contacts import bridge, store
 from sonare.contacts.chat import chat
 from sonare.contacts.messages import MessagesState
 from sonare.contacts.state import ContactsState
-from sonare.desk.panes import list_head, panes
+from sonare.desk.panes import list_head, page_top, panes
 from sonare.fmt import party, short_when
 from sonare.i18n import t
 from sonare.state import Sonare  # noqa: TC001 (Ardor reads the handler annotation)
@@ -72,7 +71,7 @@ def shown(s: Sonare, talks: tuple[Conversation, ...]) -> list[Conversation]:
 def messages(s: Sonare):
     m = s.messages
     talks = shown(s, m.conversations)
-    yield PageHeader(
+    yield from page_top(
         t('Messages'),
         Button(
             t('New conversation'),

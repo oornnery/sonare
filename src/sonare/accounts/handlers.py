@@ -151,7 +151,7 @@ class AccountsMixin:
         try:
             account = build(f, saved)
         except ValueError as exc:
-            f.error = str(exc)
+            f.error, f.advanced = str(exc), True  # the field to fix is almost always in there
             return
         self._keep_password(account)
         self._reopen(account)

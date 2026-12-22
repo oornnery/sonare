@@ -66,7 +66,7 @@ class CommandsMixin:
         quit_app()
 
     def ringing_call(self) -> CallInfo | None:
-        return next((c for c in self.calls if c.incoming and c.answered_at is None), None)
+        return next((c for c in self.calls if c.ringing), None)
 
     def active_call(self) -> CallInfo | None:
         """The answered call, else the ringing one, else the latest."""

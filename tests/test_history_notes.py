@@ -1,5 +1,6 @@
 """History: notes and tags, scripts filter, period, scoped clearing and the summary."""
 
+import csv
 import json
 import sqlite3
 import time
@@ -46,6 +47,35 @@ def write_notes(desk, ref: str, notes: str, tags: str) -> None:
     desk.ui.type('call-notes', notes)
     desk.ui.type('call-tags', tags)
     desk.ui.click('save-notes')
+
+
+# ---------------------------------------------------------------- filters and CSV
+
+
+def test_filters_button_counts_what_is_on_and_clears_it(desk) -> None:
+    add(desk, 'made')
+    add(desk, 'received', incoming=True)
+    desk.ui.navigate('history')
+    desk.ui.change('history-way', 'in')
+    assert listed(desk) == {'received'}
+    assert 'Filtros · 1' in json.dumps(desk.ui.tree.to_json(), ensure_ascii=False)
+    desk.ui.click('history-reset')
+    assert listed(desk) == {'made', 'received'}
+
+
+def test_csv_has_the_listed_calls_and_no_formula_from_the_network(desk, tmp_path) -> None:
+    add(desk, 'made', reason='=cmd()')
+    add(desk, 'received', incoming=True)
+    desk.ui.navigate('history')
+    desk.ui.change('history-way', 'out')
+    target = tmp_path / 'calls.csv'
+    desk.ui.transport.file_answers.append(str(target))
+    desk.ui.click('export-history')
+    time.sleep(0.05)
+    desk.ui.settle()
+    header, row = csv.reader(target.read_text(encoding='utf-8-sig').splitlines())
+    assert header[:3] == ['Início', 'Direção', 'Número']
+    assert (row[1], row[6], row[-1]) == ('Feita', "'=cmd()", 'made')
 
 
 # ---------------------------------------------------------------- notes and tags

@@ -26,8 +26,10 @@ from ardor import (
 )
 
 from sonare import autostart, i18n
+from sonare.desk.panes import page_top
 from sonare.desk.state import DeskState, tray_running
 from sonare.i18n import t
+from sonare.settings.config_view import config, config_actions
 from sonare.settings.integrations import hook_dialog, webhooks
 from sonare.settings.prefs import RECORD_FIELDS, record_name
 from sonare.settings.state import SettingsState
@@ -76,10 +78,7 @@ SECTIONS = {
     'recording': (
         t('Recording'),
         'circle-dot',
-        t(
-            'simple-phone records the received audio to WAV. Each file stays '
-            'with its call, in History.'
-        ),
+        t('Both sides go to a WAV, one per channel. Each file stays with its call, in History.'),
     ),
     'voice': (
         t('Voice'),
@@ -104,6 +103,11 @@ SECTIONS = {
         'palette',
         t('Theme, colors, radius and scale of this window. They apply right away and are saved.'),
     ),
+    'config': (
+        'config.toml',
+        'file-cog',
+        t('Accounts, variables, webhooks and preferences as text, without passwords.'),
+    ),
 }
 FORM_SECTIONS = ('audio', 'network', 'recording', 'voice', 'general')
 
@@ -111,13 +115,12 @@ FORM_SECTIONS = ('audio', 'network', 'recording', 'voice', 'general')
 def page(s: Sonare):
     p = s.prefs
     with Column(gap=4):
-        yield PageHeader(
+        yield from page_top(
             t('Settings'),
             description=t(
                 'Audio, network, variables and the rest of the app. Saved on this computer.'
             ),
         )
-        yield Separator()
         with Element('div', classes='st-layout'):
             with Element('nav', classes='st-nav'):
                 yield from nav(p)
@@ -148,7 +151,7 @@ def nav(p: SettingsState):
         )
     with Element('div', classes='st-nav-foot'):
         yield Separator()
-        for label, icon, handler, tip, key in config_actions(p):
+        for label, icon, handler, tip, key in transfer_actions():
             yield Button(
                 label,
                 icon=icon,
@@ -162,8 +165,7 @@ def nav(p: SettingsState):
             )
 
 
-def config_actions(p: SettingsState):
-    """Export, import and the editable `config.toml`; Reload shows once the file was opened."""
+def transfer_actions():
     yield (
         t('Export...'), 'download', Sonare.export_config,
         t('Saves the settings to a .zip, without passwords'), 'export-config',
@@ -172,16 +174,6 @@ def config_actions(p: SettingsState):
         t('Import...'), 'upload', Sonare.import_config,
         t('Brings the settings from an exported .zip'), 'import-config',
     )  # fmt: skip
-    yield (
-        t('Open config.toml'), 'file-cog', Sonare.open_config_toml,
-        t('Writes the settings, without passwords, and opens the file in your editor'),
-        'open-config',
-    )  # fmt: skip
-    if p.config_opened:
-        yield (
-            t('Reload config.toml'), 'refresh-cw', Sonare.reload_config_toml,
-            t('Reads the file back, asking before anything changes'), 'reload-config',
-        )  # fmt: skip
 
 
 def section_actions(p: SettingsState):
@@ -203,6 +195,8 @@ def section_actions(p: SettingsState):
             on_click=SettingsState.new_hook,
             key='new-hook',
         )
+    elif p.section == 'config':
+        yield from config_actions(p)
 
 
 def save_bar(p: SettingsState):
@@ -697,4 +691,5 @@ SECTION_VIEWS = {
     'webhooks': webhooks,
     'general': general,
     'appearance': appearance,
+    'config': config,
 }

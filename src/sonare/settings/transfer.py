@@ -67,14 +67,41 @@ class ConfigMixin:
             tone='success',
         )
 
-    def open_config_toml(self) -> None:
-        """Writes the settings, as in an export, to `config.toml` in the data folder and opens it
-        in the system editor."""
+    def edit_config_text(self, text: str) -> None:
+        p, current = self.prefs, bundle.config_text(rt().store)
+        if p.config_draft is None:
+            p.config_base = current
+        p.config_draft = None if text == current else text
+
+    def discard_config_text(self) -> None:
+        self.prefs.config_draft = None
+
+    def save_config_text(self) -> None:
+        """Writes the edited text to `config.toml` and reads it as an import, with its question."""
+        p = self.prefs
+        if p.config_draft is None or p.config_base != bundle.config_text(rt().store):
+            return  # Ctrl+S with nothing to save, or over settings changed meanwhile
+        if self._write_config_toml(p.config_draft):
+            self.reload_config_toml()
+
+    def _write_config_toml(self, text: str) -> bool:
         target = bundle.config_path()
         try:
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(bundle.config_text(rt().store), encoding='utf-8')
-            open_path(target)
+            target.write_text(text, encoding='utf-8')
+        except OSError as exc:
+            toast(t('Could not save'), description=str(exc), tone='destructive')
+            return False
+        return True
+
+    def open_config_toml(self) -> None:
+        """Writes the settings, as in an export, to `config.toml` in the data folder and opens it
+        in the system editor. What is being edited here goes along."""
+        draft = self.prefs.config_draft
+        if not self._write_config_toml(bundle.config_text(rt().store) if draft is None else draft):
+            return
+        try:
+            open_path(bundle.config_path())
             self.prefs.config_opened = True
         except (OSError, ValueError) as exc:
             toast(t('Could not open config.toml'), description=str(exc), tone='destructive')
@@ -94,12 +121,13 @@ class ConfigMixin:
         except (OSError, ValueError, sqlite3.Error) as exc:
             toast(t('Import refused'), description=str(exc), tone='destructive')
             return
+        own = source == bundle.config_path()
         confirm(
             restore.summary(merged, found),
             ConfigMixin.apply_config,
             value=str(source),
-            title=t('Import the configuration?'),
-            yes=t('Import'),
+            title=t('Save config.toml?') if own else t('Import the configuration?'),
+            yes=t('Save') if own else t('Import'),
             no=t('Cancel'),
         )
 
@@ -113,6 +141,8 @@ class ConfigMixin:
             toast(t('Import refused'), description=str(exc), tone='destructive')
             return
         self._refresh(merged)
+        if Path(path) == bundle.config_path():
+            self.prefs.config_draft = None
         if found.language and found.language != i18n.chosen():
             i18n.choose(found.language)
         total = [sum(getattr(c, f) for c in merged.counts.values()) for f in ('new', 'updated')]
