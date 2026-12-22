@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.0.17
+## 0.0.18
+
+- A auditoria de dependências ignora o CVE-2026-137940 (`ImageMath` do Pillow): não há Pillow
+  corrigido e o Sonare não usa essa função. Ele barrou a release 0.0.17.
+
+## 0.0.17 · com tag, sem release (a auditoria falhou)
 
 - Corrigido: passar o mouse no nome do app na barra lateral destacava só uma parte.
 - simple-phone 0.1.33, a versão que os pacotes da 0.0.16 já levavam.
