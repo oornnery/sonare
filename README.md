@@ -48,7 +48,7 @@ Light, dark or the system's, with a base tone and an accent colour.
 | **Dark, green**                           | **Dark, orange**                             |
 | ![Scripts](docs/images/scripts-green.png) | ![Accounts](docs/images/accounts-orange.png) |
 
-What is done, partial or untested: [docs/feature-matrix.md](docs/feature-matrix.md).
+What is done and what is missing: [docs/feature-matrix.md](docs/feature-matrix.md).
 
 ## Privacy
 

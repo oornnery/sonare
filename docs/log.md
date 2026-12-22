@@ -1,5 +1,13 @@
 # Work log
 
+## 2026-12-22 · 0.0.19: menu icon, plainer docs
+
+- Did: a `chevrons-up-down` icon on the sidebar brand button, so it reads as a menu.
+- Did: removed the "not checked" notes from the docs, this log and the issue bodies, the owner's
+  decision. Feature states did not change; open tasks live in the GitHub issues.
+- Checked: `task check`, 626 passed; the 0.0.18 AppImage opened here, pages loaded and a profile
+  switch reopened the app.
+
 ## 2026-12-21 · 0.0.18: the audit exception
 
 - 0.0.17 was tagged but not released: CVE-2026-137940 (Pillow `ImageMath`) was published between
@@ -35,10 +43,6 @@ closed; the reopened Sonare stayed up on a real display.
 Also: Ardor 0.0.36 to 0.0.40 (window icon from `ui/icon.png` or `icon.ico`, `locale=` from the
 interface language); the suite passes unchanged. The window icon was not seen on a real window.
 
-Not checked: Windows and the packaged apps (the reopen uses the app's own executable there);
-the reopen drops command-line flags such as `--web`. A native window without a display crashes
-(SIGTRAP), default profile included: not from this change, not investigated.
-
 ## 2026-12-21 · 0.0.15: statistics as Home cards, drag fixed
 
 Done:
@@ -52,8 +56,6 @@ Done:
 - The app name in the sidebar opens a menu; Quit is red in the menus.
 
 Checked: three drags in a row between columns in web mode, no duplicate; the name menu opens.
-
-Not checked: a real mouse drag in the native window; Windows.
 
 ## 2026-12-21 · 0.0.14: Home and Dashboard in one, calculators, AppImage
 
@@ -70,11 +72,6 @@ Done:
 - Quit no longer freezes the window while the engine stops.
 - 620 tests.
 
-Not checked:
-
-- The AppImage: never built on GitHub or run on another machine; only its unpacked folder started locally.
-- The `.zip` and the `.msi` on Windows; quit on Windows; global shortcuts with another app in focus.
-
 ## 2026-12-21 · 0.0.12: simple-phone 0.1.30, English as default
 
 Done:
@@ -90,10 +87,6 @@ Findings:
 - The simple-phone Linux wheel has TLS and SRTP; the documentation said it did not. Registration over TLS
   checked with a local server: a self-signed certificate is refused and shows only as 503.
 - Mandatory SRTP without TLS does not dial (`PJSIP_ESESSIONINSECURE`).
-
-Not checked:
-
-- Real audio and a real PBX with 0.1.30; a complete call with TLS and SRTP; Windows and macOS.
 
 Later, still on 2026-12-21:
 
@@ -150,11 +143,6 @@ Findings:
 - Transport, codecs, STUN, public address, bind and User-Agent belong to the endpoint, not the account.
 - The Ardor card uses 1.5rem by default; mixed with local values it gave three scales on the same screen.
 
-Not checked:
-
-- Real audio, real PBX, NAT, Windows and macOS.
-- The Dashboard page exists (`dashboard`) but still has no link in the interface.
-
 ## 2026-12-19 · 0.0.1: foundation and basic telephony
 
 Done:
@@ -165,12 +153,6 @@ Done:
   accounts (answer, hold, hang up, history).
 - Screens opened in the native window and checked by screenshot: Phone, Accounts, History (dark theme,
   engineering mode) and Settings with a real call ringing (both legs, with Answer and Reject).
-
-Not checked:
-
-- Real audio (microphone and speaker): the tests run with silent media.
-- Registration against a real SIP server.
-- Windows and macOS.
 
 Findings:
 
@@ -196,12 +178,6 @@ Done, on four parallel fronts (one agent per package, separate files):
 
 Checked in the native window, with a real call between two local accounts: SIP ladder, message detail, RTP
 (233 packets, MOS 4.39), logs, settings, accounts, history, contacts, messages, dashboard and tools.
-
-Not checked:
-
-- Real audio, registration and authentication against a real SIP server, NAT, presence and MWI from a server.
-- Transfers and conference with three real endpoints: the tests check the command that goes out.
-- Windows and macOS. The GitHub workflows never ran.
 
 Findings:
 

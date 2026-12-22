@@ -227,6 +227,7 @@ def sidebar(s: Sonare):
                 profile = active_profile()
                 named = '' if profile == DEFAULT_PROFILE else f' · {profile}'
                 yield Text(f'v{__version__}{named}', size='xs', muted=True, cls='brand-version')
+                yield Icon('chevrons-up-down', size=14, cls='brand-more')
         with SidebarGroup(t('Platform')):
             for page, (title, icon) in PAGES.items():
                 yield NavItem(

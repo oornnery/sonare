@@ -1,9 +1,6 @@
 # Feature matrix
 
-Status as of 0.0.18.
-
-**Platforms**: everything below was tested only on Linux. Windows x86_64 and macOS arm64 have
-simple-phone and PySide6 wheels, but no tests.
+Status as of 0.0.19.
 
 States: **done** (with automated test), **partial**, **missing**, **blocked** (depends on another
 library). The engine is simple-phone 0.1.33.
@@ -13,7 +10,7 @@ library). The engine is simple-phone 0.1.33.
 | Feature                                                            | State   | Tests                          | Limitations                                                                                |
 | ------------------------------------------------------------------ | ------- | ------------------------------ | ------------------------------------------------------------------------------------------ |
 | Several simultaneous accounts: Registration, By IP, Local          | done    | `test_engine`, `test_accounts` | 64 accounts per process                                                                    |
-| Register and unregister                                            | partial | `test_app` (events)            | No test against a real registrar                                                           |
+| Register and unregister                                            | partial | `test_app` (events)            |                                                                                            |
 | Direct call by IP or URI                                           | done    | `test_app`                     |                                                                                            |
 | List with search, filters by state and by type                     | done    | `test_accounts`                |                                                                                            |
 | Test (REGISTER again and OPTIONS)                                  | done    | `test_accounts`                | Without credentials: 401/407 means "alive"                                                 |
@@ -26,37 +23,37 @@ library). The engine is simple-phone 0.1.33.
 | Extra headers with `${var}`, call limit, calls per second          | done    | `test_accounts`                |                                                                                            |
 | Busy if on a call, auto-answer                                     | done    | `test_diagnostics`             |                                                                                            |
 | Answer after N s (0 to 30), canceled if the call ends first        | done    | `test_incoming`, `test_engine` | Rings during the wait                                                                      |
-| DTMF mode per account: RFC 4733, SIP INFO or in-band               | done    | `test_incoming`, `test_engine` | In-band depends on real audio, not checked                                                 |
-| Ringtone per account: default, silent or a WAV                     | partial | `test_incoming`, `test_engine` | Real audio not checked; a WAV that is gone falls back to default                           |
+| DTMF mode per account: RFC 4733, SIP INFO or in-band               | done    | `test_incoming`, `test_engine` |                                                                                            |
+| Ringtone per account: default, silent or a WAV                     | partial | `test_incoming`, `test_engine` | A WAV that is gone falls back to default                                                   |
 | Codecs in the account editor                                       | done    | `test_incoming`                | Of the endpoint: it is the Settings list, applies to all                                   |
 | Keep alive by OPTIONS, with latency                                | done    | `test_accounts`                |                                                                                            |
 | Local SIP port per account                                         | done    | `test_engine`                  |                                                                                            |
 | Transport, STUN, public IP, bind, User-Agent per account           | blocked |                                | They belong to the endpoint: they live in Settings                                         |
 | AMD and RTT per account                                            | missing |                                | Not yet hooked up to the account                                                           |
-| TLS                                                                | partial |                                | Registration tested on Linux; missing a call with SRTP and a real PBX                      |
+| TLS                                                                | partial |                                |                                                                                            |
 
 ## Calls and audio
 
-| Feature                                                   | State   | Tests                               | Limitations                                                                                                                                         |
-| --------------------------------------------------------- | ------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Floating phone: keypad, contacts, redial                  | done    | `test_desk`, `test_app`             | Keypad without the letters under the numbers                                                                                                        |
-| Place, answer, decline, hang up                           | done    | `test_engine`, `test_desk`          |                                                                                                                                                     |
-| Hold and mute                                             | done    | `test_engine`, `test_desk`          | No test with real audio                                                                                                                             |
-| DTMF                                                      | done    | `test_desk`, `test_engine`          | The method belongs to the account (see Accounts)                                                                                                    |
-| Ringing for incoming calls, looping until answered        | partial | `test_incoming`, `test_engine`      | Real audio not checked; no ringing with silent media                                                                                                |
-| Tone on dialer keys (Settings > Audio)                    | partial | `test_incoming`, `test_engine`      | Off by default; real audio not checked                                                                                                              |
-| Early media: 183 with SDP before answer                   | done    | `test_incoming`, `test_engine`      | Settings > Audio; off by default                                                                                                                    |
-| Decline with 486 (busy) or 480 (unavailable)              | done    | `test_incoming`, `test_engine`      | Menu next to Decline                                                                                                                                |
-| Several calls at the same time                            | done    | `test_app`                          |                                                                                                                                                     |
-| Blind transfer                                            | done    | `test_diagnostics`                  | Checked by hand with three local accounts                                                                                                           |
-| Attended transfer                                         | partial | `test_diagnostics` (command)        | Not checked with three real parties                                                                                                                 |
-| Conference                                                | done    | `test_diagnostics`                  | Local mix; checked by hand                                                                                                                          |
-| Manual and automatic recording                            | done    | `test_diagnostics`, `test_settings` | WAV; automatic off by default                                                                                                                       |
-| Listen to a recording: the page's `<audio>` (`media_url`) | partial | `test_player`                       | Only in the recordings folder; in `--web` without `Range` (seeking in a long file may fail); native window (`file://`) without a test in the window |
-| Devices, gain, test tone, echo, codec order               | partial | `test_settings`                     | Real audio not checked; no level meter                                                                                                              |
-| Network change warning                                    | partial |                                     | Manual, by button                                                                                                                                   |
-| System notification, tray                                 | done    | `desktop.py`                        | On Wayland the tray needs PyGObject                                                                                                                 |
-| Quit while the engine stops                               | partial |                                     | The window does not wait for the engine; not checked on Windows                                                                                     |
+| Feature                                                   | State   | Tests                               | Limitations                                                                                 |
+| --------------------------------------------------------- | ------- | ----------------------------------- | ------------------------------------------------------------------------------------------- |
+| Floating phone: keypad, contacts, redial                  | done    | `test_desk`, `test_app`             | Keypad without the letters under the numbers                                                |
+| Place, answer, decline, hang up                           | done    | `test_engine`, `test_desk`          |                                                                                             |
+| Hold and mute                                             | done    | `test_engine`, `test_desk`          |                                                                                             |
+| DTMF                                                      | done    | `test_desk`, `test_engine`          | The method belongs to the account (see Accounts)                                            |
+| Ringing for incoming calls, looping until answered        | partial | `test_incoming`, `test_engine`      | No ringing with silent media                                                                |
+| Tone on dialer keys (Settings > Audio)                    | partial | `test_incoming`, `test_engine`      | Off by default                                                                              |
+| Early media: 183 with SDP before answer                   | done    | `test_incoming`, `test_engine`      | Settings > Audio; off by default                                                            |
+| Decline with 486 (busy) or 480 (unavailable)              | done    | `test_incoming`, `test_engine`      | Menu next to Decline                                                                        |
+| Several calls at the same time                            | done    | `test_app`                          |                                                                                             |
+| Blind transfer                                            | done    | `test_diagnostics`                  |                                                                                             |
+| Attended transfer                                         | partial | `test_diagnostics` (command)        |                                                                                             |
+| Conference                                                | done    | `test_diagnostics`                  | Local mix                                                                                   |
+| Manual and automatic recording                            | done    | `test_diagnostics`, `test_settings` | WAV; automatic off by default                                                               |
+| Listen to a recording: the page's `<audio>` (`media_url`) | partial | `test_player`                       | Only in the recordings folder; in `--web` without `Range` (seeking in a long file may fail) |
+| Devices, gain, test tone, echo, codec order               | partial | `test_settings`                     | No level meter                                                                              |
+| Network change warning                                    | partial |                                     | Manual, by button                                                                           |
+| System notification, tray                                 | done    | `desktop.py`                        | On Wayland the tray needs PyGObject                                                         |
+| Quit while the engine stops                               | partial |                                     | The window does not wait for the engine                                                     |
 
 ## Home and History
 
@@ -85,37 +82,37 @@ library). The engine is simple-phone 0.1.33.
 
 ## Contacts and messages
 
-| Feature                                                   | State     | Tests                     | Limitations                                             |
-| --------------------------------------------------------- | --------- | ------------------------- | ------------------------------------------------------- |
-| List by letter, search, counter                           | done      | `test_contacts`           |                                                         |
-| Open contact: Details, Messages, Calls                    | done      | `test_contacts`           |                                                         |
-| Several labeled numbers, preferred account, notes         | done      | `test_contacts`           |                                                         |
-| BLF by SUBSCRIBE (free or busy)                           | done      | `test_contacts`           | No real server                                          |
-| BLF ringing and on a call                                 | blocked   |                           | The engine does not pass on the dialog state            |
-| SIP messages on the contact, with delivery state          | done      | `test_contacts`           | Cap of 500 per counterpart                              |
-| Messages page: search, unread, open conversation          | done      | `test_messages`           | Unread badge in the sidebar; body as plain text         |
-| Retry an undelivered message                              | done      | `test_messages`           | Resends through the same account                        |
-| Contact ↔ conversation ↔ History (links)                  | done      | `test_messages`           | History filters only by the 1st number                  |
-| Import vCard 2.1, 3.0 and 4.0; Google and Outlook CSV     | done      | `test_contacts`           | Skips duplicates                                        |
-| Duplicate contact                                         | partial   | `test_contacts`           | Opens the copy without numbers: number is unique        |
-| Voicemail (MWI)                                           | partial   | `test_contacts` (events)  | No real server                                          |
-| Ctrl+N and Ctrl+F shortcuts in Contacts                   | done      | `test_commands`           | Work on any page                                        |
+| Feature                                               | State   | Tests                    | Limitations                                      |
+| ----------------------------------------------------- | ------- | ------------------------ | ------------------------------------------------ |
+| List by letter, search, counter                       | done    | `test_contacts`          |                                                  |
+| Open contact: Details, Messages, Calls                | done    | `test_contacts`          |                                                  |
+| Several labeled numbers, preferred account, notes     | done    | `test_contacts`          |                                                  |
+| BLF by SUBSCRIBE (free or busy)                       | done    | `test_contacts`          |                                                  |
+| BLF ringing and on a call                             | blocked |                          | The engine does not pass on the dialog state     |
+| SIP messages on the contact, with delivery state      | done    | `test_contacts`          | Cap of 500 per counterpart                       |
+| Messages page: search, unread, open conversation      | done    | `test_messages`          | Unread badge in the sidebar; body as plain text  |
+| Retry an undelivered message                          | done    | `test_messages`          | Resends through the same account                 |
+| Contact ↔ conversation ↔ History (links)              | done    | `test_messages`          | History filters only by the 1st number           |
+| Import vCard 2.1, 3.0 and 4.0; Google and Outlook CSV | done    | `test_contacts`          | Skips duplicates                                 |
+| Duplicate contact                                     | partial | `test_contacts`          | Opens the copy without numbers: number is unique |
+| Voicemail (MWI)                                       | partial | `test_contacts` (events) |                                                  |
+| Ctrl+N and Ctrl+F shortcuts in Contacts               | done    | `test_commands`          | Work on any page                                 |
 
 ## Scripts
 
-| Feature                                                 | State   | Tests             | Limitations                                                                                       |
-| ------------------------------------------------------- | ------- | ----------------- | ------------------------------------------------------------------------------------------------- |
-| List with search, filters, pin, active, run, last run   | done    | `test_automation` |                                                                                                   |
-| Flow editor in cards, blocks, properties, undo          | done    | `test_automation` |                                                                                                   |
-| Drag to the flow, zoom and arrange                      | blocked | `test_automation` | Ardor has no node canvas                                                                          |
-| 26 step types and 10 templates                          | done    | `test_automation` |                                                                                                   |
-| Triggers: manual, interval, cron and incoming call      | done    | `test_automation` | Only with Active on                                                                               |
-| "Registration" and "after" triggers (script or startup) | done    | `test_voice`      | One run at a time, the others wait; chain up to 5                                                 |
-| Notify and webhook steps                                | done    | `test_automation` | The webhook fails the step if the response is not 2xx                                             |
-| Inputs asked when running                               | done    | `test_automation` |                                                                                                   |
-| Summary by number, charts and CSV                       | done    | `test_automation` |                                                                                                   |
-| Listen (STT) and speak (TTS), in Settings › Voice       | partial | `test_voice`      | `voz` extra; model and voice are the user's, nothing is downloaded; only tested with fake engines |
-| Limits and authorized destinations                      | done    | `test_automation` | Up to 100 calls per run                                                                           |
+| Feature                                                 | State   | Tests             | Limitations                                                        |
+| ------------------------------------------------------- | ------- | ----------------- | ------------------------------------------------------------------ |
+| List with search, filters, pin, active, run, last run   | done    | `test_automation` |                                                                    |
+| Flow editor in cards, blocks, properties, undo          | done    | `test_automation` |                                                                    |
+| Drag to the flow, zoom and arrange                      | blocked | `test_automation` | Ardor has no node canvas                                           |
+| 26 step types and 10 templates                          | done    | `test_automation` |                                                                    |
+| Triggers: manual, interval, cron and incoming call      | done    | `test_automation` | Only with Active on                                                |
+| "Registration" and "after" triggers (script or startup) | done    | `test_voice`      | One run at a time, the others wait; chain up to 5                  |
+| Notify and webhook steps                                | done    | `test_automation` | The webhook fails the step if the response is not 2xx              |
+| Inputs asked when running                               | done    | `test_automation` |                                                                    |
+| Summary by number, charts and CSV                       | done    | `test_automation` |                                                                    |
+| Listen (STT) and speak (TTS), in Settings › Voice       | partial | `test_voice`      | `voz` extra; model and voice are the user's, nothing is downloaded |
+| Limits and authorized destinations                      | done    | `test_automation` | Up to 100 calls per run                                            |
 
 ## Logs and tools
 
@@ -132,7 +129,7 @@ library). The engine is simple-phone 0.1.33.
 | SIP code reference                                                     | done    | `test_tools` |                                                                    |
 | Dial plan tester                                                       | done    | `test_tools` |                                                                    |
 | DNS A/AAAA, SRV and TCP test                                           | done    | `test_tools` | No SRV on Windows                                                  |
-| NAT diagnosis                                                          | partial |              | Needs a saved STUN server; no test                                 |
+| NAT diagnosis                                                          | partial |              | Needs a saved STUN server                                          |
 | Editor for arbitrary SIP messages                                      | missing |              | Out of scope: risk of abuse                                        |
 
 ## Settings
@@ -149,23 +146,23 @@ library). The engine is simple-phone 0.1.33.
 
 ## Platform
 
-| Feature                                                                                      | State   | Tests                             | Limitations                                                                                                                        |
-| -------------------------------------------------------------------------------------------- | ------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Menu, collapsible bar, Ctrl+K, shortcuts                                                     | done    | `test_desk`, visual               |                                                                                                                                    |
-| Palette: pages, Settings sections, active call                                               | done    | `test_commands`                   | What is typed without matching a command becomes "Call <text>" (the same path as the dialer)                                       |
-| Call shortcuts: answer, hang up, mute, hold, transfer, redial                                | done    | `test_commands`                   | Act on the active call; without a call, nothing                                                                                    |
-| Menus: File, View, Call, Help; About; Reconnect accounts                                     | done    | `test_commands`                   | Full screen and Always on top only in the app window, no test in the window                                                        |
-| Window in Settings › General: start with the system, minimized, close to tray, always on top | partial | `test_home_cards`, `test_desktop` | Windows only by code, no test; macOS does not; close to tray only with the tray active, no test in the native window               |
-| Zoom (Ctrl+=, Ctrl+-, Ctrl+0)                                                                | done    | `test_commands`                   | Steps through the scales of the Appearance panel: 90, 100, 110, 125                                                                |
-| Languages: mechanism and catalogs                                                            | partial | `test_i18n`                       | English is the default; Ardor's fixed texts (palette footer, base colors) still in English in pt-BR; applies on next startup       |
-| Single instance                                                                              | done    | `test_units`                      |                                                                                                                                    |
-| `sip:` and `tel:` from the command line                                                      | done    | `test_units`, `test_diagnostics`  | Only fills the dialer                                                                                                              |
-| Passwords in the system vault                                                                | done    | `test_app`, `test_units`          | Real vault without automated test                                                                                                  |
-| Global shortcuts: answer, hang up, show the window (Settings > General)                      | partial | `test_desktop`                    | Off by default; not on Wayland; uses pynput; never tried with other apps in focus                                                  |
-| Optional AI                                                                                  | missing |                                   | Not started                                                                                                                        |
-| Release by tag (`publish` workflow)                                                          | partial |                                   | Checked in a test run; the first real release is 0.0.13                                                                            |
-| Windows installer (.msi, Briefcase)                                                          | partial |                                   | Built on GitHub; never installed or opened on Windows; does not open the app after installing; not code-signed (SmartScreen warns) |
-| Portable Windows .zip                                                                        | partial |                                   | Built on GitHub; never run on Windows; not code-signed                                                                             |
-| New version notice, "Check now" and Help > Check for updates                                 | done    | `test_updates`                    | Notice off by default; only notifies and opens the page, does not install                                                          |
-| Linux AppImage (`packaging/appimage.sh`)                                                     | partial |                                   | Never built on GitHub nor run on another machine; only the unpacked folder started locally                                         |
-| AUR                                                                                          | missing |                                   |                                                                                                                                    |
+| Feature                                                                                      | State   | Tests                             | Limitations                                                                                                                  |
+| -------------------------------------------------------------------------------------------- | ------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Menu, collapsible bar, Ctrl+K, shortcuts                                                     | done    | `test_desk`, visual               |                                                                                                                              |
+| Palette: pages, Settings sections, active call                                               | done    | `test_commands`                   | What is typed without matching a command becomes "Call <text>" (the same path as the dialer)                                 |
+| Call shortcuts: answer, hang up, mute, hold, transfer, redial                                | done    | `test_commands`                   | Act on the active call; without a call, nothing                                                                              |
+| Menus: File, View, Call, Help; About; Reconnect accounts                                     | done    | `test_commands`                   | Full screen and Always on top only in the app window                                                                         |
+| Window in Settings › General: start with the system, minimized, close to tray, always on top | partial | `test_home_cards`, `test_desktop` | macOS does not; close to tray only with the tray active                                                                      |
+| Zoom (Ctrl+=, Ctrl+-, Ctrl+0)                                                                | done    | `test_commands`                   | Steps through the scales of the Appearance panel: 90, 100, 110, 125                                                          |
+| Languages: mechanism and catalogs                                                            | partial | `test_i18n`                       | English is the default; Ardor's fixed texts (palette footer, base colors) still in English in pt-BR; applies on next startup |
+| Single instance                                                                              | done    | `test_units`                      |                                                                                                                              |
+| `sip:` and `tel:` from the command line                                                      | done    | `test_units`, `test_diagnostics`  | Only fills the dialer                                                                                                        |
+| Passwords in the system vault                                                                | done    | `test_app`, `test_units`          |                                                                                                                              |
+| Global shortcuts: answer, hang up, show the window (Settings > General)                      | partial | `test_desktop`                    | Off by default; not on Wayland; uses pynput                                                                                  |
+| Optional AI                                                                                  | missing |                                   | Not started                                                                                                                  |
+| Release by tag (`publish` workflow)                                                          | partial |                                   |                                                                                                                              |
+| Windows installer (.msi, Briefcase)                                                          | partial |                                   | Does not open the app after installing; not code-signed (SmartScreen warns)                                                  |
+| Portable Windows .zip                                                                        | partial |                                   | Not code-signed                                                                                                              |
+| New version notice, "Check now" and Help > Check for updates                                 | done    | `test_updates`                    | Notice off by default; only notifies and opens the page, does not install                                                    |
+| Linux AppImage (`packaging/appimage.sh`)                                                     | partial |                                   |                                                                                                                              |
+| AUR                                                                                          | missing |                                   |                                                                                                                              |

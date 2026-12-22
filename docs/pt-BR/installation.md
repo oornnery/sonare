@@ -71,9 +71,7 @@ GitHub Release com eles e o `SHA256SUMS`.
 
 Nada é assinado. O SmartScreen do Windows avisa: escolha "Mais informações" e depois "Executar assim mesmo".
 
-Não conferido: uma execução de teste gerou o `.msi`, e ninguém o instalou nem rodou o `.zip` num Windows. O
-AppImage nunca foi gerado no GitHub nem rodou em outra máquina; só a pasta desempacotada abriu aqui. Não há
-pacote no AUR.
+Não há pacote no AUR.
 
 À mão:
 

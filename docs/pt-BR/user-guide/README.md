@@ -197,8 +197,7 @@ Valem na hora, sem Salvar, e ficam guardadas neste computador.
   bandeja, o clique na notificação e Atender trazem a janela de volta; "Sair" da bandeja encerra de verdade.
 - **Sempre no topo**: o mesmo item do menu Exibir; agora fica guardado e é reaplicado ao abrir.
 
-Sem "Fechar para a bandeja" ligado, fechar a janela encerra o Sonare. A janela fecha na hora; a engine SIP para depois
-(não conferido no Windows).
+Sem "Fechar para a bandeja" ligado, fechar a janela encerra o Sonare. A janela fecha na hora; a engine SIP para depois.
 
 - **Atalhos globais**: desligados por padrão. Ctrl+Alt+A atende, Ctrl+Alt+H desliga e Ctrl+Alt+S mostra a janela, de
   qualquer app. Não funcionam no Wayland. Usam o `pynput`.
