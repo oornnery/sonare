@@ -1,5 +1,17 @@
 # Work log
 
+## 2026-12-22 · 0.0.26: SDP tab, call package, SIP ALG warning
+
+- Did: History > SDP (`diagnostics/negotiation.py`) pairs offers with answers by CSeq and by the side
+  that asked, so authentication, hold and an INVITE without SDP come out right.
+- Did: `diagnostics/package.py` puts a call's exports in one `.zip`. Credentials, notes, tags and the
+  recording path stay out, and only the log lines around the call go in.
+- Did: `findings.py` compares the Via sent with the Via in the answer. Why: NAT alone only adds
+  `received` and `rport`; a changed host or port means something edits SIP.
+- Checked: `task check`, 659 passed. In the app, in web mode: the SDP tab and the call menu.
+- Left: asked simple-phone for the transfer event, DTMF detail, RTP capture, codecs per call and
+  echo delay.
+
 ## 2026-12-22 · 0.0.26: issues 37 and 38
 
 - Did: `diagnostics/capture.py` reads `.pcap` and `.pcapng`, UDP and TCP (segments joined by

@@ -4,6 +4,12 @@
 
 - Histórico: nova aba **Comparar** em uma chamada encerrada. Escolha outra chamada e veja as duas
   ladders lado a lado, com uma tabela do que difere.
+- Histórico: nova aba **SDP**. Cada oferta ao lado da resposta: codecs, tempo de pacote, direção,
+  endereço, porta e protocolo, com destaque para o que mudou.
+- Histórico: **Exportar tudo em um .zip** junta resumo, ladder, mensagens SIP, `.pcap`, log e relatório
+  de uma chamada em um arquivo, sem credenciais.
+- Histórico: a aba Log de uma chamada avisa quando algo no caminho reescreve o SIP, como o SIP ALG de
+  um roteador.
 - Ferramentas > Trace: abre `.pcapng` também, e lê SIP sobre TCP e sobre IPv6.
 
 ## 0.0.25

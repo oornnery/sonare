@@ -19,6 +19,8 @@ SLOW_PDD_S = 4.0  # from here the caller hears silence long enough to give up
 AUTH_CODES = (401, 407)
 FAILED = 400
 _CONNECTION = re.compile(r'^c=IN IP4 (\S+)', re.MULTILINE)
+_VIA = re.compile(r'^(?:via|v)\s*:\s*SIP/2\.0/\w+\s+([^;\s,]+)([^\r\n,]*)', re.I | re.M)
+_BRANCH = re.compile(r';\s*branch=([^;\s]+)', re.I)
 
 
 @dataclass(frozen=True)
@@ -57,6 +59,41 @@ def _private_sdp(messages: Sequence[SipMsg]) -> Iterator[Finding]:
             return
 
 
+def _sent_by(raw: str) -> tuple[str, str] | None:
+    """Branch and sent-by (with its port) of the top Via."""
+    found = _VIA.search(raw)
+    branch = _BRANCH.search(found.group(2)) if found else None
+    if found is None or branch is None:
+        return None
+    host = str(found.group(1)).lower()
+    address = host if re.search(r':\d+$', host) else f'{host}:5060'
+    return str(branch.group(1)), address
+
+
+def _rewritten_via(messages: Sequence[SipMsg]) -> Iterator[Finding]:
+    """A response returns our Via as we sent it, plus received and rport (RFC 3261, 18.2 and
+    8.2.6): NAT alone does not change its host and port, something that edits SIP does."""
+    sent: dict[str, str] = {}
+    for m in messages:
+        via = _sent_by(m.raw)
+        if via is None:
+            continue
+        branch, address = via
+        if m.outgoing and m.method is not None:
+            sent[branch] = address
+        elif not m.outgoing and m.code is not None and sent.get(branch, address) != address:
+            yield Finding(
+                'warning',
+                t(
+                    'The Via left as {sent} and came back as {seen}: something on the way '
+                    'rewrites SIP, like the SIP ALG of a router. Turn it off, or use TLS.',
+                    sent=sent[branch],
+                    seen=address,
+                ),
+            )
+            return
+
+
 def _answers(messages: Sequence[SipMsg]) -> Iterator[Finding]:
     invites = [m for m in messages if m.method == 'INVITE']
     finals = [m for m in messages if m.code is not None and m.cseq.upper().endswith('INVITE')]
@@ -86,6 +123,7 @@ def findings(messages: Sequence[SipMsg], record: CallRecord | None = None) -> li
             )
         )
     found += _private_sdp(messages)
+    found += _rewritten_via(messages)
     found += _answers(messages)
     delay = timing.pdd(messages, record)
     if delay is not None and delay > SLOW_PDD_S:

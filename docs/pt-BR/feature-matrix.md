@@ -134,6 +134,9 @@ biblioteca). A engine é o simple-phone 0.1.34.
 | Calculadoras: MOS (E-model), timers SIP, digest, sub-rede, tabela de codecs | feito     | `test_tools`                     | O MOS é uma estimativa, para cinco codecs                  |
 | Trace de fora: texto colado, `.pcap` ou `.pcapng`, como ladder              | feito     | `test_diagnostics`, `test_tools` | UDP e TCP, IPv4 e IPv6; sem TLS, sem fragmentos IP         |
 | Comparar duas chamadas lado a lado                                          | feito     | `test_diagnostics`               | Só chamadas do histórico                                   |
+| Oferta SDP ao lado da resposta                                              | feito     | `test_diagnostics`               | Só áudio                                                   |
+| Pacote da chamada em um `.zip`                                              | feito     | `test_diagnostics`               | Só SIP no `.pcap`; log só desta sessão                     |
+| Aviso de SIP reescrito (SIP ALG)                                            | feito     | `test_diagnostics`               | Pelo Via das respostas                                     |
 | Achados na chamada                                                          | feito     | `test_diagnostics`               |                                                            |
 | Exportar a chamada como cenário SIPp                                        | parcial   | `test_diagnostics`               | Só o lado que enviou                                       |
 | Diagnóstico de NAT                                                          | parcial   |                                  | Precisa de um servidor STUN salvo                          |

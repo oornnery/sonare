@@ -170,7 +170,12 @@ não instala nenhum: o aviso diz isso ("use o Python 3.14").
   carga (Erlang B), MOS para um atraso, jitter e perda, timers de retransmissão SIP, a resposta digest de um
   401 ou 407 e sub-redes.
 - **Achados**: a aba Log de uma chamada lista o que chama atenção nela: retransmissões, endereço privado no
-  SDP enviado a um destino público, autenticação repetida, a recusa e demora para começar a chamar.
+  SDP enviado a um destino público, SIP reescrito no caminho (o SIP ALG de um roteador), autenticação repetida,
+  a recusa e demora para começar a chamar.
+- **SDP** (uma aba de uma chamada no Histórico): cada oferta ao lado da resposta, com destaque para o que mudou.
+- **Exportar tudo em um .zip** (o "…" de uma chamada encerrada): resumo, ladder, mensagens SIP, `.pcap`,
+  relatório e as linhas de log em torno da chamada. Credenciais, notas e etiquetas ficam de fora; números e
+  endereços vão junto. O log só existe para chamadas desta sessão.
 - Uma chamada encerrada também exporta como **cenário SIPp**, um ponto de partida para repeti-la fora do Sonare.
 
 ## Ajustes

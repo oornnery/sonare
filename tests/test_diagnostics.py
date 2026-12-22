@@ -4,13 +4,16 @@ import json
 import socket
 import struct
 import time
+import zipfile
 from dataclasses import replace
 from xml.etree import ElementTree
 
 import pytest
 
-from sonare.diagnostics import capture, compare, export, highlight, pcap, sipp, trace
+from sonare.diagnostics import capture, compare, export, highlight, negotiation, pcap, sipp, trace
 from sonare.diagnostics.findings import findings
+from sonare.journal import LogLine
+from sonare.runtime import rt
 from sonare.telephony.models import (
     DIRECT,
     CallChanged,
@@ -596,3 +599,100 @@ def test_compare_tab_puts_the_other_call_beside_the_open_one(desk) -> None:
     assert 'is-different' in html
     assert desk.ui.find('here-ladder')
     assert desk.ui.find('there-ladder')
+
+
+def _raw(first: str, via: str, sdp: str = '') -> str:
+    kind = 'Content-Type: application/sdp\r\n' if sdp else ''
+    return f'{first}\r\nVia: SIP/2.0/UDP {via}\r\n{kind}\r\n{sdp}'
+
+
+def test_rewritten_via_is_reported_and_plain_nat_is_not() -> None:
+    invite = msg(1.0, 'INVITE sip:1002@pbx.test SIP/2.0', True, INVITE)
+    line = 'SIP/2.0 180 Ringing'
+    nat = 'branch=z9hG4bKabc;received=198.51.100.4;rport=40000'
+
+    natted = msg(1.1, line, False, _raw(line, f'10.0.0.2:5070;{nat}'))
+    edited = msg(1.1, line, False, _raw(line, f'198.51.100.4:40000;{nat}'))
+
+    assert not [f for f in findings([invite, natted]) if 'Via' in f.text]
+    (found,) = [f for f in findings([invite, edited]) if 'Via' in f.text]
+    assert '10.0.0.2:5070' in found.text
+    assert '198.51.100.4:40000' in found.text
+
+
+def _sdp(codecs: str, port: int, direction: str = 'sendrecv') -> str:
+    return f'v=0\r\nc=IN IP4 10.0.0.2\r\nm=audio {port} RTP/AVP {codecs}\r\na={direction}\r\n'
+
+
+def _with(m: SipMsg, cseq: str, sdp: str = '') -> SipMsg:
+    return replace(m, cseq=cseq, raw=_raw(m.first_line, f'x;branch=z9hG4bK{m.at}', sdp))
+
+
+def test_offers_are_paired_with_their_answers_across_auth_hold_and_late_offer() -> None:
+    line = 'INVITE sip:1002@pbx.test SIP/2.0'
+    messages = [
+        _with(msg(1.0, line, True), '1 INVITE', _sdp('8 0', 4000)),
+        _with(msg(1.1, 'SIP/2.0 401 Unauthorized', False), '1 INVITE'),
+        _with(msg(1.2, line, True), '2 INVITE', _sdp('8 0', 4000)),
+        _with(msg(1.3, 'SIP/2.0 183 Session Progress', False), '2 INVITE', _sdp('0', 6000)),
+        _with(msg(1.4, 'SIP/2.0 200 OK', False), '2 INVITE', _sdp('8', 6002)),
+        # the other side puts the call on hold with a CSeq equal to one of ours
+        _with(msg(2.0, line, False), '2 INVITE', _sdp('8', 6002, 'sendonly')),
+        _with(msg(2.1, 'SIP/2.0 200 OK', True), '2 INVITE', _sdp('8', 4000, 'recvonly')),
+        # an INVITE without SDP: the 200 offers and the ACK answers
+        _with(msg(3.0, line, False), '3 INVITE'),
+        _with(msg(3.1, 'SIP/2.0 200 OK', True), '3 INVITE', _sdp('8', 4000)),
+        _with(msg(3.2, 'ACK sip:1001@pbx.test SIP/2.0', False), '3 ACK', _sdp('8', 6002)),
+    ]
+
+    first, hold, late = negotiation.exchanges(messages)
+
+    assert (first.offer.at, first.answer and first.answer.at) == (1.2, 1.4)
+    codecs, _ptime, direction, address, port, _proto = negotiation.rows(first)
+    assert (codecs.here, codecs.there) == ('PCMA/8000, PCMU/8000', 'PCMA/8000')
+    assert (port.here, port.there) == ('4000', '6002')
+    assert direction.same == address.same == '='
+    assert (hold.offer.at, hold.answer and hold.answer.at) == (2.0, 2.1)
+    assert (late.offer.at, late.answer and late.answer.at) == (3.1, 3.2)
+
+
+def test_call_package_has_every_file_and_leaves_out_credentials_notes_and_other_logs(
+    desk, tmp_path
+) -> None:
+    desk.emit(*(SipSeen(DIRECT, m) for m in DIALOG))
+    desk.emit(CallEnded(replace(RECORD, call_id='dlg-1', notes='private note')))
+    desk.ui.navigate('history')
+    desk.ui.click(f'record-{desk.state.history[0].id}')
+    logs = rt().journal.logs
+    logs.append(LogLine(110.0, 'info', 'call', 'during the call'))
+    logs.append(LogLine(900.0, 'info', 'call', 'another call'))
+    target = tmp_path / 'call.zip'
+    more = f'more-{desk.state.history[0].id}'
+    items = desk.ui.find(more).props['items']
+    index = next(i for i, x in enumerate(items) if x.get('text') == 'Exportar tudo em um .zip')
+
+    pick(desk, more, str(target), f'item:{index}')
+
+    with zipfile.ZipFile(target) as archive:
+        files = {name: archive.read(name) for name in archive.namelist()}
+    assert set(files) == {
+        'summary.txt', 'report.json', 'ladder.txt', 'sip-messages.txt', 'sip.pcap', 'log.txt',
+    }  # fmt: skip
+    everything = b''.join(files.values())
+    assert b'1002@pbx.test' in files['summary.txt']
+    assert b'during the call' in files['log.txt']
+    for secret in (b'deadbeef', b'hunter2', b'private note', b'another call'):
+        assert secret not in everything
+
+
+def test_sdp_tab_shows_the_offer_even_without_an_answer(desk) -> None:
+    desk.emit(*(SipSeen(DIRECT, m) for m in DIALOG))
+    desk.emit(CallEnded(replace(RECORD, call_id='dlg-1')))
+    desk.ui.navigate('history')
+    desk.ui.click(f'record-{desk.state.history[0].id}')
+    desk.ui.change('trace-tab', 'sdp')
+
+    html = str(desk.ui.find('sdp-0').props['html'])
+    assert 'PCMA/8000' in html
+    assert 'sem resposta' in html
+    assert '≠' not in html

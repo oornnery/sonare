@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from ardor import Field, State, copy, navigate, save_file, toast
 
-from sonare.diagnostics import export, pcap, sipp
+from sonare.diagnostics import export, package, pcap, sipp
 from sonare.i18n import t
 from sonare.runtime import rt
 
@@ -29,6 +29,7 @@ class DiagState(State):
     other: str = ''  # the history id of the call compared with the open one
     other_record: CallRecord | None = None
     other_sip: tuple[SipMsg, ...] = ()
+    summary: str = ''  # the call's summary, kept while the package waits for a file name
     message: int = -1  # the message chosen on the ladder
     tab: str = 'ladder'
     note: Field = Field()  # notes and tags of the open history call
@@ -121,13 +122,16 @@ class DiagState(State):
         save_file(DiagState.write_pcap, name='sip.pcap', types=('PCAP (*.pcap)',))
 
     def write_pcap(self, path: str | tuple[str, ...]) -> None:
-        target = Path(path[0] if isinstance(path, tuple) else path)
-        try:
-            target.write_bytes(pcap.sip_pcap(self.messages()))
-        except OSError as exc:
-            toast(t('Could not save'), description=str(exc), tone='destructive')
-            return
-        toast(t('Saved to {name}', name=target.name), tone='success')
+        self._write(path, pcap.sip_pcap(self.messages()))
+
+    def export_package(self, summary: str) -> None:
+        self.summary = summary
+        save_file(DiagState.write_package, name='sonare-call.zip', types=('ZIP (*.zip)',))
+
+    def write_package(self, path: str | tuple[str, ...]) -> None:
+        if self.record is not None:
+            logs = rt().journal.logs
+            self._write(path, package.build(self.record, self.sip, self.rtp, self.summary, logs))
 
     def export_sipp(self) -> None:
         save_file(DiagState.write_sipp, name='sipp-scenario.xml', types=('XML (*.xml)',))
@@ -150,10 +154,13 @@ class DiagState(State):
     def write_logs(self, path: str) -> None:
         self._write(path, export.logs_text(rt().journal.logs))
 
-    def _write(self, path: str | tuple[str, ...], text: str) -> None:
+    def _write(self, path: str | tuple[str, ...], content: str | bytes) -> None:
         target = Path(path[0] if isinstance(path, tuple) else path)
         try:
-            target.write_text(text, encoding='utf-8')
+            if isinstance(content, bytes):
+                target.write_bytes(content)
+            else:
+                target.write_text(content, encoding='utf-8')
         except OSError as exc:
             toast(t('Could not save'), description=str(exc), tone='destructive')
             return

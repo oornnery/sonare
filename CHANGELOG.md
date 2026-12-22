@@ -4,6 +4,12 @@
 
 - History: new **Compare** tab on an ended call. Choose another call and see both ladders side by
   side, with a table of what differs.
+- History: new **SDP** tab. Each offer beside its answer: codecs, packet time, direction, address,
+  port and protocol, with what changed standing out.
+- History: **Export all in a .zip** puts the summary, ladder, SIP messages, `.pcap`, log and report of
+  a call in one file, without credentials.
+- History: the Log tab of a call warns when something on the way rewrites SIP, like the SIP ALG of a
+  router.
 - Tools > Trace: opens `.pcapng` too, and reads SIP over TCP and over IPv6.
 
 ## 0.0.25

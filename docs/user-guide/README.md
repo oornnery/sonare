@@ -163,7 +163,12 @@ says so ("use Python 3.14").
   MOS for a given delay, jitter and loss, SIP retransmission timers, the digest response of a 401 or 407, and
   subnets.
 - **Findings**: the Log tab of a call lists what stands out in it: retransmissions, a private address in the
-  SDP sent to a public peer, repeated authentication, the refusal and a slow start of ringing.
+  SDP sent to a public peer, SIP rewritten on the way (the SIP ALG of a router), repeated authentication, the
+  refusal and a slow start of ringing.
+- **SDP** (a tab of a call in History): each offer beside its answer, with what changed standing out.
+- **Export all in a .zip** (the "…" of an ended call): summary, ladder, SIP messages, `.pcap`, report and the
+  log lines around the call. Credentials, notes and tags stay out; numbers and addresses stay in. The log is
+  there only for calls of this session.
 - An ended call also exports as a **SIPp scenario**, a starting point to repeat it outside Sonare.
 
 ## Settings
