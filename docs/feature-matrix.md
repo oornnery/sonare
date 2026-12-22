@@ -1,12 +1,12 @@
 # Feature matrix
 
-Status as of 0.0.16.
+Status as of 0.0.17.
 
 **Platforms**: everything below was tested only on Linux. Windows x86_64 and macOS arm64 have
 simple-phone and PySide6 wheels, but no tests.
 
 States: **done** (with automated test), **partial**, **missing**, **blocked** (depends on another
-library). The engine is simple-phone 0.1.32.
+library). The engine is simple-phone 0.1.33.
 
 ## Accounts
 

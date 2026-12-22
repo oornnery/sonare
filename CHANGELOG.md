@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.17
+
+- Fixed: hovering the app name in the sidebar highlighted only part of it.
+- simple-phone 0.1.33, the version the 0.0.16 packages already carried.
+- The AppImage and the Windows packages install the locked versions, the ones the tests ran on.
+
 ## 0.0.16
 
 - Profiles: separate sets of accounts, contacts, settings, history and recordings, switched from

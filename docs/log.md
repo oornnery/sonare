@@ -1,5 +1,15 @@
 # Work log
 
+## 2026-12-21 · 0.0.17: the published AppImage checked
+
+- Checked: the 0.0.16 AppImage from the release (checksum OK) opens and stays up; pages open; a
+  profile switch inside it closes and reopens on the new profile.
+- Found: the AppImage and the Windows packages install without the lock, so 0.0.16 shipped
+  simple-phone 0.1.33 while the suite had run on 0.1.32. The suite and the SIP tests pass on 0.1.33.
+- Did: the app-name button fills the sidebar width, so the hover covers the name and the version.
+- Did: the AppImage installs from `uv export` of the lock; the Windows packages get the same list
+  as pip constraints (`PIP_CONSTRAINT`). The Windows side is only proven by the workflow.
+
 ## 2026-12-21 · 0.0.16: profiles
 
 Done:

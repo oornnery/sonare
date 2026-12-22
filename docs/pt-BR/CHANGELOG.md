@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.17
+
+- Corrigido: passar o mouse no nome do app na barra lateral destacava só uma parte.
+- simple-phone 0.1.33, a versão que os pacotes da 0.0.16 já levavam.
+- O AppImage e os pacotes de Windows instalam as versões travadas, as mesmas dos testes.
+
 ## 0.0.16
 
 - Perfis: conjuntos separados de contas, contatos, ajustes, histórico e gravações, trocados pelo
