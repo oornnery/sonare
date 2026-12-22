@@ -19,6 +19,7 @@ from ardor import (
     Html,
     Log,
     MenuItem,
+    Popover,
     Row,
     Spacer,
     Tabs,
@@ -37,6 +38,7 @@ from sonare.diagnostics.state import CLOSED, RECORD, DiagState
 from sonare.fmt import clock, party
 from sonare.i18n import t
 from sonare.runtime import rt
+from sonare.settings.views import gains
 from sonare.state import Sonare
 from sonare.ui.history_compare import compare_tab, sdp_tab
 from sonare.ui.history_notes import notes_tab
@@ -136,6 +138,8 @@ def call_card(s: Sonare, x: Shown):
             key='close-call',
         )
     yield metrics_row(x)
+    if x.call is not None and x.call.answered_at is not None:
+        yield levels(s, x.call)
     if x.record is not None and x.record.recording:
         yield player_bar(x.record.recording)
     yield Element('div', *buttons(s, x), classes='actions', key='call-actions')
@@ -155,6 +159,30 @@ def call_card(s: Sonare, x: Shown):
             gap=2,
             key='dtmf-pad',
         )
+
+
+def levels(s: Sonare, call: CallInfo) -> Row:
+    """How loud each side is now, and the volume, which applies to the call at once."""
+    seen = s.levels if s.levels is not None and s.levels.ref == call.ref else None
+    sent, received = (seen.sent, seen.received) if seen else (0, 0)
+    bars = [
+        t'<span class="level">{name}<i style={f"--level: {value / 100}"}></i></span>'
+        for name, value in ((t('Microphone'), sent), (t('Other side'), received))
+    ]
+    return Row(
+        Html(t'<div class="levels">{bars}</div>', key='levels', grow=True),
+        Popover(
+            Element('div', *gains(s), classes='gains'),
+            trigger_text=t('Volume'),
+            trigger_icon='volume-2',
+            variant='ghost',
+            size='sm',
+            align='end',
+            key='call-volume',
+        ),
+        gap=3,
+        align='center',
+    )
 
 
 def subtitle(s: Sonare, x: Shown) -> str:
@@ -243,8 +271,8 @@ def live_buttons(s: Sonare, call: CallInfo):
 def ended_buttons(r: CallRecord):
     yield Button(
         t('Call again'),
-        icon='rotate-ccw',
-        variant='outline',
+        icon='phone',
+        variant='primary',
         on_click=Sonare.redial,
         value=r.remote,
         key=f'redial-{r.id}',
@@ -253,7 +281,7 @@ def ended_buttons(r: CallRecord):
 
 def call_end_buttons(call: CallInfo):
     ref = call.ref
-    if call.answered_at is None and call.incoming:
+    if call.ringing:
         yield Button(
             t('Answer'),
             icon='phone',
@@ -266,7 +294,7 @@ def call_end_buttons(call: CallInfo):
         t('Hang up'),
         icon='phone-off',
         variant='destructive',
-        on_click=Sonare.reject if call.incoming and call.answered_at is None else Sonare.hangup,
+        on_click=Sonare.reject if call.ringing else Sonare.hangup,
         value=ref,
         key=f'hangup-{ref}',
     )

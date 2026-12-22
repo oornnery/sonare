@@ -9,7 +9,6 @@
   "Delete ${{{name}}}? What uses it stops working.": "Excluir ${{{name}}}? O que a usa deixa de funcionar.",
   "Delete variable?": "Excluir a variável?",
   "No variables": "Nenhuma variável",
-  "Open config.toml": "Abrir config.toml",
   "Reads the file back, asking before anything changes": "Lê o arquivo de volta, perguntando antes de mudar qualquer coisa",
   "Reload config.toml": "Recarregar config.toml",
   "Set": "Definir",

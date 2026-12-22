@@ -1,9 +1,9 @@
 # Matriz de funcionalidades
 
-Estado em 0.0.26.
+Estado em 0.0.27.
 
 Estados: **feito** (com teste automático), **parcial**, **falta**, **bloqueado** (depende de outra
-biblioteca). A engine é o simple-phone 0.1.34.
+biblioteca). A engine é o simple-phone 0.1.35.
 
 ## Contas
 
@@ -46,11 +46,11 @@ biblioteca). A engine é o simple-phone 0.1.34.
 | Recusar com 486 (ocupado) ou 480 (indisponível)          | feito   | `test_incoming`, `test_engine`      | Menu ao lado de Recusar                                                                |
 | Várias chamadas ao mesmo tempo                           | feito   | `test_app`                          |                                                                                        |
 | Transferência cega                                       | feito   | `test_diagnostics`                  |                                                                                        |
-| Transferência assistida                                  | parcial | `test_diagnostics`, `test_engine`   | Funciona para quem transfere; os outros dois lados não veem a chamada nova             |
+| Transferência assistida                                  | feito   | `test_engine`, `test_desk`          |                                                                                        |
 | Conferência                                              | feito   | `test_diagnostics`                  | Mistura local                                                                          |
 | Gravação manual e automática                             | feito   | `test_diagnostics`, `test_settings` | WAV; automática desligada por padrão                                                   |
-| Ouvir a gravação: `<audio>` da página (`media_url`)      | parcial | `test_player`                       | Só na pasta de gravações; em `--web` sem `Range` (buscar em arquivo longo pode falhar) |
-| Dispositivos, ganho, tom de teste, eco, ordem dos codecs | parcial | `test_settings`                     | Sem medidor de nível                                                                   |
+| Ouvir a gravação, uma faixa por lado                     | parcial | `test_player`                       | Só na pasta de gravações; em `--web` sem `Range` (buscar em arquivo longo pode falhar) |
+| Dispositivos, ganho, tom de teste, eco, ordem dos codecs | parcial | `test_settings`                     | Níveis e volume durante a chamada                                                      |
 | Aviso de mudança de rede                                 | parcial |                                     | Manual, por botão                                                                      |
 | Notificação do sistema, bandeja                          | feito   | `desktop.py`                        | No Wayland a bandeja precisa do PyGObject                                              |
 | Sair enquanto a engine para                              | parcial |                                     | A janela não espera a engine                                                           |
@@ -144,15 +144,15 @@ biblioteca). A engine é o simple-phone 0.1.34.
 
 ## Ajustes
 
-| Funcionalidade                                                                      | Estado | Testes                         | Limitações                                                                |
-| ----------------------------------------------------------------------------------- | ------ | ------------------------------ | ------------------------------------------------------------------------- |
-| Variáveis com ambientes e segredos no cofre                                         | feito  | `test_settings`                | Sem `${env.X}`; cartão Ambiente e tabela com valores na linha             |
-| Rede e NAT: portas, interface, transporte, User-Agent, STUN, IP público             | feito  | `test_settings`, `test_engine` | Mudar reinicia a engine                                                   |
-| Gravação: quando, pasta, nome, retenção                                             | feito  | `test_settings`                |                                                                           |
-| Webhooks com HMAC-SHA256                                                            | feito  | `test_settings`                |                                                                           |
-| Aparência: tema, cor, raio, escala                                                  | feito  | `test_settings`                |                                                                           |
-| Exportar e importar a configuração em .zip (TOML); abrir e recarregar `config.toml` | feito  | `test_bundle`, `test_settings` | Junta por id, nada apagado, cópia antes; botões no fim da lista de seções |
-| Senhas cifradas no .zip                                                             | falta  |                                | Sem biblioteca de cifra entre as dependências                             |
+| Funcionalidade                                                                               | Estado | Testes                         | Limitações                                                    |
+| -------------------------------------------------------------------------------------------- | ------ | ------------------------------ | ------------------------------------------------------------- |
+| Variáveis com ambientes e segredos no cofre                                                  | feito  | `test_settings`                | Sem `${env.X}`; cartão Ambiente e tabela com valores na linha |
+| Rede e NAT: portas, interface, transporte, User-Agent, STUN, IP público                      | feito  | `test_settings`, `test_engine` | Mudar reinicia a engine                                       |
+| Gravação: quando, pasta, nome, retenção                                                      | feito  | `test_settings`                |                                                               |
+| Webhooks com HMAC-SHA256                                                                     | feito  | `test_settings`                |                                                               |
+| Aparência: tema, cor, raio, escala                                                           | feito  | `test_settings`                |                                                               |
+| Exportar e importar a configuração em .zip (TOML); editar o `config.toml` no app ou em outro | feito  | `test_bundle`, `test_settings` | Junta por id, nada apagado, cópia antes                       |
+| Senhas cifradas no .zip                                                                      | falta  |                                | Sem biblioteca de cifra entre as dependências                 |
 
 ## Plataforma
 

@@ -1,5 +1,5 @@
-"""The editor of one account, as a page: General, Server, Authentication, Media, Features,
-Dialing and Advanced cards, and the save bar at the end."""
+"""The editor of one account, as a page: a card with the essentials, everything else inside
+Advanced (closed at first), and the save bar at the end."""
 
 from __future__ import annotations
 
@@ -11,15 +11,14 @@ from ardor import (
     Badge,
     Button,
     Card,
+    Collapsible,
     Column,
     Element,
     Grid,
     Icon,
     Input,
-    PageHeader,
     Row,
     Select,
-    Separator,
     SortableList,
     Spacer,
     Switch,
@@ -28,7 +27,8 @@ from ardor import (
     ToggleGroup,
 )
 
-from sonare.accounts.form import RULE_LABELS, AccountForm, dirty, preview
+from sonare.accounts.form import RULE_LABELS, AccountForm, changed_options, dirty, preview
+from sonare.desk.panes import page_top
 from sonare.i18n import t
 from sonare.settings.variables import expand
 from sonare.settings.views import codec_picker
@@ -129,42 +129,43 @@ def page(s: Sonare):
             )
         )
     with Column(gap=4, key='account-form'):
-        yield PageHeader(
+        yield from page_top(
             title,
             *actions,
             description=description,
             back=t('Accounts'),
             on_back=Sonare.cancel_form,
         )
-        yield Separator()
         if f.error:
             yield Alert(t('Not saved'), f.error, tone='destructive')
-        yield general(f)
-        yield server(f, s.prefs.saved.transport)
-        yield auth(f, saved is not None and saved.id in s.passwords)
-        yield media(s)
-        yield features(f)
-        yield dialing(s)
-        yield advanced(f)
+        yield essentials(f, saved is not None and saved.id in s.passwords)
+        with Collapsible(
+            title=advanced_title(changed_options(f)),
+            open=AccountForm.advanced,
+            cls='acc-advanced',
+            key='f-advanced',
+        ):
+            yield general(f)
+            yield server(f, s.prefs.saved.transport)
+            yield media(s)
+            yield features(f)
+            yield dialing(s)
+            yield advanced(f)
         yield save_bar(f, saved)
 
 
-def general(f: AccountForm):
-    with Card(title=t('General')):
-        with Grid(cols=2, gap=3):
-            yield Input(
-                f.label,
-                label=t('Name'),
-                placeholder=t('Extension 1001'),
-                description=t('How the account appears in the app.'),
-                key='f-label',
-            )
-            yield Input(
-                f.description,
-                label=t('Description'),
-                description=t('Free text, just for you. Shows in the account list.'),
-                key='f-description',
-            )
+def advanced_title(changed: int) -> str:
+    if not changed:
+        return t('Advanced')
+    if changed == 1:
+        return t('Advanced · 1 option changed')
+    return t('Advanced · {n} options changed', n=changed)
+
+
+def essentials(f: AccountForm, stored: bool):
+    """What an account needs to work. The rest is under Advanced, with a default that works."""
+    local = f.kind == 'local'
+    with Card(key='f-essentials'):
         yield ToggleGroup(
             AccountForm.kind,
             KINDS,
@@ -173,17 +174,13 @@ def general(f: AccountForm):
             key='f-kind',
         )
         yield Text(KIND_INFO[f.kind], size='xs', muted=True)
-        yield Switch(
-            AccountForm.enabled,
-            t('Active'),
-            description=t('Off: the account is saved but does not register or receive calls.'),
-            key='f-enabled',
+        yield Input(
+            f.label,
+            label=t('Name'),
+            placeholder=t('Extension 1001'),
+            description=t('How the account appears in the app.'),
+            key='f-label',
         )
-
-
-def server(f: AccountForm, transport: str):
-    local = f.kind == 'local'
-    with Card(title=t('Server'), description=t('Where REGISTER and calls go.')):
         with Row(gap=3):
             yield Input(
                 f.server,
@@ -193,6 +190,43 @@ def server(f: AccountForm, transport: str):
                 grow=True,
             )
             yield Input(f.port, label=t('Port'), type='number', key='f-port', width='140px')
+        with Grid(cols=2, gap=3):
+            yield Input(
+                f.user,
+                label=t('User (extension)'),
+                placeholder='1001',
+                description=t('Goes in From and Contact.'),
+                key='f-user',
+            )
+            if f.kind == 'register':
+                yield from password(f, stored)
+
+
+def general(f: AccountForm):
+    with Card(title=t('General')):
+        with Grid(cols=2, gap=3):
+            yield Input(
+                f.display_name,
+                label=t('Display name'),
+                description=t('The name the other side sees.'),
+                key='f-display',
+            )
+            yield Input(
+                f.description,
+                label=t('Description'),
+                description=t('Free text, just for you. Shows in the account list.'),
+                key='f-description',
+            )
+        yield Switch(
+            AccountForm.enabled,
+            t('Active'),
+            description=t('Off: the account is saved but does not register or receive calls.'),
+            key='f-enabled',
+        )
+
+
+def server(f: AccountForm, transport: str):
+    with Card(title=t('Server and authentication')):
         with Grid(cols=2, gap=3):
             yield Input(
                 f.domain,
@@ -207,35 +241,6 @@ def server(f: AccountForm, transport: str):
                 description=t('Leave empty if you are not sure.'),
                 key='f-proxy',
             )
-        yield Text(
-            t(
-                (
-                    'Transport: {transport}. Applies to all accounts: change it in '
-                    'Settings > Network and NAT.'
-                ),
-                transport=transport.upper(),
-            ),
-            size='xs',
-            muted=True,
-        )
-
-
-def auth(f: AccountForm, stored: bool):
-    with Card(title=t('Authentication')):
-        with Grid(cols=2, gap=3):
-            yield Input(
-                f.user,
-                label=t('User (extension)'),
-                placeholder='1001',
-                description=t('Goes in From and Contact.'),
-                key='f-user',
-            )
-            yield Input(
-                f.display_name,
-                label=t('Display name'),
-                description=t('The name the other side sees.'),
-                key='f-display',
-            )
             if f.kind == 'register':
                 yield Input(
                     f.auth_user,
@@ -246,19 +251,23 @@ def auth(f: AccountForm, stored: bool):
                     ),
                     key='f-auth',
                 )
-                yield from password(f, stored)
-        if f.kind != 'register':
-            yield Text(
-                t("By IP and Local don't use an authentication user or password."),
-                size='xs',
-                muted=True,
+        if f.kind == 'register':
+            yield Switch(
+                AccountForm.remember,
+                t('Store the password in the system vault'),
+                key='f-remember',
+                description=t('Off: the password is valid only until Sonare closes.'),
             )
-            return
-        yield Switch(
-            AccountForm.remember,
-            t('Store the password in the system vault'),
-            key='f-remember',
-            description=t('Off: the password is valid only until Sonare closes.'),
+        yield Text(
+            t(
+                (
+                    'Transport: {transport}. Applies to all accounts: change it in '
+                    'Settings > Network and NAT.'
+                ),
+                transport=transport.upper(),
+            ),
+            size='xs',
+            muted=True,
         )
 
 
@@ -519,7 +528,7 @@ def rule_buttons(index: int):
 
 
 def advanced(f: AccountForm):
-    with Card(title=t('Advanced')):
+    with Card(title=t('Headers and limits')):
         yield TextArea(
             f.headers,
             label=t('Extra INVITE headers'),

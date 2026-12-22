@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.0.27
+
+- Toda página tem um título no topo, com as ações ao lado. As linhas das tabelas respondem ao mouse, e os
+  dígitos do teclado mostram as letras.
+- Contas: uma conta nova pede servidor, usuário e senha. O resto fica em **Avançado**, que diz quantas
+  opções você mudou.
+- As gravações guardam cada lado em um canal. No Histórico, o player desenha uma faixa por lado: clique
+  para ir ao ponto, silencie o lado que quiser.
+- Histórico: durante a chamada, barras mostram o nível de cada lado, com o **Volume** ao lado. Conta,
+  período e direção foram para **Filtros**. A lista pode ser salva em CSV.
+- Ajustes: edite o **config.toml** dentro do Sonare. O erro é marcado na linha, e salvar pergunta antes e
+  guarda uma cópia.
+- Transferência assistida: a chamada que a transferência abre agora aparece no Sonare, dos dois lados,
+  com a ladder e o Desligar. Ela não toca, porque chega já atendida.
+- Contas: uma conexão TLS recusada mostra o motivo na conta, como certificado inválido, em vez de só
+  503.
+- simple-phone 0.1.35.
+
 ## 0.0.26
 
 - Histórico: nova aba **Comparar** em uma chamada encerrada. Escolha outra chamada e veja as duas

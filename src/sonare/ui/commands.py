@@ -154,7 +154,9 @@ def brand_menu(s: Sonare) -> list[MenuEntry]:
         item('brand-script', t('New script'), Sonare.new_script, 'plus'),
         item('brand-import', t('Import contacts'), Sonare.import_contacts, 'upload'),
         MenuSeparator(),
-        item('brand-config', t('Open config.toml'), Sonare.open_config_toml, 'file-cog'),
+        item(
+            'brand-config', t('Edit config.toml'), Sonare.open_settings, 'file-cog', value='config'
+        ),
         item('brand-data', t('Open data folder'), DeskState.open_data, 'folder'),
         item('brand-reconnect', t('Reconnect accounts'), Sonare.reconnect, 'refresh-cw'),
         MenuLabel(t('Profile')),

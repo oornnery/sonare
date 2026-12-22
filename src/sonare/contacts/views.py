@@ -20,7 +20,6 @@ from ardor import (
     Icon,
     Input,
     Item,
-    PageHeader,
     Row,
     Scroll,
     Select,
@@ -36,7 +35,7 @@ from sonare.contacts import bridge, store
 from sonare.contacts.detail import account_label, detail, line_state
 from sonare.contacts.form import ContactForm
 from sonare.contacts.state import ContactsState
-from sonare.desk.panes import list_head, panes
+from sonare.desk.panes import list_head, page_top, panes
 from sonare.i18n import t
 
 if TYPE_CHECKING:
@@ -85,7 +84,7 @@ def owners(s: Sonare) -> dict[str, int]:
 
 def contacts(s: Sonare):
     c = s.contacts
-    yield PageHeader(
+    yield from page_top(
         t('Contacts'),
         Button(
             t('Import'),

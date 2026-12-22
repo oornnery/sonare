@@ -1,12 +1,15 @@
 """The real engine: two local accounts, no server, one calls the other."""
 
 import asyncio
+import contextlib
 import queue
 import threading
 import time
+import wave
 from collections import defaultdict
 from dataclasses import dataclass, field
 from types import SimpleNamespace
+from typing import TYPE_CHECKING
 
 import pytest
 from simple_phone import AsyncPhone, Call
@@ -17,15 +20,21 @@ from sonare.telephony.models import (
     AccountOpened,
     CallChanged,
     CallEnded,
+    CallInfo,
+    CallRecord,
     CommandFailed,
     DialRule,
     EngineConfig,
     EngineStarted,
     Event,
+    LevelsSeen,
     LogSeen,
     SipSeen,
     TransferProgress,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 pytestmark = pytest.mark.sip
 
@@ -52,6 +61,29 @@ def engine():
     wait_for(engine, EngineStarted)
     yield engine
     engine.stop()
+
+
+def test_recording_has_a_channel_per_side_and_the_levels_come_back(
+    engine: SipEngine, tmp_path
+) -> None:
+    wait_for(engine, AccountOpened, lambda e: e.account_id == 'bob')
+    engine.dial('alice', engine._phones['bob'].uri)
+    engine.answer(wait_for(engine, CallChanged, lambda e: e.call.incoming).call.ref)
+    ref = wait_for(
+        engine, CallChanged, lambda e: not e.call.incoming and e.call.state == 'CONFIRMED'
+    ).call.ref
+    path = tmp_path / 'call.wav'
+    engine.record(ref, str(path))
+    engine.levels(ref)
+    seen = wait_for(engine, LevelsSeen)
+    assert seen.ref == ref
+    assert 0 <= seen.received <= 100
+    time.sleep(0.3)
+    engine.hangup(ref)
+    wait_for(engine, CallEnded, lambda e: e.record.ref == ref)
+    engine.levels(ref)  # the call is gone: no error
+    with wave.open(str(path), 'rb') as audio:
+        assert audio.getnchannels() == 2
 
 
 def test_call_between_two_local_accounts_is_answered_and_recorded(engine: SipEngine) -> None:
@@ -213,8 +245,10 @@ def test_closing_one_account_keeps_the_calls_of_the_others(engine: SipEngine) ->
     assert not any(isinstance(e, CallEnded) for e in seen)
 
 
-def test_attended_transfer_takes_who_transferred_out_of_both_calls(engine: SipEngine) -> None:
-    """Alice calls Bob, Bob consults Carol and completes: Bob, who transferred, is out."""
+def test_attended_transfer_leaves_the_other_two_in_a_call_they_can_hang_up(
+    engine: SipEngine,
+) -> None:
+    """Alice calls Bob, Bob consults Carol and completes: Bob is out, Alice talks to Carol."""
     carol = Account(id='carol', label='Carol', server='127.0.0.1', user='carol', register=False)
     wait_for(engine, AccountOpened, lambda e: e.account_id == 'bob')
     engine.open_account(carol, None)
@@ -234,14 +268,46 @@ def test_attended_transfer_takes_who_transferred_out_of_both_calls(engine: SipEn
         ),
     ).call.ref
 
+    seen: list[Event] = []
+
+    def until(done: Callable[[], bool]) -> None:
+        deadline = time.monotonic() + 15
+        while not done() and time.monotonic() < deadline:
+            with contextlib.suppress(queue.Empty):
+                seen.append(engine.events.get(timeout=0.2))
+        assert done()
+
+    def ended() -> dict[str, CallRecord]:
+        return {e.record.ref: e.record for e in seen if isinstance(e, CallEnded)}
+
+    def moved() -> dict[str, CallInfo]:
+        """The calls the transfer started, answered, by account."""
+        return {
+            e.call.account_id: e.call
+            for e in seen
+            if isinstance(e, CallChanged) and e.call.transferred and e.call.state == 'CONFIRMED'
+        }
+
     engine.attended_transfer(first, consult)
 
-    done = wait_for(engine, TransferProgress, lambda e: e.final)
-    assert (done.ref, done.success) == (first, True)
+    until(lambda: any(isinstance(e, TransferProgress) and e.final for e in seen))
+    assert [
+        (e.ref, e.success) for e in seen if isinstance(e, TransferProgress) and e.final
+    ] == [(first, True)]  # fmt: skip
     engine.hangup(first)  # what the app does on success
-    wait_for(engine, CallEnded, lambda e: e.record.ref == first)
-    # Carol replaced the consult leg with Alice's new call, so Bob is out of both
+    until(lambda: set(moved()) == {'alice', 'carol'} and {first, consult} <= set(ended()))
     assert not [c for c in engine._calls.values() if c.phone.account_id == 'bob']
+    calls = moved()
+    assert (calls['alice'].incoming, calls['carol'].incoming) == (False, True)
+    assert not any(isinstance(e, CallChanged) and e.call.transferred and e.call.ringing
+                   for e in seen)  # fmt: skip
+
+    engine.hangup(calls['alice'].ref)
+
+    until(lambda: {calls['alice'].ref, calls['carol'].ref} <= set(ended()))
+    assert ended()[calls['carol'].ref].answered_at is not None
+    assert not engine._calls
+    assert not engine._transferred
 
 
 # ---------------------------------------------------------------- DTMF, ring, 183, 480, delay

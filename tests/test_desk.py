@@ -65,6 +65,20 @@ def test_ringing_call_can_be_answered_from_any_page(desk) -> None:
     assert desk.engine.commands[-1][:2] == ('answer', 'c1')
 
 
+def test_call_a_transfer_started_opens_live_instead_of_ringing(desk) -> None:
+    before = len(desk.engine.commands)
+    call = replace(CALL, incoming=True, state='CALLING', transferred=True)
+
+    desk.emit(CallChanged(call))
+
+    assert desk.engine.commands[before:] == []  # no ring, answer or reject
+    assert desk.ui.page == 'history'
+    assert not desk.state.ringing_call()
+    desk.emit(CallChanged(replace(call, state='CONFIRMED', answered_at=101.0)))
+    desk.ui.click('hangup-c1')
+    assert desk.engine.commands[-1][:2] == ('hang up', 'c1')
+
+
 def test_keypad_of_the_call_card_sends_dtmf(desk) -> None:
     answered(desk)
     desk.ui.navigate('history')

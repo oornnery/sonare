@@ -36,6 +36,7 @@
   display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.5rem 0.25rem 1rem;
   border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
 }
+.pane-head .ui-tabpanel { display: none; }  /* tabs that only filter have nothing below */
 .pane-body { padding: 0.5rem; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; }
 .pair > * { min-width: 0; width: 100%; }
@@ -91,6 +92,14 @@ body { background: var(--sidebar); }
 .ui-nav-item:active, .ui-item.clickable:active, .ui-tab:active, .ui-button:active {
   transform: scale(0.98);
 }
+
+.scr-row:hover, .acc-card:hover, .ui-table tbody tr:hover { background: var(--accent); }
+.ui-collapsible-summary { cursor: pointer; }
+/* Advanced is one card: the groups inside are told apart by title and space. */
+.acc-advanced .ui-card { border: 0; background: none; box-shadow: none; padding: 0.5rem 0 0.75rem; }
+
+/* The top of a page: one size above the headings inside it. */
+.page-top .ui-page-header-title { font-size: 1.5rem; }
 
 /* The app name opens the everyday commands; the mark carries the accent colour. */
 .ui-sidebar-header { display: none; }

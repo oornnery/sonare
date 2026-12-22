@@ -1,5 +1,33 @@
 # Work log
 
+## 2026-12-22 · 0.0.27: page titles, two-track recordings, config.toml editor
+
+- Did: `desk/panes.py:page_top` gives every page the same title, description and actions.
+- Did: the account form splits into essentials and Advanced; a save error opens Advanced, so the field
+  with the problem is on screen.
+- Did: calls record with `mix='stereo'` (received left, sent right). `telephony/waveform.py` reads the
+  shape and `ui/player.js` mutes a side with Web Audio.
+- Did: `call.levels()` is asked four times a second, only with History open on an answered call.
+- Did: Settings > config.toml. Saving goes through the import (`settings/transfer.py`), so the checks,
+  the question and the backup are the same.
+- Did: History filters in a popover, and a CSV of the list. A cell that starts like a formula gets a `'`,
+  because the SIP reason comes from the network.
+- Checked: in the app, in web mode, a real call to a local phone sending noise: levels, volume, recording
+  and its two tracks. In QtWebEngine, Web Audio hears a `file://` recording (peak 0.15).
+- Bug: `CodeEditor(height='55vh')` broke the page → `height` takes px, rem, em, ch and vw only → the
+  three editor tests in `test_settings`.
+
+## 2026-12-22 · 0.0.27: issues 10 and 17, simple-phone 0.1.35
+
+- Did: the engine takes `AsyncPhone.Transferred` and marks the call `transferred`; `CallInfo.ringing`
+  says who waits for an answer, so that call opens live instead of ringing or starting a script.
+- Did: issue 17 needed no code: simple-phone puts the TLS reason in the REGISTER result.
+- Checked: on the real engine, Alice, Bob and Carol: after the transfer Alice and Carol are in a call,
+  Alice hangs up and both records close. A TLS server here with a self-signed certificate: the account
+  error says `503 SSL certificate verification error (PJSIP_TLS_ECERTVERIF)`.
+- Left: issues 35 and 36 wait for the next simple-phone (its issues 28 and 29); Pillow still has no
+  fixed version (issue 28).
+
 ## 2026-12-22 · 0.0.26: SDP tab, call package, SIP ALG warning
 
 - Did: History > SDP (`diagnostics/negotiation.py`) pairs offers with answers by CSeq and by the side

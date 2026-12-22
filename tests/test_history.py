@@ -3,12 +3,14 @@
 import json
 from dataclasses import replace
 
+from sonare.state import Sonare
 from sonare.telephony.models import (
     DIRECT,
     CallChanged,
     CallEnded,
     CallRecord,
     DtmfSeen,
+    LevelsSeen,
     RtpSeen,
     SipSeen,
 )
@@ -113,6 +115,23 @@ def test_live_call_has_a_visible_record_button(desk) -> None:
     desk.ui.navigate('history')
     desk.ui.click('record-c1')
     assert desk.engine.commands[-1][:2] == ('record', 'c1')
+
+
+def test_live_call_shows_how_loud_each_side_is(desk) -> None:
+    def ask() -> None:
+        desk.ui.session.submit(desk.ui.session.apply_handler, Sonare.ask_levels).result()
+
+    open_dialog(desk)
+    ask()
+    assert ('levels', 'c1') not in desk.engine.commands  # not answered: nothing to measure
+    desk.emit(CallChanged(replace(CALL, call_id='dlg-1', answered_at=101.0)))
+    ask()
+    assert ('levels', 'c1') in desk.engine.commands
+    desk.emit(LevelsSeen('c1', received=80, sent=25))
+    html = html_of(desk, 'levels')
+    assert '--level: 0.25' in html
+    assert '--level: 0.8' in html
+    assert desk.ui.find('call-volume')
 
 
 def test_refresh_reloads_the_list_from_the_store(desk) -> None:

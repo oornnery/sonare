@@ -124,6 +124,10 @@ class DeskState(State):
     def set_clear(self, is_open: bool) -> None:
         self.history_clear = is_open
 
+    def reset_filters(self) -> None:
+        self.history_account = self.history_way = self.history_range = 'all'
+        self.history_dates = ('', '')
+
     def toggle_keypad(self) -> None:
         self.keypad = not self.keypad
 

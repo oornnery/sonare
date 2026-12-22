@@ -17,7 +17,6 @@ from ardor import (
     Input,
     MenuItem,
     Row,
-    Spacer,
     Stat,
     Text,
     ToggleGroup,
@@ -25,6 +24,7 @@ from ardor import (
 
 from sonare.automation import views as automation
 from sonare.desk import layout
+from sonare.desk.panes import page_top
 from sonare.desk.state import DeskState
 from sonare.fmt import clock, measured
 from sonare.i18n import t
@@ -93,18 +93,14 @@ def titles() -> dict[str, str]:
 
 def home(s: Sonare):
     d = s.desk
-    with Row(gap=2, align='center', wrap=True):
-        yield Text(today(s.now or time.time()), muted=True)
-        yield Spacer()
-        if not d.home_editing:
-            yield ToggleGroup(
-                ToolsState.period, list(PERIODS.items()), required=True, size='sm',
-                on_change=ToolsState.set_period, tooltip=t('Period of the statistics cards'),
-                key='period',
-            )  # fmt: skip
-        yield from edit_bar(s) if d.home_editing else personalize_button()
-    if d.home_editing:
-        yield Text(t('Drag the cards to change their order or column.'), size='sm', muted=True)
+    editing = 'home-editing' if d.home_editing else ''
+    yield from page_top(
+        t('Home'),
+        *(edit_bar(s) if editing else home_actions()),
+        description=t('Drag the cards to change their order or column.')
+        if editing
+        else today(s.now or time.time()),
+    )
     cards = {
         'today': day_card,
         'pinned': scripts_card,
@@ -118,7 +114,6 @@ def home(s: Sonare):
     summary = metrics.summarize(metrics.in_period(s.history, s.tools.period, time.time()))
     for name, card in STATS.items():
         cards[name] = partial(card, summary=summary)
-    editing = 'home-editing' if d.home_editing else ''
     grid = Grid(cols='2fr 1fr', gap=4, align='start', cls=editing, key='home-grid')
     with grid.on('arrange', DeskState.arrange):
         for index, column in enumerate(d.home_cols):
@@ -128,7 +123,11 @@ def home(s: Sonare):
                         yield from cards[card](s, corner(s))
 
 
-def personalize_button():
+def home_actions():
+    yield ToggleGroup(
+        ToolsState.period, list(PERIODS.items()), required=True, size='sm',
+        on_change=ToolsState.set_period, tooltip=t('Period of the statistics cards'), key='period',
+    )  # fmt: skip
     yield Button(
         t('Customize'),
         icon='layout-grid',

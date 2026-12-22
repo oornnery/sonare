@@ -271,7 +271,7 @@ class RunMixin(ScriptsData):
 
     def on_incoming(self, call: CallInfo) -> None:
         """A call arriving: runs the first active script whose trigger picks it."""
-        if not call.incoming or call.state != 'INCOMING' or call.ref in _seen:
+        if not call.ringing or call.state != 'INCOMING' or call.ref in _seen:
             return
         _seen.add(call.ref)
         matches = [

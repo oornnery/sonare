@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ardor import (
@@ -14,15 +15,18 @@ from ardor import (
     Empty,
     Input,
     Item,
+    Popover,
+    Row,
     Scroll,
     Select,
     Spacer,
     Tabs,
     Text,
+    save_file,
     toast,
 )
 
-from sonare.desk.panes import panes
+from sonare.desk.panes import page_top, panes
 from sonare.desk.state import DeskState
 from sonare.diagnostics.state import DiagState
 from sonare.fmt import clock, party
@@ -30,7 +34,7 @@ from sonare.i18n import t
 from sonare.runtime import rt
 from sonare.ui.history_clear import clear_dialog
 from sonare.ui.history_detail import Shown, call_card, detail, shown
-from sonare.ui.history_filter import RANGES, matching
+from sonare.ui.history_filter import RANGES, matching, to_csv
 from sonare.ui.history_notes import tags_of
 from sonare.ui.home import outcome
 from sonare.ui.views import call_state
@@ -45,6 +49,7 @@ FILTERS = [
     ('failed', t('Failures')),
     ('scripts', t('Scripts')),
 ]
+CSV_TYPES = ('CSV (*.csv)',)
 MAX_TAG_BADGES = 3
 WAYS = [('all', t('Both')), ('in', t('Received', ctx='plural')), ('out', t('Made'))]
 
@@ -52,6 +57,9 @@ WAYS = [('all', t('Both')), ('in', t('Received', ctx='plural')), ('out', t('Made
 def history(s: Sonare):
     current = shown(s)
     yield clear_dialog(s)
+    yield from page_top(
+        t('History'), description=t('Calls made and received, with the SIP exchange and quality.')
+    )
     with panes(s, 'history', 'split'):
         yield Card(
             Element('div', *filters(s), classes='pane-head'),
@@ -77,33 +85,71 @@ def history(s: Sonare):
 
 def filters(s: Sonare):
     d = s.desk
-    yield Input(
-        d.history_search,
-        placeholder=t('Number, note or tag'),
-        type='search',
-        icon='search',
-        clearable=True,
-        key='search',
+    used = sum(v != 'all' for v in (d.history_account, d.history_range, d.history_way))
+    yield Row(
+        Input(
+            d.history_search,
+            placeholder=t('Number, note or tag'),
+            type='search',
+            icon='search',
+            clearable=True,
+            key='search',
+            grow=True,
+        ),
+        Popover(
+            Element('div', *more_filters(s, used), classes='history-filters'),
+            trigger_text=t('Filters · {n}', n=used) if used else t('Filters'),
+            trigger_icon='list-filter',
+            variant='secondary' if used else 'outline',
+            align='end',
+            key='history-more',
+        ),
+        gap=2,
+        align='center',
     )
     yield Tabs(value=DeskState.history_filter, tabs=FILTERS, key='history-filter')
+
+
+def more_filters(s: Sonare, used: int):
+    """What the Filters button opens: account, direction and period."""
     accounts = [
         ('all', t('All accounts')),
         *((v.account.id, v.account.label) for v in s.accounts),
     ]
-    yield Select(DeskState.history_account, accounts, key='history-account')
-    yield Element(
-        'div',
-        Select(DeskState.history_range, RANGES, key='history-range'),
-        Select(DeskState.history_way, WAYS, key='history-way'),
-        classes='pair',
-    )
-    if d.history_range == 'custom':
+    yield Select(DeskState.history_account, accounts, label=t('Account'), key='history-account')
+    yield Select(DeskState.history_way, WAYS, label=t('Direction'), key='history-way')
+    yield Select(DeskState.history_range, RANGES, label=t('Period'), key='history-range')
+    if s.desk.history_range == 'custom':
         yield DatePicker(
             DeskState.history_dates,
             mode='range',
             placeholder=t('Pick the period'),
             key='history-dates',
         )
+    yield Button(
+        t('Clear filters'),
+        icon='x',
+        variant='ghost',
+        size='sm',
+        on_click=DeskState.reset_filters,
+        disabled=not used,
+        key='history-reset',
+    )
+
+
+def ask_csv(s: Sonare) -> None:
+    save_file(write_csv, name=f'sonare-history-{time.strftime("%Y-%m-%d")}.csv', types=CSV_TYPES)
+
+
+def write_csv(s: Sonare, path: str | tuple[str, ...]) -> None:
+    """The calls the list shows, with its filters."""
+    target = Path(path[0] if isinstance(path, tuple) else path)
+    try:
+        target.write_text(to_csv(matching(s)), encoding='utf-8-sig', newline='')
+    except OSError as exc:
+        toast(t('Could not save'), description=str(exc), tone='destructive')
+        return
+    toast(t('Saved to {name}', name=target.name), tone='success')
 
 
 def refresh(s: Sonare) -> None:
@@ -128,6 +174,15 @@ def rows(s: Sonare, current: Shown | None):
             tooltip=t('Refresh'),
             on_click=refresh,
             key='refresh-history',
+        ),
+        Button(
+            icon='download',
+            variant='ghost',
+            size='sm',
+            tooltip=t('Export these calls (CSV)'),
+            on_click=ask_csv,
+            disabled=not records,
+            key='export-history',
         ),
         Button(
             icon='trash-2',

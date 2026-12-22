@@ -80,6 +80,49 @@
 
 /* Call tags, under the list row. */
 .row-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; padding: 0 0.75rem 0.5rem; }
-.player { width: 100%; height: 2.25rem; }
+
+/* The recording: play, position and time, then a track per side. The played part is over it. */
+.rec { --played: 0%; display: flex; flex-direction: column; gap: 0.5rem; }
+.rec-bar { display: flex; align-items: center; gap: 0.75rem; }
+.rec button {
+  display: inline-flex; align-items: center; gap: 0.5rem; flex: none; border: 0; cursor: pointer;
+  border-radius: calc(var(--radius) - 2px); background: transparent; color: inherit;
+  font: inherit; font-size: var(--text-xs);
+}
+.rec button:hover { background: var(--accent); }
+.rec button:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+.rec button svg { width: 1rem; height: 1rem; flex: none; }
+.rec .rec-play { justify-content: center; width: 2.25rem; height: 2.25rem; background: var(--secondary); }
+.rec:not(.playing) .rec-play svg + svg, .rec.playing .rec-play svg:first-child { display: none; }
+.rec-seek { flex: 1 1 0; min-width: 4rem; accent-color: var(--primary); cursor: pointer; }
+.rec-time, .rec-name { font-size: var(--text-xs); color: var(--muted-foreground); white-space: nowrap; }
+.rec-time { font-family: var(--font-mono); }
+.rec-name { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; }
+.rec-track { display: flex; align-items: center; gap: 0.75rem; }
+.rec .rec-side { width: 7rem; flex: none; padding: 0.375rem 0.5rem; }
+.rec span.rec-side { display: none; }
+.rec-side[aria-pressed='true'] svg + svg, .rec-side[aria-pressed='false'] svg:first-child { display: none; }
+.rec-side[aria-pressed='false'], .rec-side[aria-pressed='false'] + .rec-wave { opacity: 0.45; }
+.rec-wave { position: relative; flex: 1 1 0; min-width: 0; height: 2.25rem; cursor: pointer; }
+.rec-wave svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rec-wave path {
+  fill: none; stroke: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+  stroke-width: 2px; vector-effect: non-scaling-stroke;
+}
+.rec-wave .rec-played { clip-path: inset(0 calc(100% - var(--played)) 0 0); }
+.rec-wave .rec-played path { stroke: var(--primary); }
+
+/* The Filters panel and the call volume. */
+.history-filters, .gains { display: flex; flex-direction: column; gap: 0.75rem; min-width: 16rem; }
+
+/* Live levels: a bar per side, moved by --level. */
+.levels { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; flex: 1 1 0; }
+.level { display: flex; align-items: center; gap: 0.5rem; flex: 1 1 8rem; font-size: var(--text-xs); color: var(--muted-foreground); }
+.level i { position: relative; flex: 1 1 0; height: 0.375rem; border-radius: 999px; background: var(--muted); overflow: hidden; }
+.level i::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--success);
+  transform-origin: left; transform: scaleX(var(--level)); transition: transform 0.2s linear;
+}
+@media (prefers-reduced-motion: reduce) { .level i::after { transition: none; } }
 /* A long address is cut, not drawn over the time. */
 [data-key^='record-'] .ui-item-title { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

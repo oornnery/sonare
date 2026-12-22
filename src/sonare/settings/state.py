@@ -63,6 +63,8 @@ class SettingsState(VoiceForm):
     mos_alert: Field = Field('3.5')
     error: str = ''
     config_opened: bool = False  # config.toml was written and opened: Reload shows
+    config_draft: str | None = None  # the config.toml being edited; None: as in the settings
+    config_base: str = ''  # the settings, as text, when the edit started
     nat: str = ''
     look: Look = Look()
     # variables

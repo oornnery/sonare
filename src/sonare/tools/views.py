@@ -15,7 +15,6 @@ from ardor import (
     Empty,
     Grid,
     Input,
-    PageHeader,
     Row,
     Select,
     Spacer,
@@ -24,6 +23,7 @@ from ardor import (
     Text,
 )
 
+from sonare.desk.panes import page_top
 from sonare.fmt import measured
 from sonare.i18n import t
 from sonare.state import DIRECT_LABEL
@@ -67,7 +67,7 @@ OPTIONS_NOTE = t(
 
 
 def tools(s: Sonare):
-    yield PageHeader(
+    yield from page_top(
         t('Tools'),
         description=t('SIP tests without placing a call: OPTIONS, URI, SDP and network.'),
     )

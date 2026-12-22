@@ -291,6 +291,7 @@ def test_open_config_toml_writes_no_secret_and_reload_goes_through_the_import_qu
     desk.ui.change('var-kind', 'secret')
     desk.ui.type('var-value', 'xyz-secreto')
     desk.ui.click('var-save')
+    section(desk, 'config')
     desk.ui.click('open-config')
     target = data_dir() / 'config.toml'
     text = target.read_text(encoding='utf-8')
@@ -300,10 +301,47 @@ def test_open_config_toml_writes_no_secret_and_reload_goes_through_the_import_qu
     assert 'xyz-secreto' not in text
     target.write_text(text.replace('pbx.test', 'outro.test'), encoding='utf-8')
     desk.ui.click('reload-config')
-    assert desk.ui.dialogs[-1].get('title') == 'Importar a configuração?'
+    assert desk.ui.dialogs[-1].get('title') == 'Salvar o config.toml?'
     desk.ui.answer('yes')
     assert desk.state.accounts[0].account.server == 'outro.test'  # moved: updated, turned off
     assert desk.state.accounts[0].account.enabled is False
+
+
+def test_config_editor_applies_the_text_after_the_question(desk) -> None:
+    section(desk, 'config')
+    text = desk.ui.find('config-text').props['value']
+    assert desk.ui.find('config-save').props['disabled']
+    desk.ui.type('config-text', text.replace('sip_port = 5070', 'sip_port = 5099'))
+    desk.ui.click('config-save')
+    assert desk.state.prefs.saved.sip_port == 5070  # nothing before the answer
+    desk.ui.answer('yes')
+    assert desk.state.prefs.saved.sip_port == 5099
+    assert desk.state.prefs.config_draft is None
+    assert 'sip_port = 5099' in desk.ui.find('config-text').props['value']
+
+
+def test_config_editor_marks_the_broken_line_and_does_not_save(desk) -> None:
+    section(desk, 'config')
+    desk.ui.type('config-text', '[app]\nlanguage = \n')
+    editor = desk.ui.find('config-text')
+    assert editor.props['diagnostics'][0]['line'] == 2
+    assert desk.ui.find('config-save').props['disabled']
+    desk.ui.click('config-discard')
+    assert 'sip_port' in desk.ui.find('config-text').props['value']
+
+
+def test_config_editor_does_not_undo_a_change_made_meanwhile(desk) -> None:
+    section(desk, 'config')
+    text = desk.ui.find('config-text').props['value']
+    desk.ui.type('config-text', text.replace('sip_port = 5070', 'sip_port = 5099'))
+    section(desk, 'network')
+    desk.ui.type('rtp-port', '41000')
+    desk.ui.click('prefs-save')
+    section(desk, 'config')
+    assert desk.ui.find('config-stale')
+    assert desk.ui.find('config-save').props['disabled']
+    desk.ui.send('config-text', 'save', text)  # Ctrl+S
+    assert not desk.ui.dialogs
 
 
 def test_zip_with_a_path_outside_is_refused(desk, tmp_path) -> None:

@@ -187,7 +187,7 @@ def shell(s: Sonare):
                         t('The SIP engine did not start'), s.engine_detail, tone='destructive'
                     )
                 for call in s.calls:
-                    if call.incoming and call.answered_at is None:
+                    if call.ringing:
                         yield ringing(s, call)
                 yield Outlet()
             yield from dock(s)

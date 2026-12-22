@@ -14,16 +14,15 @@ from ardor import (
     Input,
     MenuItem,
     MenuSeparator,
-    PageHeader,
     Row,
     Select,
-    Separator,
     Switch,
     Text,
     ToggleGroup,
 )
 
 from sonare.accounts import bulk, editor
+from sonare.desk.panes import page_top
 from sonare.i18n import t
 from sonare.state import Sonare
 
@@ -109,8 +108,7 @@ def page(s: Sonare):
         yield from editor.page(s)
         return
     with Column(gap=4):
-        yield PageHeader(t('Accounts'), *header_actions(s), description=DESCRIPTION)
-        yield Separator()
+        yield from page_top(t('Accounts'), *header_actions(s), description=DESCRIPTION)
         if not s.accounts:
             yield Empty(
                 Button(t('Add account'), icon='plus', on_click=Sonare.new_account),
@@ -228,7 +226,7 @@ def status_dot(view: AccountView) -> Text:
 def row(s: Sonare, view: AccountView):
     a = view.account
     picked = SELECTED if a.id in s.bulk.selected else None
-    with Card(pad=3, key=f'account-{a.id}', css=picked), Row(gap=3, align='center'):
+    with Card(pad=3, key=f'account-{a.id}', cls='acc-card', css=picked), Row(gap=3, align='center'):
         yield bulk.checkbox(s, a)
         with Column(gap=1, grow=True):
             with Row(gap=2, align='center'):
