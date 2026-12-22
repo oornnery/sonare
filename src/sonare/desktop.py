@@ -114,7 +114,7 @@ class Tray:
     def start(self) -> None:
         try:
             import pystray
-        except (ImportError, ValueError) as exc:  # ValueError: no tray backend
+        except Exception as exc:  # no backend (ValueError) or no display: the backend's own error
             log.info('tray off: %s', exc)
             return
         if sys.platform == 'linux' and not pystray.Icon.__module__.endswith('_appindicator'):
@@ -139,6 +139,12 @@ class Tray:
         except Exception as exc:
             log.info('tray off: %s', exc)
             self._icon = None
+            return
+        notifier = getattr(self._icon, '_notifier', None)
+        if notifier is not None:
+            # pystray closes, at exit, a notification of its own that Sonare never shows, and
+            # D-Bus answers "not found": a traceback on every quit
+            notifier.hide = lambda: None
 
     @property
     def running(self) -> bool:

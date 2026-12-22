@@ -1,6 +1,6 @@
 # Feature matrix
 
-Status as of 0.0.22.
+Status as of 0.0.23.
 
 States: **done** (with automated test), **partial**, **missing**, **blocked** (depends on another
 library). The engine is simple-phone 0.1.34.
@@ -100,19 +100,19 @@ library). The engine is simple-phone 0.1.34.
 
 ## Scripts
 
-| Feature                                                 | State   | Tests             | Limitations                                                        |
-| ------------------------------------------------------- | ------- | ----------------- | ------------------------------------------------------------------ |
-| List with search, filters, pin, active, run, last run   | done    | `test_automation` |                                                                    |
-| Flow editor in cards, blocks, properties, undo          | done    | `test_automation` |                                                                    |
-| Drag to the flow, zoom and arrange                      | blocked | `test_automation` | Ardor has no node canvas                                           |
-| 26 step types and 10 templates                          | done    | `test_automation` |                                                                    |
-| Triggers: manual, interval, cron and incoming call      | done    | `test_automation` | Only with Active on                                                |
-| "Registration" and "after" triggers (script or startup) | done    | `test_voice`      | One run at a time, the others wait; chain up to 5                  |
-| Notify and webhook steps                                | done    | `test_automation` | The webhook fails the step if the response is not 2xx              |
-| Inputs asked when running                               | done    | `test_automation` |                                                                    |
-| Summary by number, charts and CSV                       | done    | `test_automation` |                                                                    |
-| Listen (STT) and speak (TTS), in Settings › Voice       | partial | `test_voice`      | `voz` extra; model and voice are the user's, nothing is downloaded |
-| Limits and authorized destinations                      | done    | `test_automation` | Up to 100 calls per run                                            |
+| Feature                                                                | State   | Tests             | Limitations                                                        |
+| ---------------------------------------------------------------------- | ------- | ----------------- | ------------------------------------------------------------------ |
+| List with search, filters, pin, active, run, last run                  | done    | `test_automation` |                                                                    |
+| Flow editor in cards: blocks, properties, undo, drag a step to reorder | done    | `test_automation` |                                                                    |
+| Drag to the flow, zoom and arrange                                     | blocked | `test_automation` | Ardor has no node canvas                                           |
+| 26 step types and 10 templates                                         | done    | `test_automation` |                                                                    |
+| Triggers: manual, interval, cron and incoming call                     | done    | `test_automation` | Only with Active on                                                |
+| "Registration" and "after" triggers (script or startup)                | done    | `test_voice`      | One run at a time, the others wait; chain up to 5                  |
+| Notify and webhook steps                                               | done    | `test_automation` | The webhook fails the step if the response is not 2xx              |
+| Inputs asked when running                                              | done    | `test_automation` |                                                                    |
+| Summary by number, charts and CSV                                      | done    | `test_automation` |                                                                    |
+| Listen (STT) and speak (TTS), in Settings › Voice                      | partial | `test_voice`      | `voz` extra; model and voice are the user's, nothing is downloaded |
+| Limits and authorized destinations                                     | done    | `test_automation` | Up to 100 calls per run                                            |
 
 ## Logs and tools
 

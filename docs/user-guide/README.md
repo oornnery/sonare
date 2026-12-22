@@ -118,6 +118,7 @@ accounts reconnect as after a single edit.
 
 Test flows made of steps: call, wait, DTMF, check quality, repeat, and so on. They run by hand, by interval, by cron,
 when a call arrives, when an account registers, or after another script. They dial only authorized destinations.
+In the editor, drag a step card onto another to change the order; the trigger stays first.
 
 ### Triggers
 

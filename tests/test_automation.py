@@ -463,6 +463,36 @@ def test_step_properties_edit_reorder_and_remove(desk) -> None:
     assert wait.id not in {s.id for s in desk.state.automation.work.steps}
 
 
+def drop(desk, *parts: str) -> None:
+    desk.ui.send('flow', 'reorder', json.dumps(parts))
+
+
+def test_dragging_a_step_card_moves_it_and_the_trigger_stays_on_top(desk) -> None:
+    open_template(desk)
+    ids = [s.id for s in desk.state.automation.work.steps]
+
+    drop(desk, ids[3], ids[1], 'before')
+    assert [s.id for s in desk.state.automation.work.steps] == [
+        ids[0],
+        ids[3],
+        ids[1],
+        ids[2],
+        *ids[4:],
+    ]
+
+    drop(desk, ids[3], ids[2], 'after')
+    assert [s.id for s in desk.state.automation.work.steps] == ids
+
+    for refused in (
+        (ids[0], ids[2], 'after'),
+        (ids[2], 'gone', 'after'),
+        (ids[2], ids[2], 'after'),
+    ):
+        drop(desk, *refused)
+    drop(desk, ids[2], ids[0], 'before')  # nothing goes above the trigger
+    assert [s.id for s in desk.state.automation.work.steps] == [ids[0], ids[2], ids[1], *ids[3:]]
+
+
 def test_audio_path_only_comes_from_the_file_picker(desk, tmp_path) -> None:
     open_template(desk)
     click_card(desk, 2)

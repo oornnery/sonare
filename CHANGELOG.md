@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.23
+
+- Scripts: drag a step card onto another to reorder the flow.
+- Fixed: on a Linux without a display Sonare ends with a message that points to `--web`, instead
+  of crashing; with `QT_QPA_PLATFORM=offscreen` the window no longer traps.
+- The tray turns off quietly when there is no display.
+- Fixed: quitting printed a traceback from the tray library on Linux.
+
 ## 0.0.22
 
 - Fixed: switching profile reopens Sonare with the same command-line options (`--web`, `--port`).

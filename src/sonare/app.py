@@ -65,7 +65,7 @@ def build(services: runtime.Runtime) -> App[Sonare]:
         locale=i18n.current,  # numbers follow the interface language
         density='compact',
         toast_position='bottom-center',
-        js=[(_UI / name).read_text() for name in ('keytones.js', 'homedrag.js')],
+        js=[(_UI / name).read_text() for name in ('keytones.js', 'homedrag.js', 'flowdrag.js')],
         css=[
             diagnostics.LADDER_CSS,
             views.SHELL_CSS,
@@ -89,7 +89,26 @@ def relaunch_command() -> list[str]:
     return [sys.executable, *(['-m', 'sonare'] if python else []), *sys.argv[1:]]
 
 
+def prepare_display() -> None:
+    """Before a window opens: a clear message without a display, and no GPU on `offscreen`."""
+    env = os.environ
+    if env.get('QT_QPA_PLATFORM') == 'offscreen':
+        # Chromium traps (SIGTRAP) on the offscreen platform while the GPU is on
+        flags = env.get('QTWEBENGINE_CHROMIUM_FLAGS', '')
+        if '--disable-gpu' not in flags.split():
+            env['QTWEBENGINE_CHROMIUM_FLAGS'] = f'{flags} --disable-gpu'.strip()
+        env.setdefault('QT_QUICK_BACKEND', 'software')
+        return
+    platforms = (env.get('QT_QPA_PLATFORM') or 'xcb').split(';')  # e.g. `wayland;xcb`
+    needs_display = all(p.split(':')[0].startswith(('wayland', 'xcb')) for p in platforms)
+    has_display = bool(env.get('DISPLAY', '') or env.get('WAYLAND_DISPLAY', ''))
+    if sys.platform.startswith('linux') and needs_display and not has_display:
+        raise SystemExit('Sonare: no display found. Run `sonare --web` to use it in a browser.')
+
+
 def main() -> None:
+    if not {'--web', '--screenshot', '--headless'} & set(sys.argv):
+        prepare_display()  # Ardor sets up the headless modes itself
     target = instance.take_target(sys.argv)
     engine, marker = SipEngine(), root_dir() / 'instance'  # one Sonare at a time, any profile
     server = instance.claim(marker, target, lambda text: engine.events.put(OpenRequested(text)))

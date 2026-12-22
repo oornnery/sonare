@@ -54,7 +54,7 @@ def flow(script: Script, selected: str, results: dict[int, StepView], zoom: floa
     )
     for name, step in zip(list(html.events), steps, strict=True):  # in document order
         html.on(name, AutomationState.select, step.id)
-    return html
+    return html.on('reorder', AutomationState.drop_step)  # sent by ui/flowdrag.js
 
 
 def _level(
@@ -151,7 +151,8 @@ def _node(script: Script, index: int, selected: str, result: StepView | None) ->
     )
     line = t'<div class="flow-summary">{summary(step) or "—"}</div>' if step.kind != 'end' else ''
     return (
-        t'<div class={classes} onclick={AutomationState.select} title={tip or None} role="button">'
+        t'<div class={classes} onclick={AutomationState.select} title={tip or None} role="button"'
+        t' data-step={step.id} draggable={"true" if index else "false"}>'
         t'<div class="flow-head"><span class="flow-icon">{icon(spec.icon)}</span>'
         t'<div class="flow-titles"><b>{_title(step)}</b><small>{kind_line(script, index)}</small>'
         t'</div>{mark}</div>{line}</div>'

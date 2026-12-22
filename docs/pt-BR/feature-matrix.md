@@ -1,6 +1,6 @@
 # Matriz de funcionalidades
 
-Estado em 0.0.22.
+Estado em 0.0.23.
 
 Estados: **feito** (com teste automático), **parcial**, **falta**, **bloqueado** (depende de outra
 biblioteca). A engine é o simple-phone 0.1.34.
@@ -100,19 +100,19 @@ biblioteca). A engine é o simple-phone 0.1.34.
 
 ## Scripts
 
-| Funcionalidade                                             | Estado    | Testes            | Limitações                                            |
-| ---------------------------------------------------------- | --------- | ----------------- | ----------------------------------------------------- |
-| Lista com busca, filtros, fixar, ativo, rodar, última vez  | feito     | `test_automation` |                                                       |
-| Editor de fluxo em cartões, blocos, propriedades, desfazer | feito     | `test_automation` |                                                       |
-| Arrastar para o fluxo, zoom e organizar                    | bloqueado |                   | O Ardor não tem canvas de nós                         |
-| 26 tipos de passo e 10 modelos                             | feito     | `test_automation` |                                                       |
-| Gatilhos manual, intervalo, cron e chamada recebida        | feito     | `test_automation` | Só com Ativo ligado                                   |
-| Gatilhos "registro" e "depois de" (script ou abertura)     | feito     | `test_voice`      | Uma execução por vez, os outros esperam; cadeia até 5 |
-| Passos notificar e webhook                                 | feito     | `test_automation` | O webhook falha a etapa se a resposta não for 2xx     |
-| Entradas perguntadas ao rodar                              | feito     | `test_automation` |                                                       |
-| Resumo por número, gráficos e CSV                          | feito     | `test_automation` |                                                       |
-| Ouvir (STT) e falar (TTS), em Ajustes › Voz                | parcial   | `test_voice`      | Extra `voz`; modelo e voz do usuário, nada é baixado  |
-| Limites e destinos autorizados                             | feito     | `test_automation` | Até 100 chamadas por execução                         |
+| Funcionalidade                                                                               | Estado    | Testes            | Limitações                                            |
+| -------------------------------------------------------------------------------------------- | --------- | ----------------- | ----------------------------------------------------- |
+| Lista com busca, filtros, fixar, ativo, rodar, última vez                                    | feito     | `test_automation` |                                                       |
+| Editor de fluxo em cartões: blocos, propriedades, desfazer, arrastar um passo para reordenar | feito     | `test_automation` |                                                       |
+| Arrastar para o fluxo, zoom e organizar                                                      | bloqueado |                   | O Ardor não tem canvas de nós                         |
+| 26 tipos de passo e 10 modelos                                                               | feito     | `test_automation` |                                                       |
+| Gatilhos manual, intervalo, cron e chamada recebida                                          | feito     | `test_automation` | Só com Ativo ligado                                   |
+| Gatilhos "registro" e "depois de" (script ou abertura)                                       | feito     | `test_voice`      | Uma execução por vez, os outros esperam; cadeia até 5 |
+| Passos notificar e webhook                                                                   | feito     | `test_automation` | O webhook falha a etapa se a resposta não for 2xx     |
+| Entradas perguntadas ao rodar                                                                | feito     | `test_automation` |                                                       |
+| Resumo por número, gráficos e CSV                                                            | feito     | `test_automation` |                                                       |
+| Ouvir (STT) e falar (TTS), em Ajustes › Voz                                                  | parcial   | `test_voice`      | Extra `voz`; modelo e voz do usuário, nada é baixado  |
+| Limites e destinos autorizados                                                               | feito     | `test_automation` | Até 100 chamadas por execução                         |
 
 ## Logs e ferramentas
 
