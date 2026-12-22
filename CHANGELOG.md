@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.22
+
+- Fixed: switching profile reopens Sonare with the same command-line options (`--web`, `--port`).
+- Fixed: giving a value to a secret variable registers again the accounts whose password is it.
+- Accounts: each row checkbox has a name for screen readers.
+
 ## 0.0.21
 
 - Ardor 0.0.42 and simple-phone 0.1.34.

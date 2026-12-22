@@ -1,5 +1,14 @@
 # Work log
 
+## 2026-12-22 · 0.0.22: issues 13, 14 and 23
+
+- Did: `relaunch_command()` passes `sys.argv[1:]` again; the `sip:` target is already out of it.
+- Did: saving a secret variable with a value reopens the enabled accounts whose stored password is
+  exactly `${NAME}`.
+- Did: the row checkbox in Accounts has a label hidden by CSS. Why: Ardor's `Checkbox` takes no
+  `aria_label`.
+- Checked: `task check`; the checkbox names read from the page in web mode.
+
 ## 2026-12-22 · 0.0.21: Ardor 0.0.42, simple-phone 0.1.34
 
 - Did: pin `pyardor[qt]>=0.0.42,<0.0.43`; the lock takes simple-phone 0.1.34. No code change.
