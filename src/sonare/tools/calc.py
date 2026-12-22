@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ardor import Card, Grid, Input, Row, Select, Stat, Switch, Text
+from ardor import Card, DescriptionList, Grid, Input, Row, Select, Stat, Switch, Text
 
 from sonare.i18n import t
 from sonare.tools.state import ToolsState
@@ -21,6 +21,16 @@ CODECS = {
     'GSM': 13.0,
     'iLBC': 15.2,
     'Opus': 24.0,
+}
+# the static RTP payload types of RFC 3551; the others are negotiated in the SDP
+PAYLOAD_TYPES = {
+    'G.711 (PCMA/PCMU)': '8/0',
+    'G.722': '9',
+    'G.726-32': '96+',
+    'G.729': '18',
+    'GSM': '3',
+    'iLBC': '96+',
+    'Opus': '96+',
 }
 PTIMES = ('10', '20', '30', '40', '60')
 IP_UDP_RTP = 20 + 8 + 12  # bytes of header on every packet
@@ -99,6 +109,16 @@ def bandwidth(s: Sonare):
         yield Text(
             t('RTP only, without silence suppression; RTCP adds up to 5%.'), size='sm', muted=True
         )
+    with Card(pad=3, title=t('All codecs at this packet time'), key='calc-codecs'):
+        ptime = int(ts.calc_ptime)
+        rows = {}
+        for name, rate in CODECS.items():
+            ip, eth = packet_kbps(rate, ptime, srtp=ts.calc_srtp)
+            rows[name] = t(
+                'payload type {pt} · {pps:.0f} packets/s · {ip:.1f} kbit/s IP · {eth:.1f} Ethernet',
+                pt=PAYLOAD_TYPES[name], pps=1000 / ptime, ip=ip, eth=eth,
+            )  # fmt: skip
+        yield DescriptionList(rows)
 
 
 def traffic(s: Sonare):

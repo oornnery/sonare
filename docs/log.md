@@ -1,5 +1,19 @@
 # Work log
 
+## 2026-12-22 · 0.0.25: diagnostic tools
+
+- Did: call findings (`diagnostics/findings.py`), trace import from text and `.pcap`
+  (`diagnostics/trace.py`, Tools > Trace), SIPp export (`diagnostics/sipp.py`), TLS and STUN tests
+  (`tools/net.py`), MOS, timers, digest and subnet (`tools/formulas.py`, `tools/sipcalc.py`), codec
+  table. Standard library only.
+- Checked: `task check`, 651 passed. In the app, in web mode: the calculators, and a pasted trace
+  drew the ladder with two findings. `tls_check` against a good, an expired and a self-signed
+  certificate; `stun` against a public server.
+- Left: RTP in the exported pcap and the DTMF event detail need more than simple-phone gives;
+  comparing two calls is not done.
+- Did: pin `pyardor[qt]>=0.0.43,<0.0.44`; the account checkboxes take their name from
+  `Checkbox(aria_label=)` and the CSS that hid the label is gone. Checked: `task check`, 651 passed.
+
 ## 2026-12-22 · 0.0.25: issues 19 and 7
 
 - Did: `diagnostics/pcap.py` writes the SIP messages of a call as a `.pcap` (IPv4 and UDP headers

@@ -4,7 +4,17 @@
 
 - History: an ended call exports its SIP messages as a `.pcap` that Wireshark opens. It holds what
   Sonare saw, without credentials; it is not a network capture.
+- History: the Log tab of a call lists what stands out: retransmissions, a private address in the SDP
+  sent to a public peer, repeated authentication, the refusal, a slow start of ringing.
+- History: an ended call exports as a SIPp scenario.
+- Tools: new **Trace** tab. Paste SIP messages from sngrep, ngrep or an Asterisk log, or open a
+  `.pcap`, and see the ladder.
+- Tools > Network: **Test TLS** (the certificate, or why it was refused) and **Test NAT** (how a STUN
+  server sees this machine).
+- Tools > Calculators: MOS for a delay, jitter and loss; SIP timers; digest response; subnet; a
+  table of all codecs.
 - Accounts: the SRTP help says it needs TLS transport. Without TLS the call is refused.
+- Ardor 0.0.43.
 - `packaging/aur/PKGBUILD` for an AUR package that installs the AppImage.
 
 ## 0.0.24

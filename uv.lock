@@ -1077,15 +1077,15 @@ wheels = [
 
 [[package]]
 name = "pyardor"
-version = "0.0.42"
+version = "0.0.43"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pywebview" },
     { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/88/ee/d48bde843bcd0c9f246fd0ef429ccd9d5ed11837e88c4ea5978203a77bb4/pyardor-0.0.42.tar.gz", hash = "sha256:6b007cc9d8052464dc30991dc02a2606a67d97d7e1cb5bc16fde0de8dd7195f8", size = 2911102, upload-time = "2026-12-22T05:55:51.428Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/28/ae/378fdc4826e4cc6cc87e6060bb1f3e6709524e65eef00c9f486209f2f250/pyardor-0.0.43.tar.gz", hash = "sha256:343aaa245fe419b8ac7875786518d539339d06bde806e3910649b4987ce5a0b1", size = 2921869, upload-time = "2026-12-22T19:16:08.365Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/50/8d/f1ef79eccad56db101b3758e060981cb71194940bfa1b68a2be47080c0e1/pyardor-0.0.42-py3-none-any.whl", hash = "sha256:bd478f8125bd20d4bb083018ab3418094b345cd70732731ffb65b086d764c7ba", size = 3067309, upload-time = "2026-12-22T05:55:50.039Z" },
+    { url = "https://files.pythonhosted.org/packages/65/c2/a25eacc3ef2d741a7277f9f018d94ca3cce5243373498149f855727936ca/pyardor-0.0.43-py3-none-any.whl", hash = "sha256:11e8f5922dfda42841be13904374283961df4834b74d268e805df6f13022c47e", size = 3088980, upload-time = "2026-12-22T19:16:06.639Z" },
 ]
 
 [package.optional-dependencies]
@@ -1663,7 +1663,7 @@ dev = [
 requires-dist = [
     { name = "desktop-notifier", specifier = ">=6.3.0" },
     { name = "keyring", specifier = ">=25" },
-    { name = "pyardor", extras = ["qt"], specifier = ">=0.0.42,<0.0.43" },
+    { name = "pyardor", extras = ["qt"], specifier = ">=0.0.43,<0.0.44" },
     { name = "pygobject", marker = "sys_platform == 'linux'", specifier = ">=3.58.2" },
     { name = "pynput", specifier = ">=1.8.2" },
     { name = "pystray", specifier = ">=0.19.5" },

@@ -116,21 +116,27 @@ biblioteca). A engine é o simple-phone 0.1.34.
 
 ## Logs e ferramentas
 
-| Funcionalidade                                                          | Estado    | Testes       | Limitações                                                 |
-| ----------------------------------------------------------------------- | --------- | ------------ | ---------------------------------------------------------- |
-| Logs: Tudo, Erros, SIP, RTP, DTMF; busca; conta; pausar; copiar; limpar | feito     | `test_logs`  | Últimas 500 linhas na tela                                 |
-| Mensagem SIP inteira, causa provável, Ver a chamada                     | feito     | `test_logs`  |                                                            |
-| Logs: erros e avisos do PJSIP (origem `pjsip`)                          | feito     | `test_logs`  | Só níveis 1 e 2; é onde aparece o certificado TLS recusado |
-| Logs: AMD                                                               | bloqueado |              | A engine não entrega                                       |
-| Logs: rolar para cima pausa                                             | bloqueado |              | O Ardor não avisa a rolagem                                |
-| OPTIONS avulso                                                          | feito     | `test_tools` | Resultados só na memória                                   |
-| Calculadoras: banda por codec; troncos para uma carga (Erlang B)        | feito     | `test_tools` |                                                            |
-| Inspetores de URI, SDP e mensagem                                       | feito     | `test_tools` | Não confere Content-Length                                 |
-| Referência de códigos SIP                                               | feito     | `test_tools` |                                                            |
-| Testador do plano de discagem                                           | feito     | `test_tools` |                                                            |
-| DNS A/AAAA, SRV e teste TCP                                             | feito     | `test_tools` | Sem SRV no Windows                                         |
-| Diagnóstico de NAT                                                      | parcial   |              | Precisa de um servidor STUN salvo                          |
-| Editor de mensagens SIP arbitrárias                                     | falta     |              | Fora de propósito: risco de abuso                          |
+| Funcionalidade                                                              | Estado    | Testes                           | Limitações                                                 |
+| --------------------------------------------------------------------------- | --------- | -------------------------------- | ---------------------------------------------------------- |
+| Logs: Tudo, Erros, SIP, RTP, DTMF; busca; conta; pausar; copiar; limpar     | feito     | `test_logs`                      | Últimas 500 linhas na tela                                 |
+| Mensagem SIP inteira, causa provável, Ver a chamada                         | feito     | `test_logs`                      |                                                            |
+| Logs: erros e avisos do PJSIP (origem `pjsip`)                              | feito     | `test_logs`                      | Só níveis 1 e 2; é onde aparece o certificado TLS recusado |
+| Logs: AMD                                                                   | bloqueado |                                  | A engine não entrega                                       |
+| Logs: rolar para cima pausa                                                 | bloqueado |                                  | O Ardor não avisa a rolagem                                |
+| OPTIONS avulso                                                              | feito     | `test_tools`                     | Resultados só na memória                                   |
+| Calculadoras: banda por codec; troncos para uma carga (Erlang B)            | feito     | `test_tools`                     |                                                            |
+| Inspetores de URI, SDP e mensagem                                           | feito     | `test_tools`                     | Não confere Content-Length                                 |
+| Referência de códigos SIP                                                   | feito     | `test_tools`                     |                                                            |
+| Testador do plano de discagem                                               | feito     | `test_tools`                     |                                                            |
+| DNS A/AAAA, SRV e teste TCP                                                 | feito     | `test_tools`                     | Sem SRV no Windows                                         |
+| Teste de TLS: certificado, validade, por que foi recusado                   | parcial   | `test_tools`                     | Certificado recusado mostra o motivo, não os campos        |
+| Teste STUN: o endereço visto de fora                                        | feito     | `test_tools`                     | IPv4; não testa se a porta RTP responde                    |
+| Calculadoras: MOS (E-model), timers SIP, digest, sub-rede, tabela de codecs | feito     | `test_tools`                     | O MOS é uma estimativa, para cinco codecs                  |
+| Trace de fora: texto colado ou `.pcap`, como ladder                         | parcial   | `test_diagnostics`, `test_tools` | pcap clássico, SIP sobre UDP e IPv4; sem pcapng, sem TCP   |
+| Achados na chamada                                                          | feito     | `test_diagnostics`               |                                                            |
+| Exportar a chamada como cenário SIPp                                        | parcial   | `test_diagnostics`               | Só o lado que enviou                                       |
+| Diagnóstico de NAT                                                          | parcial   |                                  | Precisa de um servidor STUN salvo                          |
+| Editor de mensagens SIP arbitrárias                                         | falta     |                                  | Fora de propósito: risco de abuso                          |
 
 ## Ajustes
 

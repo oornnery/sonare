@@ -116,21 +116,27 @@ library). The engine is simple-phone 0.1.34.
 
 ## Logs and tools
 
-| Feature                                                                | State   | Tests        | Limitations                                                        |
-| ---------------------------------------------------------------------- | ------- | ------------ | ------------------------------------------------------------------ |
-| Logs: All, Errors, SIP, RTP, DTMF; search; account; pause; copy; clear | done    | `test_logs`  | Last 500 lines on screen                                           |
-| Full SIP message, probable cause, View the call                        | done    | `test_logs`  |                                                                    |
-| Logs: PJSIP errors and warnings (origin `pjsip`)                       | done    | `test_logs`  | Only levels 1 and 2; this is where a refused TLS certificate shows |
-| Logs: AMD                                                              | blocked |              | The engine does not deliver it                                     |
-| Logs: scrolling up pauses                                              | blocked |              | Ardor does not report scrolling                                    |
-| Standalone OPTIONS                                                     | done    | `test_tools` | Results only in memory                                             |
-| Calculators: bandwidth per codec; trunks for a load (Erlang B)         | done    | `test_tools` |                                                                    |
-| URI, SDP and message inspectors                                        | done    | `test_tools` | Does not check Content-Length                                      |
-| SIP code reference                                                     | done    | `test_tools` |                                                                    |
-| Dial plan tester                                                       | done    | `test_tools` |                                                                    |
-| DNS A/AAAA, SRV and TCP test                                           | done    | `test_tools` | No SRV on Windows                                                  |
-| NAT diagnosis                                                          | partial |              | Needs a saved STUN server                                          |
-| Editor for arbitrary SIP messages                                      | missing |              | Out of scope: risk of abuse                                        |
+| Feature                                                                | State   | Tests                            | Limitations                                                        |
+| ---------------------------------------------------------------------- | ------- | -------------------------------- | ------------------------------------------------------------------ |
+| Logs: All, Errors, SIP, RTP, DTMF; search; account; pause; copy; clear | done    | `test_logs`                      | Last 500 lines on screen                                           |
+| Full SIP message, probable cause, View the call                        | done    | `test_logs`                      |                                                                    |
+| Logs: PJSIP errors and warnings (origin `pjsip`)                       | done    | `test_logs`                      | Only levels 1 and 2; this is where a refused TLS certificate shows |
+| Logs: AMD                                                              | blocked |                                  | The engine does not deliver it                                     |
+| Logs: scrolling up pauses                                              | blocked |                                  | Ardor does not report scrolling                                    |
+| Standalone OPTIONS                                                     | done    | `test_tools`                     | Results only in memory                                             |
+| Calculators: bandwidth per codec; trunks for a load (Erlang B)         | done    | `test_tools`                     |                                                                    |
+| URI, SDP and message inspectors                                        | done    | `test_tools`                     | Does not check Content-Length                                      |
+| SIP code reference                                                     | done    | `test_tools`                     |                                                                    |
+| Dial plan tester                                                       | done    | `test_tools`                     |                                                                    |
+| DNS A/AAAA, SRV and TCP test                                           | done    | `test_tools`                     | No SRV on Windows                                                  |
+| TLS test: certificate, validity, why it was refused                    | partial | `test_tools`                     | A refused certificate shows the reason, not its fields             |
+| STUN test: the address seen from outside                               | done    | `test_tools`                     | IPv4; does not test whether the RTP port answers                   |
+| Calculators: MOS (E-model), SIP timers, digest, subnet, codec table    | done    | `test_tools`                     | MOS is an estimate, for five codecs                                |
+| Trace from outside: pasted text or `.pcap`, as a ladder                | partial | `test_diagnostics`, `test_tools` | Classic pcap, SIP over UDP and IPv4; no pcapng, no TCP             |
+| Findings in a call                                                     | done    | `test_diagnostics`               |                                                                    |
+| Export a call as a SIPp scenario                                       | partial | `test_diagnostics`               | The side that sent only                                            |
+| NAT diagnosis                                                          | partial |                                  | Needs a saved STUN server                                          |
+| Editor for arbitrary SIP messages                                      | missing |                                  | Out of scope: risk of abuse                                        |
 
 ## Settings
 

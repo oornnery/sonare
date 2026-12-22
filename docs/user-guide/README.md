@@ -152,7 +152,16 @@ says so ("use Python 3.14").
 - **Logs**: All, Errors, SIP, RTP and DTMF. Search, account filter, pause, copy and clear. The chosen line shows the
   whole SIP message and the likely cause of the error.
 - **Tools**: OPTIONS, URI, SDP and message inspectors, SIP codes, DNS, dial plan.
-- **Calculators** (a tab in Tools): bandwidth per codec, and trunks for a load (Erlang B).
+- **Network** (a tab in Tools): DNS and TCP; **Test TLS** shows the certificate or why it was refused;
+  **Test NAT** asks a STUN server you type how it sees this machine.
+- **Trace** (a tab in Tools): paste SIP messages from sngrep, ngrep or an Asterisk log, or open a `.pcap`
+  (classic format, SIP over UDP and IPv4), and see the ladder and what stands out. Nothing leaves this machine.
+- **Calculators** (a tab in Tools): bandwidth per codec and a table of all codecs, trunks for a load (Erlang B),
+  MOS for a given delay, jitter and loss, SIP retransmission timers, the digest response of a 401 or 407, and
+  subnets.
+- **Findings**: the Log tab of a call lists what stands out in it: retransmissions, a private address in the
+  SDP sent to a public peer, repeated authentication, the refusal and a slow start of ringing.
+- An ended call also exports as a **SIPp scenario**, a starting point to repeat it outside Sonare.
 
 ## Settings
 

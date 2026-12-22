@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from ardor import (
+    Alert,
     Avatar,
     Badge,
     Button,
@@ -31,6 +32,7 @@ from sonare.desk.panes import panes
 from sonare.desk.state import DeskState
 from sonare.diagnostics import export
 from sonare.diagnostics import views as diag
+from sonare.diagnostics.findings import findings
 from sonare.diagnostics.state import CLOSED, RECORD, DiagState
 from sonare.fmt import clock, party
 from sonare.i18n import t
@@ -301,6 +303,7 @@ def more_items(s: Sonare, x: Shown):
         yield MenuItem(t('Export the ladder'), DiagState.export_ladder, icon='file-text')
         yield MenuItem(t('Export the SIP messages'), DiagState.export_sip, icon='file-code')
         yield MenuItem(t('Export as PCAP (SIP only)'), DiagState.export_pcap, icon='network')
+        yield MenuItem(t('Export as a SIPp scenario'), DiagState.export_sipp, icon='repeat')
         yield MenuItem(t('Export the report'), DiagState.export_report, icon='file-json')
         yield MenuItem(
             t('Remove from history'),
@@ -352,7 +355,7 @@ def detail(s: Sonare, x: Shown):
         with Element('div', classes='rtp-pane'):
             yield from diag.rtp(x.rtp)
     elif d.tab == 'log':
-        yield from call_log(x.sip)
+        yield from call_log(x.sip, x.record)
     elif not x.sip:
         yield Text(t('No SIP messages for this call.'), size='sm', muted=True)
     else:
@@ -368,10 +371,12 @@ def detail(s: Sonare, x: Shown):
             yield from diag.message_detail(d.detail, x.sip[chosen])
 
 
-def call_log(messages: Sequence[SipMsg]):
+def call_log(messages: Sequence[SipMsg], record: CallRecord | None = None):
     if not messages:
         yield Empty(icon='scroll-text', title=t('No events for this call'))
         return
+    for n, found in enumerate(findings(messages, record)):
+        yield Alert(found.text, tone=found.tone, key=f'finding-{n}')
     repeated = export.retransmissions(messages)
     lines = [
         f'{export.stamp(m.at)} {"→" if m.outgoing else "←"} {m.peer:<21} {m.label}'

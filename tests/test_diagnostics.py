@@ -4,8 +4,12 @@ import json
 import struct
 import time
 from dataclasses import replace
+from xml.etree import ElementTree
 
-from sonare.diagnostics import export, highlight, pcap
+import pytest
+
+from sonare.diagnostics import export, highlight, pcap, sipp, trace
+from sonare.diagnostics.findings import findings
 from sonare.telephony.models import (
     DIRECT,
     CallChanged,
@@ -165,6 +169,94 @@ def test_pcap_has_one_packet_per_message_with_addresses_and_no_credentials() -> 
     assert packets[0][1][28:].startswith(b'INVITE sip:1002@pbx.test')
     assert b'deadbeef' not in data
     assert b'hunter2' not in data
+
+
+SNGREP = """\
+2026/12/22 10:00:00.100000 10.0.0.2:5070 -> 93.184.216.34:5060
+INVITE sip:1002@pbx.test SIP/2.0
+Via: SIP/2.0/UDP 10.0.0.2:5070;branch=z9hG4bK1
+Call-ID: abc@10.0.0.2
+CSeq: 1 INVITE
+Content-Type: application/sdp
+
+v=0
+c=IN IP4 10.0.0.2
+m=audio 4000 RTP/AVP 8
+
+2026/12/22 10:00:00.350000 93.184.216.34:5060 -> 10.0.0.2:5070
+SIP/2.0 486 Busy Here
+Via: SIP/2.0/UDP 10.0.0.2:5070;branch=z9hG4bK1
+Call-ID: abc@10.0.0.2
+CSeq: 1 INVITE
+"""
+ASTERISK_LOG = """\
+<--- SIP read from UDP:198.51.100.7:5060 --->
+OPTIONS sip:pbx.test SIP/2.0
+Via: SIP/2.0/UDP 198.51.100.7:5060;branch=z9hG4bK2
+CSeq: 7 OPTIONS
+
+<------------->
+<--- Transmitting (no NAT) to 198.51.100.7:5060 --->
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP 198.51.100.7:5060;branch=z9hG4bK2
+CSeq: 7 OPTIONS
+"""
+
+
+def test_pasted_sngrep_trace_becomes_messages_with_sides_times_and_headers() -> None:
+    invite, busy = trace.parse(SNGREP)
+
+    assert (invite.method, invite.outgoing, invite.peer) == ('INVITE', True, '93.184.216.34:5060')
+    assert (busy.code, busy.outgoing, busy.peer) == (486, False, '93.184.216.34:5060')
+    assert (invite.call_id, invite.cseq, invite.has_sdp) == ('abc@10.0.0.2', '1 INVITE', True)
+    assert round(busy.at - invite.at, 3) == 0.25
+    assert 'm=audio 4000' in invite.raw
+
+
+def test_asterisk_log_gives_the_direction_and_bare_messages_use_the_via() -> None:
+    read, sent = trace.parse(ASTERISK_LOG)
+    assert (read.outgoing, sent.outgoing, sent.peer) == (False, True, '198.51.100.7:5060')
+
+    bare = '\n'.join(line for line in SNGREP.split('\n') if ' -> ' not in line)
+    invite, busy = trace.parse(bare)
+    assert (invite.outgoing, busy.outgoing) == (True, False)
+    assert trace.parse('nothing that looks like SIP') == ()
+
+
+def test_pcap_written_by_sonare_reads_back_and_other_files_are_refused() -> None:
+    back = trace.parse_pcap(pcap.sip_pcap(DIALOG))
+
+    assert [m.label for m in back] == [m.label for m in DIALOG]
+    assert [m.outgoing for m in back] == [m.outgoing for m in DIALOG]
+    assert back[0].peer == '10.0.0.9:5060'
+    with pytest.raises(ValueError, match='pcap'):
+        trace.parse_pcap(b'\n\r\r\n' + bytes(40))  # pcapng
+
+
+def test_findings_name_retransmission_private_sdp_refusal_and_nothing_on_a_clean_call() -> None:
+    found = [f.text for f in findings(trace.parse(SNGREP))]
+    assert any('10.0.0.2' in text for text in found)  # private address to a public peer
+    assert any('486' in text for text in found)
+
+    assert any('1 ' in f.text for f in findings(DIALOG))  # the repeated INVITE
+    clean = (DIALOG[0], DIALOG[2], DIALOG[3])
+    assert findings(clean) == []
+    assert any('INVITE' in f.text for f in findings(DIALOG[:1]))  # never answered
+
+
+def test_sipp_scenario_sends_what_left_here_once_and_waits_for_the_answers() -> None:
+    text = sipp.scenario(DIALOG)
+    root = ElementTree.fromstring(text.split('\n', 2)[2])  # noqa: S314 - text made by this test
+
+    assert [step.tag for step in root] == ['send', 'recv', 'recv']  # the repeated INVITE is out
+    assert [step.get('response') for step in root][1:] == ['180', '200']
+    assert root[1].get('optional') == 'true'
+    sent = root[0].text or ''
+    assert 'Call-ID' not in INVITE  # the sample has none, so only the Via and the length change
+    assert 'branch=[branch]' in sent
+    assert 'Content-Length: [len]' in sent
+    assert 'deadbeef' not in text
+    assert 'hunter2' not in text
 
 
 def test_report_carries_no_credentials_and_says_it_is_not_a_pcap() -> None:

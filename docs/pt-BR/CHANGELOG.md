@@ -4,7 +4,17 @@
 
 - Histórico: uma chamada encerrada exporta as mensagens SIP como um `.pcap` que o Wireshark abre.
   Traz o que o Sonare viu, sem credenciais; não é uma captura de rede.
+- Histórico: a aba Log de uma chamada lista o que chama atenção: retransmissões, endereço privado no
+  SDP enviado a um destino público, autenticação repetida, a recusa, demora para começar a chamar.
+- Histórico: uma chamada encerrada exporta como cenário SIPp.
+- Ferramentas: nova aba **Trace**. Cole mensagens SIP do sngrep, do ngrep ou de um log do Asterisk,
+  ou abra um `.pcap`, e veja a ladder.
+- Ferramentas > Rede: **Testar TLS** (o certificado, ou por que foi recusado) e **Testar NAT** (como
+  um servidor STUN vê esta máquina).
+- Ferramentas > Calculadoras: MOS para um atraso, jitter e perda; timers SIP; resposta digest;
+  sub-rede; uma tabela de todos os codecs.
 - Contas: a ajuda do SRTP diz que ele precisa de transporte TLS. Sem TLS a chamada é recusada.
+- Ardor 0.0.43.
 - `packaging/aur/PKGBUILD` para um pacote do AUR que instala o AppImage.
 
 ## 0.0.24

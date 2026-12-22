@@ -32,14 +32,16 @@ from sonare.telephony.models import DIRECT
 from sonare.tools import codes
 from sonare.tools.calc import calc_tab
 from sonare.tools.inspectors import message_tab, sdp_tab, uri_tab
+from sonare.tools.sipcalc import sip_calculators
 from sonare.tools.state import ToolsState
+from sonare.tools.tracing import trace_tab
 from sonare.ui.manage import ENGINE, STATUS
 
 if TYPE_CHECKING:
     from ardor.components.content import Tone
 
     from sonare.state import Sonare
-    from sonare.tools.net import Report
+    from sonare.tools.net import NatReport, Report, TlsReport
     from sonare.tools.state import Probe
 
 __all__ = ['tools']
@@ -52,6 +54,7 @@ TABS = [
     ('codes', t('Codes')),
     ('dialplan', t('Dialing')),
     ('net', t('Network')),
+    ('trace', t('Trace')),
     ('calc', t('Calculators')),
     ('engine', t('Engine')),
 ]
@@ -194,6 +197,19 @@ def net_tab(s: Sonare):
             t('Test'), icon='radar', variant='primary', key='net-check',
             on_click=ToolsState.check_net, disabled=ts.net_busy,
         )  # fmt: skip
+        yield Button(
+            t('Test TLS'), icon='lock', variant='outline', key='tls-check',
+            on_click=ToolsState.check_tls, disabled=ts.net_busy,
+        )  # fmt: skip
+    with Row(gap=2, align='end'):
+        yield Input(
+            ts.stun_server, label=t('STUN server'), placeholder='stun.example.com:3478',
+            key='stun-server', on_submit=ToolsState.check_nat, grow=True,
+        )  # fmt: skip
+        yield Button(
+            t('Test NAT'), icon='waypoints', variant='outline', key='nat-check',
+            on_click=ToolsState.check_nat, disabled=ts.net_busy,
+        )  # fmt: skip
     if ts.net_busy:
         with Row(gap=2, align='center'):
             yield Spinner()
@@ -202,6 +218,43 @@ def net_tab(s: Sonare):
         yield Alert(ts.net_error, tone='destructive', key='net-error')
     if ts.report is not None:
         yield from report_view(ts.report)
+    if ts.tls is not None:
+        yield tls_view(ts.tls)
+    if ts.nat is not None:
+        yield nat_view(ts.nat)
+
+
+def tls_view(r: TlsReport):
+    with Card(pad=3, title=f'TLS · {r.host}:{r.port}', key='tls-report'):
+        if r.error:
+            yield Alert(r.error, tone='destructive', key='tls-error')
+            return
+        left = '—' if r.days_left is None else t('{n} days left', n=r.days_left)
+        yield DescriptionList(
+            {
+                t('Certificate'): t('accepted by the authorities of this system'),
+                t('Issued to'): r.subject or '—',
+                t('Issued by'): r.issuer or '—',
+                t('Names'): ', '.join(r.names) or '—',
+                t('Expires'): f'{r.expires} ({left})',
+                t('Protocol'): f'{r.version} · {r.cipher}',
+            }
+        )
+
+
+def nat_view(r: NatReport):
+    with Card(pad=3, title=f'NAT · {r.server}', key='nat-report'):
+        if r.error:
+            yield Alert(r.error, tone='destructive', key='nat-error')
+            return
+        verdict = (
+            t('Behind NAT: the address was rewritten on the way out')
+            if r.behind_nat
+            else t('No NAT: the server saw the address this machine used')
+        )
+        yield DescriptionList(
+            {t('Sent from'): r.local, t('Seen from outside as'): r.public, 'NAT': verdict}
+        )
 
 
 def report_view(r: Report):
@@ -279,6 +332,11 @@ def engine_tab(s: Sonare):
             )
 
 
+def calculators_tab(s: Sonare):
+    yield from calc_tab(s)
+    yield from sip_calculators(s)
+
+
 SECTIONS = {
     'options': options_tab,
     'uri': uri_tab,
@@ -287,6 +345,7 @@ SECTIONS = {
     'codes': codes_tab,
     'dialplan': dialplan_tab,
     'net': net_tab,
-    'calc': calc_tab,
+    'trace': trace_tab,
+    'calc': calculators_tab,
     'engine': engine_tab,
 }

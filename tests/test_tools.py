@@ -17,7 +17,7 @@ from sonare.telephony.models import (
     EngineStarted,
     RequestResult,
 )
-from sonare.tools import calc, codes, metrics, net
+from sonare.tools import calc, codes, formulas, metrics, net
 from sonare.tools.sdp import parse_sdp, problems
 from sonare.tools.sip import parse_message, parse_uri
 
@@ -589,3 +589,117 @@ def test_calculators_tab_shows_the_trunks_for_the_default_load(desk) -> None:
     stats = {n.props['label']: n.props['value'] for n in _nodes(desk, 'stat')}
     assert stats['Troncos necessários'] == '11'
     assert stats['Por chamada, cada sentido (IP)'] == '80.0 kbit/s'
+
+
+# ---------------------------------------------------------------- MOS, timers, digest, subnet, STUN
+
+
+def test_mos_falls_with_loss_delay_and_a_weaker_codec() -> None:
+    _r, clean = formulas.mos('G.711', 20, 0, 0)
+
+    assert 4.3 < clean < 4.5
+    assert formulas.mos('G.711', 20, 0, 5)[1] < clean
+    assert formulas.mos('G.711', 400, 0, 0)[1] < clean
+    assert formulas.mos('G.729A', 20, 0, 0)[1] < clean
+    assert formulas.mos('G.711', 20, 0, 100)[1] >= 1.0
+
+
+def test_sip_timers_double_until_timer_b_and_stop_at_t2_for_other_requests() -> None:
+    assert formulas.retransmissions(500, invite=True) == [
+        500, 1500, 3500, 7500, 15500, 31500, 32000,
+    ]  # fmt: skip
+    other = formulas.retransmissions(500, invite=False)
+    assert other[:5] == [500, 1500, 3500, 7500, 11500]
+    assert other[-1] == 32000
+
+
+def test_digest_matches_the_example_of_rfc_2617() -> None:
+    response = formulas.digest(
+        'Mufasa', 'testrealm@host.com', 'Circle Of Life', 'GET', '/dir/index.html',
+        'dcd98b7102dd2f0e8b11d0f600bfb0c093', qop='auth', nc='00000001', cnonce='0a4f113b',
+    )  # fmt: skip
+
+    assert response == '6629fae49393a05397450978507c4ef1'
+
+
+def test_subnet_gives_the_range_and_refuses_what_is_not_an_address() -> None:
+    net24 = formulas.subnet('192.168.1.10/24')
+
+    assert (net24.network, net24.mask, net24.broadcast) == (
+        '192.168.1.0/24', '255.255.255.0', '192.168.1.255',
+    )  # fmt: skip
+    assert (net24.first, net24.last, net24.hosts, net24.private) == (
+        '192.168.1.1', '192.168.1.254', 254, True,
+    )  # fmt: skip
+    assert formulas.subnet('8.8.8.8 255.255.255.255').hosts == 1
+    with pytest.raises(ValueError, match='pbx'):
+        formulas.subnet('pbx.test')
+
+
+def test_stun_reports_the_address_seen_from_outside_and_a_silent_server() -> None:
+    server = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    server.bind(('127.0.0.1', 0))
+    port = server.getsockname()[1]
+
+    def answer() -> None:
+        data, sender = server.recvfrom(2048)
+        mapped = struct.pack(
+            '!BBHI', 0, 1, 40000 ^ (net.STUN_MAGIC >> 16),
+            int.from_bytes(socket.inet_aton('198.51.100.4')) ^ net.STUN_MAGIC,
+        )  # fmt: skip
+        attribute = struct.pack('!HH', net.XOR_MAPPED, len(mapped)) + mapped
+        head = struct.pack('!HHI', net.STUN_SUCCESS, len(attribute), net.STUN_MAGIC)
+        server.sendto(head + data[8:20] + attribute, sender)
+
+    thread = threading.Thread(target=answer)
+    thread.start()
+    try:
+        report = net.stun(f'127.0.0.1:{port}')
+        thread.join(2)
+        silent = net.stun(f'127.0.0.1:{port}', timeout=0.2)
+    finally:
+        server.close()
+
+    assert (report.public, report.behind_nat, report.error) == ('198.51.100.4:40000', True, '')
+    assert report.local.startswith('127.0.0.1:')
+    assert silent.public == ''
+    assert silent.error
+
+
+def test_tls_test_reports_a_port_that_refuses_instead_of_raising() -> None:
+    closed = socket.socket()
+    closed.bind(('127.0.0.1', 0))
+    port = closed.getsockname()[1]
+    closed.close()
+
+    report = net.tls_check('127.0.0.1', port, timeout=0.5)
+
+    assert report.error
+    assert not report.subject
+
+
+def test_calculators_tab_shows_mos_and_the_trace_tab_draws_a_pasted_trace(desk) -> None:
+    desk.ui.navigate('tools')
+    desk.ui.change('tools-tabs', 'calc')
+    assert 4.0 < float(desk.ui.find('mos-value').props['value']) < 4.5
+    assert desk.ui.find('calc-timers')
+    assert desk.ui.find('calc-digest')
+    assert desk.ui.find('calc-subnet')
+
+    desk.ui.change('tools-tabs', 'trace')
+    desk.ui.type(
+        'trace-input',
+        '2026/12/22 10:00:00.1 10.0.0.2:5070 -> 93.184.216.34:5060\n'
+        'INVITE sip:1002@pbx.test SIP/2.0\nCSeq: 1 INVITE\n\n'
+        '2026/12/22 10:00:00.3 93.184.216.34:5060 -> 10.0.0.2:5070\n'
+        'SIP/2.0 486 Busy Here\nCSeq: 1 INVITE\n',
+    )
+    assert desk.ui.find('ladder')
+    assert '486' in desk.ui.find('trace-finding-0').props['title']
+    desk.ui.click('trace-clear')
+    with pytest.raises(LookupError):
+        desk.ui.find('ladder')
+
+    desk.ui.change('tools-tabs', 'net')
+    assert desk.ui.find('tls-check')
+    assert desk.ui.find('nat-check')
