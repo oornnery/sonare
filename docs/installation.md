@@ -68,8 +68,6 @@ GitHub Release with them and `SHA256SUMS`.
 
 Nothing is signed. Windows SmartScreen warns: choose "More info", then "Run anyway".
 
-Not checked: a test run built the `.msi`, and nobody has installed it or run the `.zip` on Windows. The
-AppImage was never built on GitHub or run on another machine; only its unpacked folder was started locally.
 There is no AUR package.
 
 By hand:

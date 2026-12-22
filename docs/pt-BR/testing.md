@@ -4,7 +4,7 @@
 uv run task check
 ```
 
-626 testes em 0.0.18.
+626 testes em 0.0.19.
 
 ## Camadas
 
@@ -34,10 +34,3 @@ A engine falsa (`tests/conftest.py`) guarda os comandos que a interface manda e 
 Três contas locais no mesmo processo, sem servidor e sem áudio: chamada atendida com DTMF, espera,
 mudo e gravação; recusa (486); cancelamento pelo chamador (487); MESSAGE entregue; OPTIONS;
 transferência cega; conferência de duas chamadas.
-
-## O que os testes não cobrem
-
-- Áudio real (microfone e alto-falante): a mídia dos testes é silenciosa.
-- Registro, autenticação e NAT contra um servidor SIP de verdade.
-- Windows e macOS.
-- O cofre real do sistema.

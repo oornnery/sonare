@@ -1,9 +1,6 @@
 # Matriz de funcionalidades
 
-Estado em 0.0.18.
-
-**Plataformas**: tudo abaixo foi testado só em Linux. Windows x86_64 e macOS arm64 têm wheel do
-simple-phone e do PySide6, mas nenhum teste.
+Estado em 0.0.19.
 
 Estados: **feito** (com teste automático), **parcial**, **falta**, **bloqueado** (depende de outra
 biblioteca). A engine é o simple-phone 0.1.33.
@@ -13,7 +10,7 @@ biblioteca). A engine é o simple-phone 0.1.33.
 | Funcionalidade                                                        | Estado    | Testes                         | Limitações                                                                              |
 | --------------------------------------------------------------------- | --------- | ------------------------------ | --------------------------------------------------------------------------------------- |
 | Várias contas simultâneas: Registro, Por IP, Local                    | feito     | `test_engine`, `test_accounts` | 64 contas por processo                                                                  |
-| Registrar e remover o registro                                        | parcial   | `test_app` (eventos)           | Sem teste contra um registrar de verdade                                                |
+| Registrar e remover o registro                                        | parcial   | `test_app` (eventos)           |                                                                                         |
 | Chamada direta por IP ou URI                                          | feito     | `test_app`                     |                                                                                         |
 | Lista com busca, filtros por estado e por tipo                        | feito     | `test_accounts`                |                                                                                         |
 | Testar (REGISTER de novo e OPTIONS)                                   | feito     | `test_accounts`                | Sem credenciais: 401/407 quer dizer "vivo"                                              |
@@ -26,37 +23,37 @@ biblioteca). A engine é o simple-phone 0.1.33.
 | Headers extras com `${var}`, limite de chamadas, chamadas por segundo | feito     | `test_accounts`                |                                                                                         |
 | Ocupado se em chamada, auto-atender                                   | feito     | `test_diagnostics`             |                                                                                         |
 | Atender depois de N s (0 a 30), cancelado se a chamada acaba antes    | feito     | `test_incoming`, `test_engine` | Toca durante a espera                                                                   |
-| Modo DTMF por conta: RFC 4733, SIP INFO ou in-band                    | feito     | `test_incoming`, `test_engine` | O in-band depende do áudio real, não conferido                                          |
-| Toque por conta: padrão, silencioso ou um WAV                         | parcial   | `test_incoming`, `test_engine` | Áudio real não conferido; WAV que sumiu cai no padrão                                   |
+| Modo DTMF por conta: RFC 4733, SIP INFO ou in-band                    | feito     | `test_incoming`, `test_engine` |                                                                                         |
+| Toque por conta: padrão, silencioso ou um WAV                         | parcial   | `test_incoming`, `test_engine` | WAV que sumiu cai no padrão                                                             |
 | Codecs no editor da conta                                             | feito     | `test_incoming`                | Do endpoint: é a lista de Ajustes, vale para todas                                      |
 | Keep alive por OPTIONS, com latência                                  | feito     | `test_accounts`                |                                                                                         |
 | Porta SIP local por conta                                             | feito     | `test_engine`                  |                                                                                         |
 | Transporte, STUN, IP público, bind, User-Agent por conta              | bloqueado |                                | São do endpoint: ficam em Ajustes                                                       |
 | AMD e RTT por conta                                                   | falta     |                                | Ainda não ligados na conta                                                              |
-| TLS                                                                   | parcial   |                                | Registro testado no Linux; falta uma ligação com SRTP e um PBX real                     |
+| TLS                                                                   | parcial   |                                |                                                                                         |
 
 ## Chamadas e áudio
 
-| Funcionalidade                                           | Estado  | Testes                              | Limitações                                                                                                                            |
-| -------------------------------------------------------- | ------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Telefone flutuante: teclado, contatos, repetir           | feito   | `test_desk`, `test_app`             | Teclado sem as letras sob os números                                                                                                  |
-| Originar, atender, recusar, desligar                     | feito   | `test_engine`, `test_desk`          |                                                                                                                                       |
-| Espera e mudo                                            | feito   | `test_engine`, `test_desk`          | Sem teste com áudio real                                                                                                              |
-| DTMF                                                     | feito   | `test_desk`, `test_engine`          | O método é da conta (ver Contas)                                                                                                      |
-| Toque das chamadas recebidas, em loop até atender        | parcial | `test_incoming`, `test_engine`      | Áudio real não conferido; sem toque com mídia silent                                                                                  |
-| Tom nas teclas do discador (Ajustes > Áudio)             | parcial | `test_incoming`, `test_engine`      | Desligado por padrão; áudio real não conferido                                                                                        |
-| Mídia antecipada: 183 com SDP antes de atender           | feito   | `test_incoming`, `test_engine`      | Ajustes > Áudio; desligada por padrão                                                                                                 |
-| Recusar com 486 (ocupado) ou 480 (indisponível)          | feito   | `test_incoming`, `test_engine`      | Menu ao lado de Recusar                                                                                                               |
-| Várias chamadas ao mesmo tempo                           | feito   | `test_app`                          |                                                                                                                                       |
-| Transferência cega                                       | feito   | `test_diagnostics`                  | Conferida à mão com três contas locais                                                                                                |
-| Transferência assistida                                  | parcial | `test_diagnostics` (comando)        | Sem conferência com três pontas reais                                                                                                 |
-| Conferência                                              | feito   | `test_diagnostics`                  | Mistura local; conferida à mão                                                                                                        |
-| Gravação manual e automática                             | feito   | `test_diagnostics`, `test_settings` | WAV; automática desligada por padrão                                                                                                  |
-| Ouvir a gravação: `<audio>` da página (`media_url`)      | parcial | `test_player`                       | Só na pasta de gravações; em `--web` sem `Range` (buscar em arquivo longo pode falhar); janela nativa (`file://`) sem teste na janela |
-| Dispositivos, ganho, tom de teste, eco, ordem dos codecs | parcial | `test_settings`                     | Áudio real não conferido; sem medidor de nível                                                                                        |
-| Aviso de mudança de rede                                 | parcial |                                     | Manual, por botão                                                                                                                     |
-| Notificação do sistema, bandeja                          | feito   | `desktop.py`                        | No Wayland a bandeja precisa do PyGObject                                                                                             |
-| Sair enquanto a engine para                              | parcial |                                     | A janela não espera a engine; não conferido no Windows                                                                                |
+| Funcionalidade                                           | Estado  | Testes                              | Limitações                                                                             |
+| -------------------------------------------------------- | ------- | ----------------------------------- | -------------------------------------------------------------------------------------- |
+| Telefone flutuante: teclado, contatos, repetir           | feito   | `test_desk`, `test_app`             | Teclado sem as letras sob os números                                                   |
+| Originar, atender, recusar, desligar                     | feito   | `test_engine`, `test_desk`          |                                                                                        |
+| Espera e mudo                                            | feito   | `test_engine`, `test_desk`          |                                                                                        |
+| DTMF                                                     | feito   | `test_desk`, `test_engine`          | O método é da conta (ver Contas)                                                       |
+| Toque das chamadas recebidas, em loop até atender        | parcial | `test_incoming`, `test_engine`      | Sem toque com mídia silent                                                             |
+| Tom nas teclas do discador (Ajustes > Áudio)             | parcial | `test_incoming`, `test_engine`      | Desligado por padrão                                                                   |
+| Mídia antecipada: 183 com SDP antes de atender           | feito   | `test_incoming`, `test_engine`      | Ajustes > Áudio; desligada por padrão                                                  |
+| Recusar com 486 (ocupado) ou 480 (indisponível)          | feito   | `test_incoming`, `test_engine`      | Menu ao lado de Recusar                                                                |
+| Várias chamadas ao mesmo tempo                           | feito   | `test_app`                          |                                                                                        |
+| Transferência cega                                       | feito   | `test_diagnostics`                  |                                                                                        |
+| Transferência assistida                                  | parcial | `test_diagnostics` (comando)        |                                                                                        |
+| Conferência                                              | feito   | `test_diagnostics`                  | Mistura local                                                                          |
+| Gravação manual e automática                             | feito   | `test_diagnostics`, `test_settings` | WAV; automática desligada por padrão                                                   |
+| Ouvir a gravação: `<audio>` da página (`media_url`)      | parcial | `test_player`                       | Só na pasta de gravações; em `--web` sem `Range` (buscar em arquivo longo pode falhar) |
+| Dispositivos, ganho, tom de teste, eco, ordem dos codecs | parcial | `test_settings`                     | Sem medidor de nível                                                                   |
+| Aviso de mudança de rede                                 | parcial |                                     | Manual, por botão                                                                      |
+| Notificação do sistema, bandeja                          | feito   | `desktop.py`                        | No Wayland a bandeja precisa do PyGObject                                              |
+| Sair enquanto a engine para                              | parcial |                                     | A janela não espera a engine                                                           |
 
 ## Início e Histórico
 
@@ -90,7 +87,7 @@ biblioteca). A engine é o simple-phone 0.1.33.
 | Lista por letra, busca, contador                          | feito     | `test_contacts`           |                                                         |
 | Contato aberto: Detalhes, Mensagens, Chamadas             | feito     | `test_contacts`           |                                                         |
 | Vários números com rótulo, conta preferida, notas         | feito     | `test_contacts`           |                                                         |
-| BLF por SUBSCRIBE (livre ou ocupado)                      | feito     | `test_contacts`           | Sem servidor real                                       |
+| BLF por SUBSCRIBE (livre ou ocupado)                      | feito     | `test_contacts`           |                                                         |
 | BLF tocando e em chamada                                  | bloqueado |                           | A engine não repassa o estado do diálogo                |
 | Mensagens SIP no contato, com estado de entrega           | feito     | `test_contacts`           | Teto de 500 por interlocutor                            |
 | Página Mensagens: busca, não lidas, conversa aberta       | feito     | `test_messages`           | Selo de não lidas na barra lateral; corpo em texto puro |
@@ -98,24 +95,24 @@ biblioteca). A engine é o simple-phone 0.1.33.
 | Contato ↔ conversa ↔ Histórico (links)                    | feito     | `test_messages`           | O Histórico filtra só pelo 1º número                    |
 | Importar vCard 2.1, 3.0 e 4.0; CSV do Google e do Outlook | feito     | `test_contacts`           | Pula duplicados                                         |
 | Duplicar contato                                          | parcial   | `test_contacts`           | Abre a cópia sem números: número é único                |
-| Correio de voz (MWI)                                      | parcial   | `test_contacts` (eventos) | Sem servidor real                                       |
+| Correio de voz (MWI)                                      | parcial   | `test_contacts` (eventos) |                                                         |
 | Atalhos Ctrl+N e Ctrl+F em Contatos                       | feito     | `test_commands`           | Valem em qualquer página                                |
 
 ## Scripts
 
-| Funcionalidade                                             | Estado    | Testes            | Limitações                                                                          |
-| ---------------------------------------------------------- | --------- | ----------------- | ----------------------------------------------------------------------------------- |
-| Lista com busca, filtros, fixar, ativo, rodar, última vez  | feito     | `test_automation` |                                                                                     |
-| Editor de fluxo em cartões, blocos, propriedades, desfazer | feito     | `test_automation` |                                                                                     |
-| Arrastar para o fluxo, zoom e organizar                    | bloqueado |                   | O Ardor não tem canvas de nós                                                       |
-| 26 tipos de passo e 10 modelos                             | feito     | `test_automation` |                                                                                     |
-| Gatilhos manual, intervalo, cron e chamada recebida        | feito     | `test_automation` | Só com Ativo ligado                                                                 |
-| Gatilhos "registro" e "depois de" (script ou abertura)     | feito     | `test_voice`      | Uma execução por vez, os outros esperam; cadeia até 5                               |
-| Passos notificar e webhook                                 | feito     | `test_automation` | O webhook falha a etapa se a resposta não for 2xx                                   |
-| Entradas perguntadas ao rodar                              | feito     | `test_automation` |                                                                                     |
-| Resumo por número, gráficos e CSV                          | feito     | `test_automation` |                                                                                     |
-| Ouvir (STT) e falar (TTS), em Ajustes › Voz                | parcial   | `test_voice`      | Extra `voz`; modelo e voz do usuário, nada é baixado; só testado com motores falsos |
-| Limites e destinos autorizados                             | feito     | `test_automation` | Até 100 chamadas por execução                                                       |
+| Funcionalidade                                             | Estado    | Testes            | Limitações                                            |
+| ---------------------------------------------------------- | --------- | ----------------- | ----------------------------------------------------- |
+| Lista com busca, filtros, fixar, ativo, rodar, última vez  | feito     | `test_automation` |                                                       |
+| Editor de fluxo em cartões, blocos, propriedades, desfazer | feito     | `test_automation` |                                                       |
+| Arrastar para o fluxo, zoom e organizar                    | bloqueado |                   | O Ardor não tem canvas de nós                         |
+| 26 tipos de passo e 10 modelos                             | feito     | `test_automation` |                                                       |
+| Gatilhos manual, intervalo, cron e chamada recebida        | feito     | `test_automation` | Só com Ativo ligado                                   |
+| Gatilhos "registro" e "depois de" (script ou abertura)     | feito     | `test_voice`      | Uma execução por vez, os outros esperam; cadeia até 5 |
+| Passos notificar e webhook                                 | feito     | `test_automation` | O webhook falha a etapa se a resposta não for 2xx     |
+| Entradas perguntadas ao rodar                              | feito     | `test_automation` |                                                       |
+| Resumo por número, gráficos e CSV                          | feito     | `test_automation` |                                                       |
+| Ouvir (STT) e falar (TTS), em Ajustes › Voz                | parcial   | `test_voice`      | Extra `voz`; modelo e voz do usuário, nada é baixado  |
+| Limites e destinos autorizados                             | feito     | `test_automation` | Até 100 chamadas por execução                         |
 
 ## Logs e ferramentas
 
@@ -132,7 +129,7 @@ biblioteca). A engine é o simple-phone 0.1.33.
 | Referência de códigos SIP                                               | feito     | `test_tools` |                                                            |
 | Testador do plano de discagem                                           | feito     | `test_tools` |                                                            |
 | DNS A/AAAA, SRV e teste TCP                                             | feito     | `test_tools` | Sem SRV no Windows                                         |
-| Diagnóstico de NAT                                                      | parcial   |              | Precisa de um servidor STUN salvo; sem teste               |
+| Diagnóstico de NAT                                                      | parcial   |              | Precisa de um servidor STUN salvo                          |
 | Editor de mensagens SIP arbitrárias                                     | falta     |              | Fora de propósito: risco de abuso                          |
 
 ## Ajustes
@@ -149,23 +146,23 @@ biblioteca). A engine é o simple-phone 0.1.33.
 
 ## Plataforma
 
-| Funcionalidade                                                                                      | Estado  | Testes                            | Limitações                                                                                                                        |
-| --------------------------------------------------------------------------------------------------- | ------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Menu, barra recolhível, Ctrl+K, atalhos                                                             | feito   | `test_desk`, visual               |                                                                                                                                   |
-| Paleta: páginas, seções de Ajustes, chamada ativa                                                   | feito   | `test_commands`                   | O que se digita sem casar com um comando vira "Ligar para <texto>" (o mesmo caminho do discador)                                  |
-| Atalhos de chamada: atender, desligar, mudo, espera, transferir, rediscar                           | feito   | `test_commands`                   | Agem sobre a chamada ativa; sem chamada, nada                                                                                     |
-| Menus: Arquivo, Exibir, Chamada, Ajuda; Sobre; Reconectar contas                                    | feito   | `test_commands`                   | Tela cheia e Sempre no topo só na janela do app, sem teste na janela                                                              |
-| Janela em Ajustes › Geral: iniciar com o sistema, minimizado, fechar para a bandeja, sempre no topo | parcial | `test_home_cards`, `test_desktop` | Windows só por código, sem teste; macOS não faz; fechar para a bandeja só com a bandeja ativa, sem teste na janela nativa         |
-| Zoom (Ctrl+=, Ctrl+-, Ctrl+0)                                                                       | feito   | `test_commands`                   | Anda pelas escalas do painel Aparência: 90, 100, 110, 125                                                                         |
-| Idiomas: mecanismo e catálogos                                                                      | parcial | `test_i18n`                       | Inglês é o padrão; textos fixos do Ardor (rodapé da paleta, cores base) ainda em inglês no pt-BR; vale na próxima abertura        |
-| Instância única                                                                                     | feito   | `test_units`                      |                                                                                                                                   |
-| `sip:` e `tel:` pela linha de comando                                                               | feito   | `test_units`, `test_diagnostics`  | Só preenche o discador                                                                                                            |
-| Senhas no cofre do sistema                                                                          | feito   | `test_app`, `test_units`          | Cofre real sem teste automático                                                                                                   |
-| Atalhos globais: atender, desligar, mostrar a janela (Ajustes > Geral)                              | parcial | `test_desktop`                    | Desligados por padrão; não no Wayland; usa o pynput; nunca testados com outro app em foco                                         |
-| IA opcional                                                                                         | falta   |                                   | Não começada                                                                                                                      |
-| Release por tag (workflow `publish`)                                                                | parcial |                                   | Conferido numa execução de teste; a primeira release de verdade é a 0.0.13                                                        |
-| Instalador de Windows (.msi, Briefcase)                                                             | parcial |                                   | Gerado no GitHub; nunca instalado nem aberto num Windows; não abre o app depois de instalar; sem assinatura (o SmartScreen avisa) |
-| Zip portátil de Windows                                                                             | parcial |                                   | Gerado no GitHub; nunca rodado num Windows; sem assinatura                                                                        |
-| Aviso de versão nova, "Verificar agora" e Ajuda > Verificar atualizações                            | feito   | `test_updates`                    | Aviso desligado por padrão; só avisa e abre a página, não instala                                                                 |
-| AppImage de Linux (`packaging/appimage.sh`)                                                         | parcial |                                   | Nunca gerado no GitHub nem rodado em outra máquina; só a pasta desempacotada abriu aqui                                           |
-| AUR                                                                                                 | falta   |                                   |                                                                                                                                   |
+| Funcionalidade                                                                                      | Estado  | Testes                            | Limitações                                                                                                                 |
+| --------------------------------------------------------------------------------------------------- | ------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Menu, barra recolhível, Ctrl+K, atalhos                                                             | feito   | `test_desk`, visual               |                                                                                                                            |
+| Paleta: páginas, seções de Ajustes, chamada ativa                                                   | feito   | `test_commands`                   | O que se digita sem casar com um comando vira "Ligar para <texto>" (o mesmo caminho do discador)                           |
+| Atalhos de chamada: atender, desligar, mudo, espera, transferir, rediscar                           | feito   | `test_commands`                   | Agem sobre a chamada ativa; sem chamada, nada                                                                              |
+| Menus: Arquivo, Exibir, Chamada, Ajuda; Sobre; Reconectar contas                                    | feito   | `test_commands`                   | Tela cheia e Sempre no topo só na janela do app                                                                            |
+| Janela em Ajustes › Geral: iniciar com o sistema, minimizado, fechar para a bandeja, sempre no topo | parcial | `test_home_cards`, `test_desktop` | O macOS não faz; fechar para a bandeja só com a bandeja ativa                                                              |
+| Zoom (Ctrl+=, Ctrl+-, Ctrl+0)                                                                       | feito   | `test_commands`                   | Anda pelas escalas do painel Aparência: 90, 100, 110, 125                                                                  |
+| Idiomas: mecanismo e catálogos                                                                      | parcial | `test_i18n`                       | Inglês é o padrão; textos fixos do Ardor (rodapé da paleta, cores base) ainda em inglês no pt-BR; vale na próxima abertura |
+| Instância única                                                                                     | feito   | `test_units`                      |                                                                                                                            |
+| `sip:` e `tel:` pela linha de comando                                                               | feito   | `test_units`, `test_diagnostics`  | Só preenche o discador                                                                                                     |
+| Senhas no cofre do sistema                                                                          | feito   | `test_app`, `test_units`          |                                                                                                                            |
+| Atalhos globais: atender, desligar, mostrar a janela (Ajustes > Geral)                              | parcial | `test_desktop`                    | Desligados por padrão; não no Wayland; usa o pynput                                                                        |
+| IA opcional                                                                                         | falta   |                                   | Não começada                                                                                                               |
+| Release por tag (workflow `publish`)                                                                | parcial |                                   |                                                                                                                            |
+| Instalador de Windows (.msi, Briefcase)                                                             | parcial |                                   | Não abre o app depois de instalar; sem assinatura (o SmartScreen avisa)                                                    |
+| Zip portátil de Windows                                                                             | parcial |                                   | Sem assinatura                                                                                                             |
+| Aviso de versão nova, "Verificar agora" e Ajuda > Verificar atualizações                            | feito   | `test_updates`                    | Aviso desligado por padrão; só avisa e abre a página, não instala                                                          |
+| AppImage de Linux (`packaging/appimage.sh`)                                                         | parcial |                                   |                                                                                                                            |
+| AUR                                                                                                 | falta   |                                   |                                                                                                                            |

@@ -45,8 +45,7 @@ As decisões maiores estão em [adr/](adr/).
 - `ardor-worker`: a thread de eventos do Ardor. Um timer de 100 ms (`Sonare.pump`) esvazia a fila da engine
   e aplica os eventos ao estado. Várias atualizações no mesmo intervalo viram uma renderização.
 - O SQLite é usado só pela `ardor-worker`.
-- Ao sair, o handler de fechar não espera a engine. O `main()` a para depois que a janela some. Não conferido
-  no Windows.
+- Ao sair, o handler de fechar não espera a engine. O `main()` a para depois que a janela some.
 
 ## Decisões
 

@@ -45,8 +45,7 @@ decisions are in [adr/](adr/).
 - `ardor-worker`: the Ardor event thread. A 100 ms timer (`Sonare.pump`) empties the engine queue and applies
   the events to the state. Updates in the same interval become one render.
 - SQLite is used only by `ardor-worker`.
-- On quit the close handler does not wait for the engine. `main()` stops it after the window is gone. Not
-  checked on Windows.
+- On quit the close handler does not wait for the engine. `main()` stops it after the window is gone.
 
 ## Decisions
 

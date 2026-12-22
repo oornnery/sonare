@@ -55,4 +55,3 @@ Claro, escuro ou o do sistema; Ajustes › Aparência muda cor base, destaque, r
 
 - Os componentes do Ardor trazem foco visível, papéis ARIA e navegação por teclado.
 - Estado nunca é só cor: há sempre texto ao lado do ponto colorido.
-- Não conferido: leitor de tela e contraste medido.

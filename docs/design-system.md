@@ -54,4 +54,3 @@ Light, dark, or the system's. Settings › Appearance changes base color, accent
 
 - Ardor components have visible focus, ARIA roles and keyboard navigation.
 - State is never shown by color alone. Colored dots always have text next to them.
-- Not checked: screen reader and measured contrast.

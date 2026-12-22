@@ -48,7 +48,7 @@ Claro, escuro ou o do sistema, com um tom de base e uma cor de destaque.
 | **Escuro, verde**                       | **Escuro, laranja**                      |
 | ![Scripts](../images/scripts-green.png) | ![Contas](../images/accounts-orange.png) |
 
-O que está pronto, parcial ou sem teste: [feature-matrix.md](feature-matrix.md).
+O que está pronto e o que falta: [feature-matrix.md](feature-matrix.md).
 
 ## Privacidade
 

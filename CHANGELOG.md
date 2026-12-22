@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.19
+
+- The app name in the sidebar shows a small arrows icon: it opens the menu.
+- Docs: notes about what was not tested are gone; open tasks are in the issues.
+
 ## 0.0.18
 
 - The dependency audit ignores CVE-2026-137940 (Pillow `ImageMath`): no fixed Pillow exists and

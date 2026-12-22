@@ -192,8 +192,7 @@ These take effect at once, without Save, and are kept on this computer.
   notification, and Answer bring the window back. "Quit" in the tray really closes it.
 - **Always on top**: the same item as in the View menu. It is now kept and reapplied on opening.
 
-Without "Close to tray", closing the window quits Sonare. The window closes at once; the SIP engine stops after it
-(not checked on Windows).
+Without "Close to tray", closing the window quits Sonare. The window closes at once; the SIP engine stops after it.
 
 - **Global shortcuts**: off by default. Ctrl+Alt+A answers, Ctrl+Alt+H hangs up and Ctrl+Alt+S shows the window, from
   any app. Not available on Wayland. They use `pynput`.

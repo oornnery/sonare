@@ -4,7 +4,7 @@
 uv run task check
 ```
 
-626 tests in 0.0.18.
+626 tests in 0.0.19.
 
 ## Layers
 
@@ -33,10 +33,3 @@ The fake engine (`tests/conftest.py`) records the commands the interface sends a
 Three local accounts in one process, with no server and no audio: call answered with DTMF, hold, mute and
 recording; refusal (486); cancellation by the caller (487); MESSAGE delivered; OPTIONS; blind transfer;
 conference of two calls.
-
-## Not covered by the tests
-
-- Real audio (microphone and speaker). The test media is silent.
-- Registration, authentication and NAT against a real SIP server.
-- Windows and macOS.
-- The real system keyring.

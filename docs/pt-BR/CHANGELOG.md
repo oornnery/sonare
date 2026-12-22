@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.19
+
+- O nome do app na barra lateral ganhou um ícone de setas: ele abre o menu.
+- Docs: saíram as notas sobre o que não foi testado; as tarefas abertas estão nas issues.
+
 ## 0.0.18
 
 - A auditoria de dependências ignora o CVE-2026-137940 (`ImageMath` do Pillow): não há Pillow
