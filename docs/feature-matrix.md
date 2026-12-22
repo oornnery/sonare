@@ -46,7 +46,7 @@ library). The engine is simple-phone 0.1.34.
 | Decline with 486 (busy) or 480 (unavailable)              | done    | `test_incoming`, `test_engine`      | Menu next to Decline                                                                        |
 | Several calls at the same time                            | done    | `test_app`                          |                                                                                             |
 | Blind transfer                                            | done    | `test_diagnostics`                  |                                                                                             |
-| Attended transfer                                         | partial | `test_diagnostics` (command)        |                                                                                             |
+| Attended transfer                                         | partial | `test_diagnostics`, `test_engine`   | Works for who transfers; the other two sides do not see their new call                      |
 | Conference                                                | done    | `test_diagnostics`                  | Local mix                                                                                   |
 | Manual and automatic recording                            | done    | `test_diagnostics`, `test_settings` | WAV; automatic off by default                                                               |
 | Listen to a recording: the page's `<audio>` (`media_url`) | partial | `test_player`                       | Only in the recordings folder; in `--web` without `Range` (seeking in a long file may fail) |

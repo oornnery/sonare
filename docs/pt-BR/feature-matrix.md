@@ -46,7 +46,7 @@ biblioteca). A engine é o simple-phone 0.1.34.
 | Recusar com 486 (ocupado) ou 480 (indisponível)          | feito   | `test_incoming`, `test_engine`      | Menu ao lado de Recusar                                                                |
 | Várias chamadas ao mesmo tempo                           | feito   | `test_app`                          |                                                                                        |
 | Transferência cega                                       | feito   | `test_diagnostics`                  |                                                                                        |
-| Transferência assistida                                  | parcial | `test_diagnostics` (comando)        |                                                                                        |
+| Transferência assistida                                  | parcial | `test_diagnostics`, `test_engine`   | Funciona para quem transfere; os outros dois lados não veem a chamada nova             |
 | Conferência                                              | feito   | `test_diagnostics`                  | Mistura local                                                                          |
 | Gravação manual e automática                             | feito   | `test_diagnostics`, `test_settings` | WAV; automática desligada por padrão                                                   |
 | Ouvir a gravação: `<audio>` da página (`media_url`)      | parcial | `test_player`                       | Só na pasta de gravações; em `--web` sem `Range` (buscar em arquivo longo pode falhar) |

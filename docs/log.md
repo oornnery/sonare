@@ -1,5 +1,22 @@
 # Work log
 
+## 2026-12-22 · issues 21 and 28
+
+- Did: `packaging/aur/PKGBUILD` for `sonare-bin`, which installs the release AppImage, the desktop
+  entry and the icon. Why: the dependencies are not in the Arch repositories, so nothing is built.
+- Checked: `makepkg -f --nodeps` builds the package with the four files in place; `pip-audit`
+  without the exception still reports Pillow 13.0.0 with no fixed version.
+- Left: publishing to the AUR (needs the owner's AUR account); the hash and `pkgver` change by
+  hand on each release.
+
+## 2026-12-22 · issue 10: attended transfer with three local accounts
+
+- Did: `test_attended_transfer_takes_who_transferred_out_of_both_calls`, on the real engine.
+- Checked: on the wire the transfer completes (REFER, INVITE with Replaces, BYE to who transferred).
+- Bug: the new call of the transferred party and of the target has no `Call` in simple-phone
+  0.1.34, so Sonare shows nothing and cannot hang it up → asked simple-phone for it.
+- Left: issue 10 stays open until that version is in.
+
 ## 2026-12-22 · 0.0.24: issues 16 and 18
 
 - Did: `Account.amd` and `Account.rtt` (off by default) go to simple-phone as `amd=` and `text=`.
