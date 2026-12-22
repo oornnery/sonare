@@ -1,5 +1,16 @@
 # Work log
 
+## 2026-12-22 · 0.0.26: issues 37 and 38
+
+- Did: `diagnostics/capture.py` reads `.pcap` and `.pcapng`, UDP and TCP (segments joined by
+  Content-Length, bytes sent again dropped), IPv4 and IPv6; the text parser stays in `trace.py`.
+- Did: History > Compare (`diagnostics/compare.py`, `ui/history_compare.py`): a table of what
+  differs and both ladders; `ladder()` takes a key prefix so two fit on one screen.
+- Checked: `task check`. A pcapng made by `editcap` from Sonare's own export read back the same
+  four messages; `tshark` read the pcapng the TCP test builds. In the app, in web mode: two seeded
+  calls compared, the differing rows stood out.
+- Left: issues 35 and 36 were sent to the simple-phone session; they wait for it.
+
 ## 2026-12-22 · 0.0.25: diagnostic tools
 
 - Did: call findings (`diagnostics/findings.py`), trace import from text and `.pcap`

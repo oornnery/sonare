@@ -26,6 +26,9 @@ class DiagState(State):
     record: CallRecord | None = None
     sip: tuple[SipMsg, ...] = ()  # the trace of the open history call
     rtp: tuple[RtpSample, ...] = ()
+    other: str = ''  # the history id of the call compared with the open one
+    other_record: CallRecord | None = None
+    other_sip: tuple[SipMsg, ...] = ()
     message: int = -1  # the message chosen on the ladder
     tab: str = 'ladder'
     note: Field = Field()  # notes and tags of the open history call
@@ -49,6 +52,13 @@ class DiagState(State):
     def choose(self, selected: str) -> None:
         self.selected, self.message = selected, -1
         self.note, self.note_tags = Field(), Field()
+        self.other, self.other_record, self.other_sip = '', None, ()
+
+    def compare_with(self, call_id: str) -> None:
+        store = rt().store
+        record = next((r for r in store.calls(limit=100_000) if str(r.id) == call_id), None)
+        self.other, self.other_record = (call_id, record) if record else ('', None)
+        self.other_sip = store.trace(record.id)[0] if record else ()
 
     def open_live(self, call_id: str) -> None:
         self.choose(call_id)

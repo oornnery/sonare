@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.26
+
+- History: new **Compare** tab on an ended call. Choose another call and see both ladders side by
+  side, with a table of what differs.
+- Tools > Trace: opens `.pcapng` too, and reads SIP over TCP and over IPv6.
+
 ## 0.0.25
 
 - History: an ended call exports its SIP messages as a `.pcap` that Wireshark opens. It holds what

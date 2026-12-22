@@ -91,6 +91,7 @@ def ladder(
     lines: Sequence[Line],
     messages: Sequence[SipMsg],
     parties: tuple[tuple[str, str], tuple[str, str]],
+    prefix: str = '',  # a second ladder on the same screen needs its own keys
 ):
     # two lanes, as in a softphone: this side and the other (first pair; the rest go in the label)
     peers = list(dict.fromkeys(m.peer for m in messages))
@@ -102,7 +103,7 @@ def ladder(
         t'<span class="ladder-who" style={ {"left": c} }><b>{name}</b><small>{addr}</small></span>'
         for c, (name, addr) in zip(center, ends, strict=True)
     ]
-    with Column(gap=0, key='ladder'):
+    with Column(gap=0, key=f'{prefix}ladder'):
         yield Html(
             t'<div class="trace-head ladder-head"><span></span>'
             t'<div class="ladder-lanes">{heads}</div></div>'
@@ -134,15 +135,15 @@ def ladder(
                 t'<div class="ladder-lanes">{marks}<div class={arrow} style={place}>'
                 t'<span class="ladder-label">{line.label}<small>{notes}</small></span></div></div>'
             )
-            key = f'sip-{line.index}' if m else f'line-{n}'
-            if line.index is None:
+            key = f'{prefix}sip-{line.index}' if m else f'{prefix}line-{n}'
+            if line.index is None or prefix:  # the second ladder only shows, it does not choose
                 row = Html(t'<div class={classes}>{inner}</div>', key=key)
             else:
                 row = Html(
                     t'<div class={classes} onclick={DiagState.select_message}>{inner}</div>',
                     key=key,
                 )
-            if line.index is not None:
+            if line.index is not None and not prefix:
                 for name in list(row.events):  # the click carries the message index
                     row.on(name, DiagState.select_message, line.index)
             yield row

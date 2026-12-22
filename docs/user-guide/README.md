@@ -155,7 +155,10 @@ says so ("use Python 3.14").
 - **Network** (a tab in Tools): DNS and TCP; **Test TLS** shows the certificate or why it was refused;
   **Test NAT** asks a STUN server you type how it sees this machine.
 - **Trace** (a tab in Tools): paste SIP messages from sngrep, ngrep or an Asterisk log, or open a `.pcap`
-  (classic format, SIP over UDP and IPv4), and see the ladder and what stands out. Nothing leaves this machine.
+  or `.pcapng` (SIP over UDP or TCP, not TLS), and see the ladder and what stands out. Nothing leaves this
+  machine.
+- **Compare** (a tab of an ended call in History): choose another call and see both ladders side by side,
+  with a table of what differs: the answer, the messages, timings, codecs, media address and headers.
 - **Calculators** (a tab in Tools): bandwidth per codec and a table of all codecs, trunks for a load (Erlang B),
   MOS for a given delay, jitter and loss, SIP retransmission timers, the digest response of a 401 or 407, and
   subnets.

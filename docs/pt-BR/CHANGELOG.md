@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.26
+
+- Histórico: nova aba **Comparar** em uma chamada encerrada. Escolha outra chamada e veja as duas
+  ladders lado a lado, com uma tabela do que difere.
+- Ferramentas > Trace: abre `.pcapng` também, e lê SIP sobre TCP e sobre IPv6.
+
 ## 0.0.25
 
 - Histórico: uma chamada encerrada exporta as mensagens SIP como um `.pcap` que o Wireshark abre.

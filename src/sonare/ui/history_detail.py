@@ -38,6 +38,7 @@ from sonare.fmt import clock, party
 from sonare.i18n import t
 from sonare.runtime import rt
 from sonare.state import Sonare
+from sonare.ui.history_compare import compare_tab
 from sonare.ui.history_notes import notes_tab
 from sonare.ui.history_stats import metrics_row
 from sonare.ui.history_summary import summary_text
@@ -59,6 +60,7 @@ TABS = [
     ('rtp', t('RTP report')),
     ('notes', t('Notes')),
 ]
+COMPARE = ('compare', t('Compare'))  # only a call from history has another to stand beside
 
 
 @dataclass(frozen=True)
@@ -342,7 +344,8 @@ def parties(s: Sonare, x: Shown) -> tuple[tuple[str, str], tuple[str, str]]:
 def detail(s: Sonare, x: Shown):
     d = s.diag
     with Element('div', classes='trace-tabs'):
-        yield Tabs(value=DiagState.tab, tabs=TABS, key='trace-tab')
+        tabs = [*TABS, COMPARE] if x.record and not x.call else TABS
+        yield Tabs(value=DiagState.tab, tabs=tabs, key='trace-tab')
         if d.tab == 'ladder':
             yield Html(
                 t'<span class="legend"><span><i class="lg"></i>SIP</span>'
@@ -356,6 +359,8 @@ def detail(s: Sonare, x: Shown):
             yield from diag.rtp(x.rtp)
     elif d.tab == 'log':
         yield from call_log(x.sip, x.record)
+    elif d.tab == 'compare' and x.record:
+        yield from compare_tab(s, x.record, x.sip)
     elif not x.sip:
         yield Text(t('No SIP messages for this call.'), size='sm', muted=True)
     else:

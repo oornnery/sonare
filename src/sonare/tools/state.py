@@ -10,7 +10,7 @@ from uuid import uuid4
 
 from ardor import Field, State, background, open_file, toast
 
-from sonare.diagnostics import trace
+from sonare.diagnostics import capture
 from sonare.i18n import t
 from sonare.runtime import rt
 from sonare.telephony.models import DIRECT, CommandFailed, RequestResult
@@ -187,17 +187,17 @@ class ToolsState(State):
     # ------------------------------------------------------------ trace
 
     def open_trace(self) -> None:
-        open_file(ToolsState.trace_opened, types=('PCAP (*.pcap)',))
+        open_file(ToolsState.trace_opened, types=('PCAP (*.pcap *.pcapng *.cap)',))
 
     def trace_opened(self, paths: str | tuple[str, ...]) -> None:
         path = Path(paths[0] if isinstance(paths, tuple) else paths)
         try:
-            found = trace.parse_pcap(path.read_bytes())
+            found = capture.parse_pcap(path.read_bytes())
         except (OSError, ValueError) as exc:
             toast(t('Could not open'), description=str(exc), tone='destructive')
             return
         if not found:
-            toast(t('No SIP over UDP in this file'), tone='warning')
+            toast(t('No SIP in this file'), tone='warning')
             return
         self.trace_file, self.trace_name = found, path.name
 

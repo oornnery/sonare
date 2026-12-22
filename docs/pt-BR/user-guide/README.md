@@ -161,8 +161,11 @@ não instala nenhum: o aviso diz isso ("use o Python 3.14").
 - **Rede** (uma aba de Ferramentas): DNS e TCP; **Testar TLS** mostra o certificado ou por que foi recusado;
   **Testar NAT** pergunta a um servidor STUN que você digita como ele vê esta máquina.
 - **Trace** (uma aba de Ferramentas): cole mensagens SIP do sngrep, do ngrep ou de um log do Asterisk, ou abra
-  um `.pcap` (formato clássico, SIP sobre UDP e IPv4), e veja a ladder e o que chama atenção. Nada sai desta
-  máquina.
+  um `.pcap` ou `.pcapng` (SIP sobre UDP ou TCP, não TLS), e veja a ladder e o que chama atenção. Nada sai
+  desta máquina.
+- **Comparar** (uma aba de uma chamada encerrada no Histórico): escolha outra chamada e veja as duas ladders
+  lado a lado, com uma tabela do que difere: a resposta, as mensagens, tempos, codecs, endereço de mídia e
+  cabeçalhos.
 - **Calculadoras** (uma aba de Ferramentas): banda por codec e uma tabela de todos os codecs, troncos para uma
   carga (Erlang B), MOS para um atraso, jitter e perda, timers de retransmissão SIP, a resposta digest de um
   401 ou 407 e sub-redes.
