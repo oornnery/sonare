@@ -55,6 +55,8 @@ class AccountForm(State):
     ice: bool = False
     accept_transfers: bool = True
     follow_redirects: bool = False
+    amd: bool = False
+    rtt: bool = False
     mwi: bool = False
     busy_if_in_call: bool = False
     dnd: bool = False
@@ -98,7 +100,7 @@ def rule_of(form: RuleForm) -> DialRule:
 _SAME = (
     'kind', 'enabled', 'srtp', 'prack', 'session_timer', 'ice', 'accept_transfers',
     'follow_redirects', 'mwi', 'busy_if_in_call', 'dnd', 'monitor', 'auto_answer', 'dtmf',
-    'ringtone',
+    'ringtone', 'amd', 'rtt',
 )  # fmt: skip
 _TEXT = ('label', 'description', 'server', 'domain', 'proxy', 'user', 'auth_user', 'display_name')
 _TEXT += ('prefix', 'suffix', 'dialplan')

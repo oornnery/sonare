@@ -59,12 +59,12 @@ The folder holds `sonare.db` (accounts without passwords, history, contacts, mes
 A `vX.Y.Z` tag runs the `publish` workflow. It checks the project, builds the files below and opens a
 GitHub Release with them and `SHA256SUMS`.
 
-| File                | What it is                                                                          |
-| ------------------- | ----------------------------------------------------------------------------------- |
-| `.msi`              | Windows installer (Briefcase). It does not open the app after installing            |
-| `.zip`              | Portable Windows build: unzip and run                                               |
-| `.AppImage`         | Linux: a standalone Python with Sonare installed, packed with appimagetool          |
-| wheel and sdist     | From `uv build`                                                                     |
+| File            | What it is                                                                 |
+| --------------- | -------------------------------------------------------------------------- |
+| `.msi`          | Windows installer (Briefcase). Its last page offers to open Sonare         |
+| `.zip`          | Portable Windows build: unzip and run                                      |
+| `.AppImage`     | Linux: a standalone Python with Sonare installed, packed with appimagetool |
+| wheel and sdist | From `uv build`                                                            |
 
 Nothing is signed. Windows SmartScreen warns: choose "More info", then "Run anyway".
 

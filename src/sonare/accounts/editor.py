@@ -68,6 +68,16 @@ FEATURES = (
         t('Follow 3xx redirect'),
         t('Calls the destination of a 302 on its own.'),
     ),
+    (
+        'amd',
+        t('Detect who answered (AMD)'),
+        t('Made calls: human, machine or voicemail, shown in Logs.'),
+    ),
+    (
+        'rtt',
+        t('Real-time text (RTT)'),
+        t('Offers a text stream; what arrives is shown in Logs when the call ends.'),
+    ),
     ('mwi', t('Voicemail (MWI)'), t('Voicemail notice.')),
     (
         'busy_if_in_call',

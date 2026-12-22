@@ -67,6 +67,7 @@ PASSWORD_REF = re.compile(r'\$\{[A-Za-z_][\w.-]*\}')
 BUSY_HERE = 486
 EARLY_MEDIA = 183
 NATIVE_LOG = 2  # PJSIP's own log: errors and warnings only
+MAX_RTT_LOG = 2000  # characters of received real-time text kept in the log line
 _NATIVE_PREFIX = re.compile(r'^[\d:.]+\s+\S+\s+\.*')  # time, source file, depth dots
 # only the address text shown on the account; the real bind is Settings > Network
 ANY_INTERFACE = '0.0.0.0'  # noqa: S104  # nosec B104
@@ -371,6 +372,8 @@ class SipEngine:
                 mwi=account.mwi,
                 accept_transfers=account.accept_transfers,
                 follow_redirects=account.follow_redirects,
+                amd=account.amd,
+                text=account.rtt,
                 **({'local_port': account.local_port} if account.local_port else {}),
                 # the REGISTER is requested below: the account stays open even if it fails
                 auto_register=False,
@@ -609,6 +612,9 @@ class SipEngine:
                 put(RtpSeen(call.ref, _rtp(event.at, event.stats)))
             case Call.Dtmf():
                 put(DtmfSeen(call.ref, event.digit))
+            case Call.Amd():  # only on accounts with AMD on
+                verdict = f'{event.amd.result} ({event.amd.reason})'
+                put(LogSeen('info', 'call', f'AMD: {verdict} on {call.remote_uri}'))
             case Call.TransferStatus():
                 put(
                     TransferProgress(call.ref, event.code, event.reason, event.final, event.success)
@@ -664,6 +670,9 @@ class SipEngine:
         self._drop(call.ref, 'ring', 'auto')
         self._recording.pop(call.ref, None)
         recording = self._recorded.pop(call.ref, '')
+        if call.text_received:  # RTT: one line when the call ends, not one per character
+            text = call.text_received[:MAX_RTT_LOG]
+            self.events.put(LogSeen('info', 'call', f'RTT from {call.remote_uri}: {text}'))
         self.events.put(
             CallEnded(
                 CallRecord(

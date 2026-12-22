@@ -1,6 +1,6 @@
 [project]
 name = "sonare"
-version = "0.0.23"
+version = "0.0.24"
 description = "Softphone SIP desktop com diagnóstico de chamadas"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -98,3 +98,4 @@ icon = "packaging/sonare"
 [tool.briefcase.app.sonare.windows]
 # pywebview needs proxy-tools, published only as source (pure Python); Briefcase asks for wheels only
 requirement_installer_args = ["--no-binary", "proxy-tools"]
+installer_completion_launch_app = true  # "Launch Sonare" on the installer's last page, checked

@@ -68,6 +68,21 @@ def test_bell_turns_dnd_on_for_one_account_and_the_menu_for_all(desk) -> None:
     assert not desk.store.accounts()[0].dnd
 
 
+def test_amd_and_rtt_are_off_until_turned_on_in_the_account(desk) -> None:
+    account = add(desk)
+    assert (account.amd, account.rtt) == (False, False)
+
+    desk.ui.click(f'edit-{account.id}')
+    desk.ui.change('f-amd', True)
+    desk.ui.change('f-rtt', True)
+    desk.ui.click('f-save')
+
+    saved = desk.store.accounts()[0]
+    assert (saved.amd, saved.rtt) == (True, True)
+    action, reopened, _password = desk.engine.commands[-1]
+    assert (action, reopened.amd, reopened.rtt) == ('open account', True, True)
+
+
 def test_busy_if_in_call_rejects_the_second_incoming_call(desk) -> None:
     account = add(desk)
     desk.ui.click(f'edit-{account.id}')
