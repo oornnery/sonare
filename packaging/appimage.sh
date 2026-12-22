@@ -15,7 +15,10 @@ mkdir -p "$appdir" dist
 uv python install "$PYTHON_VERSION"
 # -L: uv keeps the interpreter behind a symlink; the copy must be the real tree
 cp -aL "$(dirname "$(dirname "$(uv python find --managed-python "$PYTHON_VERSION")")")" "$appdir/python"
-uv pip install --python "$appdir/python/bin/python3" --break-system-packages --no-cache .
+# the versions the tests ran on: the lock, not whatever is newest today
+uv export --frozen --no-dev --no-emit-project --no-hashes -o "$build/requirements.txt" >/dev/null
+uv pip install --python "$appdir/python/bin/python3" --break-system-packages --no-cache -r "$build/requirements.txt"
+uv pip install --python "$appdir/python/bin/python3" --break-system-packages --no-cache --no-deps .
 
 cp packaging/sonare.desktop "$appdir/sonare.desktop"
 cp packaging/sonare-256.png "$appdir/sonare.png"

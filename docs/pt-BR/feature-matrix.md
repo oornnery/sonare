@@ -1,12 +1,12 @@
 # Matriz de funcionalidades
 
-Estado em 0.0.16.
+Estado em 0.0.17.
 
 **Plataformas**: tudo abaixo foi testado só em Linux. Windows x86_64 e macOS arm64 têm wheel do
 simple-phone e do PySide6, mas nenhum teste.
 
 Estados: **feito** (com teste automático), **parcial**, **falta**, **bloqueado** (depende de outra
-biblioteca). A engine é o simple-phone 0.1.32.
+biblioteca). A engine é o simple-phone 0.1.33.
 
 ## Contas
 

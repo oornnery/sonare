@@ -31,6 +31,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+      - name: Versions from the lock, as constraints for the installer
+        shell: bash
+        run: |
+          uv export --frozen --no-dev --no-emit-project --no-hashes -o constraints.txt
+          echo "PIP_CONSTRAINT=$(cygpath -w "$PWD/constraints.txt")" >> "$GITHUB_ENV"
       - name: MSI installer
         run: uvx --python 3.14 briefcase package windows -p msi --no-input
       - name: Portable zip (runs without installing)
