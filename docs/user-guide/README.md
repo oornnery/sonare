@@ -51,7 +51,8 @@ Yesterday, 7 days, 30 days (these count today), or "Dates…" for a start and en
 
 On the right, the chosen call: timer, codec, MOS, jitter, RTT, loss, PDD and "Ended by". Controls: Mute, Hold, Keypad,
 Transfer, Hang up and "…". Tabs: SIP Ladder, Log, RTP Report and Notes. An ended call has "Call again" and its
-recording, if there is one.
+recording, if there is one. Its "…" exports the ladder, the SIP messages, a `.pcap` and the report, all without
+credentials. The `.pcap` opens in Wireshark and holds only the SIP messages Sonare saw, not the audio.
 
 - **PDD** (post-dial delay): time from the INVITE sent to the first 180 or 183. Only on calls made. "—" if the call
   did not ring on the other side, or was received.

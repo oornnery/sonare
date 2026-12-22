@@ -320,7 +320,7 @@ def media(s: Sonare):
                 AccountForm.srtp,
                 SRTP,
                 label='SRTP',
-                description=t('Encrypts the audio. Both sides must accept.'),
+                description=t('Encrypts the audio. Needs TLS transport; both sides must accept.'),
             )
         yield Switch(
             AccountForm.ice,

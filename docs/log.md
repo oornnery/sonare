@@ -1,5 +1,14 @@
 # Work log
 
+## 2026-12-22 · 0.0.25: issues 19 and 7
+
+- Did: `diagnostics/pcap.py` writes the SIP messages of a call as a `.pcap` (IPv4 and UDP headers
+  made here, credentials out). Why: a real capture needs privilege (ADR 0003); this needs nothing.
+- Did: the SRTP help says it needs TLS; `local_address` moved to `diagnostics/export.py`.
+- Checked: `task check`; `tshark -r` reads the file as SIP (INVITE, 180, 200); on the real engine
+  a call with SRTP and no TLS is refused before any INVITE leaves.
+- Left: issue 7 still needs a PBX with TLS; issue 20 waits for the choice of an encryption library.
+
 ## 2026-12-22 · issues 21 and 28
 
 - Did: `packaging/aur/PKGBUILD` for `sonare-bin`, which installs the release AppImage, the desktop

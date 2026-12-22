@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.25
+
+- History: an ended call exports its SIP messages as a `.pcap` that Wireshark opens. It holds what
+  Sonare saw, without credentials; it is not a network capture.
+- Accounts: the SRTP help says it needs TLS transport. Without TLS the call is refused.
+- `packaging/aur/PKGBUILD` for an AUR package that installs the AppImage.
+
 ## 0.0.24
 
 - Accounts: two new options, off by default. **Detect who answered (AMD)** writes the verdict of a

@@ -29,6 +29,15 @@ def sanitize(text: str) -> str:
     return _PASSWORD.sub(r'\1:[oculto]@', text)
 
 
+def local_address(messages: Sequence[SipMsg]) -> str:
+    """This side's address: the Via of the first request that left here."""
+    for m in messages:
+        found = re.search(r'^Via:\s*SIP/2\.0/\w+\s+([^;\s,]+)', m.raw, re.MULTILINE | re.IGNORECASE)
+        if m.outgoing and found is not None:
+            return str(found.group(1))
+    return ''
+
+
 def stamp(at: float) -> str:
     return time.strftime('%H:%M:%S', time.localtime(at)) + f'.{int(at % 1 * 1000):03d}'
 

@@ -52,7 +52,9 @@ período e direção. O período tem Tudo (o padrão), Hoje, Ontem, 7 dias e 30 
 hoje, e "Datas…", com início e fim. As chamadas em andamento ficam no topo. À direita, a
 chamada escolhida: cronômetro, codec, MOS, jitter, RTT, perda, PDD e "Encerrada por", os controles
 (Mudo, Espera, Teclado, Transferir, Desligar e o "…") e as abas Ladder SIP, Log, Relatório RTP e
-Notas. Chamada encerrada tem "Ligar de novo" e, se houver, a gravação.
+Notas. Chamada encerrada tem "Ligar de novo" e, se houver, a gravação. O "…" dela exporta a ladder, as
+mensagens SIP, um `.pcap` e o relatório, tudo sem credenciais. O `.pcap` abre no Wireshark e traz só as
+mensagens SIP que o Sonare viu, não o áudio.
 
 - **PDD** (post-dial delay): o tempo do INVITE enviado ao primeiro 180 ou 183, só nas chamadas feitas.
   "—" se a chamada não tocou do outro lado ou foi recebida.

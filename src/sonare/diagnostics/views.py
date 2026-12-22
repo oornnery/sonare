@@ -5,7 +5,6 @@ History uses them both for the call in progress and the ended one.
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -85,15 +84,6 @@ def trace_lines(
         lines.append(Line(samples[-1].at, t('RTP end'), False, 'rtp', 'rtp'))
     lines += [Line(at, f'DTMF {d}', sent, 'dtmf', 'dtmf') for at, d, sent in digits]
     return sorted(lines, key=lambda line: line.at)
-
-
-def local_address(messages: Sequence[SipMsg]) -> str:
-    """This side's address: the Via of the first request that left here."""
-    for m in messages:
-        found = re.search(r'^Via:\s*SIP/2\.0/\w+\s+([^;\s,]+)', m.raw, re.MULTILINE | re.IGNORECASE)
-        if m.outgoing and found is not None:
-            return str(found.group(1))
-    return ''
 
 
 def ladder(

@@ -4,7 +4,7 @@
 uv run task check
 ```
 
-636 tests in 0.0.24.
+639 tests in 0.0.25.
 
 ## Layers
 

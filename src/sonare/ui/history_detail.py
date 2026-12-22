@@ -300,6 +300,7 @@ def more_items(s: Sonare, x: Shown):
     if x.record is not None:
         yield MenuItem(t('Export the ladder'), DiagState.export_ladder, icon='file-text')
         yield MenuItem(t('Export the SIP messages'), DiagState.export_sip, icon='file-code')
+        yield MenuItem(t('Export as PCAP (SIP only)'), DiagState.export_pcap, icon='network')
         yield MenuItem(t('Export the report'), DiagState.export_report, icon='file-json')
         yield MenuItem(
             t('Remove from history'),
@@ -332,7 +333,7 @@ def parties(s: Sonare, x: Shown) -> tuple[tuple[str, str], tuple[str, str]]:
     """Both sides of the ladder: name and address."""
     account = x.call.account_id if x.call else (x.record.account_id if x.record else '')
     name = x.record.account_label if x.record else s.label_of(account)
-    return (name, diag.local_address(x.sip)), (party(x.remote), '')
+    return (name, export.local_address(x.sip)), (party(x.remote), '')
 
 
 def detail(s: Sonare, x: Shown):

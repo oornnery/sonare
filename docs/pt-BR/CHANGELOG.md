@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.25
+
+- Histórico: uma chamada encerrada exporta as mensagens SIP como um `.pcap` que o Wireshark abre.
+  Traz o que o Sonare viu, sem credenciais; não é uma captura de rede.
+- Contas: a ajuda do SRTP diz que ele precisa de transporte TLS. Sem TLS a chamada é recusada.
+- `packaging/aur/PKGBUILD` para um pacote do AUR que instala o AppImage.
+
 ## 0.0.24
 
 - Contas: duas opções novas, desligadas por padrão. **Detectar quem atendeu (AMD)** escreve em

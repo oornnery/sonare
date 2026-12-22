@@ -79,6 +79,28 @@ def test_call_between_two_local_accounts_is_answered_and_recorded(engine: SipEng
     assert records == {'alice', 'bob'}
 
 
+def test_srtp_without_tls_refuses_the_call_instead_of_sending_keys_in_clear(
+    engine: SipEngine,
+) -> None:
+    erin = Account(
+        id='erin', label='Erin', server='127.0.0.1', user='erin', register=False, srtp='optional'
+    )
+    wait_for(engine, AccountOpened, lambda e: e.account_id == 'bob')
+    engine.open_account(erin, None)
+    wait_for(engine, AccountOpened, lambda e: e.account_id == 'erin')
+
+    engine.dial('erin', engine._phones['bob'].uri)
+
+    deadline = time.monotonic() + 5
+    while time.monotonic() < deadline:
+        event = engine.events.get(timeout=5)
+        assert not (isinstance(event, SipSeen) and event.message.method == 'INVITE')
+        if isinstance(event, CommandFailed):
+            assert (event.action, 'secure' in event.error) == ('dial', True)
+            return
+    raise AssertionError('the dial was not refused')
+
+
 def test_command_on_a_finished_call_fails_without_raising(engine: SipEngine) -> None:
     engine.hangup('nao-existe')
 

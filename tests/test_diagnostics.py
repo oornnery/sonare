@@ -1,10 +1,11 @@
 """Diagnostics, call controls, audio and account management, over the fake engine."""
 
 import json
+import struct
 import time
 from dataclasses import replace
 
-from sonare.diagnostics import export, highlight
+from sonare.diagnostics import export, highlight, pcap
 from sonare.telephony.models import (
     DIRECT,
     CallChanged,
@@ -140,6 +141,30 @@ def test_ladder_text_points_the_arrow_at_the_receiver() -> None:
     assert 'retransmission' in lines[2]
     assert '◀' in lines[3]
     assert '180 Ringing' in lines[3]
+
+
+def test_pcap_has_one_packet_per_message_with_addresses_and_no_credentials() -> None:
+    data = pcap.sip_pcap(DIALOG)
+
+    magic, _major, _minor, _zone, _sig, _snap, link = struct.unpack_from('<IHHiIII', data)
+    assert (magic, link) == (0xA1B2C3D4, 101)
+    packets, at = [], 24
+    while at < len(data):
+        seconds, micros, size, _original = struct.unpack_from('<IIII', data, at)
+        packets.append((seconds + micros / 1e6, data[at + 16 : at + 16 + size]))
+        at += 16 + size
+    assert [round(when, 1) for when, _ in packets] == [1.0, 1.5, 1.6, 2.0]
+
+    def ends(packet: bytes) -> tuple[str, int, str, int]:
+        source, target = packet[12:16], packet[16:20]
+        ports = struct.unpack_from('!HH', packet, 20)
+        return '.'.join(map(str, source)), ports[0], '.'.join(map(str, target)), ports[1]
+
+    assert ends(packets[0][1]) == ('10.0.0.2', 5070, '10.0.0.9', 5060)  # sent
+    assert ends(packets[2][1]) == ('10.0.0.9', 5060, '10.0.0.2', 5070)  # received
+    assert packets[0][1][28:].startswith(b'INVITE sip:1002@pbx.test')
+    assert b'deadbeef' not in data
+    assert b'hunter2' not in data
 
 
 def test_report_carries_no_credentials_and_says_it_is_not_a_pcap() -> None:
