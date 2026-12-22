@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.20
+
+- Ardor 0.0.41. The "MOS by day" chart on Home shows the values on the Y axis.
+
 ## 0.0.19
 
 - The app name in the sidebar shows a small arrows icon: it opens the menu.

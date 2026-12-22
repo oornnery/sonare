@@ -1,5 +1,11 @@
 # Work log
 
+## 2026-12-22 · 0.0.20: Ardor 0.0.41
+
+- Did: pin `pyardor[qt]>=0.0.41,<0.0.42`. No code change: the internal imports kept their paths.
+- Charts show Y values by default now; kept on "MOS by day".
+- Checked: `task check`, 626 passed; Home seen in a native-window screenshot.
+
 ## 2026-12-22 · 0.0.19: menu icon, plainer docs
 
 - Did: a `chevrons-up-down` icon on the sidebar brand button, so it reads as a menu.

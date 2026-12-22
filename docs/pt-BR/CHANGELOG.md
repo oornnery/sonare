@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.20
+
+- Ardor 0.0.41. O gráfico "MOS por dia" do Início mostra os valores no eixo Y.
+
 ## 0.0.19
 
 - O nome do app na barra lateral ganhou um ícone de setas: ele abre o menu.
