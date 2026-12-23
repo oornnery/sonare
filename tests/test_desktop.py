@@ -8,6 +8,7 @@ from dataclasses import replace
 from typing import Any
 
 import desktop_notifier
+import pytest
 from ardor import MenuCheck
 
 from conftest import Desk
@@ -241,8 +242,15 @@ def dnd_item(desk) -> MenuCheck:
     return next(e for e in desk.ui.tray.entries if isinstance(e, MenuCheck))
 
 
-def test_linux_tray_runs_and_its_menu_follows_do_not_disturb(tmp_path) -> None:
+@pytest.fixture
+def tray_desk(tmp_path):
     desk = Desk(tmp_path, tray=True)
+    yield desk
+    desk.ui.close()  # Quit closes the window only: the timer would go on into the next tests
+
+
+def test_linux_tray_runs_and_its_menu_follows_do_not_disturb(tray_desk) -> None:
+    desk = tray_desk
     assert desk.services.tray is not None
     assert desk.services.tray.running
     desk.ui.session.tray_on = False  # Ardor found no tray on this desktop

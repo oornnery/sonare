@@ -16,6 +16,9 @@
   notifications stay with `desktop-notifier`: in 0.0.50 the buttons of Ardor's do not reach the app (issue 44).
 - Bug: Ardor calls a method given as a handler with the app state as `self` → tray handlers are plain functions →
   `tests/test_desktop.py:test_linux_tray_runs_and_its_menu_follows_do_not_disturb`.
+- Bug: the first run of the publish workflow failed in `test_messages.py`. A test left its app open, and its timer
+  used the database of the next tests → a test that opens a `Desk` closes it in a fixture → `tray_desk` in
+  `tests/test_desktop.py`.
 
 ## 2026-12-23 · 0.0.32: the run CSV in the interface language
 
