@@ -11,7 +11,13 @@ Baixe da [última release](https://github.com/oornnery/sonare/releases/latest): 
 portátil para Windows, o `.AppImage` para Linux. Não são assinados, então o Windows avisa antes de
 abrir.
 
-Pelo código, com Python 3.14+ e [uv](https://docs.astral.sh/uv/):
+Ou pelo PyPI, com o [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx sonare
+```
+
+Pelo código:
 
 ```bash
 uv sync

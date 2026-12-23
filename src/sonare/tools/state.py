@@ -27,6 +27,18 @@ PERIODS = {
     'all': t('All', ctx='period'),
 }
 PERIOD_KEY = 'dashboard.period'
+# the fields each calculator reads
+CALC_FIELDS = {
+    'bandwidth': ('calc_codec', 'calc_ptime', 'calc_calls', 'calc_srtp'),
+    'traffic': ('erl_calls', 'erl_secs', 'erl_block'),
+    'mos': ('mos_codec', 'mos_delay', 'mos_jitter', 'mos_loss'),
+    'timers': ('t1',),
+    'digest': (
+        'dg_user', 'dg_realm', 'dg_password', 'dg_method', 'dg_uri', 'dg_nonce',
+        'dg_qop', 'dg_nc', 'dg_cnonce', 'dg_algorithm',
+    ),
+    'subnet': ('subnet',),
+}  # fmt: skip
 
 
 @dataclass(frozen=True)
@@ -61,6 +73,8 @@ class ToolsState(State):
     net_busy: bool = False
     net_error: str = ''
     report: net.Report | None = None
+    calc: str = 'bandwidth'  # the calculator on screen
+    calc_ran: tuple[tuple[str, tuple[object, ...]], ...] = ()  # (calculator, what it was run with)
     calc_codec: str = 'G.711 (PCMA/PCMU)'
     calc_ptime: str = '20'
     calc_calls: Field = Field('10')
@@ -183,6 +197,23 @@ class ToolsState(State):
 
     def nat_done(self, report: net.NatReport) -> None:
         self.nat, self.net_busy = report, False
+
+    # ------------------------------------------------------------ calculators
+
+    def pick_calc(self, name: str) -> None:
+        self.calc = name
+
+    def run_calc(self) -> None:
+        others = tuple(ran for ran in self.calc_ran if ran[0] != self.calc)
+        self.calc_ran = (*others, (self.calc, self._calc_inputs()))
+
+    def calculated(self) -> bool:
+        """The result shows only for the values it was asked for: an edit hides it."""
+        return (self.calc, self._calc_inputs()) in self.calc_ran
+
+    def _calc_inputs(self) -> tuple[object, ...]:
+        found = (getattr(self, name) for name in CALC_FIELDS[self.calc])
+        return tuple(x.value if isinstance(x, Field) else x for x in found)
 
     # ------------------------------------------------------------ trace
 

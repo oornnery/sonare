@@ -1,4 +1,8 @@
 {
+  "Bandwidth": "Banda",
+  "Calculate": "Calcular",
+  "SIP timers": "Timers SIP",
+  "Trunks": "Troncos",
   "Address and prefix": "Endereço e prefixo",
   "All codecs at this packet time": "Todos os codecs neste tempo de pacote",
   "payload type {pt} · {pps} packets/s · {ip} kbit/s IP · {eth} Ethernet": "payload type {pt} · {pps} pacotes/s · {ip} kbit/s IP · {eth} Ethernet",
