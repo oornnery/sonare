@@ -67,7 +67,6 @@ def config(s: Sonare):
         on_save=Sonare.save_config_text,
         on_complete=Sonare.complete_config_text,
         language='config.toml',
-        debounce=0,  # the question for suggestions leaves before the default 300 ms
         diagnostics=[wrong] if wrong else [],
         cls='st-config',
         label='config.toml',

@@ -1,5 +1,15 @@
 # Work log
 
+## 2026-12-23 · 0.0.29: the window frame is Ardor's
+
+- Did: `ui/views.py` uses `AppShell`, `SidebarInset` and `Sidebar(menu=)` from Ardor 0.0.46; our own brand
+  button and the frame rules in `ui/shell.css` are gone.
+- Did: `debounce=0` left the config.toml editor: Ardor now sends the current text with each question.
+- Bug: with the phone docked, the status bar stopped at the content panel → `AppShell` declares two columns and
+  the phone is a third → one rule in `ui/shell.css`; reported to Ardor.
+- Checked: 690 tests; in the app, in web mode: Sonare menu, collapsed sidebar, phone floating and docked, a
+  900 px window, light and dark, and the editor suggestions.
+
 ## 2026-12-22 · 0.0.28: WAV and text in the call, typing notice, run comparison, packet loss, editor suggestions
 
 - Did: `desk/live.py` sends a WAV and real-time text into a call. The journal keeps the text in memory, one

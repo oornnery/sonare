@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.29
+
+- Ardor 0.0.46. The menu bar, the sidebar with the Sonare menu, the content panel and the status bar are now
+  Ardor's own. Everything stays in the same place.
+
 ## 0.0.28
 
 - Calls: **Play audio** sends a WAV to the other side during a call, and **Stop audio** ends it.

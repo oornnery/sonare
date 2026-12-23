@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 from ardor import (
     Alert,
     Appearance,
+    AppShell,
     Badge,
     Breadcrumb,
     Button,
@@ -32,6 +33,7 @@ from ardor import (
     Sidebar,
     SidebarFooter,
     SidebarGroup,
+    SidebarInset,
     SidebarTrigger,
     Spacer,
     StatusBar,
@@ -170,38 +172,12 @@ def header_tools(s: Sonare):
 
 
 def shell(s: Sonare):
-    page = current_page() or 'home'
-    with Column(gap=0, grow=True):
+    with AppShell():
         yield menubar(s)
-        with Row(gap=0, grow=True, align='stretch'):
-            yield sidebar(s)
-            with Page(gap=4):
-                with Header():
-                    yield SidebarTrigger(Sonare.collapsed)
-                    yield Separator(orientation='vertical', height=4)
-                    yield Button(
-                        icon='arrow-left',
-                        variant='ghost',
-                        size='sm',
-                        tooltip=t('Back'),
-                        on_click=go_back,
-                        key='back',
-                    )
-                    yield Button(
-                        icon='arrow-right',
-                        variant='ghost',
-                        size='sm',
-                        tooltip=t('Forward'),
-                        on_click=go_forward,
-                        key='forward',
-                    )
-                    yield Breadcrumb([(ALL_PAGES.get(page, (page, ''))[0], page)], to=True)
-                    yield Spacer()
-                    yield SearchButton(t('Search or call...'))
-                    yield from call_timer(s)
-                    yield from loss_warning(s)
-                    yield Badge(ENGINE[s.engine][0], tone='outline', dot=ENGINE[s.engine][1])
-                    yield from header_tools(s)
+        yield sidebar(s)
+        with SidebarInset():
+            yield header(s)
+            with Page(gap=4, pad=4):
                 if s.engine == 'failed':
                     yield Alert(
                         t('The SIP engine did not start'), s.engine_detail, tone='destructive'
@@ -210,7 +186,7 @@ def shell(s: Sonare):
                     if call.ringing:
                         yield ringing(s, call)
                 yield Outlet()
-            yield from dock(s)
+        yield from dock(s)
         with StatusBar():
             ready = sum(v.status in ('registered', 'ready') for v in s.accounts)
             yield Text(
@@ -226,6 +202,36 @@ def shell(s: Sonare):
     yield from dialogs(s)
 
 
+def header(s: Sonare):
+    page = current_page() or 'home'
+    with Header():
+        yield SidebarTrigger(Sonare.collapsed)
+        yield Separator(orientation='vertical', height=4)
+        yield Button(
+            icon='arrow-left',
+            variant='ghost',
+            size='sm',
+            tooltip=t('Back'),
+            on_click=go_back,
+            key='back',
+        )
+        yield Button(
+            icon='arrow-right',
+            variant='ghost',
+            size='sm',
+            tooltip=t('Forward'),
+            on_click=go_forward,
+            key='forward',
+        )
+        yield Breadcrumb([(ALL_PAGES.get(page, (page, ''))[0], page)], to=True)
+        yield Spacer()
+        yield SearchButton(t('Search or call...'))
+        yield from call_timer(s)
+        yield from loss_warning(s)
+        yield Badge(ENGINE[s.engine][0], tone='outline', dot=ENGINE[s.engine][1])
+        yield from header_tools(s)
+
+
 def unread(s: Sonare) -> str | int:
     """Unread messages, for the menu badge; from 100 up, '99+'."""
     total = sum(talk.unread for talk in s.messages.conversations)
@@ -233,21 +239,15 @@ def unread(s: Sonare) -> str | int:
 
 
 def sidebar(s: Sonare):
-    with Sidebar(collapsed=s.collapsed):
-        with Element('div', classes='brand'):
-            yield DropdownMenu(
-                '' if s.collapsed else 'Sonare',
-                trigger_icon='audio-waveform',
-                items=brand_menu(s),
-                variant='ghost',
-                tooltip=t('Sonare menu'),
-                key='brand',
-            )
-            if not s.collapsed:
-                profile = active_profile()
-                named = '' if profile == DEFAULT_PROFILE else f' · {profile}'
-                yield Text(f'v{__version__}{named}', size='xs', muted=True, cls='brand-version')
-                yield Icon('chevrons-up-down', size=14, cls='brand-more')
+    profile = active_profile()
+    named = '' if profile == DEFAULT_PROFILE else f' · {profile}'
+    with Sidebar(
+        title='Sonare',
+        subtitle=f'v{__version__}{named}',
+        icon='audio-waveform',
+        menu=brand_menu(s),
+        collapsed=s.collapsed,
+    ):
         with SidebarGroup(t('Platform')):
             for page, (title, icon) in PAGES.items():
                 yield NavItem(

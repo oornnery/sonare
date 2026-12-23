@@ -1,6 +1,6 @@
 [project]
 name = "sonare"
-version = "0.0.28"
+version = "0.0.29"
 description = "Softphone SIP desktop com diagnóstico de chamadas"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -9,7 +9,7 @@ license-files = ["LICENSE"]
 dependencies = [
     "desktop-notifier>=6.3.0",
     "keyring>=25",
-    "pyardor[qt]>=0.0.45,<0.0.46",
+    "pyardor[qt]>=0.0.46,<0.0.47",
     "pygobject>=3.58.2 ; sys_platform == 'linux'",
     "pynput>=1.8.2",
     "pystray>=0.19.5",
