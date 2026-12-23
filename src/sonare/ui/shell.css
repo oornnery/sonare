@@ -87,3 +87,5 @@
 
 /* The top of a page: one size above the headings inside it. */
 .page-top .ui-page-header-title { font-size: 1.5rem; }
+/* The ringing call stays in sight on a scrolled page. */
+.ringing { position: sticky; top: 0; z-index: 6; }

@@ -19,7 +19,6 @@ from ardor import (
     Input,
     Row,
     Select,
-    Spacer,
     Tabs,
     Text,
 )
@@ -49,9 +48,8 @@ def variables(s: Sonare):
     yield from environment_card(p)
     used = usage_of(s)
     with Card(title=t('Variables')):
-        with Row(gap=2, align='center'):
+        with Row(gap=2, align='center', justify='between', wrap=True):
             yield Tabs(value=SettingsState.var_filter, tabs=VAR_FILTERS, key='var-filter')
-            yield Spacer()
             yield Input(
                 p.var_search,
                 placeholder=t('Search'),

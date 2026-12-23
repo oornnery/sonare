@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.0.33
+
+- Narrow window: Sonare works down to 360 px wide. Below 768 px the menu goes to the bottom: Home, History, Phone,
+  Contacts and More, which has the profile and the other pages.
+- Narrow window: the phone takes the whole screen. A ringing call or another page shows in front of it.
+- Phone: during a call it shows who the call is with and its state. A click opens the call.
+- Narrow window: History shows the list or the open call, one at a time.
+- The card of a ringing call stays in sight when the page is scrolled, also with more than one ringing.
+- History: a long name in the row of the current call no longer runs under its state.
+
 ## 0.0.32
 
 - Scripts: the CSV of a run follows the interface language, columns and number format. In English it now has

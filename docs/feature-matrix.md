@@ -1,6 +1,6 @@
 # Feature matrix
 
-Status as of 0.0.32.
+Status as of 0.0.33.
 
 States: **done** (with automated test), **partial**, **missing**, **blocked** (depends on another
 library). The engine is simple-phone 0.1.35.
@@ -36,7 +36,8 @@ library). The engine is simple-phone 0.1.35.
 
 | Feature                                            | State   | Tests                               | Limitations                                                                                 |
 | -------------------------------------------------- | ------- | ----------------------------------- | ------------------------------------------------------------------------------------------- |
-| Floating phone: keypad, contacts, redial           | done    | `test_desk`, `test_app`             | Keypad without the letters under the numbers                                                |
+| Floating phone: keypad, contacts, redial           | done    | `test_desk`, `test_app`             |                                                                                             |
+| Narrow window: bottom menu, full-screen phone      | done    | `test_narrow`                       |                                                                                             |
 | Place, answer, decline, hang up                    | done    | `test_engine`, `test_desk`          |                                                                                             |
 | Hold and mute                                      | done    | `test_engine`, `test_desk`          |                                                                                             |
 | DTMF                                               | done    | `test_desk`, `test_engine`          | The method belongs to the account (see Accounts)                                            |

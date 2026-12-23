@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.0.33
+
+- Janela estreita: o Sonare funciona a partir de 360 px de largura. Abaixo de 768 px o menu vai para baixo: Início,
+  Histórico, Telefone, Contatos e Mais, que tem o perfil e as outras páginas.
+- Janela estreita: o telefone ocupa a tela inteira. Uma chamada tocando ou outra página aparece na frente dele.
+- Telefone: durante a chamada ele mostra com quem é e o estado dela. Um clique abre a chamada.
+- Janela estreita: o Histórico mostra a lista ou a chamada aberta, uma por vez.
+- O cartão da chamada que toca continua à vista com a página rolada, também com mais de uma tocando.
+- Histórico: um nome longo na linha da chamada atual não passa mais por baixo do estado dela.
+
 ## 0.0.32
 
 - Scripts: o CSV de uma execução segue o idioma da interface, nas colunas e nos números. Em inglês passa a ter

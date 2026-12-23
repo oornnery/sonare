@@ -31,7 +31,17 @@ from sonare.vault import Vault
 
 _UI = Path(__file__).parent / 'ui'
 EXIT_GUARD_S = 20  # longer than the engine's own stop timeout
-_CSS_FILES = ('history', 'dialer', 'appearance', 'settings', 'people', 'home', 'panes', 'chat')
+_CSS_FILES = (
+    'history',
+    'dialer',
+    'appearance',
+    'settings',
+    'people',
+    'home',
+    'panes',
+    'chat',
+    'narrow',
+)
 _JS_FILES = ('keytones', 'homedrag', 'flowdrag', 'player')
 _PAGE_CSS = [(_UI / f'{name}.css').read_text(encoding='utf-8') for name in _CSS_FILES]
 
@@ -77,7 +87,7 @@ def build(services: runtime.Runtime) -> App[Sonare]:
         ],
         media=media_folders(services),
         size=(1280, 800),
-        min_size=(900, 600),
+        min_size=(360, 560),
         keys=REGISTERED,
         on_start=Sonare.boot,
         on_close=Sonare.shutdown,

@@ -60,7 +60,7 @@ def history(s: Sonare):
     yield from page_top(
         t('History'), description=t('Calls made and received, with the SIP exchange and quality.')
     )
-    with panes(s, 'history', 'split'):
+    with panes(s, 'history', 'split open' if current else 'split'):
         yield Card(
             Element('div', *filters(s), classes='pane-head'),
             *rows(s, current),

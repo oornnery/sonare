@@ -125,4 +125,4 @@
 }
 @media (prefers-reduced-motion: reduce) { .level i::after { transition: none; } }
 /* A long address is cut, not drawn over the time. */
-[data-key^='record-'] .ui-item-title { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+:is([data-key^='record-'], [data-key^='live-'], [data-key^='dialer-call-']) .ui-item-title { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

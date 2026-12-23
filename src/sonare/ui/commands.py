@@ -145,6 +145,17 @@ def customize_home(s: Sonare) -> None:
     navigate('home')
 
 
+def profile_items() -> list[MenuEntry]:
+    return [
+        MenuRadio(
+            paths.active_profile(),
+            [(p, t('Default') if p == paths.DEFAULT_PROFILE else p) for p in paths.profiles()],
+            Sonare.switch_profile,
+        ),
+        item('brand-profile', t('New profile'), Sonare.ask_profile, 'plus'),
+    ]
+
+
 def brand_menu(s: Sonare) -> list[MenuEntry]:
     """The menu under the app name in the sidebar: the everyday commands in one place."""
     return [
@@ -160,12 +171,7 @@ def brand_menu(s: Sonare) -> list[MenuEntry]:
         item('brand-data', t('Open data folder'), DeskState.open_data, 'folder'),
         item('brand-reconnect', t('Reconnect accounts'), Sonare.reconnect, 'refresh-cw'),
         MenuLabel(t('Profile')),
-        MenuRadio(
-            paths.active_profile(),
-            [(p, t('Default') if p == paths.DEFAULT_PROFILE else p) for p in paths.profiles()],
-            Sonare.switch_profile,
-        ),
-        item('brand-profile', t('New profile'), Sonare.ask_profile, 'plus'),
+        *profile_items(),
         MenuLabel(t('View')),
         item('brand-customize', t('Customize Home'), customize_home, 'layout-grid'),
         MenuCheck(t('Always on top'), s.desk.on_top, DeskState.set_on_top, icon='pin'),

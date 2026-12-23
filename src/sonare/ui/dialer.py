@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from ardor import (
     Button,
     ButtonGroup,
@@ -22,18 +24,41 @@ from ardor import (
 
 from sonare.desk.layout import DOCK_MAX, DOCK_MIN
 from sonare.desk.state import DeskState
+from sonare.fmt import party
 from sonare.i18n import t
 from sonare.state import DIRECT_LABEL, Sonare
 from sonare.telephony.models import DIRECT
 from sonare.ui.manage import STATUS
 from sonare.ui.messages import open_chat
 
+if TYPE_CHECKING:
+    from sonare.telephony.models import CallInfo
+
 KEYPAD = '123456789*0#'
+CALL_STATE = {
+    'CALLING': t('Calling'),
+    'INCOMING': t('Ringing'),
+    'EARLY': t('Ringing'),
+    'CONNECTING': t('Connecting'),
+    'CONFIRMED': t('On call'),
+}
+
+
+def go_history(state: Sonare) -> None:
+    state.desk.leave_phone()
+    navigate('history')
+
+
+def call_state(s: Sonare, call: CallInfo) -> str:
+    if call.held:
+        return t('On hold')
+    return CALL_STATE.get(call.state, call.state)
 
 
 def message_number(s: Sonare) -> None:
     """Opens the conversation with the dialed number."""
     open_chat(s, s.number.value)
+    s.desk.leave_phone()
     navigate('messages')
 
 
@@ -46,7 +71,12 @@ def floating(s: Sonare):
         key='fab',
     )
     if s.desk.dialer and not s.desk.docked:
-        yield Element('div', *dialer(s), classes='dialer', key='dialer')
+        yield Element('div', *dialer(s), classes=phone_class(s, 'dialer'), key='dialer')
+
+
+def phone_class(s: Sonare, name: str) -> str:
+    """`aside`: in a narrow window the page shows instead of the phone."""
+    return name if s.desk.phone_here() else f'{name} aside'
 
 
 def dock(s: Sonare):
@@ -59,7 +89,7 @@ def dock(s: Sonare):
             maximum=DOCK_MAX,
             side='right',
             on_change=DeskState.set_dock_width,
-            cls='dialer dock',
+            cls=phone_class(s, 'dialer dock'),
             key='dialer',
         ):
             yield Element('div', *dialer(s), classes='dock-body')
@@ -96,6 +126,16 @@ def dialer(s: Sonare):
         gap=2,
         align='center',
     )
+    for call in s.calls:
+        if not call.ringing:
+            yield Item(
+                title=party(call.remote),
+                description=call_state(s, call),
+                icon='phone-call',
+                on_click=go_history,
+                key=f'dialer-call-{call.ref}',
+                size='sm',
+            )
     yield Tabs(
         value=DeskState.dialer_tab,
         tabs=[('keys', t('Keypad')), ('contacts', t('Contacts'))],

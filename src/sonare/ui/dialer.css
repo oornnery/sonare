@@ -4,7 +4,9 @@
   padding: 1rem; border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.5);
   background: var(--popover); color: var(--popover-foreground); box-shadow: var(--shadow-md);
   display: flex; flex-direction: column; gap: 0.75rem;
+  max-height: calc(100vh - 7rem); overflow-y: auto;  /* a low window scrolls it */
 }
+.dialer > *, .dock-body > * { flex-shrink: 0; }
 .dialer .ui-button-group {
   width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;
 }
@@ -17,7 +19,7 @@
 @media (min-width: 1000px) {
   .dialer.dock {
     position: relative; inset: auto; margin: 0; padding: 0; z-index: auto; border-width: 0;
-    border-radius: 0; box-shadow: none; background: transparent;
+    border-radius: 0; box-shadow: none; background: transparent; max-height: none; overflow: visible;
   }
   .dock-body { height: 100%; padding: 1rem; }
   body:has(.dock) .ui-fab { display: none; }

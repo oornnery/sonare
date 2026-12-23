@@ -46,6 +46,9 @@ with back, forward, search (Ctrl+K), engine status and theme. Status bar at the 
 button in the corner, and the dialer opens in a panel (Ctrl+D). A ringing call appears at the top of any
 screen.
 
+Below 48rem (`ui/narrow.css`) the menu, the sidebar, the status bar and the round button hide. A bottom menu takes
+their place, with Home, History, Phone, Contacts and More. The phone covers the page, and forms have one column.
+
 ## Theme
 
 Light, dark, or the system's. Settings › Appearance changes base color, accent, radius and scale.

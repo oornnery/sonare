@@ -51,8 +51,9 @@ from sonare.settings.state import SettingsState
 from sonare.settings.views import LOOK_LABELS
 from sonare.state import Sonare
 from sonare.ui.commands import ALL_PAGES, PAGES, brand_menu, dialogs, menubar, palette
-from sonare.ui.dialer import KEYPAD, dock, floating
+from sonare.ui.dialer import KEYPAD, call_state, dock, floating, go_history
 from sonare.ui.manage import ENGINE, account_dialog
+from sonare.ui.narrow import bottom_menu, more
 
 if TYPE_CHECKING:
     from sonare.telephony.models import CallInfo
@@ -60,17 +61,6 @@ if TYPE_CHECKING:
 __all__ = ('KEYPAD', 'SHELL_CSS', 'call_state', 'shell')  # history.py reads KEYPAD from here
 MAX_BADGE = 100  # from here on the unread badge shows '99+'
 SHELL_CSS = Path(__file__).with_name('shell.css').read_text(encoding='utf-8')
-CALL_STATE = {
-    'CALLING': t('Calling'),
-    'INCOMING': t('Ringing'),
-    'EARLY': t('Ringing'),
-    'CONNECTING': t('Connecting'),
-    'CONFIRMED': t('On call'),
-}
-
-
-def go_history(state: Sonare) -> None:
-    navigate('history')
 
 
 def go_back(state: Sonare) -> None:
@@ -79,12 +69,6 @@ def go_back(state: Sonare) -> None:
 
 def go_forward(state: Sonare) -> None:
     navigate(1)
-
-
-def call_state(s: Sonare, call: CallInfo) -> str:
-    if call.held:
-        return t('On hold')
-    return CALL_STATE.get(call.state, call.state)
 
 
 def call_timer(s: Sonare):
@@ -182,9 +166,10 @@ def shell(s: Sonare):
                     yield Alert(
                         t('The SIP engine did not start'), s.engine_detail, tone='destructive'
                     )
-                for call in s.calls:
-                    if call.ringing:
-                        yield ringing(s, call)
+                if waiting := [call for call in s.calls if call.ringing]:
+                    with Column(gap=2, cls='ringing', key='ringing'):
+                        for call in waiting:
+                            yield ringing(s, call)
                 yield Outlet()
         yield from dock(s)
         with StatusBar():
@@ -196,6 +181,8 @@ def shell(s: Sonare):
             )
             yield Spacer()
             yield Text(s.engine_detail or ENGINE[s.engine][0], size='xs', muted=True)
+    yield from bottom_menu(s, unread(s))
+    yield more(s, unread(s))
     yield from floating(s)
     yield palette(s)
     yield account_dialog(s.form)

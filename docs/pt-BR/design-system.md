@@ -47,6 +47,10 @@ contas, cabeçalho com voltar, avançar, busca (Ctrl+K), estado da engine e tema
 O telefone é um botão redondo no canto, com o discador num painel (Ctrl+D). A chamada que toca aparece
 no topo de qualquer tela.
 
+Abaixo de 48rem (`ui/narrow.css`) o menu, a barra lateral, a barra de estado e o botão redondo somem. No lugar fica
+um menu embaixo, com Início, Histórico, Telefone, Contatos e Mais. O telefone cobre a página, e os formulários têm
+uma coluna.
+
 ## Tema
 
 Claro, escuro ou o do sistema; Ajustes › Aparência muda cor base, destaque, raio e escala.

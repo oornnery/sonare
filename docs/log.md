@@ -1,5 +1,18 @@
 # Work log
 
+## 2026-12-23 · 0.0.33: narrow window
+
+- Did: phase 1 of the Android proposal. `ui/narrow.py` has the bottom menu and the More panel (Ardor's `NavItem` and
+  `Drawer`); `ui/narrow.css` shows them below 48rem, hides the desktop bars and puts pages and forms in one column.
+- Did: the minimum window size is 360×560.
+- Did: the server does not know the window width, so `DeskState.phone_page` keeps the page the phone was opened over;
+  on another page the phone gets the `aside` class, which only the narrow window hides.
+- Bug: the phone is a flex column with a fixed height, so in a low window its tabs shrank to 0 px → children of a
+  scrolling column do not shrink (`.dialer > *`) → pictures at 360×560 and 900×560.
+- Checked: 702 tests; every page at 390×844, the phone, More and Accounts at 360×640, Home at 700 px, and four
+  screens at 1280×800, which stay as they were.
+- RFC: 0001 (accepted)
+
 ## 2026-12-23 · 0.0.32: the run CSV in the interface language
 
 - Did: `automation/summary.py:to_csv` and the STUN timeout in `telephony/engine.py` go through `t()`. The sample text of Speak too. The

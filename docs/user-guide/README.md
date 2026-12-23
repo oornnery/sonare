@@ -30,10 +30,17 @@ needs attention:
 - **Mode**: Do not disturb and Auto answer (of the outgoing account), Record all calls, and Do not disturb on all
   accounts (the same as the bell in the header). The first two are off on the direct call, which has no account.
 
+## Narrow window
+
+Below 768 px wide the menu is at the bottom: **Home**, **History**, **Phone**, **Contacts** and **More**. More has the
+profile, Messages, Accounts, Scripts, Logs, Tools and Settings. Phone opens the dialer over the whole page; tap it
+again to close.
+
 ## Phone
 
 The round button in the corner (Ctrl+D) opens the dialer. Choose where to call from ("Direct" or an account),
 type the number or URI, and press Enter. The Contacts tab calls with one click. Ctrl+R repeats the last call.
+During a call the dialer shows who it is with; click there to open the call.
 
 An incoming call appears on any screen with **Answer** and **Decline**. The arrow next to Decline picks the code:
 Busy (486) or Unavailable (480). The account's ringtone (Accounts > edit > Features) repeats while the call rings,
