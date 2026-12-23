@@ -1077,17 +1077,17 @@ wheels = [
 
 [[package]]
 name = "pyardor"
-version = "0.0.50"
+version = "0.0.51"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyside6", marker = "sys_platform == 'linux'" },
-    { name = "pywebview" },
+    { name = "pywebview", marker = "sys_platform != 'android'" },
     { name = "qtpy", marker = "sys_platform == 'linux'" },
     { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/74/ce/24e4b77c870e4954aff766b6a3215d5a2ca5f63c0b9773f57bd391fbb6a6/pyardor-0.0.50.tar.gz", hash = "sha256:382a67b321017212b279f6661999cbd98806381e075a3f5350ce4bea708a6b06", size = 3105093, upload-time = "2026-12-23T06:01:35.606Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8e/1a/7c9d2da43f75ec71a4ad6e01a62df8ef2bca674f4bffe72e116397ff99e6/pyardor-0.0.51.tar.gz", hash = "sha256:cbde5d3e033afd20c2bda3314c5f65175240cc956e2fa02000ae95f4129d1d6e", size = 3126919, upload-time = "2026-12-23T12:29:32.211Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4c/d3/8d8525923bb39b65908052f80e75570e14a64acc024cb2fe9962ddd56131/pyardor-0.0.50-py3-none-any.whl", hash = "sha256:6c0f76f3515607ba71e0bb518553c047344eafb0d369da57cd00e070a6dae178", size = 3276841, upload-time = "2026-12-23T06:01:34.069Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/7e/36d49d8628f4fe83323359eeb076cbd0bd5ff5896451420e18d1b17bf111/pyardor-0.0.51-py3-none-any.whl", hash = "sha256:aa3ef6deb695c12dd1d6bb392eaba90c6c63abcb8b11d87f73f0b89d345a982a", size = 3304318, upload-time = "2026-12-23T12:29:30.51Z" },
 ]
 
 [[package]]
@@ -1597,7 +1597,7 @@ name = "sonare"
 version = "0.0.34"
 source = { editable = "." }
 dependencies = [
-    { name = "desktop-notifier" },
+    { name = "desktop-notifier", marker = "sys_platform != 'linux'" },
     { name = "keyring" },
     { name = "pyardor" },
     { name = "pynput" },
@@ -1613,6 +1613,7 @@ voz = [
 [package.dev-dependencies]
 dev = [
     { name = "bandit" },
+    { name = "desktop-notifier" },
     { name = "pip-audit" },
     { name = "pystray" },
     { name = "pytest" },
@@ -1624,9 +1625,9 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "desktop-notifier", specifier = ">=6.3.0" },
+    { name = "desktop-notifier", marker = "sys_platform != 'linux'", specifier = ">=6.3.0" },
     { name = "keyring", specifier = ">=25" },
-    { name = "pyardor", specifier = ">=0.0.50,<0.0.51" },
+    { name = "pyardor", specifier = ">=0.0.51,<0.0.52" },
     { name = "pynput", specifier = ">=1.8.2" },
     { name = "pystray", marker = "sys_platform != 'linux'", specifier = ">=0.19.5" },
     { name = "simple-phone", specifier = ">=0.1.36" },
@@ -1637,6 +1638,7 @@ provides-extras = ["voz"]
 [package.metadata.requires-dev]
 dev = [
     { name = "bandit", specifier = ">=1.8" },
+    { name = "desktop-notifier", specifier = ">=6.3.0" },
     { name = "pip-audit", specifier = ">=2.7" },
     { name = "pystray", specifier = ">=0.19.5" },
     { name = "pytest", specifier = ">=8.0" },

@@ -9,6 +9,10 @@
   writes the `.pcapng`. Memory only: the packets are the audio, SRTP already decrypted. Deleting the call, clearing
   the history or turning the setting off drops them. The `.zip` does not carry them.
 - Checked: 713 tests. tshark reads the file of a 21 s local call: 6 SIP messages, two PCMA streams with no loss and the digit.
+- Did: Ardor 0.0.51. On Linux `ArdorNotifier` replaces `desktop-notifier`, which stays for Windows and macOS (issue 44).
+  The Notify step runs outside the app's handlers, so it goes by the event queue.
+- Checked: 715 tests. On a private D-Bus with a stand-in notification service, pressing Answer reached the engine and
+  the notification closed when the call was answered.
 
 ## 2026-12-23 · 0.0.33: narrow window
 

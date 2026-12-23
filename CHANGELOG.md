@@ -10,6 +10,8 @@
   calls in memory until Sonare quits.
 - simple-phone 0.1.36. A sound playing in a call goes on after a hold, and the audio comes back when both sides had
   held the call.
+- Ardor 0.0.51. On Linux the notifications are Ardor's too, with Answer and Decline.
+- History: clearing old calls also drops their audio packets from memory.
 
 ## 0.0.33
 

@@ -7,9 +7,9 @@ requires-python = ">=3.14"
 license = "GPL-2.0-or-later"
 license-files = ["LICENSE"]
 dependencies = [
-    "desktop-notifier>=6.3.0",
+    "desktop-notifier>=6.3.0 ; sys_platform != 'linux'",
     "keyring>=25",
-    "pyardor>=0.0.50,<0.0.51",
+    "pyardor>=0.0.51,<0.0.52",
     "pynput>=1.8.2",
     "pystray>=0.19.5 ; sys_platform != 'linux'",
     "simple-phone>=0.1.36",
@@ -38,6 +38,7 @@ packages = ["src/sonare"]
 [dependency-groups]
 dev = [
     "bandit>=1.8",
+    "desktop-notifier>=6.3.0",  # the Windows notifications: typed, tested and audited here too
     "pip-audit>=2.7",
     "pystray>=0.19.5",  # the Windows tray: typed and audited here too
     "pytest>=8.0",

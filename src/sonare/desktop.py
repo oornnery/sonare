@@ -1,9 +1,10 @@
 """System tray and notifications.
 
-On Linux the tray is Ardor's (`ArdorTray`); elsewhere `Tray`, as Ardor has none on macOS. Each talks
-to the app only through the engine event queue (`DesktopAction`), like everything else that comes
-from outside.
-Without a notification or tray server they turn off quietly and note it in the log once.
+On Linux both are Ardor's (`ArdorTray`, `ArdorNotifier`); elsewhere `Tray` and `Notifier`, as Ardor
+has no tray on macOS and no notification buttons on Windows. Each talks to the app only through the
+engine event queue (`DesktopAction`), like everything else that comes from outside.
+Without a tray it turns off quietly; without a notification server Ardor shows a toast instead, and
+elsewhere the notifications turn off and note it in the log once.
 """
 
 from __future__ import annotations
@@ -15,7 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
-from ardor import MenuCheck, MenuItem, MenuSeparator
+from ardor import MenuCheck, MenuItem, MenuSeparator, dismiss_notification, notify
 from ardor import Tray as TrayIcon
 
 from sonare.i18n import t
@@ -27,6 +28,7 @@ if TYPE_CHECKING:
 
 log = logging.getLogger(__name__)
 ICON = Path(__file__).parent / 'ui' / 'icon.png'  # the app icon, also in the tray and notifications
+TITLE_MAX, TEXT_MAX = 128, 1024  # what Ardor accepts in a notification
 CLEAR_S = 0.5  # what the last notifications get to leave the screen when Sonare quits
 
 
@@ -34,8 +36,10 @@ CLEAR_S = 0.5  # what the last notifications get to leave the screen when Sonare
 class DesktopAction:
     """A request from the tray, a notification or a global shortcut."""
 
-    name: Literal['show', 'answer', 'hangup', 'reject', 'dnd', 'quit']
+    name: Literal['show', 'answer', 'hangup', 'reject', 'dnd', 'quit', 'notice']
     ref: str = ''
+    title: str = ''  # of a 'notice', the notification a script asked for
+    text: str = ''
 
 
 class ArdorTray:
@@ -67,9 +71,7 @@ class ArdorTray:
 
     @property
     def running(self) -> bool:
-        # shortcut: Ardor keeps this in its session only; use its public name when there is one
-        session = self.app._session if self.app is not None else None
-        return session is not None and session.tray_on is True
+        return self.app is not None and self.app.tray_on
 
     def refresh(self) -> None:
         """Ardor compares the menu after every event."""
@@ -78,8 +80,49 @@ class ArdorTray:
         """Ardor takes it down with the window."""
 
 
+def show_notice(title: str, text: str) -> None:
+    """A plain notification through Ardor; only inside a handler."""
+    notify(title.strip()[:TITLE_MAX] or 'Sonare', text[:TEXT_MAX])
+
+
+class ArdorNotifier:
+    """Notifications through Ardor (Linux). `incoming` and `clear` run inside a handler."""
+
+    def __init__(self, put: Callable[[Any], object]) -> None:
+        self._put = put
+        self._shown: set[str] = set()
+
+    def incoming(self, ref: str, caller: str, account: str) -> None:
+        put = self._put
+        self._shown.add(ref)
+        notify(
+            t('Call from {who}', who=caller)[:TITLE_MAX],
+            t('On {account}', account=account)[:TEXT_MAX] if account else t('Incoming call'),
+            key=ref,
+            stay=True,
+            on_click=lambda _state: put(DesktopAction('show')),
+            actions=[
+                (t('Answer'), lambda _state: put(DesktopAction('answer', ref))),
+                (t('Decline'), lambda _state: put(DesktopAction('reject', ref))),
+            ],
+        )
+
+    def message(self, title: str, text: str) -> bool:
+        """The Notify step of scripts, which runs outside the app's handlers: goes by the queue."""
+        self._put(DesktopAction('notice', title=title, text=text))
+        return True
+
+    def clear(self, ref: str) -> None:
+        if ref in self._shown:
+            self._shown.discard(ref)
+            dismiss_notification(ref)
+
+    def stop(self) -> None:
+        """Ardor takes away the ones still on screen."""
+
+
 class Notifier:
-    """Incoming call notification, with Answer and Reject."""
+    """Incoming call notification, with Answer and Reject (Windows and macOS)."""
 
     def __init__(self, put: Callable[[Any], object]) -> None:
         self._put = put

@@ -40,7 +40,7 @@ from sonare.contacts.state import ContactsState, MessagesState
 from sonare.desk.commands import CommandsMixin
 from sonare.desk.live import LiveMixin
 from sonare.desk.state import DeskState
-from sonare.desktop import DesktopAction
+from sonare.desktop import DesktopAction, show_notice
 from sonare.diagnostics.state import DiagState
 from sonare.fmt import party
 from sonare.i18n import t
@@ -497,6 +497,8 @@ class Sonare(AccountsMixin, CommandsMixin, LiveMixin, ConfigMixin, State):
                 self.reject(action.ref)
             case 'dnd':
                 self.toggle_dnd_all()
+            case 'notice':
+                show_notice(action.title, action.text)
             case 'quit':
                 if self.calls:  # the confirmation needs the window
                     self._raise()

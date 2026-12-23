@@ -10,6 +10,8 @@
   últimas chamadas na memória até o Sonare fechar.
 - simple-phone 0.1.36. Um áudio tocando na chamada continua depois da espera, e o áudio volta quando os dois lados
   tinham posto a chamada em espera.
+- Ardor 0.0.51. No Linux as notificações também são as do Ardor, com Atender e Recusar.
+- Histórico: limpar as chamadas antigas também tira da memória os pacotes de áudio delas.
 
 ## 0.0.33
 
