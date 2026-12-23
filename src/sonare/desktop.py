@@ -1,28 +1,33 @@
 """System tray and notifications.
 
-Each runs on its own thread and talks to the app only through the engine event queue
-(`DesktopAction`), like everything else that comes from outside: nothing here touches the UI state.
-Without a notification or tray server (a Linux without D-Bus, a test), it turns off quietly
-and notes it in the log once.
+On Linux the tray is Ardor's (`ArdorTray`); elsewhere `Tray`, as Ardor has none on macOS. Each talks
+to the app only through the engine event queue (`DesktopAction`), like everything else that comes
+from outside.
+Without a notification or tray server they turn off quietly and note it in the log once.
 """
 
 from __future__ import annotations
 
 import asyncio
 import logging
-import sys
 import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
+from ardor import MenuCheck, MenuItem, MenuSeparator
+from ardor import Tray as TrayIcon
+
 from sonare.i18n import t
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Iterable
+
+    from ardor import App, TrayEntry
 
 log = logging.getLogger(__name__)
 ICON = Path(__file__).parent / 'ui' / 'icon.png'  # the app icon, also in the tray and notifications
+CLEAR_S = 0.5  # what the last notifications get to leave the screen when Sonare quits
 
 
 @dataclass(frozen=True)
@@ -31,6 +36,46 @@ class DesktopAction:
 
     name: Literal['show', 'answer', 'hangup', 'reject', 'dnd', 'quit']
     ref: str = ''
+
+
+class ArdorTray:
+    """Tray icon through Ardor (Linux): `icon` goes to `App(tray=)`, which redraws the menu."""
+
+    def __init__(self, put: Callable[[Any], object]) -> None:
+        # functions, not methods: Ardor calls a method with the app state as `self`
+        def show(_state: Any) -> None:
+            put(DesktopAction('show'))
+
+        def dnd(_state: Any) -> None:
+            put(DesktopAction('dnd'))
+
+        def leave(_state: Any) -> None:
+            put(DesktopAction('quit'))
+
+        def menu(state: Any) -> Iterable[TrayEntry]:
+            silent = any(v.account.dnd for v in state.accounts)
+            usable = silent or any(v.account.enabled for v in state.accounts)
+            return (
+                MenuItem(t('Open Sonare'), show),
+                MenuCheck(t('Do not disturb'), checked=silent, on_change=dnd, disabled=not usable),
+                MenuSeparator(),
+                MenuItem(t('Quit'), leave),
+            )
+
+        self.app: App[Any] | None = None
+        self.icon = TrayIcon(str(ICON), tooltip='Sonare', menu=menu)
+
+    @property
+    def running(self) -> bool:
+        # shortcut: Ardor keeps this in its session only; use its public name when there is one
+        session = self.app._session if self.app is not None else None
+        return session is not None and session.tray_on is True
+
+    def refresh(self) -> None:
+        """Ardor compares the menu after every event."""
+
+    def stop(self) -> None:
+        """Ardor takes it down with the window."""
 
 
 class Notifier:
@@ -71,7 +116,9 @@ class Notifier:
 
     def stop(self) -> None:
         if self._loop is not None:
-            self._loop.call_soon_threadsafe(self._loop.stop)
+            for ref in tuple(self._ids):  # a call that was ringing: its buttons would do nothing
+                self.clear(ref)
+            self._loop.call_soon_threadsafe(self._loop.call_later, CLEAR_S, self._loop.stop)
             self._loop = None
 
     async def _send(self, ref: str, caller: str, account: str) -> None:
@@ -118,11 +165,6 @@ class Tray:
         except Exception as exc:  # no backend (ValueError) or no display: the backend's own error
             log.info('tray off: %s', exc)
             return
-        if sys.platform == 'linux' and not pystray.Icon.__module__.endswith('_appindicator'):
-            # The GTK backend runs a second GLib loop next to the window one (GLib warnings and
-            # freezes) and X11 finds no tray on Wayland: on Linux, AppIndicator only.
-            log.info('tray off: AppIndicator missing (libayatana-appindicator)')
-            return
         put = self._put
         menu = pystray.Menu(
             pystray.MenuItem(t('Open Sonare'), lambda: put(DesktopAction('show')), default=True),
@@ -140,17 +182,10 @@ class Tray:
         except Exception as exc:
             log.info('tray off: %s', exc)
             self._icon = None
-            return
-        notifier = getattr(self._icon, '_notifier', None)
-        if notifier is not None:
-            # pystray closes, at exit, a notification of its own that Sonare never shows, and
-            # D-Bus answers "not found": a traceback on every quit
-            notifier.hide = lambda: None
 
     @property
     def running(self) -> bool:
-        """The icon is in the tray (without a backend or without AppIndicator, `start` does not
-        create it)."""
+        """The icon is in the tray (without a backend `start` does not create it)."""
         return self._icon is not None
 
     def refresh(self) -> None:

@@ -15,6 +15,7 @@ from ardor.testing import Tester
 
 from sonare import runtime
 from sonare.app import build
+from sonare.desktop import ArdorTray
 from sonare.state import Sonare
 from sonare.storage import Store
 from sonare.telephony.engine import SipEngine
@@ -53,7 +54,7 @@ class FakeEngine(SipEngine):
 class Desk:
     """The app mounted without a window, with the fake engine."""
 
-    def __init__(self, folder: Path | None = None) -> None:
+    def __init__(self, folder: Path | None = None, *, tray: bool = False) -> None:
         self.folder = folder or Path(tempfile.mkdtemp())  # no test goes to the real folder
         self.engine = FakeEngine()
         self.store = Store()
@@ -63,6 +64,8 @@ class Desk:
             self.engine,
             recordings=self.folder / 'recordings',
         )
+        if tray:  # Ardor's, as on Linux
+            self.services.tray = ArdorTray(self.engine.events.put)
         self.ui = Tester(build(self.services))
 
     @property

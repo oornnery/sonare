@@ -9,9 +9,13 @@
   on another page the phone gets the `aside` class, which only the narrow window hides.
 - Bug: the phone is a flex column with a fixed height, so in a low window its tabs shrank to 0 px → children of a
   scrolling column do not shrink (`.dialer > *`) → pictures at 360×560 and 900×560.
-- Checked: 702 tests; every page at 390×844, the phone, More and Accounts at 360×640, Home at 700 px, and four
+- Checked: 704 tests; every page at 390×844, the phone, More and Accounts at 360×640, Home at 700 px, and four
   screens at 1280×800, which stay as they were.
 - RFC: 0001 (accepted)
+- Did: Ardor 0.0.50. On Linux `ArdorTray` replaces `pystray` and PyGObject, so nothing builds cairo any more. The
+  notifications stay with `desktop-notifier`: in 0.0.50 the buttons of Ardor's do not reach the app (issue 44).
+- Bug: Ardor calls a method given as a handler with the app state as `self` → tray handlers are plain functions →
+  `tests/test_desktop.py:test_linux_tray_runs_and_its_menu_follows_do_not_disturb`.
 
 ## 2026-12-23 · 0.0.32: the run CSV in the interface language
 

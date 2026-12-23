@@ -22,10 +22,10 @@ uvx sonare                # run it
 uv tool install sonare    # or keep it installed
 ```
 
-On Linux, `uv` builds PyGObject (the tray) and needs its libraries. On Debian and Ubuntu:
+On Linux, `uv` builds evdev (the global shortcuts) and needs a C compiler. On Debian and Ubuntu:
 
 ```bash
-sudo apt install libcairo2-dev libgirepository-2.0-dev
+sudo apt install build-essential
 ```
 
 ## From the source code
@@ -86,7 +86,7 @@ By hand:
 
 ```bash
 uvx --python 3.14 briefcase package windows -p msi   # on Windows; -p zip for the portable build
-packaging/appimage.sh                                # on Linux; needs uv, curl and the PyGObject build libraries
+packaging/appimage.sh                                # on Linux; needs uv, curl and a C compiler
 ```
 
 ## License

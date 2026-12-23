@@ -7,6 +7,9 @@
 - Narrow window: the phone takes the whole screen. A ringing call or another page shows in front of it.
 - Phone: during a call it shows who the call is with and its state. A click opens the call.
 - Narrow window: History shows the list or the open call, one at a time.
+- Ardor 0.0.50. On Linux the tray is Ardor's, and installing no longer needs the cairo and GObject libraries.
+- The notification of a ringing call leaves the screen when Sonare quits.
+- Linux: Do not disturb in the tray is disabled while no account is active.
 - The card of a ringing call stays in sight when the page is scrolled, also with more than one ringing.
 - History: a long name in the row of the current call no longer runs under its state.
 

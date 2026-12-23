@@ -55,7 +55,7 @@ library). The engine is simple-phone 0.1.35.
 | Play a WAV into the call                           | done    | `test_live`, `test_engine`          | WAV only                                                                                    |
 | Simulate packet loss, received and sent            | done    | `test_live`                         | The same for all accounts                                                                   |
 | Network change warning                             | partial |                                     | Manual, by button                                                                           |
-| System notification, tray                          | done    | `desktop.py`                        | On Wayland the tray needs PyGObject                                                         |
+| System notification, tray                          | done    | `test_desktop`                      |                                                                                             |
 | Quit while the engine stops                        | partial |                                     | The window does not wait for the engine                                                     |
 
 ## Home and History

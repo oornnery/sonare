@@ -55,7 +55,7 @@ biblioteca). A engine é o simple-phone 0.1.35.
 | Tocar um WAV na chamada                                  | feito   | `test_live`, `test_engine`          | Só WAV                                                                                 |
 | Simular perda de pacotes, recebidos e enviados           | feito   | `test_live`                         | A mesma para todas as contas                                                           |
 | Aviso de mudança de rede                                 | parcial |                                     | Manual, por botão                                                                      |
-| Notificação do sistema, bandeja                          | feito   | `desktop.py`                        | No Wayland a bandeja precisa do PyGObject                                              |
+| Notificação do sistema, bandeja                          | feito   | `test_desktop`                      |                                                                                        |
 | Sair enquanto a engine para                              | parcial |                                     | A janela não espera a engine                                                           |
 
 ## Início e Histórico
