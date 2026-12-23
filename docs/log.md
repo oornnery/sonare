@@ -10,6 +10,10 @@
 - Did: a stacked History shows the list or the open call at every width, not only under 48rem.
 - Bug: the AppImage did not open on X11 without the xcb-util libraries → PySide6's wheel does not bring them and the
   build computer had them → `packaging/appimage.sh` copies the 7 into it and stops if one is missing.
+- Did: the CSS, JavaScript and icons of the package are in `src/sonare/assets/`. `docs/images` stays where it is: the
+  PyPI pages of the releases already out link to it. `packaging/` keeps the icons Briefcase and the `PKGBUILD` read.
+- Did: README and installation show how to install on Arch with the `PKGBUILD`.
+- Checked: `makepkg` builds `sonare-bin` 0.0.34 from the `PKGBUILD` on GitHub.
 - Did: winget manifests for 0.0.34 in `packaging/winget`. RFC 0002, a draft, has the scope of the optional AI.
 - Bug: on Windows, closing to the tray froze the app → Ardor's window thread waits for `on_close`, and `window('hide')`
   waits for the window thread → never call a window action from `on_close`, queue it → `test_close_to_tray_hides_the_window_instead_of_closing_it`.

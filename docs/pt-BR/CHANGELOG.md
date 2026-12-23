@@ -13,7 +13,7 @@
   temporária de onde ele roda.
 - Windows: com "Fechar para a bandeja" ligado, fechar a janela travava o Sonare. Agora ela vai para a bandeja.
 - Windows: os atalhos globais funcionam, também com o Sonare na bandeja ou minimizado, e o app em foco não recebe mais
-  essas teclas.
+  essas teclas. Quando outro app já usa um deles, o aviso diz isso.
 - Windows: "Iniciar com o sistema" agora abre o app instalado e o do `.zip` portátil.
 
 ## 0.0.34

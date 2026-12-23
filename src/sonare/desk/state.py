@@ -210,7 +210,10 @@ class DeskState(State):
         if keys is None:
             return
         if on and not keys.start():
-            toast(t('This system does not let an app read keys globally'), tone='warning')
+            toast(
+                t('The system refused the shortcuts, or another app uses one of them'),
+                tone='warning',
+            )
             on = False
         if not on:
             keys.stop()

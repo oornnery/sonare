@@ -18,7 +18,7 @@ from sonare.desktop import ArdorNotifier, ArdorTray, Notifier, Tray
 from sonare.diagnostics import views as diagnostics
 from sonare.hotkeys import Hotkeys
 from sonare.logs import views as logs
-from sonare.paths import DEFAULT_PROFILE, active_profile, own_command, root_dir
+from sonare.paths import ASSETS, DEFAULT_PROFILE, active_profile, own_command, root_dir
 from sonare.settings import prefs
 from sonare.state import Sonare
 from sonare.storage import Store, data_dir
@@ -29,7 +29,6 @@ from sonare.ui import history, home, manage, messages, views
 from sonare.ui.keys import REGISTERED
 from sonare.vault import Vault
 
-_UI = Path(__file__).parent / 'ui'
 EXIT_GUARD_S = 20  # longer than the engine's own stop timeout
 _CSS_FILES = (
     'history',
@@ -43,7 +42,7 @@ _CSS_FILES = (
     'narrow',
 )
 _JS_FILES = ('keytones', 'homedrag', 'flowdrag', 'player')
-_PAGE_CSS = [(_UI / f'{name}.css').read_text(encoding='utf-8') for name in _CSS_FILES]
+_PAGE_CSS = [(ASSETS / 'css' / f'{name}.css').read_text(encoding='utf-8') for name in _CSS_FILES]
 
 
 def media_folders(services: runtime.Runtime) -> list[Path]:
@@ -74,11 +73,11 @@ def build(services: runtime.Runtime) -> App[Sonare]:
         },
         layout=views.shell,
         title='Sonare',
-        icon=_UI / ('icon.ico' if sys.platform == 'win32' else 'icon.png'),
+        icon=ASSETS / 'icons' / ('sonare.ico' if sys.platform == 'win32' else 'sonare.png'),
         locale=i18n.current,  # numbers follow the interface language
         density='compact',
         toast_position='bottom-center',
-        js=[(_UI / f'{name}.js').read_text(encoding='utf-8') for name in _JS_FILES],
+        js=[(ASSETS / 'js' / f'{name}.js').read_text(encoding='utf-8') for name in _JS_FILES],
         css=[
             diagnostics.LADDER_CSS,
             views.SHELL_CSS,

@@ -146,7 +146,7 @@ class EditMixin(ScriptsData):
         self._edit(swap)
 
     def drop_step(self, raw: object) -> None:
-        """A card dragged onto another (`ui/flowdrag.js`): `[dragged, target, side]`."""
+        """A card dragged onto another (`assets/js/flowdrag.js`): `[dragged, target, side]`."""
         draft = self.work
         try:
             dragged, target, side = json.loads(raw if isinstance(raw, str) else '')

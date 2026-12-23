@@ -10,6 +10,7 @@ import sys
 from functools import cache
 from pathlib import Path
 
+ASSETS = Path(__file__).with_name('assets')  # what the page and the window load: css, js, icons
 DEFAULT_PROFILE = 'default'
 PROFILE_NAME = re.compile(r'[A-Za-z0-9][\w.-]{0,31}')
 

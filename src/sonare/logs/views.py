@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import time
-from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ardor import (
@@ -32,6 +31,7 @@ from sonare.i18n import t
 from sonare.logs import causes
 from sonare.logs.feed import feed
 from sonare.logs.state import FILTERS, LogsState, is_error
+from sonare.paths import ASSETS
 from sonare.runtime import rt
 from sonare.state import DIRECT_LABEL
 from sonare.telephony.models import DIRECT
@@ -43,7 +43,7 @@ if TYPE_CHECKING:
     from sonare.logs.feed import Tag
     from sonare.state import Sonare
 
-LOGS_CSS = Path(__file__).with_name('logs.css').read_text(encoding='utf-8')
+LOGS_CSS = (ASSETS / 'css' / 'logs.css').read_text(encoding='utf-8')
 SHOWN = 500  # lines drawn; Copy takes all the filtered ones
 _TONES: dict[str, Tone] = {'error': 'destructive', 'warning': 'warning'}
 _KINDS: dict[str, Tone] = {'sip': 'info', 'rtp': 'success', 'dtmf': 'warning'}

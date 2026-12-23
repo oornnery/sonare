@@ -3,7 +3,6 @@ blocks (For each, If, Repeat) in a dashed frame with the body indented."""
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ardor import Html, raw
@@ -13,6 +12,7 @@ from sonare.automation.catalog import GROUP_NAMES, KINDS, summary
 from sonare.automation.model import BLOCKS, block_ends
 from sonare.automation.state import AutomationState
 from sonare.i18n import t
+from sonare.paths import ASSETS
 
 if TYPE_CHECKING:
     from string.templatelib import Template
@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from sonare.automation.model import Script, Step
     from sonare.automation.store import StepView
 
-FLOW_CSS = Path(__file__).with_name('flow.css').read_text(encoding='utf-8')
+FLOW_CSS = (ASSETS / 'css' / 'flow.css').read_text(encoding='utf-8')
 STATUS_LABEL = {
     'pending': t('queued'),
     'running': t('running'),
@@ -54,7 +54,7 @@ def flow(script: Script, selected: str, results: dict[int, StepView], zoom: floa
     )
     for name, step in zip(list(html.events), steps, strict=True):  # in document order
         html.on(name, AutomationState.select, step.id)
-    return html.on('reorder', AutomationState.drop_step)  # sent by ui/flowdrag.js
+    return html.on('reorder', AutomationState.drop_step)  # sent by assets/js/flowdrag.js
 
 
 def _level(

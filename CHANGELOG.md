@@ -13,7 +13,7 @@
   temporary folder it runs from.
 - Windows: with "Close to tray" on, closing the window froze Sonare. It now goes to the tray.
 - Windows: the global shortcuts work, also with Sonare in the tray or minimized, and the app in focus no longer
-  receives those keys.
+  receives those keys. When another app already uses one of them, the notice says so.
 - Windows: "Start with the system" now opens the installed app and the portable `.zip`.
 
 ## 0.0.34

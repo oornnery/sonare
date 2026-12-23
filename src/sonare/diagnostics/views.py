@@ -6,7 +6,6 @@ History uses them both for the call in progress and the ended one.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ardor import (
@@ -30,13 +29,14 @@ from sonare.diagnostics import export, highlight
 from sonare.diagnostics.state import DiagState
 from sonare.fmt import measured
 from sonare.i18n import t
+from sonare.paths import ASSETS
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from sonare.telephony.models import Digit, RtpSample, SipMsg
 
-LADDER_CSS = Path(__file__).with_name('ladder.css').read_text(encoding='utf-8')
+LADDER_CSS = (ASSETS / 'css' / 'ladder.css').read_text(encoding='utf-8')
 CHART_POINTS = 120
 METHODS = {'rfc4733': 'RFC 4733', 'info': 'SIP INFO', 'inband': 'in-band'}
 LEVELS = {'all': (), 'warning': ('warning', 'error'), 'error': ('error',)}
