@@ -15,6 +15,9 @@
 - Windows: the global shortcuts work, also with Sonare in the tray or minimized, and the app in focus no longer
   receives those keys. When another app already uses one of them, the notice says so.
 - Windows: "Start with the system" now opens the installed app and the portable `.zip`.
+- Windows: File > Quit and changing the profile froze Sonare. Both work, with Ardor 0.0.52.
+- An account on a port other than 5060, or on TCP or TLS, calls through its own server, port and transport. Calls used
+  to go to port 5060 over UDP. An outbound proxy filled in only for this can be removed. simple-phone 0.1.37.
 
 ## 0.0.34
 

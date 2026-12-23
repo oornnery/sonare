@@ -197,8 +197,6 @@ def test_close_to_tray_hides_the_window_instead_of_closing_it(desk) -> None:
     assert desk.store.get('close_to_tray') == '1'
 
     assert desk.ui.try_close() is False  # the app stays open
-    assert 'hide' not in window_actions(desk)  # here it would lock on Windows
-    desk.emit()
     assert window_actions(desk)[-1] == 'hide'
     assert ('stop',) not in desk.engine.commands  # the engine stays up
 

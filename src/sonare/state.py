@@ -175,10 +175,7 @@ class Sonare(AccountsMixin, CommandsMixin, LiveMixin, ConfigMixin, State):
         """
         if self.desk.hides_on_close():
             keep_open()
-            # later, from the queue: on Windows the window waits for this handler, and hiding it
-            # from here would wait for the window
-            events: Any = rt().engine.events
-            events.put(DesktopAction('hide'))
+            window('hide')
 
     def quit(self) -> None:
         """Quit from the menu: with a call in progress it asks first, because quitting hangs up."""
@@ -488,8 +485,6 @@ class Sonare(AccountsMixin, CommandsMixin, LiveMixin, ConfigMixin, State):
         match action.name:
             case 'show':
                 self._raise()
-            case 'hide':
-                window('hide')
             case 'answer':
                 self._answer_and_show(action.ref)
             case 'hangup':
