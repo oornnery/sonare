@@ -24,6 +24,7 @@ from ardor import (
     Tabs,
     Text,
 )
+from simple_phone import redact
 
 from sonare.diagnostics import export, highlight
 from sonare.diagnostics.state import DiagState
@@ -118,7 +119,9 @@ def ladder(
                 line.index is None and 'is-info',
             ]
             # the first row shows the time; the others, the interval since the previous one
-            when = f'+{line.at - lines[n - 1].at:.3f}' if n else export.stamp(line.at)
+            when = (
+                f'+{measured(line.at - lines[n - 1].at, digits=3)}' if n else export.stamp(line.at)
+            )
             arrow = ['ladder-arrow', 'is-out' if line.outgoing else 'is-in', f'tone-{line.tone}']
             arrow.append(f'kind-{line.kind}')
             notes = ' · '.join(
@@ -178,7 +181,7 @@ def table_rows(raw: str, tone: str):
 
 
 def message_detail(mode: str, m: SipMsg):
-    raw = export.sanitize(m.raw).replace('\r\n', '\n')
+    raw = redact(m.raw).replace('\r\n', '\n')
     with Element('div', classes='trace-pane msg-pane', key='sip-detail'):
         with Element('div', classes='trace-head msg-head'):
             yield Text(message_title(m), size='sm', weight='medium', truncate=True)
@@ -234,7 +237,7 @@ def rtp(samples: Sequence[RtpSample]):
             yield DescriptionList({
                 t('Packets'): last.rx_packets,
                 t('Lost'): last.rx_lost,
-                t('Loss'): f'{last.rx_loss_pct:.2f} %',
+                t('Loss'): measured(last.rx_loss_pct, ' %', 2),
                 'Jitter': measured(last.rx_jitter_ms, ' ms'),
             })  # fmt: skip
         with Card(title=t('Sent (TX)'), icon='arrow-up-from-line', pad=3):

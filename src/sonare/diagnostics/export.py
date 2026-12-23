@@ -7,6 +7,8 @@ import time
 from dataclasses import asdict
 from typing import TYPE_CHECKING, Any
 
+from simple_phone import redact
+
 from sonare.diagnostics import timing
 
 if TYPE_CHECKING:
@@ -14,19 +16,6 @@ if TYPE_CHECKING:
 
     from sonare.journal import LogLine
     from sonare.telephony.models import CallRecord, RtpSample, SipMsg
-
-# the whole header, with the (folded) continuation lines that start with a space
-_AUTH_HEADER = re.compile(
-    r'^((?:proxy-)?authorization|www-authenticate|proxy-authenticate)\s*:.*(?:\r?\n[ \t].*)*$',
-    re.I | re.M,
-)
-_PASSWORD = re.compile(r'(sips?:[^:@\s;>]+):[^@\s;>]+@', re.I)
-
-
-def sanitize(text: str) -> str:
-    """Strips what identifies a credential: auth headers and passwords embedded in URIs."""
-    text = _AUTH_HEADER.sub(lambda m: f'{m.group(1)}: [oculto]', text)
-    return _PASSWORD.sub(r'\1:[oculto]@', text)
 
 
 def local_address(messages: Sequence[SipMsg]) -> str:
@@ -80,13 +69,13 @@ def sip_text(messages: Iterable[SipMsg]) -> str:
     for m in messages:
         way = 'enviada para' if m.outgoing else 'recebida de'
         parts.append(
-            f'--- {stamp(m.at)} {way} {m.peer} ({m.transport}) ---\n{sanitize(m.raw).strip()}\n'
+            f'--- {stamp(m.at)} {way} {m.peer} ({m.transport}) ---\n{redact(m.raw).strip()}\n'
         )
     return '\n'.join(parts)
 
 
 def logs_text(lines: Iterable[LogLine]) -> str:
-    return ''.join(f'{stamp(x.at)} {x.level:<7} {x.source:<9} {sanitize(x.text)}\n' for x in lines)
+    return ''.join(f'{stamp(x.at)} {x.level:<7} {x.source:<9} {redact(x.text)}\n' for x in lines)
 
 
 def report(
@@ -96,7 +85,7 @@ def report(
     return {
         'gerado_por': 'Sonare',
         'chamada': asdict(record) if record is not None else None,
-        'sinalizacao': [asdict(m) | {'raw': sanitize(m.raw)} for m in messages],
+        'sinalizacao': [asdict(m) | {'raw': redact(m.raw)} for m in messages],
         'retransmissoes': sorted(retransmissions(messages)),
         'pdd': timing.pdd(messages, record),
         'encerrada_por': timing.ended_by(messages, record),

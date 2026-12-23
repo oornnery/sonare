@@ -16,7 +16,14 @@ from sonare.contacts import store
 from sonare.contacts.store import Message, number_key
 from sonare.i18n import t
 from sonare.runtime import rt
-from sonare.telephony.models import DIRECT, CommandFailed, MessageReceived, RequestResult
+from sonare.settings import prefs
+from sonare.telephony.models import (
+    DIRECT,
+    CommandFailed,
+    MessageReceived,
+    RequestResult,
+    TypingSeen,
+)
 
 if TYPE_CHECKING:
     from sonare.contacts.store import Conversation
@@ -27,6 +34,10 @@ MAX_RECEIVED = 10_000
 READING_PAGES = ('contacts', 'messages')  # where the open conversation is in view
 TOAST_WINDOW = 10.0  # seconds
 TOASTS_PER_WINDOW = 3  # after that, a single notice for the burst
+TYPING_IDLE = 15.0  # seconds without a key until we say the typing stopped (RFC 3994)
+TYPING_REFRESH = 60.0  # we say it again while the typing goes on
+TYPING_EXPIRES = 120.0  # a notice nobody renewed
+MAX_TYPING = 50  # peers typing at once: a flood does not grow the state
 _CONTROL = re.compile(r'[\x00-\x08\x0b-\x1f\x7f]')
 
 
@@ -45,6 +56,9 @@ class MessagesState(State):
     viewing: bool = False  # the `current` conversation is on screen
     burst_at: float = 0.0  # when the notice window started
     burst: int = 0  # messages received in this window
+    typing: tuple[tuple[str, float], ...] = ()  # (peer, when the notice expires)
+    typed_at: float = 0.0  # the latest key in the send field
+    told_at: float = 0.0  # when the peer was told we are typing; 0: it was not
 
     def boot(self) -> None:
         """Runs once, when the app opens (inside a handler)."""
@@ -58,6 +72,8 @@ class MessagesState(State):
         match event:
             case MessageReceived():
                 self._received(event)
+            case TypingSeen():
+                self._typing_seen(event)
             case RequestResult(method='MESSAGE'):
                 self._settled(event)
             case CommandFailed(action='send message'):
@@ -82,6 +98,7 @@ class MessagesState(State):
         message = Message(0, peer, event.account_id, False, body, event.at, 'received')
         db = rt().store.db
         store.add_message(db, message, unread=not reading)
+        self._forget_typing(peer)
         self._refresh(peer)
         if not reading:
             self._notify(peer, body)
@@ -113,12 +130,53 @@ class MessagesState(State):
         if not delivered:
             toast(t('Message not delivered'), description=reason, tone='destructive')
 
+    # ------------------------------------------------------------ typing notice (RFC 3994)
+
+    def _typing_seen(self, event: TypingSeen) -> None:
+        peer = number_key(event.sender)[: store.MAX_PEER]
+        self._forget_typing(peer)
+        if event.typing:
+            until = time.monotonic() + TYPING_EXPIRES
+            self.typing = (*self.typing[-MAX_TYPING + 1 :], (peer, until))
+
+    def _forget_typing(self, peer: str) -> None:
+        self.typing = tuple(x for x in self.typing if x[0] != peer)
+
+    def is_typing(self, peer: str) -> bool:
+        return any(p == peer for p, _ in self.typing)
+
+    def compose(self, text: str) -> None:
+        """Each change of the send field; tells the peer at the first one, if Settings allows."""
+        self.composer = Field(text)
+        if not text.strip():
+            self._stop_typing()
+            return
+        now = self.typed_at = time.monotonic()
+        due = self.current and (not self.told_at or now - self.told_at > TYPING_REFRESH)
+        if due and prefs.load(rt().store).send_typing:
+            self.told_at = now
+            rt().engine.typing(self.account, self.current, True)
+
+    def _stop_typing(self) -> None:
+        if self.told_at:
+            self.told_at = 0.0
+            rt().engine.typing(self.account, self.current, False)
+
+    def typing_tick(self) -> None:
+        """Every second: a pause ends our notice; one that was never closed expires."""
+        now = time.monotonic()
+        if self.told_at and now - self.typed_at > TYPING_IDLE:
+            self._stop_typing()
+        if any(until < now for _, until in self.typing):
+            self.typing = tuple(x for x in self.typing if x[1] >= now)
+
     def show(self, peer: str, account: str) -> None:
         """Opens the conversation with `peer` on screen, sending via `account` (or the
         conversation one)."""
         db = rt().store.db
         store.mark_read(db, peer)
         if peer != self.current:
+            self._stop_typing()
             self.composer = Field()
         self.current, self.viewing = peer, True
         self.thread = store.thread(db, peer)
@@ -133,6 +191,7 @@ class MessagesState(State):
     def send(self, text: str) -> None:
         if self._send(text.strip(), self.account):
             self.composer = Field()
+            self.told_at = 0.0  # the message itself ends the notice on the other side
 
     def retry(self, message_id: int) -> None:
         """Sends again the message that failed, via the same account; the failure leaves the

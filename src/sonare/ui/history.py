@@ -29,7 +29,7 @@ from ardor import (
 from sonare.desk.panes import page_top, panes
 from sonare.desk.state import DeskState
 from sonare.diagnostics.state import DiagState
-from sonare.fmt import clock, party
+from sonare.fmt import clock, num, party
 from sonare.i18n import t
 from sonare.runtime import rt
 from sonare.ui.history_clear import clear_dialog
@@ -229,7 +229,7 @@ def live_row(s: Sonare, call: CallInfo, active: bool):
 def record_row(r: CallRecord, active: bool):
     icon, result, bad = outcome(r)
     when = time.strftime('%d/%m %H:%M', time.localtime(r.started_at))
-    extra = f' · MOS {r.mos:.2f}' if r.mos is not None else ''
+    extra = f' · MOS {num(r.mos)}' if r.mos is not None else ''
     item = Item(
         title=party(r.remote),
         description=dotted(r.account_label, f'{result}{extra}'),

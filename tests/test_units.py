@@ -5,10 +5,10 @@ from types import SimpleNamespace
 import pytest
 
 from sonare import instance, paths
-from sonare.fmt import clock, measured, party
+from sonare.fmt import clock, measured, party, plain
 from sonare.settings import prefs, variables
 from sonare.storage import Store
-from sonare.telephony import dialplan
+from sonare.telephony import convert, dialplan
 from sonare.telephony import engine as engine_module
 from sonare.telephony.models import Account, DialRule
 from sonare.vault import Vault
@@ -72,7 +72,10 @@ def test_formatters() -> None:
     assert clock(3675) == '1:01:15'
     assert party('"Ana" <sip:1002@pbx.test;transport=tcp>') == '1002@pbx.test'
     assert measured(None) == '—'
-    assert measured(0.0, ' ms') == '0.0 ms'
+    assert measured(0.0, ' ms') == '0,0 ms'  # in Portuguese, even outside the UI
+    assert measured(1234.5) == '1.234,5'
+    assert (plain(5.0, ' s'), plain(0.5, ' s')) == ('5 s', '0,5 s')
+    assert measured(float('inf')) == measured(float('nan')) == '—'  # typed in a calculator
 
 
 def test_second_instance_hands_its_target_to_the_first(tmp_path) -> None:
@@ -160,7 +163,7 @@ def test_sip_trace_from_the_engine_has_no_digest_response() -> None:
         transport='udp', first_line='REGISTER sip:h SIP/2.0', method='REGISTER', code=None,
         call_id='x', raw=REGISTER_WITH_DIGEST,
     )  # fmt: skip
-    assert 'abc123' not in engine_module._sip(message).raw
+    assert 'abc123' not in convert.sip(message).raw
 
 
 def test_only_a_password_that_is_one_reference_is_replaced() -> None:

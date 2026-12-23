@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from ardor import Card, DescriptionList, Grid, Input, Row, Select, Stat, Text
 
+from sonare.fmt import measured, num, plain
 from sonare.i18n import t
 from sonare.tools import formulas
 from sonare.tools.state import ToolsState
@@ -47,8 +48,8 @@ def quality(s: Sonare):
             t('good') if score >= GOOD_MOS else t('acceptable') if score >= FAIR_MOS else t('poor')
         )
         with Grid(cols=3, gap=3):
-            yield Stat('MOS', f'{score:.2f}', size='sm', key='mos-value')
-            yield Stat(t('R factor'), f'{r:.0f}', size='sm')
+            yield Stat('MOS', num(score), size='sm', key='mos-value')
+            yield Stat(t('R factor'), measured(r, digits=0), size='sm')
             yield Stat(t('Verdict'), verdict, size='sm')
         yield Text(
             t('An estimate: the jitter buffer is taken as twice the jitter.'), size='sm', muted=True
@@ -66,9 +67,9 @@ def timers(s: Sonare):
         rows = {}
         for label, invite in ((t('INVITE sent again at'), True), (t('Other requests at'), False)):
             *again, timeout = formulas.retransmissions(t1, invite=invite)
-            rows[label] = ', '.join(f'{x / 1000:g}' for x in again) + ' s'
-            rows[t('Gives up (Timer B)') if invite else t('Gives up (Timer F)')] = (
-                f'{timeout / 1000:g} s'
+            rows[label] = ' · '.join(plain(x / 1000) for x in again) + ' s'
+            rows[t('Gives up (Timer B)') if invite else t('Gives up (Timer F)')] = plain(
+                timeout / 1000, ' s'
             )
         yield DescriptionList(rows)
 

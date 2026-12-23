@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ardor import (
@@ -44,6 +45,7 @@ from sonare.ui.history_compare import compare_tab, sdp_tab
 from sonare.ui.history_notes import notes_tab
 from sonare.ui.history_stats import metrics_row
 from sonare.ui.history_summary import summary_text
+from sonare.ui.history_text import text_tab
 from sonare.ui.player import player_bar
 from sonare.ui.views import KEYPAD, call_state
 
@@ -52,6 +54,7 @@ if TYPE_CHECKING:
 
     from ardor.components.content import Tone
 
+    from sonare.journal import TextLine
     from sonare.telephony.models import CallInfo, CallRecord, RtpSample, SipMsg
 
 # ladder and message side by side only when each pane has the width for what it shows
@@ -64,6 +67,7 @@ TABS = [
     ('notes', t('Notes')),
 ]
 COMPARE = ('compare', t('Compare'))  # only a call from history has another to stand beside
+TEXT = ('text', t('Text'))  # real-time text: only with an account that offers it, or some text
 
 
 @dataclass(frozen=True)
@@ -266,6 +270,15 @@ def live_buttons(s: Sonare, call: CallInfo):
             value=ref,
             key=f'record-{ref}',
         )
+        yield Button(
+            t('Stop audio') if call.playing else t('Play audio'),
+            icon='square' if call.playing else 'music',
+            variant='secondary' if call.playing else 'outline',
+            tooltip=Path(call.playing).name if call.playing else t('Sends a WAV to the other side'),
+            on_click=Sonare.toggle_play,
+            value=ref,
+            key=f'play-{ref}',
+        )
 
 
 def ended_buttons(r: CallRecord):
@@ -376,10 +389,25 @@ def parties(s: Sonare, x: Shown) -> tuple[tuple[str, str], tuple[str, str]]:
     return (name, export.local_address(x.sip)), (party(x.remote), '')
 
 
+def text_of(x: Shown) -> Sequence[TextLine]:
+    owner = x.call or x.record
+    return rt().journal.texts.get(owner.ref, ()) if owner else ()
+
+
+def has_text(s: Sonare, x: Shown) -> bool:
+    call = x.call
+    offers = call is not None and any(
+        v.account.id == call.account_id and v.account.rtt for v in s.accounts
+    )
+    return offers or bool(text_of(x))
+
+
 def detail(s: Sonare, x: Shown):
     d = s.diag
     with Element('div', classes='trace-tabs'):
-        tabs = [*TABS, COMPARE] if x.record and not x.call else TABS
+        tabs = [*TABS, COMPARE] if x.record and not x.call else [*TABS]
+        if has_text(s, x):
+            tabs.append(TEXT)
         yield Tabs(value=DiagState.tab, tabs=tabs, key='trace-tab')
         if d.tab == 'ladder':
             yield Html(
@@ -398,6 +426,8 @@ def detail(s: Sonare, x: Shown):
         yield from sdp_tab(x.sip)
     elif d.tab == 'compare' and x.record:
         yield from compare_tab(s, x.record, x.sip)
+    elif d.tab == 'text' and has_text(s, x):
+        yield from text_tab(s, x.call, text_of(x))
     elif not x.sip:
         yield Text(t('No SIP messages for this call.'), size='sm', muted=True)
     else:

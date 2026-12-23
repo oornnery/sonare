@@ -548,7 +548,7 @@ def test_dashboard_with_calls_shows_rates_and_charts(desk) -> None:
 
     stats = {n.props['label']: n.props['value'] for n in _nodes(desk, 'stat')}
     assert stats['Taxa de sucesso'] == '50%'
-    assert stats['MOS médio'] == '4.20'
+    assert stats['MOS médio'] == '4,20'
     assert stats['Chamadas no período'] == '2'
     assert len(_nodes(desk, 'chart')) == 2
 
@@ -588,7 +588,7 @@ def test_calculators_tab_shows_the_trunks_for_the_default_load(desk) -> None:
 
     stats = {n.props['label']: n.props['value'] for n in _nodes(desk, 'stat')}
     assert stats['Troncos necessários'] == '11'
-    assert stats['Por chamada, cada sentido (IP)'] == '80.0 kbit/s'
+    assert stats['Por chamada, cada sentido (IP)'] == '80,0 kbit/s'
 
 
 # ---------------------------------------------------------------- MOS, timers, digest, subnet, STUN
@@ -681,8 +681,8 @@ def test_tls_test_reports_a_port_that_refuses_instead_of_raising() -> None:
 def test_calculators_tab_shows_mos_and_the_trace_tab_draws_a_pasted_trace(desk) -> None:
     desk.ui.navigate('tools')
     desk.ui.change('tools-tabs', 'calc')
-    assert 4.0 < float(desk.ui.find('mos-value').props['value']) < 4.5
-    assert desk.ui.find('calc-timers')
+    assert 4.0 < float(desk.ui.find('mos-value').props['value'].replace(',', '.')) < 4.5
+    assert any('0,5 · 1,5 · 3,5' in str(n.props) for n in _nodes(desk, 'description-list'))
     assert desk.ui.find('calc-digest')
     assert desk.ui.find('calc-subnet')
 

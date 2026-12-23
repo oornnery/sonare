@@ -1,7 +1,7 @@
 {
   "Address and prefix": "Endereço e prefixo",
   "All codecs at this packet time": "Todos os codecs neste tempo de pacote",
-  "payload type {pt} · {pps:.0f} packets/s · {ip:.1f} kbit/s IP · {eth:.1f} Ethernet": "payload type {pt} · {pps:.0f} pacotes/s · {ip:.1f} kbit/s IP · {eth:.1f} Ethernet",
+  "payload type {pt} · {pps} packets/s · {ip} kbit/s IP · {eth} Ethernet": "payload type {pt} · {pps} pacotes/s · {ip} kbit/s IP · {eth} Ethernet",
   "Export as a SIPp scenario": "Exportar como cenário SIPp",
   "Algorithm": "Algoritmo",
   "An estimate: the jitter buffer is taken as twice the jitter.": "Uma estimativa: o buffer de jitter conta como o dobro do jitter.",
@@ -21,7 +21,7 @@
   "INVITE sent again at": "INVITE reenviado em",
   "Issued by": "Emitido por",
   "Issued to": "Emitido para",
-  "It took {seconds:.1f} s to start ringing (PDD).": "Levou {seconds:.1f} s para começar a chamar (PDD).",
+  "It took {time} to start ringing (PDD).": "Levou {time} para começar a chamar (PDD).",
   "Left side": "Lado esquerdo",
   "Link type {link} is not read": "O tipo de enlace {link} não é lido",
   "Loss (%)": "Perda (%)",

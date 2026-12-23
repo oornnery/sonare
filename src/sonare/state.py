@@ -38,6 +38,7 @@ from sonare.automation.running import running as script_running
 from sonare.automation.state import AutomationState
 from sonare.contacts.state import ContactsState, MessagesState
 from sonare.desk.commands import CommandsMixin
+from sonare.desk.live import LiveMixin
 from sonare.desk.state import DeskState
 from sonare.desktop import DesktopAction
 from sonare.diagnostics.state import DiagState
@@ -74,6 +75,7 @@ from sonare.telephony.models import (
     RequestResult,
     RtpSeen,
     SipSeen,
+    TextSeen,
     TransferProgress,
 )
 from sonare.tools.state import ToolsState
@@ -89,7 +91,7 @@ RING_TOAST_GAP_S = 2.0  # one incoming call notice at a time, even in a flood of
 __all__ = ('AccountForm', 'AccountView', 'RuleForm', 'Sonare')  # the frame imports from here
 
 
-class Sonare(AccountsMixin, CommandsMixin, ConfigMixin, State):
+class Sonare(AccountsMixin, CommandsMixin, LiveMixin, ConfigMixin, State):
     engine: str = 'starting'  # starting, running, failed
     engine_detail: str = ''
     codecs: tuple[str, ...] = ()
@@ -151,6 +153,7 @@ class Sonare(AccountsMixin, CommandsMixin, ConfigMixin, State):
         every(PUMP_SECONDS, Sonare.pump)
         every(MONITOR_SECONDS, Sonare.monitor_tick)
         every(LEVEL_SECONDS, Sonare.ask_levels)
+        every(MONITOR_SECONDS, MessagesState.typing_tick)
         for part in self._parts():
             part.boot()
         opened = [(a, vault.get(a.id)) for a in accounts if a.enabled]
@@ -247,6 +250,8 @@ class Sonare(AccountsMixin, CommandsMixin, ConfigMixin, State):
             case DtmfSeen():
                 journal.add_dtmf(event.ref, event.digit, sent=False)
                 journal.log('info', 'dtmf', f'Received {event.digit}')
+            case TextSeen():
+                journal.add_text(event.ref, event.text, sent=event.sent)
             case TransferProgress():
                 self._transfer(event)
             case DevicesListed():

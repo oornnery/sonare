@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ardor import Alert, Button, Element, Row, Spacer, Text, TextArea
+from simple_phone import redact
 
 from sonare.diagnostics import export, highlight, trace
 from sonare.diagnostics import views as diag
@@ -58,6 +59,6 @@ def trace_tab(s: Sonare):
     with Element('div', classes='trace-pane', key='trace-ladder'):
         yield diag.ladder(chosen, diag.trace_lines(messages), messages, sides)
     m = messages[chosen]
-    raw = export.sanitize(m.raw).replace('\r\n', '\n')
+    raw = redact(m.raw).replace('\r\n', '\n')
     yield Text(diag.message_title(m), size='sm', weight='medium', key='trace-title')
     yield highlight.render(raw, diag.tone_of(m))

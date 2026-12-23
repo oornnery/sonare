@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.0.28
+
+- Calls: **Play audio** sends a WAV to the other side during a call, and **Stop audio** ends it.
+- Calls: new **Text** tab for real-time text (RTT). What the other side types shows as it is typed, and
+  you can answer. Turn on Real-time text in the account.
+- Messages: a conversation shows "typing…" while the other side writes, and tells the other side when you
+  write. Turn yours off in Settings > General.
+- Scripts: new **Compare** tab on a run. Choose another run of the script and see what changed in the
+  result, the quality and the steps.
+- Settings > Audio: **Simulate packet loss** throws away part of the audio received or sent, to hear a bad
+  network. A warning stays in the header while it is on.
+- Settings > config.toml: the editor colours the text and suggests tables, options and their values as you
+  type, or with Ctrl+Space.
+- Home: the button of the "Do not disturb is on" alert said "Hang up". It now says "Turn off".
+- Security: the SIP trace, its copies and exports, and the logs now also hide SRTP keys, the ICE password
+  and an authentication answer inside a log line. Before, they kept them. If you shared a report, a .zip
+  or a .pcap of a call, check it for `a=crypto` and `a=ice-pwd`.
+- Measured values (MOS, jitter, loss, times) follow the language of the app: 4.20 in English, 4,20 in
+  Portuguese.
+- Ardor 0.0.45.
+
 ## 0.0.27
 
 - Every page has a title at the top, with its actions beside it. Table rows answer to the mouse, and the

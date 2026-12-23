@@ -52,10 +52,14 @@ end. Calls in progress stay at the top. The download icon saves the calls in the
 
 On the right, the chosen call: timer, codec, MOS, jitter, RTT, loss, PDD and "Ended by". During the call, two bars show
 how loud the microphone and the other side are, and **Volume** changes both. Controls: Mute, Hold, Keypad, Transfer,
-Hang up and "…". Tabs: SIP Ladder, Log, RTP Report and Notes. An ended call has "Call again" and its
+Play audio, Hang up and "…". Tabs: SIP Ladder, Log, SDP, RTP Report, Notes and Text. An ended call has "Call again" and its
 recording, if there is one. Its "…" exports the ladder, the SIP messages, a `.pcap` and the report, all without
 credentials. The `.pcap` opens in Wireshark and holds only the SIP messages Sonare saw, not the audio.
 
+- **Play audio**: choose a WAV and the other side hears it. **Stop audio** ends it.
+- **Text**: real-time text (RTT) of the call. Turn on **Real-time text (RTT)** in the account; the other side needs
+  it too. What they type shows letter by letter. Yours leaves when you press Enter. The text is kept only until
+  Sonare closes.
 - **PDD** (post-dial delay): time from the INVITE sent to the first 180 or 183. Only on calls made. "—" if the call
   did not ring on the other side, or was received.
 - **Ended by**: who sent the BYE or CANCEL ("You" or "Other side"). On a declined call, the side the error code came
@@ -89,6 +93,9 @@ call. Each message shows its time and whether it was delivered. Messages are gro
 Yesterday, the date). Enter sends, and Shift+Enter breaks the line. An undelivered message shows the reason and "Try
 again". In a conversation, "View contact" opens the contact. For a number outside the address book, "Save contact"
 creates one. In a narrow window, the list or the conversation shows, with an arrow to go back.
+
+"typing…" shows while the other side writes, if their phone reports it. Sonare tells them when you write; turn that off
+in Settings › General.
 
 ## Accounts
 
@@ -136,6 +143,11 @@ In **After**, an empty script field runs the script after Sonare opens. A script
 only one run goes at a time. A chain of **After** that goes past 5 scripts in a row (A after B, B after A) stops, so a
 loop does not run forever.
 
+### Compare runs
+
+Open a run and its **Compare** tab, then choose another run of the same script. The table shows the result, duration,
+calls, quality and each step side by side, and the rows that differ stand out.
+
 ### Speak and Listen
 
 Steps from the Audio group, for the open call:
@@ -177,16 +189,21 @@ says so ("use Python 3.14").
 
 ## Settings
 
-| Section         | What it keeps                                                                                                                           |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Variables       | `${name}` for numbers, headers, webhooks and scripts; environments; secrets in the keyring                                              |
-| Audio           | Devices, gains, test tone, echo canceller, codecs, key tones, early media                                                               |
-| Network and NAT | SIP and RTP ports, interface, transport, User-Agent, STUN, public address                                                               |
-| Recording       | When to record, folder, file name, retention (automatic off by default)                                                                 |
-| Voice           | Piper `.onnx` voice file (Speak), Whisper model and speech language (Listen)                                                            |
-| Webhooks        | JSON POST signed with HMAC-SHA256 to the registered URLs                                                                                |
-| General         | Language, window (start with the system, minimized, close to tray, always on top), new version, global shortcuts, keep alive, MOS alert |
-| Appearance      | Theme, base color, accent, radius, scale                                                                                                |
+| Section         | What it keeps                                                                                                                                          |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Variables       | `${name}` for numbers, headers, webhooks and scripts; environments; secrets in the keyring                                                             |
+| Audio           | Devices, gains, test tone, echo canceller, simulated packet loss, codecs, key tones, early media                                                       |
+| Network and NAT | SIP and RTP ports, interface, transport, User-Agent, STUN, public address                                                                              |
+| Recording       | When to record, folder, file name, retention (automatic off by default)                                                                                |
+| Voice           | Piper `.onnx` voice file (Speak), Whisper model and speech language (Listen)                                                                           |
+| Webhooks        | JSON POST signed with HMAC-SHA256 to the registered URLs                                                                                               |
+| General         | Language, window (start with the system, minimized, close to tray, always on top), new version, global shortcuts, keep alive, MOS alert, typing notice |
+| Appearance      | Theme, base color, accent, radius, scale                                                                                                               |
+
+### Simulate packet loss (Settings › Audio)
+
+Two sliders throw away part of the audio **received** and **sent**, on every call, to hear how a bad network sounds.
+Saving reconnects the accounts. While either is above 0, a warning icon stays in the header.
 
 ### Variables (Settings › Variables)
 
@@ -258,7 +275,7 @@ The imported language takes effect at the next opening.
 
 Settings › **config.toml** (or **Edit config.toml** in the menu under the app name) shows the same `config.toml` as an export, with no passwords and
 no secret values. Edit it there and use **Save** or Ctrl+S. A line with an error is marked, and Save waits until it is
-fixed.
+fixed. As you type, the editor suggests tables, options and values; Ctrl+Space asks for them.
 
 Saving works like an import: the same checks, the same question and the same backup. What you edited is merged. Deleting
 a line deletes nothing, and turning an account on or off happens in Accounts. If a setting changed on another page

@@ -92,7 +92,7 @@ def open_ended(desk, rows, **changes) -> None:
 def test_stat_strip_shows_pdd_and_who_ended_the_call(desk) -> None:
     open_ended(desk, ANSWERED_OUT)
     html = str(desk.ui.find('metrics').props['html'])
-    assert '<small>PDD</small><b>0.60 s</b>' in html
+    assert '<small>PDD</small><b>0,60 s</b>' in html
     assert '<small>Encerrada por</small><b>Outro lado (BYE)</b>' in html
 
 

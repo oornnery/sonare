@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal
 
 from sonare.diagnostics import export, timing
+from sonare.fmt import secs
 from sonare.i18n import t
 
 if TYPE_CHECKING:
@@ -127,7 +128,6 @@ def findings(messages: Sequence[SipMsg], record: CallRecord | None = None) -> li
     found += _answers(messages)
     delay = timing.pdd(messages, record)
     if delay is not None and delay > SLOW_PDD_S:
-        found.append(
-            Finding('warning', t('It took {seconds:.1f} s to start ringing (PDD).', seconds=delay))
-        )
+        text = t('It took {time} to start ringing (PDD).', time=secs(delay))
+        found.append(Finding('warning', text))
     return found

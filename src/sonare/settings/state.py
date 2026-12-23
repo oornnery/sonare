@@ -11,6 +11,7 @@ from uuid import uuid4
 from ardor import Field, Look, confirm, copy, pick_folder, quit_app, set_theme, toast
 
 from sonare import i18n
+from sonare.fmt import plain
 from sonare.folder import open_folder
 from sonare.i18n import t
 from sonare.runtime import rt
@@ -34,7 +35,7 @@ if TYPE_CHECKING:
 
 ENGINE_FIELDS = (
     'sip_port', 'rtp_port', 'bind_address', 'user_agent', 'transport', 'stun', 'public_address',
-    'codecs', 'media', 'ec_tail',
+    'codecs', 'media', 'ec_tail', 'rx_drop_pct', 'tx_drop_pct',
 )  # fmt: skip
 
 
@@ -52,8 +53,11 @@ class SettingsState(VoiceForm):
     codecs: tuple[str, ...] = ()
     media: str = 'mic'
     ec_tail: int = 200
+    rx_drop_pct: int = 0
+    tx_drop_pct: int = 0
     key_tones: bool = True
     early_media: bool = False
+    send_typing: bool = True
     record_scope: str = 'all'
     record_name: Field = Field('{date}-{time}_{number}')
     record_folder: str = ''
@@ -146,7 +150,9 @@ class SettingsState(VoiceForm):
             p.media,
             p.ec_tail,
         )
+        self.rx_drop_pct, self.tx_drop_pct = p.rx_drop_pct, p.tx_drop_pct
         self.key_tones, self.early_media = p.key_tones, p.early_media
+        self.send_typing = p.send_typing
         self.stun, self.public_address = Field('\n'.join(p.stun)), Field(p.public_address)
         self.record_scope, self.record_folder = p.record_scope, p.record_folder
         self.record_name, self.record_keep_days = (
@@ -154,7 +160,7 @@ class SettingsState(VoiceForm):
             Field(str(p.record_keep_days)),
         )
         self.monitor_interval_text = Field(str(p.monitor_interval))
-        self.mos_alert = Field(f'{p.mos_alert:g}')
+        self.mos_alert = Field(plain(p.mos_alert))
         self.fill_voice(p)
         self.error = ''
 
@@ -178,8 +184,11 @@ class SettingsState(VoiceForm):
             codecs=self.codecs,
             media=self.media,
             ec_tail=self.ec_tail,
+            rx_drop_pct=self.rx_drop_pct,
+            tx_drop_pct=self.tx_drop_pct,
             key_tones=self.key_tones,
             early_media=self.early_media,
+            send_typing=self.send_typing,
             record_scope=self.record_scope,
             record_name=self.record_name.value.strip(),
             record_folder=self.record_folder,
@@ -251,6 +260,12 @@ class SettingsState(VoiceForm):
 
     def set_ec_tail(self, value: float) -> None:
         self.ec_tail = int(value)
+
+    def set_rx_drop(self, value: float) -> None:
+        self.rx_drop_pct = int(value)
+
+    def set_tx_drop(self, value: float) -> None:
+        self.tx_drop_pct = int(value)
 
     def choose_folder(self) -> None:
         pick_folder(SettingsState.folder_picked)

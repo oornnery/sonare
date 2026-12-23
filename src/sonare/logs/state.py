@@ -5,8 +5,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ardor import Field, State, copy, toast
+from simple_phone import redact
 
-from sonare.diagnostics.export import sanitize, stamp
+from sonare.diagnostics.export import stamp
 from sonare.i18n import t
 from sonare.logs import causes
 from sonare.logs.feed import Tag, feed
@@ -59,7 +60,7 @@ def kept(line: LogLine, kind: str) -> bool:
 
 def searchable(line: LogLine, tag: Tag | None) -> str:
     raw = tag.sip.raw if tag and tag.sip else ''
-    return sanitize(f'{line.text}\n{raw}').lower()
+    return redact(f'{line.text}\n{raw}').lower()
 
 
 class LogsState(State):
@@ -149,7 +150,7 @@ class LogsState(State):
         if self.selected is None:
             return
         tag = feed(rt().journal).tags.get(self.selected)
-        copy(sanitize(tag.sip.raw if tag and tag.sip else self.selected.text))
+        copy(redact(tag.sip.raw if tag and tag.sip else self.selected.text))
         toast(t('Line copied, without credentials'))
 
     def clear(self) -> None:
@@ -171,5 +172,5 @@ def text_of(lines: Iterable[LogLine], accounts: dict[str, str]) -> str:
     for line in lines:
         tag = tags.get(line)
         where = accounts.get(tag.account_id, tag.account_id) if tag and tag.account_id else ''
-        out.append(f'{stamp(line.at)}  {line.source.upper():<8} {where:<14} {sanitize(line.text)}')
+        out.append(f'{stamp(line.at)}  {line.source.upper():<8} {where:<14} {redact(line.text)}')
     return '\n'.join(out) + '\n'

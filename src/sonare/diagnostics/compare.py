@@ -5,8 +5,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from ardor import Html
+
 from sonare.diagnostics import export
 from sonare.diagnostics.timing import pdd
+from sonare.fmt import secs
 from sonare.i18n import t
 from sonare.tools.sdp import parse_sdp
 
@@ -30,6 +33,22 @@ class Row:
     @property
     def same(self) -> str:
         return SAME if self.here == self.there else DIFFERENT
+
+
+def table(rows: Sequence[Row], here: str, there: str, key: str, *, marked: bool = True) -> Html:
+    """`marked=False`: one side is missing, so there is nothing to compare."""
+    cells = [
+        t'<tr class={marked and r.same == DIFFERENT and "is-different"}>'
+        t'<td>{r.what}</td><td>{r.here}</td><td>{r.there}</td>'
+        t'<td class="num">{r.same if marked else ""}</td></tr>'
+        for r in rows
+    ]
+    heads = [t'<th>{h}</th>' for h in (t('What'), here, there, '')]
+    return Html(
+        t'<table class="scr-table diff-table"><thead><tr>{heads}</tr></thead>'
+        t'<tbody>{cells}</tbody></table>',
+        key=key,
+    )
 
 
 def _sequence(messages: Sequence[SipMsg]) -> str:
@@ -80,7 +99,7 @@ def _headers(messages: Sequence[SipMsg]) -> set[str]:
 
 
 def _seconds(value: float | None) -> str:
-    return '' if value is None else f'{value:.1f} s'
+    return '' if value is None else secs(value)
 
 
 def _span(messages: Sequence[SipMsg]) -> str:

@@ -1077,15 +1077,15 @@ wheels = [
 
 [[package]]
 name = "pyardor"
-version = "0.0.43"
+version = "0.0.45"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pywebview" },
     { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/28/ae/378fdc4826e4cc6cc87e6060bb1f3e6709524e65eef00c9f486209f2f250/pyardor-0.0.43.tar.gz", hash = "sha256:343aaa245fe419b8ac7875786518d539339d06bde806e3910649b4987ce5a0b1", size = 2921869, upload-time = "2026-12-22T19:16:08.365Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5c/c3/800f62d35f7273fad2401c897d7fe509e81e92f9862ab4a2a9b4e290bcfc/pyardor-0.0.45.tar.gz", hash = "sha256:fc0a81dff9273dc506d4dd3b317652c88f4ee1d9b6a5e60cbc5a9e78d2ff02f2", size = 2933254, upload-time = "2026-12-22T23:58:36.605Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/65/c2/a25eacc3ef2d741a7277f9f018d94ca3cce5243373498149f855727936ca/pyardor-0.0.43-py3-none-any.whl", hash = "sha256:11e8f5922dfda42841be13904374283961df4834b74d268e805df6f13022c47e", size = 3088980, upload-time = "2026-12-22T19:16:06.639Z" },
+    { url = "https://files.pythonhosted.org/packages/cc/d0/e49b66778b634b553c23be7718b2a58780afd499ac2ebdb72a817a2c9c2d/pyardor-0.0.45-py3-none-any.whl", hash = "sha256:c3bf670c443fed600f42dc9e33e7b8c2aacc049b14545b24bc4dab98ea599e44", size = 3098877, upload-time = "2026-12-22T23:58:34.394Z" },
 ]
 
 [package.optional-dependencies]
@@ -1631,7 +1631,7 @@ wheels = [
 
 [[package]]
 name = "sonare"
-version = "0.0.27"
+version = "0.0.28"
 source = { editable = "." }
 dependencies = [
     { name = "desktop-notifier" },
@@ -1663,7 +1663,7 @@ dev = [
 requires-dist = [
     { name = "desktop-notifier", specifier = ">=6.3.0" },
     { name = "keyring", specifier = ">=25" },
-    { name = "pyardor", extras = ["qt"], specifier = ">=0.0.43,<0.0.44" },
+    { name = "pyardor", extras = ["qt"], specifier = ">=0.0.45,<0.0.46" },
     { name = "pygobject", marker = "sys_platform == 'linux'", specifier = ">=3.58.2" },
     { name = "pynput", specifier = ">=1.8.2" },
     { name = "pystray", specifier = ">=0.19.5" },

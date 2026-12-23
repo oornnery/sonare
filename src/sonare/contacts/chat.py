@@ -130,10 +130,13 @@ def chat(s: Sonare, c: Contact | None, name: str = '', *, link: bool = False):
         empty = t("No messages yet. Messages go via SIP MESSAGE through the contact's account.")
         with Chat(empty=empty, cls='thread', key='thread'):
             yield from thread(m.thread)
+            if m.is_typing(m.current):
+                yield ChatMessage('', pending=t('typing…'), key='typing')
         usable = m.account == DIRECT or m.account in enabled_accounts()
         yield ChatInput(
             m.composer,
             on_submit=MessagesState.send,
+            on_change=MessagesState.compose,
             placeholder=t('Message to {peer}…', peer=name or m.current)
             if usable
             else t('Choose an active account to send'),

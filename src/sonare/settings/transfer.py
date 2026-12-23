@@ -16,9 +16,11 @@ from sonare.automation import store as scripts_store
 from sonare.contacts import store as contacts_store
 from sonare.i18n import t
 from sonare.runtime import rt
-from sonare.settings import bundle, restore
+from sonare.settings import bundle, restore, suggest
 
 if TYPE_CHECKING:
+    from ardor import CodeCompletion, CodePosition
+
     from sonare.automation.state import AutomationState
     from sonare.contacts.state import ContactsState
     from sonare.desk.state import DeskState
@@ -72,6 +74,11 @@ class ConfigMixin:
         if p.config_draft is None:
             p.config_base = current
         p.config_draft = None if text == current else text
+
+    def complete_config_text(self, at: CodePosition, prefix: str) -> list[CodeCompletion]:
+        draft = self.prefs.config_draft
+        text = bundle.config_text(rt().store) if draft is None else draft
+        return suggest.complete(text, at.line, at.column, prefix)
 
     def discard_config_text(self) -> None:
         self.prefs.config_draft = None

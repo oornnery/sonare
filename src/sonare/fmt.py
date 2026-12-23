@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import math
 import time
 from datetime import date, timedelta
 
+from ardor import format_number
+
+from sonare import i18n
 from sonare.i18n import t
 
 
@@ -20,9 +24,33 @@ def party(uri: str) -> str:
     return inner.removeprefix('sips:').removeprefix('sip:').split(';', 1)[0] or t('Unknown')
 
 
-def measured(value: float | None, unit: str = '', digits: int = 1) -> str:
-    """A missing value appears as a dash, never as zero."""
-    return '—' if value is None else f'{value:.{digits}f}{unit}'
+def measured(value: float | None, unit: str = '', digits: int | tuple[int, int] = 1) -> str:
+    """A number as the app's language writes it. A missing or infinite one is a dash, never zero."""
+    if value is None or not math.isfinite(value):
+        return '—'
+    # the language goes along because script steps write numbers outside an Ardor session
+    return f'{format_number(value, i18n.current, digits=digits)}{unit}'
+
+
+def plain(value: float | None, unit: str = '') -> str:
+    """Only the decimals the number has: 5, 0.5."""
+    return measured(value, unit, (0, 3))
+
+
+def num(value: float | None) -> str:
+    return measured(value, digits=2)
+
+
+def ms(value: float | None) -> str:
+    return measured(value, ' ms', 1 if value is None or value < 10 else 0)
+
+
+def pct(value: float | None) -> str:
+    return measured(value, ' %')
+
+
+def secs(value: float | None) -> str:
+    return measured(value, ' s')
 
 
 def day_label(at: float, today: date | None = None) -> str:

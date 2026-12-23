@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from ardor import Card, DescriptionList, Grid, Input, Row, Select, Stat, Switch, Text
 
+from sonare.fmt import measured
 from sonare.i18n import t
 from sonare.tools.state import ToolsState
 
@@ -103,9 +104,10 @@ def bandwidth(s: Sonare):
             return
         ip, eth = packet_kbps(CODECS[ts.calc_codec], int(ts.calc_ptime), srtp=ts.calc_srtp)
         with Grid(cols=3, gap=3):
-            yield Stat(t('Per call, each way (IP)'), f'{ip:.1f} kbit/s', size='sm')
-            yield Stat(t('Per call, each way (Ethernet)'), f'{eth:.1f} kbit/s', size='sm')
-            yield Stat(t('All calls, each way'), f'{eth * calls / 1000:.2f} Mbit/s', size='sm')
+            yield Stat(t('Per call, each way (IP)'), measured(ip, ' kbit/s'), size='sm')
+            yield Stat(t('Per call, each way (Ethernet)'), measured(eth, ' kbit/s'), size='sm')
+            total = measured(eth * calls / 1000, ' Mbit/s', 2)
+            yield Stat(t('All calls, each way'), total, size='sm')
         yield Text(
             t('RTP only, without silence suppression; RTCP adds up to 5%.'), size='sm', muted=True
         )
@@ -115,8 +117,9 @@ def bandwidth(s: Sonare):
         for name, rate in CODECS.items():
             ip, eth = packet_kbps(rate, ptime, srtp=ts.calc_srtp)
             rows[name] = t(
-                'payload type {pt} · {pps:.0f} packets/s · {ip:.1f} kbit/s IP · {eth:.1f} Ethernet',
-                pt=PAYLOAD_TYPES[name], pps=1000 / ptime, ip=ip, eth=eth,
+                'payload type {pt} · {pps} packets/s · {ip} kbit/s IP · {eth} Ethernet',
+                pt=PAYLOAD_TYPES[name], pps=measured(1000 / ptime, digits=0),
+                ip=measured(ip), eth=measured(eth),
             )  # fmt: skip
         yield DescriptionList(rows)
 
@@ -136,10 +139,10 @@ def traffic(s: Sonare):
         load = erlangs(per_hour, seconds)
         needed = trunks_for(load, percent / 100)
         with Grid(cols=3, gap=3):
-            yield Stat(t('Load'), f'{load:.2f} Erl', size='sm')
+            yield Stat(t('Load'), measured(load, ' Erl', 2), size='sm')
             yield Stat(t('Trunks needed'), str(needed) if needed is not None else '—', size='sm')
             yield Stat(
                 t('Blocking with them'),
-                f'{blocking(load, needed) * 100:.2f}%' if needed is not None else '—',
+                measured(None if needed is None else blocking(load, needed) * 100, ' %', 2),
                 size='sm',
             )

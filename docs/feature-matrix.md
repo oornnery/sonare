@@ -1,6 +1,6 @@
 # Feature matrix
 
-Status as of 0.0.27.
+Status as of 0.0.28.
 
 States: **done** (with automated test), **partial**, **missing**, **blocked** (depends on another
 library). The engine is simple-phone 0.1.35.
@@ -29,7 +29,7 @@ library). The engine is simple-phone 0.1.35.
 | Keep alive by OPTIONS, with latency                                | done    | `test_accounts`                |                                                                                            |
 | Local SIP port per account                                         | done    | `test_engine`                  |                                                                                            |
 | Transport, STUN, public IP, bind, User-Agent per account           | blocked |                                | They belong to the endpoint: they live in Settings                                         |
-| AMD and RTT per account                                            | partial | `test_accounts`, `test_engine` | The AMD verdict and the text received go to Logs; no screen to type RTT                    |
+| AMD and RTT per account                                            | done    | `test_live`, `test_engine`     | The AMD verdict goes to Logs; the text of a call is kept until Sonare closes               |
 | TLS                                                                | partial |                                |                                                                                            |
 
 ## Calls and audio
@@ -51,6 +51,8 @@ library). The engine is simple-phone 0.1.35.
 | Manual and automatic recording                     | done    | `test_diagnostics`, `test_settings` | WAV; automatic off by default                                                               |
 | Listen to a recording, one track per side          | partial | `test_player`                       | Only in the recordings folder; in `--web` without `Range` (seeking in a long file may fail) |
 | Devices, gain, test tone, echo, codec order        | partial | `test_settings`                     | Levels and volume during the call                                                           |
+| Play a WAV into the call                           | done    | `test_live`, `test_engine`          | WAV only                                                                                    |
+| Simulate packet loss, received and sent            | done    | `test_live`                         | The same for all accounts                                                                   |
 | Network change warning                             | partial |                                     | Manual, by button                                                                           |
 | System notification, tray                          | done    | `desktop.py`                        | On Wayland the tray needs PyGObject                                                         |
 | Quit while the engine stops                        | partial |                                     | The window does not wait for the engine                                                     |
@@ -82,21 +84,22 @@ library). The engine is simple-phone 0.1.35.
 
 ## Contacts and messages
 
-| Feature                                               | State   | Tests                    | Limitations                                      |
-| ----------------------------------------------------- | ------- | ------------------------ | ------------------------------------------------ |
-| List by letter, search, counter                       | done    | `test_contacts`          |                                                  |
-| Open contact: Details, Messages, Calls                | done    | `test_contacts`          |                                                  |
-| Several labeled numbers, preferred account, notes     | done    | `test_contacts`          |                                                  |
-| BLF by SUBSCRIBE (free or busy)                       | done    | `test_contacts`          |                                                  |
-| BLF ringing and on a call                             | blocked |                          | The engine does not pass on the dialog state     |
-| SIP messages on the contact, with delivery state      | done    | `test_contacts`          | Cap of 500 per counterpart                       |
-| Messages page: search, unread, open conversation      | done    | `test_messages`          | Unread badge in the sidebar; body as plain text  |
-| Retry an undelivered message                          | done    | `test_messages`          | Resends through the same account                 |
-| Contact ↔ conversation ↔ History (links)              | done    | `test_messages`          | History filters only by the 1st number           |
-| Import vCard 2.1, 3.0 and 4.0; Google and Outlook CSV | done    | `test_contacts`          | Skips duplicates                                 |
-| Duplicate contact                                     | partial | `test_contacts`          | Opens the copy without numbers: number is unique |
-| Voicemail (MWI)                                       | partial | `test_contacts` (events) |                                                  |
-| Ctrl+N and Ctrl+F shortcuts in Contacts               | done    | `test_commands`          | Work on any page                                 |
+| Feature                                               | State   | Tests                      | Limitations                                      |
+| ----------------------------------------------------- | ------- | -------------------------- | ------------------------------------------------ |
+| List by letter, search, counter                       | done    | `test_contacts`            |                                                  |
+| Open contact: Details, Messages, Calls                | done    | `test_contacts`            |                                                  |
+| Several labeled numbers, preferred account, notes     | done    | `test_contacts`            |                                                  |
+| BLF by SUBSCRIBE (free or busy)                       | done    | `test_contacts`            |                                                  |
+| BLF ringing and on a call                             | blocked |                            | The engine does not pass on the dialog state     |
+| SIP messages on the contact, with delivery state      | done    | `test_contacts`            | Cap of 500 per counterpart                       |
+| Messages page: search, unread, open conversation      | done    | `test_messages`            | Unread badge in the sidebar; body as plain text  |
+| Typing notice, both ways (RFC 3994)                   | done    | `test_live`, `test_engine` | Yours can be turned off                          |
+| Retry an undelivered message                          | done    | `test_messages`            | Resends through the same account                 |
+| Contact ↔ conversation ↔ History (links)              | done    | `test_messages`            | History filters only by the 1st number           |
+| Import vCard 2.1, 3.0 and 4.0; Google and Outlook CSV | done    | `test_contacts`            | Skips duplicates                                 |
+| Duplicate contact                                     | partial | `test_contacts`            | Opens the copy without numbers: number is unique |
+| Voicemail (MWI)                                       | partial | `test_contacts` (events)   |                                                  |
+| Ctrl+N and Ctrl+F shortcuts in Contacts               | done    | `test_commands`            | Work on any page                                 |
 
 ## Scripts
 
@@ -104,13 +107,14 @@ library). The engine is simple-phone 0.1.35.
 | ---------------------------------------------------------------------- | ------- | ----------------- | ------------------------------------------------------------------ |
 | List with search, filters, pin, active, run, last run                  | done    | `test_automation` |                                                                    |
 | Flow editor in cards: blocks, properties, undo, drag a step to reorder | done    | `test_automation` |                                                                    |
-| Drag to the flow, zoom and arrange                                     | blocked | `test_automation` | Ardor has no node canvas                                           |
+| Flow zoom: in, out and actual size                                     | done    | `test_automation` | From 50% to 150%                                                   |
 | 26 step types and 10 templates                                         | done    | `test_automation` |                                                                    |
 | Triggers: manual, interval, cron and incoming call                     | done    | `test_automation` | Only with Active on                                                |
 | "Registration" and "after" triggers (script or startup)                | done    | `test_voice`      | One run at a time, the others wait; chain up to 5                  |
 | Notify and webhook steps                                               | done    | `test_automation` | The webhook fails the step if the response is not 2xx              |
 | Inputs asked when running                                              | done    | `test_automation` |                                                                    |
 | Summary by number, charts and CSV                                      | done    | `test_automation` |                                                                    |
+| Compare two runs of a script                                           | done    | `test_automation` | Finished runs only                                                 |
 | Listen (STT) and speak (TTS), in Settings › Voice                      | partial | `test_voice`      | `voz` extra; model and voice are the user's, nothing is downloaded |
 | Limits and authorized destinations                                     | done    | `test_automation` | Up to 100 calls per run                                            |
 

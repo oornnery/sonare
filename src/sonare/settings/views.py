@@ -326,6 +326,25 @@ def media(p: SettingsState):
             key='ec-tail',
         )
         yield Text(t('200 ms works for most. 0 turns it off.'), size='xs', muted=True)
+    with Card(
+        title=t('Simulate packet loss'),
+        description=t('Throws away part of the audio of every call, to hear a bad network.'),
+    ):
+        yield Slider(
+            p.rx_drop_pct,
+            max=100,
+            label=t('Received audio lost: {value}%', value=p.rx_drop_pct),
+            on_change=SettingsState.set_rx_drop,
+            key='rx-drop',
+        )
+        yield Slider(
+            p.tx_drop_pct,
+            max=100,
+            label=t('Sent audio lost: {value}%', value=p.tx_drop_pct),
+            on_change=SettingsState.set_tx_drop,
+            key='tx-drop',
+        )
+        yield Text(t('Saving reconnects the accounts. 0 turns it off.'), size='xs', muted=True)
 
 
 def codecs(s: Sonare):
@@ -644,6 +663,13 @@ def general(s: Sonare):
             label=t('Alert when MOS is below'),
             description=t('Sends a call.low_mos webhook. 0 turns it off.'),
             key='mos-alert',
+        )
+    with Card(title=t('Messages')):
+        yield Switch(
+            SettingsState.send_typing,
+            t('Send the typing notice'),
+            description=t('The other side sees that you are writing a message.'),
+            key='send-typing',
         )
     with Card(title=t('SIP engine'), icon='cpu'):
         from sonare.ui.manage import ENGINE
