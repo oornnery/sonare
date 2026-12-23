@@ -12,6 +12,8 @@
   build computer had them → `packaging/appimage.sh` copies the 7 into it and stops if one is missing.
 - Did: the CSS, JavaScript and icons of the package are in `src/sonare/assets/`. `docs/images` stays where it is: the
   PyPI pages of the releases already out link to it. `packaging/` keeps the icons Briefcase and the `PKGBUILD` read.
+- Did: `lint.yml` and `test.yml` run on push and pull request; until now the checks ran only on the tag. `publish.yml`
+  has a time limit per job and one run at a time per tag.
 - Did: README and installation show how to install on Arch with the `PKGBUILD`.
 - Checked: `makepkg` builds `sonare-bin` 0.0.34 from the `PKGBUILD` on GitHub.
 - Did: winget manifests for 0.0.34 in `packaging/winget`. RFC 0002, a draft, has the scope of the optional AI.

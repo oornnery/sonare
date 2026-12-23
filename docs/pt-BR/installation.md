@@ -71,6 +71,8 @@ Lá ficam `sonare.db` (contas sem senha, histórico, contatos, mensagens, automa
 
 ## Pacotes
 
+Todo push em `dev` ou `master`, e todo pull request para `master`, roda os workflows `lint` e `test`.
+
 Uma tag `vX.Y.Z` roda o workflow `publish`. Ele confere o projeto, gera os arquivos abaixo, abre uma
 GitHub Release com eles e o `SHA256SUMS`, e publica o wheel e o sdist no PyPI.
 

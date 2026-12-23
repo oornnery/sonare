@@ -68,6 +68,8 @@ The folder holds `sonare.db` (accounts without passwords, history, contacts, mes
 
 ## Packages
 
+Every push to `dev` or `master`, and every pull request to `master`, runs the `lint` and `test` workflows.
+
 A `vX.Y.Z` tag runs the `publish` workflow. It checks the project, builds the files below, opens a
 GitHub Release with them and `SHA256SUMS`, and publishes the wheel and the sdist to PyPI.
 
