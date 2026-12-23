@@ -22,7 +22,8 @@ answer to the authentication challenge (Digest `response` and `cnonce`, Basic, B
 (`sip:user:password@host`), the SRTP keys and the ICE password. Copies and the Logs lines on screen get the
 same treatment.
 
-A report still contains user names, numbers, IP addresses and Call-IDs. Check it before sharing.
+A report still contains user names, numbers, IP addresses and Call-IDs, and the DTMF digits unless "Hide the digits
+typed in the call" is on (Settings > Recording). Check it before sharing.
 
 ## Network
 

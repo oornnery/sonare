@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.0.35
+
+- Settings > Recording: **Hide the digits typed in the call** replaces each DTMF digit with "x" in the report and the
+  `.zip`. It is off by default.
+- Narrow window: the Sonare icon is at the top and opens the app menu, and the bottom menu has more room around the
+  items.
+- History: in a medium window the list or the open call takes the whole page. They used to share it, and the list
+  was cut.
+- AppImage: it opens on an X11 desktop that lacks the `libxcb-cursor` family of libraries. They now come inside it.
+
 ## 0.0.34
 
 - History: the ladder shows every DTMF digit, sent and received, with its method (RFC 4733, SIP INFO or in-band) and

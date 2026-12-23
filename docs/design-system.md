@@ -47,7 +47,8 @@ button in the corner, and the dialer opens in a panel (Ctrl+D). A ringing call a
 screen.
 
 Below 48rem (`ui/narrow.css`) the menu, the sidebar, the status bar and the round button hide. A bottom menu takes
-their place, with Home, History, Phone, Contacts and More. The phone covers the page, and forms have one column.
+their place, with Home, History, Phone, Contacts and More. The phone covers the page, and forms have one column. The menu
+is 68 px high, with 8 px around it and 4 px between items.
 
 ## Theme
 

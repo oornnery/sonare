@@ -1,5 +1,25 @@
 # Work log
 
+## 2026-12-23 · 0.0.35: hidden digits, AppImage on X11, a real PBX
+
+- Did: `diagnostics/mask.py` replaces the DTMF digits in the report and the `.zip` when `Prefs.hide_digits` is on: the
+  digit list, the SIP INFO bodies and the log lines. Off by default. The other exports keep them.
+- Did: the header has the Sonare icon with the app menu in a narrow window; the bottom menu is 68 px high.
+- Bug: the sizes of the bottom menu came out smaller than asked → `density='compact'` makes 1rem 14 px → a size asked
+  for in pixels is written in pixels.
+- Did: a stacked History shows the list or the open call at every width, not only under 48rem.
+- Bug: the AppImage did not open on X11 without the xcb-util libraries → PySide6's wheel does not bring them and the
+  build computer had them → `packaging/appimage.sh` copies the 7 into it and stops if one is missing.
+- Did: winget manifests for 0.0.34 in `packaging/winget`. RFC 0002, a draft, has the scope of the optional AI.
+- Checked: 719 tests. On a clean Arch container with an X11 screen, the 0.0.34 AppImage aborted, and opened with
+  the 7 libraries added.
+- Checked: a local Asterisk 22. Registration over UDP and TLS, a wrong password (401) and a refused certificate (503,
+  with the reason). With the server and port as the account's proxy: a call with audio both ways, SRTP over TLS, busy
+  (486) and the voicemail notice.
+- Left: simple-phone 0.1.36 sends calls to port 5060 over UDP whatever the port and transport of the account. Until its
+  next version, an account on another port or on TLS needs the proxy field, such as `sip:pbx.test:5061;transport=tls;lr`.
+- RFC: 0002 (draft)
+
 ## 2026-12-23 · 0.0.34: DTMF detail and audio in the capture
 
 - Did: simple-phone 0.1.36. `telephony/models.py:Digit` has the time, direction, method and duration of a digit, from the

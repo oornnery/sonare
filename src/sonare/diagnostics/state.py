@@ -9,9 +9,10 @@ from typing import TYPE_CHECKING
 from ardor import Field, State, copy, navigate, save_file, toast
 from simple_phone import redact
 
-from sonare.diagnostics import export, package, pcap, sipp
+from sonare.diagnostics import export, mask, package, pcap, sipp
 from sonare.i18n import t
 from sonare.runtime import rt
+from sonare.settings import prefs
 
 if TYPE_CHECKING:
     from sonare.journal import LogLine
@@ -141,9 +142,11 @@ class DiagState(State):
 
     def write_package(self, path: str | tuple[str, ...]) -> None:
         if self.record is not None:
-            logs = rt().journal.logs
+            sip, logs = self.sip, rt().journal.logs
             digits = rt().journal.dtmf.get(self.record.ref, ())
-            data = package.build(self.record, self.sip, self.rtp, self.summary, logs, digits)
+            if prefs.load(rt().store).hide_digits:
+                sip, digits, logs = mask.messages(sip), mask.digits(digits), mask.logs(logs)
+            data = package.build(self.record, sip, self.rtp, self.summary, logs, digits)
             self._write(path, data)
 
     def export_sipp(self) -> None:
@@ -159,7 +162,10 @@ class DiagState(State):
         record = self.record if self.selected == RECORD else None
         samples = self.rtp if self.selected == RECORD else ()
         digits = rt().journal.dtmf.get(record.ref, ()) if record else ()
-        data = export.report(record, self.messages(), samples, digits)
+        sip = self.messages()
+        if prefs.load(rt().store).hide_digits:
+            sip, digits = mask.messages(sip), mask.digits(digits)
+        data = export.report(record, sip, samples, digits)
         self._write(path, json.dumps(data, ensure_ascii=False, indent=2))
 
     def export_logs(self) -> None:

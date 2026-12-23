@@ -49,11 +49,11 @@
 .split { flex: 1 1 0 !important; min-height: 0; }
 .split > * { min-height: 0; min-width: 0; }
 .split > .ui-card { overflow: auto; }
-.split > .ui-card:first-child { overflow: hidden; }
+.split > .ui-card:first-child { overflow: hidden; gap: 0; }
 .split > .ui-card:first-child > .ui-scroll { flex: 1 1 0; min-height: 0; }
-/* Stacked: the page scrolls and the list has its own height. */
-.split.stacked { flex: none !important; }
-.split.stacked > .ui-card:first-child > .ui-scroll { flex: none; max-height: 20rem; }
+/* Stacked: the list or the open call, each on the whole page; the x goes back to the list. */
+.split.stacked, .split.stacked > :is(:first-child, :last-child) { flex: 1 1 0 !important; }
+.split.stacked.open > :first-child, .split.stacked:not(.open) > :last-child { display: none; }
 /* Narrow window: the page columns become one and the day's numbers wrap into three. */
 @media (max-width: 1000px) {
   .ui-page > .ui-grid { grid-template-columns: minmax(0, 1fr) !important; }

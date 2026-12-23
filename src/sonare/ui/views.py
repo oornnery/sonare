@@ -192,6 +192,15 @@ def shell(s: Sonare):
 def header(s: Sonare):
     page = current_page() or 'home'
     with Header():
+        # only in a narrow window, where the sidebar and its menu are not on the screen
+        yield DropdownMenu(
+            items=brand_menu(s),
+            trigger_icon='audio-waveform',
+            variant='primary',
+            size='sm',
+            tooltip='Sonare',
+            key='brand-mark',
+        )
         yield SidebarTrigger(Sonare.collapsed)
         yield Separator(orientation='vertical', height=4)
         yield Button(

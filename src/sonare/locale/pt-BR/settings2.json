@@ -25,5 +25,8 @@
   "used in {where}": "usado em {where}",
   "Packet capture": "Captura de pacotes",
   "Keep the audio packets of each call": "Guardar os pacotes de áudio de cada chamada",
-  "Adds \"Export as PCAP (with audio)\" to the last {n} ended calls, for Wireshark. The packets stay in memory until Sonare quits. Saving reconnects the accounts.": "Põe \"Exportar como PCAP (com áudio)\" nas últimas {n} chamadas encerradas, para o Wireshark. Os pacotes ficam na memória até o Sonare fechar. Salvar reconecta as contas."
+  "Adds \"Export as PCAP (with audio)\" to the last {n} ended calls, for Wireshark. The packets stay in memory until Sonare quits. Saving reconnects the accounts.": "Põe \"Exportar como PCAP (com áudio)\" nas últimas {n} chamadas encerradas, para o Wireshark. Os pacotes ficam na memória até o Sonare fechar. Salvar reconecta as contas.",
+  "Report and .zip of a call": "Relatório e .zip de uma chamada",
+  "Hide the digits typed in the call": "Esconder os dígitos digitados na chamada",
+  "Each DTMF digit becomes \"x\", so a PIN does not leave with the file. Its time, method and duration stay.": "Cada dígito DTMF vira \"x\", e uma senha não sai no arquivo. O horário, o método e a duração ficam."
 }

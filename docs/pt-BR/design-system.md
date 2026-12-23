@@ -49,7 +49,7 @@ no topo de qualquer tela.
 
 Abaixo de 48rem (`ui/narrow.css`) o menu, a barra lateral, a barra de estado e o botão redondo somem. No lugar fica
 um menu embaixo, com Início, Histórico, Telefone, Contatos e Mais. O telefone cobre a página, e os formulários têm
-uma coluna.
+uma coluna. O menu tem 68 px de altura, com 8 px em volta e 4 px entre os itens.
 
 ## Tema
 

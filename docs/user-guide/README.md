@@ -34,7 +34,7 @@ needs attention:
 
 Below 768 px wide the menu is at the bottom: **Home**, **History**, **Phone**, **Contacts** and **More**. More has the
 profile, Messages, Accounts, Scripts, Logs, Tools and Settings. Phone opens the dialer over the whole page; tap it
-again to close.
+again to close. The Sonare icon at the top opens the app menu.
 
 ## Phone
 
@@ -66,7 +66,8 @@ For a file with the audio too, turn on "Keep the audio packets of each call" in 
 Then the "…" of the last 5 ended calls has **Export as PCAP (with audio)**. Whoever opens that file can hear the call,
 even one that used SRTP. The packets stay in memory until Sonare quits.
 The ladder also marks each DTMF digit of a call of this session, with its method and duration. The report and the
-`.zip` list the digits too, so a PIN typed during the call goes with them.
+`.zip` list the digits too, so a PIN typed during the call goes with them. To replace each digit with "x" in both, turn
+on "Hide the digits typed in the call" in Settings > Recording.
 
 - **Play audio**: choose a WAV and the other side hears it. **Stop audio** ends it.
 - **Text**: real-time text (RTT) of the call. Turn on **Real-time text (RTT)** in the account; the other side needs

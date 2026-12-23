@@ -35,7 +35,7 @@ que pede atenção:
 
 Abaixo de 768 px de largura o menu fica embaixo: **Início**, **Histórico**, **Telefone**, **Contatos** e **Mais**. Em
 Mais estão o perfil, Mensagens, Contas, Scripts, Logs, Ferramentas e Ajustes. Telefone abre o discador sobre a
-página inteira; toque de novo para fechar.
+página inteira; toque de novo para fechar. O ícone do Sonare no topo abre o menu do app.
 
 ## Telefone
 
@@ -69,7 +69,8 @@ chamada" em Ajustes > Gravação antes da chamada. O "…" das 5 últimas chamad
 PCAP (com áudio)**. Quem abre esse arquivo ouve a chamada, mesmo uma com SRTP. Os pacotes ficam na memória até o
 Sonare fechar. A ladder também marca cada dígito DTMF de uma chamada desta
 sessão, com o método e a duração. O relatório e o `.zip` listam os dígitos, então uma senha digitada na chamada
-vai junto.
+vai junto. Para trocar cada dígito por "x" nos dois, ligue "Esconder os dígitos digitados na chamada" em Ajustes >
+Gravação.
 
 - **Tocar áudio**: escolha um WAV e o outro lado o ouve. **Parar áudio** encerra.
 - **Texto**: o texto em tempo real (RTT) da chamada. Ligue **Texto em tempo real (RTT)** na conta; o outro lado
