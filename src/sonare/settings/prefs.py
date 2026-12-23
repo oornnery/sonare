@@ -37,6 +37,9 @@ class Prefs:
     codecs: tuple[str, ...] = ()  # empty: auto
     media: str = 'mic'
     ec_tail: int = 200
+    rx_drop_pct: int = 0  # simulated loss, % of the RTP received
+    tx_drop_pct: int = 0  # the same for the RTP sent
+    send_typing: bool = True  # tells who we write to that a message is being typed
     key_tones: bool = True  # DTMF tone of each dialer key, played in the browser (keytones.js)
     early_media: bool = False  # 183 with SDP on incoming calls, before answering
     record_scope: str = 'all'
@@ -60,6 +63,8 @@ class Prefs:
             raise ValueError(t('Invalid media: {media}', media=self.media))
         if not 0 <= self.ec_tail <= 500:
             raise ValueError(t('Echo cancellation: from 0 to 500 ms'))
+        if not (0 <= self.rx_drop_pct <= 100 and 0 <= self.tx_drop_pct <= 100):
+            raise ValueError(t('Simulated loss: from 0 to 100%'))
         if self.record_scope not in SCOPES:
             raise ValueError(t('Which calls: all, incoming or outgoing'))
         unknown = set(_FIELD.findall(self.record_name)) - set(RECORD_FIELDS)
@@ -91,6 +96,8 @@ class Prefs:
             user_agent=self.user_agent,
             ec_tail=self.ec_tail,
             media=self.media,
+            rx_drop_pct=self.rx_drop_pct,
+            tx_drop_pct=self.tx_drop_pct,
         )
 
 

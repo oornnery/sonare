@@ -1,5 +1,26 @@
 # Work log
 
+## 2026-12-22 · 0.0.28: WAV and text in the call, typing notice, run comparison, packet loss, editor suggestions
+
+- Did: `desk/live.py` sends a WAV and real-time text into a call. The journal keeps the text in memory, one
+  line at a time, and `\b` erases, as RFC 4103 asks.
+- Did: typing notice (RFC 3994) in `contacts/messages.py`: sent at the first key, renewed each 60 s, ended
+  after 15 s without a key. A received one expires after 120 s.
+- Did: `automation/runs_compare.py` compares two runs with the table of `diagnostics/compare.py`.
+- Did: `settings/suggest.py` suggests tables, keys and values for config.toml, from the same dataclasses the
+  import checks.
+- Checked: in the app, in web mode, a call to a local phone: its text showed, ours arrived there, and with 20%
+  of the sent audio thrown away it measured MOS 2.51. The Compare tab, and the suggestions in the editor.
+- Bug: suggestions came from old text → `CodeEditor` holds the text back 300 ms and asks before sending it →
+  `debounce=0`; reported to Ardor.
+- Did: Ardor 0.0.45, which colours TOML in `CodeEditor`; seen in light and dark.
+- Did: code the libraries already have is gone: secrets are hidden by `simple_phone.redact`, measured values are
+  written by `ardor.format_number` (`fmt.py`), and the run tables are Ardor's `Table`.
+- Bug: SRTP keys, `a=ice-pwd` and an Authorization answer inside a log line reached the database, the
+  reports and the .pcap → our own regex knew only the Authorization header and passwords → `redact`, and
+  `test_exports_hide_media_keys_and_a_credential_inside_a_log_line`. Calls saved before keep them in the
+  local database; they are hidden when shown, copied or exported.
+
 ## 2026-12-22 · 0.0.27: page titles, two-track recordings, config.toml editor
 
 - Did: `desk/panes.py:page_top` gives every page the same title, description and actions.

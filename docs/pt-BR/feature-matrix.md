@@ -1,6 +1,6 @@
 # Matriz de funcionalidades
 
-Estado em 0.0.27.
+Estado em 0.0.28.
 
 Estados: **feito** (com teste automático), **parcial**, **falta**, **bloqueado** (depende de outra
 biblioteca). A engine é o simple-phone 0.1.35.
@@ -29,7 +29,7 @@ biblioteca). A engine é o simple-phone 0.1.35.
 | Keep alive por OPTIONS, com latência                                  | feito     | `test_accounts`                |                                                                                         |
 | Porta SIP local por conta                                             | feito     | `test_engine`                  |                                                                                         |
 | Transporte, STUN, IP público, bind, User-Agent por conta              | bloqueado |                                | São do endpoint: ficam em Ajustes                                                       |
-| AMD e RTT por conta                                                   | parcial   | `test_accounts`, `test_engine` | O veredito do AMD e o texto recebido vão para Logs; sem tela para digitar RTT           |
+| AMD e RTT por conta                                                   | feito     | `test_live`, `test_engine`     | O veredito do AMD vai para Logs; o texto da chamada fica até o Sonare fechar            |
 | TLS                                                                   | parcial   |                                |                                                                                         |
 
 ## Chamadas e áudio
@@ -51,6 +51,8 @@ biblioteca). A engine é o simple-phone 0.1.35.
 | Gravação manual e automática                             | feito   | `test_diagnostics`, `test_settings` | WAV; automática desligada por padrão                                                   |
 | Ouvir a gravação, uma faixa por lado                     | parcial | `test_player`                       | Só na pasta de gravações; em `--web` sem `Range` (buscar em arquivo longo pode falhar) |
 | Dispositivos, ganho, tom de teste, eco, ordem dos codecs | parcial | `test_settings`                     | Níveis e volume durante a chamada                                                      |
+| Tocar um WAV na chamada                                  | feito   | `test_live`, `test_engine`          | Só WAV                                                                                 |
+| Simular perda de pacotes, recebidos e enviados           | feito   | `test_live`                         | A mesma para todas as contas                                                           |
 | Aviso de mudança de rede                                 | parcial |                                     | Manual, por botão                                                                      |
 | Notificação do sistema, bandeja                          | feito   | `desktop.py`                        | No Wayland a bandeja precisa do PyGObject                                              |
 | Sair enquanto a engine para                              | parcial |                                     | A janela não espera a engine                                                           |
@@ -82,21 +84,22 @@ biblioteca). A engine é o simple-phone 0.1.35.
 
 ## Contatos e mensagens
 
-| Funcionalidade                                            | Estado    | Testes                    | Limitações                                              |
-| --------------------------------------------------------- | --------- | ------------------------- | ------------------------------------------------------- |
-| Lista por letra, busca, contador                          | feito     | `test_contacts`           |                                                         |
-| Contato aberto: Detalhes, Mensagens, Chamadas             | feito     | `test_contacts`           |                                                         |
-| Vários números com rótulo, conta preferida, notas         | feito     | `test_contacts`           |                                                         |
-| BLF por SUBSCRIBE (livre ou ocupado)                      | feito     | `test_contacts`           |                                                         |
-| BLF tocando e em chamada                                  | bloqueado |                           | A engine não repassa o estado do diálogo                |
-| Mensagens SIP no contato, com estado de entrega           | feito     | `test_contacts`           | Teto de 500 por interlocutor                            |
-| Página Mensagens: busca, não lidas, conversa aberta       | feito     | `test_messages`           | Selo de não lidas na barra lateral; corpo em texto puro |
-| Tentar de novo uma mensagem não entregue                  | feito     | `test_messages`           | Reenvia pela mesma conta                                |
-| Contato ↔ conversa ↔ Histórico (links)                    | feito     | `test_messages`           | O Histórico filtra só pelo 1º número                    |
-| Importar vCard 2.1, 3.0 e 4.0; CSV do Google e do Outlook | feito     | `test_contacts`           | Pula duplicados                                         |
-| Duplicar contato                                          | parcial   | `test_contacts`           | Abre a cópia sem números: número é único                |
-| Correio de voz (MWI)                                      | parcial   | `test_contacts` (eventos) |                                                         |
-| Atalhos Ctrl+N e Ctrl+F em Contatos                       | feito     | `test_commands`           | Valem em qualquer página                                |
+| Funcionalidade                                            | Estado    | Testes                     | Limitações                                              |
+| --------------------------------------------------------- | --------- | -------------------------- | ------------------------------------------------------- |
+| Lista por letra, busca, contador                          | feito     | `test_contacts`            |                                                         |
+| Contato aberto: Detalhes, Mensagens, Chamadas             | feito     | `test_contacts`            |                                                         |
+| Vários números com rótulo, conta preferida, notas         | feito     | `test_contacts`            |                                                         |
+| BLF por SUBSCRIBE (livre ou ocupado)                      | feito     | `test_contacts`            |                                                         |
+| BLF tocando e em chamada                                  | bloqueado |                            | A engine não repassa o estado do diálogo                |
+| Mensagens SIP no contato, com estado de entrega           | feito     | `test_contacts`            | Teto de 500 por interlocutor                            |
+| Página Mensagens: busca, não lidas, conversa aberta       | feito     | `test_messages`            | Selo de não lidas na barra lateral; corpo em texto puro |
+| Aviso de digitação, nos dois sentidos (RFC 3994)          | feito     | `test_live`, `test_engine` | O seu pode ser desligado                                |
+| Tentar de novo uma mensagem não entregue                  | feito     | `test_messages`            | Reenvia pela mesma conta                                |
+| Contato ↔ conversa ↔ Histórico (links)                    | feito     | `test_messages`            | O Histórico filtra só pelo 1º número                    |
+| Importar vCard 2.1, 3.0 e 4.0; CSV do Google e do Outlook | feito     | `test_contacts`            | Pula duplicados                                         |
+| Duplicar contato                                          | parcial   | `test_contacts`            | Abre a cópia sem números: número é único                |
+| Correio de voz (MWI)                                      | parcial   | `test_contacts` (eventos)  |                                                         |
+| Atalhos Ctrl+N e Ctrl+F em Contatos                       | feito     | `test_commands`            | Valem em qualquer página                                |
 
 ## Scripts
 
@@ -104,13 +107,14 @@ biblioteca). A engine é o simple-phone 0.1.35.
 | -------------------------------------------------------------------------------------------- | --------- | ----------------- | ----------------------------------------------------- |
 | Lista com busca, filtros, fixar, ativo, rodar, última vez                                    | feito     | `test_automation` |                                                       |
 | Editor de fluxo em cartões: blocos, propriedades, desfazer, arrastar um passo para reordenar | feito     | `test_automation` |                                                       |
-| Arrastar para o fluxo, zoom e organizar                                                      | bloqueado |                   | O Ardor não tem canvas de nós                         |
+| Zoom do fluxo: aumentar, diminuir e tamanho real                                             | feito     | `test_automation` | De 50% a 150%                                         |
 | 26 tipos de passo e 10 modelos                                                               | feito     | `test_automation` |                                                       |
 | Gatilhos manual, intervalo, cron e chamada recebida                                          | feito     | `test_automation` | Só com Ativo ligado                                   |
 | Gatilhos "registro" e "depois de" (script ou abertura)                                       | feito     | `test_voice`      | Uma execução por vez, os outros esperam; cadeia até 5 |
 | Passos notificar e webhook                                                                   | feito     | `test_automation` | O webhook falha a etapa se a resposta não for 2xx     |
 | Entradas perguntadas ao rodar                                                                | feito     | `test_automation` |                                                       |
 | Resumo por número, gráficos e CSV                                                            | feito     | `test_automation` |                                                       |
+| Comparar duas execuções de um script                                                         | feito     | `test_automation` | Só execuções terminadas                               |
 | Ouvir (STT) e falar (TTS), em Ajustes › Voz                                                  | parcial   | `test_voice`      | Extra `voz`; modelo e voz do usuário, nada é baixado  |
 | Limites e destinos autorizados                                                               | feito     | `test_automation` | Até 100 chamadas por execução                         |
 

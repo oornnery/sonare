@@ -5,7 +5,7 @@ from __future__ import annotations
 import time
 from typing import TYPE_CHECKING
 
-from ardor import Element, Empty, Grid, Html, Select, Text
+from ardor import Element, Empty, Grid, Select, Text
 
 from sonare.diagnostics import compare, export, negotiation
 from sonare.diagnostics import views as diag
@@ -37,24 +37,6 @@ def _ladder(record: CallRecord, messages: Sequence[SipMsg], prefix: str):
         yield diag.ladder(-1, lines, messages, sides, prefix)
 
 
-def _table(
-    rows: Sequence[compare.Row], here: str, there: str, key: str, *, marked: bool = True
-) -> Html:
-    """`marked=False`: one side is missing, so there is nothing to compare."""
-    cells = [
-        t'<tr class={marked and r.same == compare.DIFFERENT and "is-different"}>'
-        t'<td>{r.what}</td><td>{r.here}</td><td>{r.there}</td>'
-        t'<td class="num">{r.same if marked else ""}</td></tr>'
-        for r in rows
-    ]
-    heads = [t'<th>{h}</th>' for h in (t('What'), here, there, '')]
-    return Html(
-        t'<table class="scr-table diff-table"><thead><tr>{heads}</tr></thead>'
-        t'<tbody>{cells}</tbody></table>',
-        key=key,
-    )
-
-
 def sdp_tab(messages: Sequence[SipMsg]):
     """Each offer of the call beside its answer."""
     found = negotiation.exchanges(messages)
@@ -65,7 +47,7 @@ def sdp_tab(messages: Sequence[SipMsg]):
         way = t('Sent offer') if x.offer.outgoing else t('Received offer')
         yield Text(f'{export.stamp(x.offer.at)} · {x.offer.label} · {way}', size='sm', muted=True)
         answer = x.answer.label if x.answer else t('no answer')
-        yield _table(
+        yield compare.table(
             negotiation.rows(x),
             t('Offer', ctx='sdp'),
             f'{t("Answer", ctx="sdp")} ({answer})',
@@ -85,7 +67,7 @@ def compare_tab(s: Sonare, record: CallRecord, messages: Sequence[SipMsg]):
     if other is None:
         return
     rows = compare.rows(messages, d.other_sip, record, other)
-    yield _table(rows, t('This call'), t('The other call'), 'compare-rows')
+    yield compare.table(rows, t('This call'), t('The other call'), 'compare-rows')
     with Grid(cols=2, gap=3, min_cell='24rem'):
         yield from _ladder(record, messages, 'here-')
         yield from _ladder(other, d.other_sip, 'there-')

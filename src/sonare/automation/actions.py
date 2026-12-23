@@ -21,6 +21,7 @@ from sonare import voice
 from sonare.automation.context import Ctx, StepError
 from sonare.automation.model import MAX_SECONDS, split_list
 from sonare.automation.summary import CallRow
+from sonare.fmt import num, pct, plain, secs
 from sonare.i18n import t
 from sonare.runtime import rt
 from sonare.settings import webhooks
@@ -127,7 +128,7 @@ async def answer(ctx: Ctx, v: dict[str, str]) -> str:
 async def wait(ctx: Ctx, v: dict[str, str]) -> str:
     seconds = min(_num(v['seconds'], t('Seconds')), MAX_SECONDS)
     await asyncio.sleep(seconds)
-    return f'{seconds:g} s'
+    return plain(seconds, ' s')
 
 
 async def set_var(ctx: Ctx, v: dict[str, str]) -> str:
@@ -169,7 +170,7 @@ async def hold(ctx: Ctx, v: dict[str, str]) -> str:
         return t('on hold')
     await asyncio.sleep(seconds)
     await call.unhold()
-    return t('{seconds:g} s on hold', seconds=seconds)
+    return t('{time} on hold', time=plain(seconds, ' s'))
 
 
 async def sip_request(ctx: Ctx, v: dict[str, str]) -> str:
@@ -234,15 +235,18 @@ async def quality(ctx: Ctx, v: dict[str, str]) -> str:
         return t('no RTP yet')
     min_mos, max_loss = _num(v['min_mos'], t('MOS')), _num(v['max_loss'], t('Loss'))
     if stats.mos is not None and stats.mos < min_mos:
-        raise StepError(t('MOS {mos:.2f} below {limit:g}', mos=stats.mos, limit=min_mos))
+        raise StepError(t('MOS {mos} below {limit}', mos=num(stats.mos), limit=plain(min_mos)))
     measured = stats.rx_packets + stats.rx_lost > 0
     if measured and stats.rx_loss_percent > max_loss:
         raise StepError(
-            t('loss {loss:.1f}% above {limit:g}%', loss=stats.rx_loss_percent, limit=max_loss)
+            t(
+                'loss {loss} above {limit}',
+                loss=pct(stats.rx_loss_percent),
+                limit=plain(max_loss, ' %'),
+            )
         )
-    mos = f'MOS {stats.mos:.2f}' if stats.mos is not None else 'MOS —'
-    loss = t('loss {loss:.1f}%', loss=stats.rx_loss_percent) if measured else t('loss —')
-    return f'{mos} · {loss}'
+    loss = t('loss {loss}', loss=pct(stats.rx_loss_percent if measured else None))
+    return f'MOS {num(stats.mos)} · {loss}'
 
 
 def latest_stats(call: Any) -> Any:
@@ -348,10 +352,10 @@ async def expect_audio(ctx: Ctx, v: dict[str, str]) -> str:
                     if heard >= need:
                         took = time.monotonic() - started
                         return t(
-                            '{ms:.0f} ms of audio after {took:.1f} s', ms=heard * 1000, took=took
+                            '{ms:.0f} ms of audio after {took}', ms=heard * 1000, took=secs(took)
                         )
     raise StepError(
-        t('only {ms:.0f} ms above the level in {limit:g} s', ms=heard * 1000, limit=limit)
+        t('only {ms:.0f} ms above the level in {limit}', ms=heard * 1000, limit=plain(limit, ' s'))
     )
 
 

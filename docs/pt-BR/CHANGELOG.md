@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.0.28
+
+- Chamadas: **Tocar áudio** envia um WAV para o outro lado durante a chamada, e **Parar áudio** encerra.
+- Chamadas: nova aba **Texto** para o texto em tempo real (RTT). O que o outro lado digita aparece enquanto
+  ele digita, e você pode responder. Ligue o Texto em tempo real na conta.
+- Mensagens: a conversa mostra "digitando…" enquanto o outro lado escreve, e avisa o outro lado quando você
+  escreve. Desligue o seu aviso em Ajustes > Geral.
+- Scripts: nova aba **Comparar** em uma execução. Escolha outra execução do script e veja o que mudou no
+  resultado, na qualidade e nos passos.
+- Ajustes > Áudio: **Simular perda de pacotes** descarta parte do áudio recebido ou enviado, para ouvir uma
+  rede ruim. Um aviso fica no cabeçalho enquanto estiver ligado.
+- Ajustes > config.toml: o editor colore o texto e sugere tabelas, opções e seus valores enquanto você
+  digita, ou com Ctrl+Espaço.
+- Início: o botão do aviso "Não perturbe ligado" dizia "Desligar" no sentido de encerrar chamada em inglês
+  ("Hang up"). Agora diz "Turn off".
+- Segurança: o trace SIP, suas cópias e exportações, e os logs agora também escondem as chaves SRTP, a
+  senha do ICE e uma resposta de autenticação dentro de uma linha de log. Antes, elas ficavam lá. Se você
+  compartilhou um relatório, um .zip ou um .pcap de uma chamada, procure por `a=crypto` e `a=ice-pwd`.
+- Os valores medidos (MOS, jitter, perda, tempos) seguem o idioma do app: 4.20 em inglês, 4,20 em
+  português.
+- Ardor 0.0.45.
+
 ## 0.0.27
 
 - Toda página tem um título no topo, com as ações ao lado. As linhas das tabelas respondem ao mouse, e os

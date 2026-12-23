@@ -53,12 +53,16 @@ guarda conta, período e direção, e diz quantos estão ligados. O período tem
 no topo. O ícone de baixar salva as chamadas da lista em CSV.
 
 À direita, a chamada escolhida: cronômetro, codec, MOS, jitter, RTT, perda, PDD e "Encerrada por", os
-controles (Mudo, Espera, Teclado, Transferir, Desligar e o "…") e as abas Ladder SIP, Log, Relatório RTP
-e Notas. Durante a chamada, duas barras mostram o nível do microfone e do outro lado, e **Volume** muda os
+controles (Mudo, Espera, Teclado, Transferir, Tocar áudio, Desligar e o "…") e as abas Ladder SIP, Log, SDP,
+Relatório RTP, Notas e Texto. Durante a chamada, duas barras mostram o nível do microfone e do outro lado, e **Volume** muda os
 dois. Chamada encerrada tem "Ligar de novo" e, se houver, a gravação. O "…" dela exporta a ladder, as
 mensagens SIP, um `.pcap` e o relatório, tudo sem credenciais. O `.pcap` abre no Wireshark e traz só as
 mensagens SIP que o Sonare viu, não o áudio.
 
+- **Tocar áudio**: escolha um WAV e o outro lado o ouve. **Parar áudio** encerra.
+- **Texto**: o texto em tempo real (RTT) da chamada. Ligue **Texto em tempo real (RTT)** na conta; o outro lado
+  também precisa dele. O que ele digita aparece letra por letra. O seu sai quando você pressiona Enter. O texto
+  fica guardado só até o Sonare fechar.
 - **PDD** (post-dial delay): o tempo do INVITE enviado ao primeiro 180 ou 183, só nas chamadas feitas.
   "—" se a chamada não tocou do outro lado ou foi recebida.
 - **Encerrada por**: quem mandou o BYE ou o CANCEL ("Você" ou "Outro lado") ou, numa chamada recusada,
@@ -94,6 +98,9 @@ a hora, se foi entregue, e as de cada dia ficam sob um rótulo (Hoje, Ontem, a d
 Shift+Enter quebra a linha. A que não foi entregue mostra o motivo e "Tentar de novo". Na conversa, "Ver
 contato" leva ao contato; fora da agenda, "Salvar contato" cria um. Em janela estreita aparece a lista
 ou a conversa, com a seta para voltar.
+
+"digitando…" aparece enquanto o outro lado escreve, se o telefone dele avisar. O Sonare avisa quando você escreve;
+desligue isso em Ajustes › Geral.
 
 ## Contas
 
@@ -143,6 +150,11 @@ Em **Depois de**, o campo do script vazio faz o script rodar depois que o Sonare
 esperando a vez fica na fila: só uma execução roda por vez. Uma cadeia de **Depois de** para depois de
 5 scripts seguidos, para um laço (A depois de B, B depois de A) não rodar para sempre.
 
+### Comparar execuções
+
+Abra uma execução e a aba **Comparar** dela, depois escolha outra execução do mesmo script. A tabela mostra resultado,
+duração, chamadas, qualidade e cada passo lado a lado, com destaque para as linhas que diferem.
+
 ### Falar e Ouvir
 
 Passos do grupo Áudio, para a chamada aberta:
@@ -185,16 +197,21 @@ não instala nenhum: o aviso diz isso ("use o Python 3.14").
 
 ## Ajustes
 
-| Seção      | O que guarda                                                                                                                                       |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Variáveis  | `${nome}` para números, headers, webhooks e scripts; ambientes; segredos no cofre                                                                  |
-| Áudio      | Dispositivos, ganhos, tom de teste, cancelador de eco, codecs, tom nas teclas, mídia antecipada                                                    |
-| Rede e NAT | Portas SIP e RTP, interface, transporte, User-Agent, STUN, endereço público                                                                        |
-| Gravação   | Quando gravar, pasta, nome do arquivo, retenção (automática desligada por padrão)                                                                  |
-| Voz        | Arquivo `.onnx` da voz do Piper (Falar), modelo Whisper e idioma da fala (Ouvir)                                                                   |
-| Webhooks   | POST JSON assinado com HMAC-SHA256 para as URLs cadastradas                                                                                        |
-| Geral      | Idioma, janela (iniciar com o sistema, minimizado, fechar para a bandeja, sempre no topo), versão nova, atalhos globais, keep alive, alerta de MOS |
-| Aparência  | Tema, cor base, destaque, raio, escala                                                                                                             |
+| Seção      | O que guarda                                                                                                                                                           |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Variáveis  | `${nome}` para números, headers, webhooks e scripts; ambientes; segredos no cofre                                                                                      |
+| Áudio      | Dispositivos, ganhos, tom de teste, cancelador de eco, perda de pacotes simulada, codecs, tom nas teclas, mídia antecipada                                             |
+| Rede e NAT | Portas SIP e RTP, interface, transporte, User-Agent, STUN, endereço público                                                                                            |
+| Gravação   | Quando gravar, pasta, nome do arquivo, retenção (automática desligada por padrão)                                                                                      |
+| Voz        | Arquivo `.onnx` da voz do Piper (Falar), modelo Whisper e idioma da fala (Ouvir)                                                                                       |
+| Webhooks   | POST JSON assinado com HMAC-SHA256 para as URLs cadastradas                                                                                                            |
+| Geral      | Idioma, janela (iniciar com o sistema, minimizado, fechar para a bandeja, sempre no topo), versão nova, atalhos globais, keep alive, alerta de MOS, aviso de digitação |
+| Aparência  | Tema, cor base, destaque, raio, escala                                                                                                                                 |
+
+### Simular perda de pacotes (Ajustes › Áudio)
+
+Dois controles descartam parte do áudio **recebido** e **enviado**, em todas as chamadas, para ouvir como soa uma rede
+ruim. Salvar reconecta as contas. Enquanto um deles passar de 0, um ícone de aviso fica no cabeçalho.
 
 ### Variáveis (Ajustes › Variáveis)
 
@@ -267,7 +284,8 @@ O idioma importado vale na próxima abertura.
 
 Ajustes › **config.toml** (ou **Editar config.toml** no menu sob o nome do app) mostra o mesmo `config.toml` de uma
 exportação, sem senhas e sem valores de segredos. Edite ali e use **Salvar** ou Ctrl+S. A linha com erro fica marcada, e
-o Salvar espera ela ser corrigida.
+o Salvar espera ela ser corrigida. Enquanto você digita, o editor sugere tabelas, opções e valores; Ctrl+Espaço pede as
+sugestões.
 
 Salvar funciona como uma importação: as mesmas verificações, a mesma pergunta e a mesma cópia. O que você editou entra
 por mescla. Apagar uma linha não apaga nada, e ligar ou desligar uma conta é em Contas. Se uma opção mudou em outra

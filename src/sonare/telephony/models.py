@@ -146,6 +146,8 @@ class EngineConfig:
     user_agent: str = ''  # empty: Sonare
     ec_tail: int = 200  # echo canceller, ms; 0 turns it off
     media: str = 'mic'  # mic, silent ou echo
+    rx_drop_pct: int = 0  # % of the received RTP thrown away, to simulate a bad network
+    tx_drop_pct: int = 0  # the same for the RTP sent
 
 
 @dataclass(frozen=True)
@@ -164,6 +166,7 @@ class CallInfo:
     held: bool = False
     muted: bool = False
     recording: str = ''  # the WAV being recorded (both sides); empty: no recording
+    playing: str = ''  # the WAV the other side is hearing from us; empty: none
     call_id: str = ''  # the SIP Call-ID: the key of the signaling trace
     transferred: bool = False  # a transfer started it: the engine answers it, nobody has to
 
@@ -330,6 +333,15 @@ class DtmfSeen:
 
 
 @dataclass(frozen=True)
+class TextSeen:
+    """Real-time text of a call. Received text comes as it is typed; `\\b` erases."""
+
+    ref: str
+    text: str
+    sent: bool
+
+
+@dataclass(frozen=True)
 class TransferProgress:
     ref: str
     code: int
@@ -353,6 +365,14 @@ class MessageReceived:
     sender: str  # URI of the sender
     body: str
     at: float
+
+
+@dataclass(frozen=True)
+class TypingSeen:
+    """Somebody started or stopped typing a message to us."""
+
+    sender: str
+    typing: bool
 
 
 @dataclass(frozen=True)
@@ -448,9 +468,11 @@ type Event = (
     | RtpSeen
     | LevelsSeen
     | DtmfSeen
+    | TextSeen
     | TransferProgress
     | LogSeen
     | MessageReceived
+    | TypingSeen
     | RequestResult
     | PresenceChanged
     | MwiChanged

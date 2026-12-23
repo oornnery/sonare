@@ -253,7 +253,7 @@ def test_copy_summary_puts_the_key_fields_in_the_clipboard(desk) -> None:
         'Duração: 00:30',
         'Resultado: 200 OK',
         'Codec: PCMA',
-        'MOS: 4.20',
+        'MOS: 4,20',
         'Call-ID: a',
     ):
         assert expected in text.splitlines(), expected

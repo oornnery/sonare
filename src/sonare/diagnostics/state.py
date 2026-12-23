@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ardor import Field, State, copy, navigate, save_file, toast
+from simple_phone import redact
 
 from sonare.diagnostics import export, package, pcap, sipp
 from sonare.i18n import t
@@ -101,7 +102,7 @@ class DiagState(State):
     def copy_message(self) -> None:
         messages = self.messages()
         if 0 <= self.message < len(messages):
-            copy(export.sanitize(messages[self.message].raw))
+            copy(redact(messages[self.message].raw))
             toast(t('Message copied, without credentials'))
 
     # ------------------------------------------------------------ export

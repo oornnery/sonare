@@ -50,7 +50,7 @@ def test_raw_shows_the_sanitized_text_and_never_the_credentials(desk) -> None:
     shown = html_of(desk, 'sip-raw')
     assert '<span class="tone-request">INVITE</span>' in shown
     assert 'sip:1002@pbx.test' in shown
-    assert '<span class="hl-name">Authorization:</span><span class=""> [oculto]</span>' in shown
+    assert '&lt;removed&gt;' in shown
     assert 'deadbeef' not in shown
     assert 'hunter2' not in shown
 

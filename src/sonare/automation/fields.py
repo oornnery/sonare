@@ -44,7 +44,8 @@ class ScriptsData(State):
     runs: tuple[RunRecord, ...] = ()
     shown_run: int = 0  # 0: the session one (`last`)
     panel_open: bool = False
-    run_tab: str = 'steps'  # steps, calls, summary
+    run_tab: str = 'steps'  # steps, calls, summary, compare
+    other_run: int = 0  # the run chosen to compare with
     metric: str = 'mos_avg'
     export_run: int = 0  # the run waiting for the CSV file
 

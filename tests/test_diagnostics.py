@@ -9,6 +9,7 @@ from dataclasses import replace
 from xml.etree import ElementTree
 
 import pytest
+from simple_phone import redact
 
 from sonare.diagnostics import capture, compare, export, highlight, negotiation, pcap, sipp, trace
 from sonare.diagnostics.findings import findings
@@ -94,12 +95,21 @@ def answered(desk, ref: str = 'c1') -> CallInfo:
 # ---------------------------------------------------------------- export
 
 
-def test_sanitize_hides_auth_headers_and_passwords_in_uris() -> None:
-    clean = export.sanitize(INVITE)
-    assert 'deadbeef' not in clean
-    assert 'hunter2' not in clean
-    assert 'Authorization: [oculto]' in clean
-    assert 'INVITE sip:1002@pbx.test' in clean
+def test_exports_hide_media_keys_and_a_credential_inside_a_log_line() -> None:
+    keys = (
+        'a=crypto:1 AES_CM_128_HMAC_SHA1_80 inline:srtpkey\r\n'
+        'a=ice-ufrag:abcd\r\na=ice-pwd:icesecret\r\n'
+    )
+    sip = (msg(1.0, 'INVITE sip:1002@pbx.test SIP/2.0', True, INVITE + keys),)
+    line = LogLine(1.0, 'info', 'engine', 'sent Authorization: Digest response="deadbeef"')
+    texts = (
+        export.sip_text(sip), json.dumps(export.report(RECORD, sip, [])), sipp.scenario(sip),
+        pcap.sip_pcap(sip).decode('latin-1'), export.logs_text([line]),
+    )  # fmt: skip
+    for text in texts:
+        for secret in ('srtpkey', 'icesecret', 'deadbeef', 'hunter2'):
+            assert secret not in text
+    assert 'AES_CM_128_HMAC_SHA1_80' in texts[0]  # what helps to diagnose stays
 
 
 def classes(raw: str, tone: str = 'success') -> list[list[str]]:
@@ -130,11 +140,11 @@ def test_highlight_separates_header_names_blank_line_and_sdp() -> None:
 
 
 def test_highlighted_raw_keeps_credentials_hidden_and_escapes_the_text() -> None:
-    raw = export.sanitize(INVITE) + '\n<script>'
+    raw = redact(INVITE) + '\n<script>'
     html = str(highlight.render(raw, 'request').props['html'])
     assert 'deadbeef' not in html
     assert 'hunter2' not in html
-    assert '[oculto]' in html
+    assert '&lt;removed&gt;' in html
     assert '<script>' not in html
 
 

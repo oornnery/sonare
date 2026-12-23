@@ -177,7 +177,7 @@ def test_copy_takes_the_filtered_lines_without_credentials(desk) -> None:
     desk.ui.click('log-copy')
 
     (text,) = [p[1] for p in desk.ui.patches if p[0] == 'copy']
-    assert 'sip:1001:[oculto]@pbx.test' in text
+    assert 'sip:1001:<removed>@pbx.test' in text
     assert 'segredo' not in text
 
 

@@ -95,6 +95,25 @@ def call_timer(s: Sonare):
         )
 
 
+def loss_warning(s: Sonare):
+    """While the loss is simulated every call sounds bad: the header says why, on any page."""
+    p = s.prefs.saved
+    if p.rx_drop_pct or p.tx_drop_pct:
+        yield Button(
+            icon='triangle-alert',
+            variant='ghost',
+            size='sm',
+            tooltip=t(
+                'Simulating packet loss: received {rx}%, sent {tx}%',
+                rx=p.rx_drop_pct,
+                tx=p.tx_drop_pct,
+            ),
+            on_click=Sonare.open_settings,
+            value='audio',
+            key='loss-warning',
+        )
+
+
 def dnd_bell(s: Sonare):
     """The bell toggles do not disturb on all accounts; the number says how many are on."""
     on = sum(v.account.dnd for v in s.accounts)
@@ -180,6 +199,7 @@ def shell(s: Sonare):
                     yield Spacer()
                     yield SearchButton(t('Search or call...'))
                     yield from call_timer(s)
+                    yield from loss_warning(s)
                     yield Badge(ENGINE[s.engine][0], tone='outline', dot=ENGINE[s.engine][1])
                     yield from header_tools(s)
                 if s.engine == 'failed':

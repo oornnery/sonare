@@ -13,17 +13,16 @@
 - A password written as `${NAME}` is a reference, not a secret. The secret stays in the keyring, as the
   variable's value. A stored password that is exactly one `${NAME}` is replaced by that value when the
   account opens. Imports use this for passwords turned into `${LABEL_PASSWORD}`.
-- The SIP authentication headers (`Authorization`, `Proxy-Authorization`) are hidden in the engine, before a
-  message reaches the session journal or SQLite.
+- SIP messages lose their secrets in the engine, before they reach the session journal or SQLite.
 
 ## What goes into files
 
-The ladder, SIP messages, call reports and logs pass through `diagnostics.export.sanitize`. It replaces the
-headers `Authorization`, `Proxy-Authorization`, `WWW-Authenticate` and `Proxy-Authenticate` with `[hidden]`,
-also when they are folded across lines. It also hides a password in a URI (`sip:user:password@host`). Copies
-and the Logs lines on screen get the same treatment.
+SIP messages, call reports and logs pass through `simple_phone.redact`. It writes `<removed>` in place of the
+answer to the authentication challenge (Digest `response` and `cnonce`, Basic, Bearer), a password in a URI
+(`sip:user:password@host`), the SRTP keys and the ICE password. Copies and the Logs lines on screen get the
+same treatment.
 
-A report still contains numbers, IP addresses and Call-IDs. Check it before sharing.
+A report still contains user names, numbers, IP addresses and Call-IDs. Check it before sharing.
 
 ## Network
 

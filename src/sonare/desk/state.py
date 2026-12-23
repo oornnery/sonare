@@ -45,6 +45,8 @@ class DeskState(State):
     )
     quality_range: str = '24h'  # 24h, 7d: the Quality card period
     keypad: bool = False  # the DTMF keypad on the call card
+    play_ref: str = ''  # the call the WAV being chosen goes to
+    text_draft: Field = Field()  # the real-time text being written
     history_filter: str = 'all'  # all, missed, failed, scripts
     history_account: str = 'all'
     history_way: str = 'all'  # all, in, out

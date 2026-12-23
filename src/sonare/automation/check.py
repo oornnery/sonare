@@ -35,6 +35,7 @@ from sonare.automation.model import (
     Step,
     cron_matches,
 )
+from sonare.fmt import plain
 from sonare.i18n import t
 
 MIN_SECONDS = 10
@@ -163,7 +164,7 @@ def _number_problem(step: Step, name: str, raw: str) -> str | None:
     except ValueError:
         return t('must be a number')
     if not math.isfinite(value) or not low <= value <= high:
-        return t('goes from {low:g} to {high:g}', low=low, high=high)
+        return t('goes from {low} to {high}', low=plain(low), high=plain(high))
     return None
 
 

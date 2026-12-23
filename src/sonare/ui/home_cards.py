@@ -15,7 +15,7 @@ from ardor import Button, Card, Element, Grid, Icon, Item, Row, Stat, Switch, Ta
 
 from sonare import __version__
 from sonare.desk.state import DeskState
-from sonare.fmt import measured
+from sonare.fmt import measured, num
 from sonare.i18n import t
 from sonare.runtime import rt
 from sonare.state import Sonare
@@ -76,7 +76,7 @@ def problems(s: Sonare) -> list[Problem]:
                 'bell-off',
                 t('Do not disturb is on'),
                 detail,
-                t('Hang up'),
+                t('Turn off'),
                 Sonare.toggle_dnd_all,
             )
         )
@@ -234,7 +234,7 @@ def quality(s: Sonare, now: float) -> Quality:
 
 def codec_stat(label: str, found: tuple[str, float] | None, key: str):
     name, mos = found if found else ('—', None)
-    return Stat(label, name, size='sm', delta=None if mos is None else f'MOS {mos:.2f}', key=key)
+    return Stat(label, name, size='sm', delta=None if mos is None else f'MOS {num(mos)}', key=key)
 
 
 def quality_card(s: Sonare, action: ACTION):

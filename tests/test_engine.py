@@ -30,7 +30,9 @@ from sonare.telephony.models import (
     LevelsSeen,
     LogSeen,
     SipSeen,
+    TextSeen,
     TransferProgress,
+    TypingSeen,
 )
 
 if TYPE_CHECKING:
@@ -461,6 +463,52 @@ def test_delayed_answer_waits_for_the_delay(engine: SipEngine) -> None:
 
     wait_for(engine, CallChanged, lambda e: e.call.state == 'CONFIRMED')
     assert time.monotonic() - started >= 1.0
+
+
+def test_wav_plays_into_the_call_until_stopped_or_over(engine: SipEngine, tmp_path) -> None:
+    ref = incoming_at_bob(engine)
+    engine.answer(ref)
+    wait_for(engine, CallChanged, lambda e: e.call.ref == ref and e.call.state == 'CONFIRMED')
+    tone = tmp_path / 'tone.wav'
+    with wave.open(str(tone), 'wb') as audio:
+        audio.setparams((1, 2, 8000, 0, 'NONE', ''))
+        audio.writeframes(b'\x00\x10' * 8000 * 4)  # 4 s
+
+    engine.send_file(ref, str(tone))
+    wait_for(engine, CallChanged, lambda e: e.call.ref == ref and e.call.playing == str(tone))
+    engine.send_file(ref, None)
+    wait_for(engine, CallChanged, lambda e: e.call.ref == ref and not e.call.playing, timeout=3)
+
+    engine.send_file(ref, str(tone))
+    wait_for(engine, CallChanged, lambda e: e.call.ref == ref and e.call.playing == str(tone))
+    wait_for(engine, CallChanged, lambda e: e.call.ref == ref and not e.call.playing)
+
+
+def test_real_time_text_and_the_typing_notice_reach_the_other_side(engine: SipEngine) -> None:
+    for name in ('carol', 'dave'):
+        engine.open_account(
+            Account(id=name, label=name, server='127.0.0.1', user=name, register=False, rtt=True),
+            None,
+        )
+        wait_for(engine, AccountOpened, lambda e, name=name: e.account_id == name)
+    dave = engine._phones['dave'].uri
+    engine.dial('carol', dave)
+    engine.answer(wait_for(engine, CallChanged, lambda e: e.call.incoming).call.ref)
+    ref = wait_for(
+        engine, CallChanged, lambda e: not e.call.incoming and e.call.state == 'CONFIRMED'
+    ).call.ref
+
+    engine.send_text(ref, 'hi\n')
+    received = ''
+    while 'hi' not in received:
+        event = wait_for(engine, TextSeen, lambda e: not e.sent)
+        assert event.ref != ref
+        received += event.text
+
+    engine.typing('carol', dave, True)
+    assert wait_for(engine, TypingSeen).typing
+    engine.typing('carol', dave, False)
+    assert not wait_for(engine, TypingSeen).typing
 
 
 def test_delayed_answer_is_cancelled_when_the_call_ends_first(engine: SipEngine) -> None:

@@ -204,6 +204,9 @@ class AutomationState(RunMixin, EditMixin):
         self.shown_run = int(str(run_id or 0))
         self.panel_open = True
 
+    def compare_run(self, run_id: str) -> None:
+        self.other_run = int(run_id or 0)
+
     def add_destination(self) -> None:
         pattern = self.pattern.value.strip()
         if not pattern or any(c in pattern for c in ' \t;?<>"') or len(pattern) > MAX_PATTERN:

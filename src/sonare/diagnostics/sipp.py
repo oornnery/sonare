@@ -10,6 +10,8 @@ import re
 from html import escape
 from typing import TYPE_CHECKING
 
+from simple_phone import redact
+
 from sonare.diagnostics import export
 
 if TYPE_CHECKING:
@@ -30,7 +32,7 @@ _KEYWORDS = (
 
 
 def _send(m: SipMsg) -> str:
-    raw = export.sanitize(m.raw).replace('\r\n', '\n').strip('\n')
+    raw = redact(m.raw).replace('\r\n', '\n').strip('\n')
     for pattern, keyword in _KEYWORDS:
         raw = pattern.sub(keyword, raw, count=1 if 'Via' in keyword else 0)
     if 'Content-Length:' not in raw:

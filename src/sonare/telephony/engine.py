@@ -21,10 +21,9 @@ from typing import TYPE_CHECKING, Any
 from simple_phone import AsyncPhone, Call, PhoneError, RegistrationFailed, WaitTimeout, __version__
 from simple_phone import Event as SipEvent
 
-from sonare.diagnostics.export import sanitize
 from sonare.i18n import t
 from sonare.settings.variables import expand
-from sonare.telephony import dialplan
+from sonare.telephony import convert, dialplan
 from sonare.telephony.models import (
     DIRECT,
     DTMF_METHODS,
@@ -51,11 +50,11 @@ from sonare.telephony.models import (
     PresenceChanged,
     RegistrationChanged,
     RequestResult,
-    RtpSample,
     RtpSeen,
-    SipMsg,
     SipSeen,
+    TextSeen,
     TransferProgress,
+    TypingSeen,
 )
 
 if TYPE_CHECKING:
@@ -74,7 +73,7 @@ _NATIVE_PREFIX = re.compile(r'^[\d:.]+\s+\S+\s+\.*')  # time, source file, depth
 ANY_INTERFACE = '0.0.0.0'  # noqa: S104  # nosec B104
 
 
-_NEEDS_CALL = (Call.Ended, Call.MediaChanged, Call.Stats, Call.Dtmf, Call.TransferStatus)
+_NEEDS_CALL = (Call.Ended, Call.MediaChanged, Call.Stats, Call.Dtmf, Call.Text, Call.TransferStatus)
 
 
 def real_password(stored: str | None, variables: Mapping[str, str]) -> str | None:
@@ -110,9 +109,10 @@ class SipEngine:
         self._transferred: set[str] = set()  # calls that a transfer started
         self._recording: dict[str, str] = {}  # recording now
         self._recorded: dict[str, str] = {}  # the latest recording of each call
+        self._sending: dict[str, str] = {}  # the WAV each call is hearing from us
         self._accounts: dict[str, Account] = {}  # open accounts, for the dialing rules
         self._paced: dict[str, float] = {}  # when each account may dial again (CPS)
-        # what runs around a ringing call, by (call, 'ring' | 'auto')
+        # what runs around a call, by (call, 'ring' | 'auto' | 'file')
         self._tasks: dict[tuple[str, str], asyncio.Task[Any] | None] = {}
         self.config = EngineConfig(sip_port=sip_port)
         self.variables: Mapping[str, str] = {}  # the ${name} values; replaced whole, never edited
@@ -220,6 +220,14 @@ class SipEngine:
         """Records both sides to a stereo WAV; `None` stops."""
         self._submit('record', self._record, ref, path)
 
+    def send_file(self, ref: str, path: str | None) -> None:
+        """Plays a WAV to the other side, mixed with the microphone; `None` stops it."""
+        self._submit('play into the call', self._send_file, ref, path)
+
+    def send_text(self, ref: str, text: str) -> None:
+        """Real-time text (RFC 4103): `TextSeen` when it leaves. The account must offer it."""
+        self._submit('send text', self._send_text, ref, text)
+
     def levels(self, ref: str) -> None:
         """Asks how loud each side is now; the answer comes as `LevelsSeen`."""
         self._submit('levels', self._levels, ref)
@@ -234,6 +242,10 @@ class SipEngine:
     def send_message(self, account_id: str, target: str, text: str, key: str) -> None:
         """SIP MESSAGE; the result comes back as `RequestResult(key=...)`."""
         self._submit('send message', self._request, account_id, 'MESSAGE', target, text, key)
+
+    def typing(self, account_id: str, target: str, on: bool) -> None:
+        """Tells `target` that a message is (or is no longer) being typed (RFC 3994)."""
+        self._submit('typing notice', self._typing, account_id, target, on)
 
     def subscribe(self, account_id: str, uri: str, *, blf: bool = False) -> None:
         """Follows the presence of `uri` (or the line state, with `blf`): `PresenceChanged`."""
@@ -311,6 +323,8 @@ class SipEngine:
             public_address=c.public_address,
             bind_address=c.bind_address,
             ec_tail=c.ec_tail,
+            rx_drop_pct=c.rx_drop_pct,
+            tx_drop_pct=c.tx_drop_pct,
         )
 
     async def _restart(
@@ -523,6 +537,34 @@ class SipEngine:
             self._recording.pop(ref, None)
         self._changed(call)
 
+    async def _send_file(self, ref: str, path: str | None) -> None:
+        call = self._call(ref)
+        self._drop(ref, 'file')
+        self._sending.pop(ref, None)
+        if path is not None:
+            key, me = (ref, 'file'), asyncio.current_task()
+            self._tasks[key], self._sending[ref] = me, path
+            self._changed(call)
+            try:
+                await call.play(path)
+            except asyncio.CancelledError:
+                pass  # stopped, or another file took its place; simple-phone released the audio
+            finally:
+                if self._tasks.get(key) is me:
+                    del self._tasks[key]
+                    self._sending.pop(ref, None)
+        self._changed(call)
+
+    async def _send_text(self, ref: str, text: str) -> None:
+        call = self._call(ref)
+        await call.send_text(text)
+        self.events.put(TextSeen(call.ref, text, sent=True))
+
+    async def _typing(self, account_id: str, target: str, on: bool) -> None:
+        phone = self._phone(account_id)
+        with contextlib.suppress(PhoneError):  # a courtesy: the message itself reports failures
+            await phone.typing(phone.settings.uri(target), on)
+
     async def _levels(self, ref: str) -> None:
         call = self._calls.get(ref)
         with contextlib.suppress(PhoneError):  # the call ended meanwhile: nothing to measure
@@ -623,11 +665,13 @@ class SipEngine:
             case AsyncPhone.Incoming() | Call.StateChanged():
                 self._changed(call)
             case Call.Sip() | AsyncPhone.Sip():
-                put(SipSeen(account_id, _sip(event.message)))
+                put(SipSeen(account_id, convert.sip(event.message)))
             case Call.Stats():
-                put(RtpSeen(call.ref, _rtp(event.at, event.stats)))
+                put(RtpSeen(call.ref, convert.rtp(event.at, event.stats)))
             case Call.Dtmf():
                 put(DtmfSeen(call.ref, event.digit))
+            case Call.Text():
+                put(TextSeen(call.ref, event.text, sent=False))
             case Call.Amd():  # only on accounts with AMD on
                 verdict = f'{event.amd.result} ({event.amd.reason})'
                 put(LogSeen('info', 'call', f'AMD: {verdict} on {call.remote_uri}'))
@@ -637,8 +681,10 @@ class SipEngine:
                 )
             case AsyncPhone.Message():
                 put(MessageReceived(account_id, event.from_uri, event.body, event.at))
+            case AsyncPhone.Typing():
+                put(TypingSeen(event.from_uri, event.typing))
             case AsyncPhone.Presence():
-                put(PresenceChanged(account_id, event.uri, _presence(event), event.note))
+                put(PresenceChanged(account_id, event.uri, convert.presence(event), event.note))
             case AsyncPhone.DialogState():
                 busy = event.state != 'terminated'
                 put(PresenceChanged(account_id, event.uri, 'busy' if busy else 'available', ''))
@@ -676,6 +722,7 @@ class SipEngine:
             held=call.ref in self._held,
             muted=call.ref in self._muted,
             recording=self._recording.get(call.ref, ''),
+            playing=self._sending.get(call.ref, ''),
             call_id=call.call_id or '',
             transferred=transferred,
         )
@@ -687,7 +734,8 @@ class SipEngine:
         self._held.discard(call.ref)
         self._muted.discard(call.ref)
         self._transferred.discard(call.ref)
-        self._drop(call.ref, 'ring', 'auto')
+        self._drop(call.ref, 'ring', 'auto', 'file')
+        self._sending.pop(call.ref, None)
         self._recording.pop(call.ref, None)
         recording = self._recorded.pop(call.ref, '')
         if call.text_received:  # RTT: one line when the call ends, not one per character
@@ -718,44 +766,3 @@ class SipEngine:
                 )
             )
         )
-
-
-def _sip(message: Any) -> SipMsg:
-    cseq = f'{message.cseq_number or ""} {message.cseq_method or ""}'.strip()
-    return SipMsg(
-        at=message.at,
-        outgoing=message.direction == 'TX',
-        peer=message.peer,
-        transport=message.transport,
-        first_line=message.first_line,
-        method=message.method,
-        code=message.code,
-        cseq=cseq,
-        call_id=message.call_id,
-        raw=sanitize(message.raw),  # Digest never reaches the journal or the database
-    )
-
-
-def _rtp(at: float, stats: Any) -> RtpSample:
-    tx = stats.raw.get('tx') or {}
-    return RtpSample(
-        at=at,
-        codec=stats.codec,
-        rx_packets=stats.rx_packets,
-        rx_lost=stats.rx_lost,
-        rx_loss_pct=stats.rx_loss_percent,
-        rx_jitter_ms=stats.jitter_ms,
-        tx_packets=stats.tx_packets,
-        tx_lost=tx.get('lost_packets'),
-        tx_jitter_ms=(tx.get('jitter_ms') or {}).get('mean'),
-        rtt_ms=stats.rtt_ms,
-        mos=stats.mos,
-    )
-
-
-def _presence(event: Any) -> str:
-    if event.online is None:
-        return 'unknown'
-    if not event.online:
-        return 'offline'
-    return 'busy' if 'busy' in f'{event.status} {event.note}'.lower() else 'available'

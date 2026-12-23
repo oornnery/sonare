@@ -23,9 +23,10 @@ from ardor import (
     Text,
     ToggleGroup,
 )
+from simple_phone import redact
 
 from sonare.desk.panes import page_top, panes
-from sonare.diagnostics.export import sanitize, stamp
+from sonare.diagnostics.export import stamp
 from sonare.diagnostics.state import DiagState
 from sonare.i18n import t
 from sonare.logs import causes
@@ -143,7 +144,7 @@ def rows(s: Sonare, lines: list[LogLine], tags: dict[LogLine, Tag], accounts: di
             Text(stamp(line.at), size='xs', mono=True, muted=True),
             Badge(line.source.upper(), tone='outline', dot=tone_of(line)),
             Text(where, size='xs', muted=True, truncate=True),
-            Text(sanitize(line.text), size='xs', mono=True, truncate=True),
+            Text(redact(line.text), size='xs', mono=True, truncate=True),
             cols=_ROW, gap=2, align='center', css={'line-height': '1.4'},
         )  # fmt: skip
 
@@ -178,7 +179,7 @@ def detail(line: LogLine | None, tag: Tag | None, accounts: dict[str, str]):
     sip = tag.sip if tag else None
     with Row(gap=2, align='center'):
         yield Badge(line.source.upper(), tone='outline', dot=tone_of(line))
-        yield Text(sanitize(line.text), weight='medium', truncate=True, grow=True, key='log-title')
+        yield Text(redact(line.text), weight='medium', truncate=True, grow=True, key='log-title')
         yield Button(
             t('Copy'), icon='copy', variant='ghost', size='sm',
             tooltip=t('Copy the line, without credentials'), on_click=LogsState.copy_line,
@@ -200,4 +201,4 @@ def detail(line: LogLine | None, tag: Tag | None, accounts: dict[str, str]):
         tone = 'destructive' if is_error(line) else 'warning'
         yield Alert(t('Likely cause'), cause, tone=tone, icon='triangle-alert', key='log-cause')
     with Column(gap=1):
-        yield Code(sanitize(sip.raw if sip else line.text).strip(), key='log-raw')
+        yield Code(redact(sip.raw if sip else line.text).strip(), key='log-raw')

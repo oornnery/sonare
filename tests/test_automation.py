@@ -8,6 +8,7 @@ import json
 import queue
 import threading
 import time
+from dataclasses import replace
 from datetime import datetime
 from types import SimpleNamespace
 from typing import Any
@@ -17,9 +18,10 @@ from ardor.icons import icon_svg
 from ardor.tree import UNSET
 from simple_phone import AsyncPhone, CallFailed
 
-from sonare.automation import running, store
+from sonare.automation import actions, running, runs_compare, store
 from sonare.automation.catalog import KINDS, new_step
 from sonare.automation.check import dump, load, validate
+from sonare.automation.context import StepError
 from sonare.automation.model import (
     Ask,
     Script,
@@ -308,6 +310,18 @@ def test_unmeasured_rtp_passes_quality_without_inventing_numbers() -> None:
     ok, notes = run(script(*call(new_step('quality'))), FakePhone())
     assert ok
     assert any(n.text == 'sem RTP ainda' for n in notes if isinstance(n, Note))
+
+
+def test_quality_detail_and_error_use_the_decimal_comma() -> None:
+    stats = SimpleNamespace(mos=4.216, rx_packets=99, rx_lost=1, rx_loss_percent=1.0)
+    call_ = SimpleNamespace(report=SimpleNamespace(stats=stats))
+    ctx: Any = SimpleNamespace(need_call=lambda _label: call_)
+
+    assert asyncio.run(actions.quality(ctx, {'min_mos': '3.5', 'max_loss': '3'})) == (
+        'MOS 4,22 · perda 1,0 %'
+    )
+    with pytest.raises(StepError, match=r'^perda 1,0 % acima de 0,5 %$'):
+        asyncio.run(actions.quality(ctx, {'min_mos': '3.5', 'max_loss': '0.5'}))
 
 
 def test_second_cancel_does_not_interrupt_the_cleanup() -> None:
@@ -603,6 +617,24 @@ def test_run_keeps_history_and_exports_the_chosen_run_as_csv(desk, monkeypatch, 
     time.sleep(0.05)
     desk.ui.settle()
     assert len(out.read_text(encoding='utf-8').splitlines()) == 2  # header + 1 call
+
+    desk.ui.click('scr-panel')
+    for tab, table in (('steps', 'scr-steps'), ('calls', 'scr-calls'), ('summary', 'scr-numbers')):
+        desk.ui.change('scr-run-tabs', tab)
+        assert desk.ui.find(table)
+    desk.ui.change('scr-run-tabs', 'compare')
+    desk.ui.change('scr-compare-with', str(runs[1].id))
+    assert desk.ui.find('scr-compare')
+
+
+def test_comparing_runs_lists_only_the_steps_that_differ() -> None:
+    call, end = store.StepView(0, 'Call', 'passed'), store.StepView(1, 'End', 'passed')
+    run = store.RunRecord('s', 'S', 1.0, 2.0, True, steps=(call, end), id=2)
+    other = replace(run, ok=False, id=1, steps=(call, replace(end, status='failed', detail='busy')))
+    (row,) = runs_compare.steps(run, other)
+    assert row.what == '2. End'
+    assert row.there.endswith('busy')
+    assert [r.same for r in runs_compare.rows(run, other)] == ['≠', '=', '=', '=', '≠']
 
 
 def test_call_a_script_dials_is_marked_with_the_script_id_for_the_history(

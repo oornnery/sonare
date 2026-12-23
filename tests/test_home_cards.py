@@ -159,14 +159,14 @@ def test_quality_averages_the_stored_calls_of_the_period(desk) -> None:
     finished(desk, 'a', HOUR, 4.2, 'PCMA', jitter=4.0, loss=1.0)
     finished(desk, 'b', 2 * HOUR, 3.0, 'G722', jitter=8.0, loss=3.0)
     finished(desk, 'c', 3 * 24 * HOUR, 1.0, 'PCMU', jitter=50.0, loss=50.0)  # outside the 24 h
-    assert '3.60' in stat(desk, 'q-mos')
-    assert '6.0 ms' in stat(desk, 'q-jitter')
-    assert '2.00 %' in stat(desk, 'q-loss')
+    assert '3,60' in stat(desk, 'q-mos')
+    assert '6,0 ms' in stat(desk, 'q-jitter')
+    assert '2,00 %' in stat(desk, 'q-loss')
     assert '1' in stat(desk, 'q-low')  # only the MOS 3.0 one is below 3.5
     assert 'PCMA' in stat(desk, 'q-best')
     assert 'G722' in stat(desk, 'q-worst')
     desk.ui.change('quality-range', '7d')
-    assert '2.73' in stat(desk, 'q-mos')
+    assert '2,73' in stat(desk, 'q-mos')
     assert 'PCMU' in stat(desk, 'q-worst')
 
 

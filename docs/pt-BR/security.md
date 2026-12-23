@@ -12,17 +12,16 @@
 - Uma senha escrita como `${NOME}` é uma referência, não um segredo. O segredo fica no cofre, como valor da
   variável. Uma senha guardada que é exatamente um `${NOME}` é trocada por esse valor quando a conta abre. A
   importação usa isso nas senhas que viram `${ROTULO_PASSWORD}`.
-- A resposta de autenticação SIP (`Authorization`, `Proxy-Authorization`) é ocultada na engine, antes de a
-  mensagem chegar ao diário da sessão e ao SQLite.
+- As mensagens SIP perdem os segredos na engine, antes de chegar ao diário da sessão e ao SQLite.
 
 ## O que sai em arquivo
 
-Escada, mensagens SIP, relatório da chamada e logs passam por `diagnostics.export.sanitize`:
-os cabeçalhos `Authorization`, `Proxy-Authorization`, `WWW-Authenticate` e `Proxy-Authenticate`
-viram `[oculto]`, inclusive quando vêm dobrados em várias linhas, e a senha embutida em URI
-(`sip:user:senha@host`) também. O mesmo vale para o que se copia e para as linhas de Logs na tela.
+Mensagens SIP, relatório da chamada e logs passam por `simple_phone.redact`. Ele escreve `<removed>` no lugar
+da resposta ao desafio de autenticação (`response` e `cnonce` do Digest, Basic, Bearer), da senha em uma URI
+(`sip:user:senha@host`), das chaves SRTP e da senha do ICE. O mesmo vale para o que se copia e para as linhas
+de Logs na tela.
 
-Um relatório ainda contém números, endereços IP e Call-IDs. Olhe antes de compartilhar.
+Um relatório ainda contém nomes de usuário, números, endereços IP e Call-IDs. Olhe antes de compartilhar.
 
 ## Rede
 

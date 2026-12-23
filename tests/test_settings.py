@@ -515,3 +515,11 @@ def test_voice_says_the_engines_are_missing_on_this_python_not_that_the_extra_is
         == 'Os motores de voz ainda não têm versão para este Python: use o Python 3.14'
     )
     assert alert['text'].startswith('Falar e Ouvir funcionam no Python 3.14')
+
+
+def test_mos_alert_shows_the_comma_and_is_unchanged_by_it(desk) -> None:
+    desk.ui.navigate('settings')
+    form = desk.state.prefs
+
+    assert form.mos_alert.value == '3,5'
+    assert form.draft_prefs() == form.saved

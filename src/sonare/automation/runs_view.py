@@ -17,6 +17,8 @@ from ardor import (
     Progress,
     Row,
     Stat,
+    Table,
+    TableColumn,
     Tabs,
     Text,
 )
@@ -24,38 +26,37 @@ from ardor import (
 from sonare.automation import summary as sm
 from sonare.automation.flow import STATUS_LABEL, badge
 from sonare.automation.running import running
+from sonare.automation.runs_compare import compare_panel
 from sonare.automation.state import AutomationState
+from sonare.fmt import ms, num, pct, secs
 from sonare.i18n import t
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+    from ardor.components.content import Tone
+
     from sonare.automation.model import Script
     from sonare.automation.store import RunRecord
 
 S = AutomationState
-RUN_TABS = [('steps', t('Steps')), ('calls', t('Calls')), ('summary', t('Summary'))]
+RUN_TABS = [
+    ('steps', t('Steps')),
+    ('calls', t('Calls')),
+    ('summary', t('Summary')),
+    ('compare', t('Compare')),
+]
+ROW_PX = 32
+STATUS_TONE: dict[str, Tone] = {'passed': 'success', 'failed': 'destructive', 'running': 'info'}
 METRICS: dict[str, tuple[str, Callable[[float | None], str]]] = {}
 
 
-def num(value: float | None, digits: int = 2) -> str:
-    return '—' if value is None else f'{value:.{digits}f}'.replace('.', ',')
-
-
-def ms(value: float | None) -> str:
-    return '—' if value is None else f'{num(value, 1 if value < 10 else 0)} ms'
-
-
-def pct(value: float | None) -> str:
-    return '—' if value is None else f'{num(value, 1)} %'
-
-
-def secs(value: float | None) -> str:
-    return '—' if value is None else f'{num(value, 1)} s'
+def with_max(text: str, top: str) -> str:
+    return t('{text} · max {top}', text=text, top=top)
 
 
 def avg_max(avg: float | None, top: float | None, fmt: Callable[[float | None], str]) -> str:
-    return '—' if avg is None else f'{fmt(avg)} · máx {fmt(top)}'
+    return '—' if avg is None else with_max(fmt(avg), fmt(top))
 
 
 METRICS.update(
@@ -159,57 +160,66 @@ def run_panel(a: AutomationState, sc: Script, run: RunRecord | None):
                 yield calls_table(run)
             elif a.run_tab == 'summary':
                 yield from summary_panel(run, full=False)
+            elif a.run_tab == 'compare':
+                yield from compare_panel(a, run)
             else:
                 yield steps_table(run)
 
 
-def _table(head: list[str], rows: list[list[object]], right: int) -> Html:
-    """A simple table; columns from `right` on are right-aligned (numbers)."""
-    ths = [t'<th class={i >= right and "num"}>{h}</th>' for i, h in enumerate(head)]
-    trs = [
-        t'<tr>{[t"<td class={i >= right and 'num'}>{c}</td>" for i, c in enumerate(r)]}</tr>'
-        for r in rows
-    ]
-    return Html(
-        t'<table class="scr-table"><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table>'
+def _status(label: str) -> TableColumn:
+    return TableColumn(
+        'status', label, width='7rem', format=lambda v: STATUS_LABEL.get(v, v), badge=STATUS_TONE
     )
 
 
-def steps_table(run: RunRecord) -> Html:
-    rows: list[list[object]] = [
-        [
+def steps_table(run: RunRecord) -> Table:
+    rows = [
+        (
             s.index + 1,
             s.label + (t('  (iteration {n})', n=s.iteration) if s.iteration else ''),
-            badge(s.status),
+            s.status,
             s.detail,
             secs(s.seconds) if s.seconds is not None else '',
-        ]
+        )
         for s in run.steps
     ]
-    return _table(['#', t('Step'), t('Status'), t('Detail'), t('Time')], rows, 4)
+    columns = [
+        TableColumn('n', '#', width='3rem'),
+        TableColumn('step', t('Step'), width='12rem'),
+        _status(t('Status')),
+        TableColumn('detail', t('Detail')),
+        TableColumn('time', t('Time'), width='6rem', align='right'),
+    ]
+    return Table(rows, columns, row_height=ROW_PX, fit=True, key='scr-steps')
 
 
 def calls_table(run: RunRecord):
     if not run.calls:
         return Text(t('No calls in this run.'), size='sm', muted=True)
-    rows: list[list[object]] = [
-        [
+    rows = [
+        (
             c.n,
             c.number,
-            badge(c.status),
+            c.status,
             f'{c.code or ""} {c.reason}'.strip() or '—',
             c.amd or '—',
             c.dtmf or '—',
             num(c.mos),
             secs(c.seconds),
-        ]
+        )
         for c in run.calls
     ]
-    return _table(
-        ['#', t('Destination'), t('Result'), 'SIP', 'AMD', 'DTMF', 'MOS', t('Duration')],
-        rows,
-        6,
-    )
+    columns = [
+        TableColumn('n', '#', width='3rem'),
+        TableColumn('number', t('Destination')),
+        _status(t('Result')),
+        TableColumn('sip', 'SIP'),
+        TableColumn('amd', 'AMD', width='6rem'),
+        TableColumn('dtmf', 'DTMF', width='6rem'),
+        TableColumn('mos', 'MOS', width='5rem', align='right'),
+        TableColumn('duration', t('Duration'), width='6rem', align='right'),
+    ]
+    return Table(rows, columns, row_height=ROW_PX, fit=True, key='scr-calls')
 
 
 # ---------------------------------------------------------------- Summary
@@ -266,27 +276,31 @@ def summary_panel(run: RunRecord, *, full: bool):
 
 def _peak(label: str, avg: float | None, top: float | None, fmt: Callable[[float | None], str]):
     """The average highlighted; the peak in the label (the card is narrow)."""
-    title = label if top is None else f'{label} · máx {fmt(top)}'
-    return Stat(title, fmt(avg), size='sm')
+    return Stat(label if top is None else with_max(label, fmt(top)), fmt(avg), size='sm')
 
 
-def numbers_table(run: RunRecord) -> Html:
-    head = [
-        t('Number'),
-        t('Calls'),
-        t('Answered'),
-        'SIP',
-        t('MOS avg.'),
-        t('MOS min.'),
-        'Jitter',
-        t('Loss'),
-        'RTT',
-        'PDD',
-        t('To answer'),
-        t('On the line'),
+def numbers_table(run: RunRecord) -> Table:
+    columns = [
+        TableColumn('number', t('Number'), width='11rem'),
+        *(
+            TableColumn(name, label, width=width, align='right')
+            for name, label, width in (
+                ('calls', t('Calls'), '6rem'),
+                ('answered', t('Answered'), '8rem'),
+                ('sip', 'SIP', '8rem'),
+                ('mos', t('MOS avg.'), '7rem'),
+                ('mos_min', t('MOS min.'), '7rem'),
+                ('jitter', 'Jitter', '11rem'),
+                ('loss', t('Loss'), '10rem'),
+                ('rtt', 'RTT', '11rem'),
+                ('pdd', 'PDD', '5rem'),
+                ('answer', t('To answer'), '7rem'),
+                ('line', t('On the line'), '7rem'),
+            )
+        ),
     ]
-    rows: list[list[object]] = [
-        [
+    rows = [
+        (
             g.number or '—',
             g.calls,
             f'{g.answered} · {pct(g.rate)}',
@@ -299,10 +313,10 @@ def numbers_table(run: RunRecord) -> Html:
             secs(g.pdd_avg),
             secs(g.answer_avg),
             secs(g.seconds_avg),
-        ]
+        )
         for g in sm.by_number(run.calls)
     ]
-    return _table(head, rows, 1)
+    return Table(rows, columns, row_height=ROW_PX, fit=True, key='scr-numbers')
 
 
 def summary_dialog(a: AutomationState, sc: Script):

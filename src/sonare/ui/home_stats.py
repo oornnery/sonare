@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 from ardor import Card, Grid, LineChart, PieChart, Progress, Row, Stat, Text
 
-from sonare.fmt import measured
+from sonare.fmt import measured, num
 from sonare.i18n import t
 from sonare.tools import codes
 from sonare.tools.state import PERIODS
@@ -75,7 +75,7 @@ def _mos_rows(s: Sonare, action, name: str, title: str, items: tuple[tuple[str, 
             with Row(gap=3, align='center', key=f'{name}-{label}'):
                 yield Text(label, size='sm', truncate=True, width='40%')
                 yield Progress(v / MOS_MAX * 100, grow=True)
-                yield Text(f'{v:.2f}', size='sm', weight='medium')
+                yield Text(num(v), size='sm', weight='medium')
 
 
 def mos_account_card(s: Sonare, action, summary: Summary):

@@ -10,7 +10,9 @@ import ipaddress
 import struct
 from typing import TYPE_CHECKING
 
-from sonare.diagnostics.export import local_address, sanitize
+from simple_phone import redact
+
+from sonare.diagnostics.export import local_address
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -52,7 +54,7 @@ def sip_pcap(messages: Sequence[SipMsg]) -> bytes:
     for m in messages:
         peer = _endpoint(m.peer)
         ends = (local, peer) if m.outgoing else (peer, local)
-        packet = _packet(*ends, sanitize(m.raw).encode('utf-8')[:MAX_PAYLOAD])
+        packet = _packet(*ends, redact(m.raw).encode('utf-8')[:MAX_PAYLOAD])
         seconds = int(m.at)
         micros = int((m.at - seconds) * 1_000_000)
         out.append(struct.pack('<IIII', seconds, micros, len(packet), len(packet)) + packet)
