@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.31
+
+- Ardor 0.0.48. Menus longer than the window scroll, so their last items can be reached. Text longer than its
+  table column ends in "…".
+- Windows: the installer and the portable zip no longer carry Qt, which Sonare does not use there.
+- Tools > Codes: "Probable cause" shows in English when the interface is in English.
+- README: a Tools section.
+
 ## 0.0.30
 
 - Sonare is on PyPI: `uvx sonare` runs it, `uv tool install sonare` installs it.

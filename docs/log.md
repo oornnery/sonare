@@ -1,5 +1,17 @@
 # Work log
 
+## 2026-12-23 · 0.0.31: Ardor 0.0.48
+
+- Did: our column rule for the docked phone left `ui/shell.css`: `AppShell` does it since 0.0.47.
+- Did: the dependency is `pyardor`, without the `qt` extra: Ardor installs Qt along on Linux, and on Windows the
+  window is WebView2.
+- Did: the README has a Tools section, with a picture of the Trace tab taken by `tests/shots.py`.
+- Bug: without Qt on Windows and macOS, a profile switch would close Sonare and not open it again: `app.py`
+  reopened it with `QProcess` → before a dependency goes, search the code for its imports → now `subprocess`,
+  `tests/test_app.py:test_sonare_opens_again_where_qt_is_not_installed`. Found before the release.
+- Checked: 694 tests; Home and History with the phone docked.
+- Left: Ardor's own tray and notifications, issue 44.
+
 ## 2026-12-23 · 0.0.30: PyPI, calculators apart
 
 - Did: the `publish` workflow has a `pypi` job: it takes the wheel and the sdist of the GitHub Release and

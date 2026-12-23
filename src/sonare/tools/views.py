@@ -158,7 +158,8 @@ def codes_tab(s: Sonare):
                 yield Badge(str(c.code), tone='outline')
                 with Column(gap=0, grow=True):
                     yield Text(c.phrase, weight='medium')
-                    yield Text(f'{c.meaning} Causa provável: {c.cause}', size='xs', muted=True)
+                    cause = t('Probable cause: {cause}', cause=c.cause)
+                    yield Text(f'{c.meaning} {cause}', size='xs', muted=True)
 
 
 def dialplan_tab(s: Sonare):

@@ -1,12 +1,14 @@
 """The whole UI, without a window, over a fake engine."""
 
 import os
+import sys
 from dataclasses import replace
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
 
-from sonare.app import prepare_display, relaunch_command
+from sonare.app import main, prepare_display, relaunch_command
 from sonare.state import Sonare
 from sonare.telephony.models import (
     DIRECT,
@@ -206,6 +208,28 @@ def test_reopening_keeps_the_command_line_options(monkeypatch, executable, head)
     monkeypatch.setattr('sys.argv', ['sonare', '--web', '--port', '8799'])
 
     assert relaunch_command() == [*head, '--web', '--port', '8799']
+
+
+def test_sonare_opens_again_where_qt_is_not_installed(monkeypatch, tmp_path) -> None:
+    started, stopped = [], []
+
+    def build(services):
+        services.relaunch = True  # what a profile switch leaves behind
+        return SimpleNamespace(run=lambda: None)
+
+    monkeypatch.setitem(sys.modules, 'PySide6', None)  # as on Windows and macOS
+    monkeypatch.setattr('sys.argv', ['sonare', '--web'])
+    monkeypatch.setattr('os._exit', lambda code: None)  # the exit guard outlives the test
+    monkeypatch.setattr('sonare.app.root_dir', lambda: tmp_path)
+    monkeypatch.setattr('sonare.app.data_dir', lambda: tmp_path)
+    monkeypatch.setattr('sonare.app.build', build)
+    monkeypatch.setattr('sonare.app.SipEngine.stop', lambda self: stopped.append(True))
+    monkeypatch.setattr('subprocess.Popen', lambda command, **options: started.append(command))
+
+    main()
+
+    assert started == [relaunch_command()]
+    assert stopped == [True]
 
 
 @pytest.mark.parametrize('platform', ['', 'wayland;xcb'])

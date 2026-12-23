@@ -29,20 +29,40 @@ More in [docs/installation.md](https://github.com/oornnery/sonare/blob/master/do
 
 ## Features
 
-| Area      | What you get                                                                         |
-| --------- | ------------------------------------------------------------------------------------ |
-| Accounts  | Several at once: registration, by IP or local; bulk import and edit, dial rules      |
-| Calls     | Hold, mute, DTMF, recording, blind and attended transfer, conference                 |
-| History   | Every call with its SIP ladder, log and RTP report, live or ended                    |
-| Contacts  | CSV and vCard import, BLF, SIP messages                                              |
-| Scripts   | Test calls as flows: templates, triggers, inputs, a summary with charts              |
-| Tools     | Logs with the probable cause, OPTIONS, URI and SDP inspectors, DNS, calculators      |
-| Settings  | Variables, audio, network and NAT, recording, webhooks; export and import as a .zip  |
-| Interface | English and Portuguese, themes, command palette (Ctrl+K), tray, global shortcuts     |
+| Area      | What you get                                                                        |
+| --------- | ----------------------------------------------------------------------------------- |
+| Accounts  | Several at once: registration, by IP or local; bulk import and edit, dial rules     |
+| Calls     | Hold, mute, DTMF, recording, blind and attended transfer, conference                |
+| History   | Every call with its SIP ladder, log and RTP report, live or ended                   |
+| Contacts  | CSV and vCard import, BLF, SIP messages                                             |
+| Scripts   | Test calls as flows: templates, triggers, inputs, a summary with charts             |
+| Logs      | SIP, RTP and DTMF, with the probable cause of known errors                          |
+| Tools     | SIP and network tests, trace reader, inspectors, calculators: [see below](#tools)   |
+| Settings  | Variables, audio, network and NAT, recording, webhooks; export and import as a .zip |
+| Interface | English and Portuguese, themes, command palette (Ctrl+K), tray, global shortcuts    |
 
 ![A call in History, with its SIP ladder](https://raw.githubusercontent.com/oornnery/sonare/master/docs/images/history.png)
 
 ![Scripts](https://raw.githubusercontent.com/oornnery/sonare/master/docs/images/scripts.png)
+
+## Tools
+
+For testing and reading SIP without placing a call.
+
+| Tool          | What it does                                                                            |
+| ------------- | --------------------------------------------------------------------------------------- |
+| OPTIONS       | Asks a server if it answers, and how fast                                               |
+| Trace         | Paste SIP from sngrep, ngrep or Asterisk, or open a `.pcap`: the ladder and what failed |
+| Network       | DNS (A, AAAA, SRV) and TCP, the TLS certificate, the address seen from outside (STUN)   |
+| URI, SDP, SIP | Takes a URI, an SDP or a whole message apart and points out what is wrong               |
+| SIP codes     | What each code means                                                                    |
+| Dialing       | What a typed number becomes without its punctuation, and whether it is a direct call    |
+| Calculators   | Bandwidth per codec, trunks (Erlang B), MOS, SIP timers, digest, subnet                 |
+
+An ended call has more, in History: two calls side by side, each SDP offer beside its answer, and an
+export as `.pcap`, as a SIPp scenario or as a `.zip` with the messages, the report and the log.
+
+![Trace: a pasted trace, why the call failed and its ladder](https://raw.githubusercontent.com/oornnery/sonare/master/docs/images/tools.png)
 
 ## Themes
 

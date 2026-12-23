@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import os
+import subprocess  # nosec B404
 import sys
 import threading
 from pathlib import Path
@@ -139,9 +140,6 @@ def main() -> None:
                 part.stop()
         instance.release(server, marker)
         if services.relaunch:  # before the slow stop: the exit guard must not cut it
-            from PySide6.QtCore import QProcess
-
-            program, *args = relaunch_command()
-            QProcess.startDetached(program, args)
+            subprocess.Popen(relaunch_command(), start_new_session=True)  # noqa: S603  # nosec B603
         services.engine.stop()
         services.store.close()

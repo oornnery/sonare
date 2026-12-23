@@ -12,7 +12,7 @@
 | Dependency   | Where it comes from                      | Note                                           |
 | ------------ | ---------------------------------------- | ---------------------------------------------- |
 | PJSIP        | inside the simple-phone wheel            | With TLS and SRTP in the Linux wheel           |
-| Qt WebEngine | PySide6, through the `pyardor[qt]` extra | On Linux it needs the X11 or Wayland libraries |
+| Qt WebEngine | PySide6, installed along on Linux        | On Linux it needs the X11 or Wayland libraries |
 | Audio        | ALSA or PulseAudio/PipeWire (Linux)      | CoreAudio on macOS, WASAPI on Windows          |
 
 ## From PyPI

@@ -45,9 +45,6 @@
 .call-head > :first-child { flex: 1; min-width: 0; }
 .call-head > :last-child { flex: none; }
 
-/* The docked phone is a third column: without this the status bar stops before it. */
-.ui-shell:has(> .dock) { grid-template-columns: auto minmax(0, 1fr) auto; }
-
 /* List and detail side by side (Resizable), full height: each column scrolls inside. */
 .split { flex: 1 1 0 !important; min-height: 0; }
 .split > * { min-height: 0; min-width: 0; }
