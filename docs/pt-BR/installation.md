@@ -89,7 +89,7 @@ Não há pacote no AUR.
 
 ```bash
 uvx --python 3.14 briefcase package windows -p msi   # no Windows; -p zip para o portátil
-packaging/appimage.sh                                # no Linux; pede uv, curl e um compilador C
+packaging/appimage.sh                                # no Linux; pede uv, curl, um compilador C e as bibliotecas X11 do Qt
 ```
 
 ## Licença

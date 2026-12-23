@@ -86,7 +86,7 @@ By hand:
 
 ```bash
 uvx --python 3.14 briefcase package windows -p msi   # on Windows; -p zip for the portable build
-packaging/appimage.sh                                # on Linux; needs uv, curl and a C compiler
+packaging/appimage.sh                                # on Linux; needs uv, curl, a C compiler and Qt's X11 libraries
 ```
 
 ## License
