@@ -21,7 +21,8 @@ da resposta ao desafio de autenticação (`response` e `cnonce` do Digest, Basic
 (`sip:user:senha@host`), das chaves SRTP e da senha do ICE. O mesmo vale para o que se copia e para as linhas
 de Logs na tela.
 
-Um relatório ainda contém nomes de usuário, números, endereços IP e Call-IDs. Olhe antes de compartilhar.
+Um relatório ainda contém nomes de usuário, números, endereços IP e Call-IDs, e os dígitos DTMF se "Esconder os
+dígitos digitados na chamada" estiver desligado (Ajustes > Gravação). Olhe antes de compartilhar.
 
 ## Rede
 

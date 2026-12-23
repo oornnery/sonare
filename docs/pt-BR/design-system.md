@@ -1,7 +1,7 @@
 # Design system
 
 O Sonare usa os componentes e os tokens do Ardor (estilo shadcn). O que é próprio está em
-`ui/shell.css`, `diagnostics/ladder.css` e `automation/flow.css`, sempre com as variáveis de cor do Ardor.
+`assets/css/` (`shell.css`, `ladder.css`, `flow.css` e um arquivo por página), sempre com as variáveis de cor do Ardor.
 
 ## Princípios
 
@@ -17,7 +17,7 @@ O Sonare usa os componentes e os tokens do Ardor (estilo shadcn). O que é próp
 
 ## Espaçamento
 
-Uma escala só, no app inteiro (`ui/shell.css` sobrescreve o padrão do Ardor):
+Uma escala só, no app inteiro (`assets/css/shell.css` sobrescreve o padrão do Ardor):
 
 | Onde                              | Valor          |
 | --------------------------------- | -------------- |
@@ -27,7 +27,7 @@ Uma escala só, no app inteiro (`ui/shell.css` sobrescreve o padrão do Ardor):
 | Entre controles de um mesmo grupo | 0.5rem         |
 | Linha de lista                    | 0.5rem 0.75rem |
 
-## Classes de `ui/shell.css`
+## Classes de `assets/css/shell.css`
 
 | Classe                     | Uso                                                                   |
 | -------------------------- | --------------------------------------------------------------------- |
@@ -47,9 +47,9 @@ contas, cabeçalho com voltar, avançar, busca (Ctrl+K), estado da engine e tema
 O telefone é um botão redondo no canto, com o discador num painel (Ctrl+D). A chamada que toca aparece
 no topo de qualquer tela.
 
-Abaixo de 48rem (`ui/narrow.css`) o menu, a barra lateral, a barra de estado e o botão redondo somem. No lugar fica
+Abaixo de 48rem (`assets/css/narrow.css`) o menu, a barra lateral, a barra de estado e o botão redondo somem. No lugar fica
 um menu embaixo, com Início, Histórico, Telefone, Contatos e Mais. O telefone cobre a página, e os formulários têm
-uma coluna.
+uma coluna. O menu tem 68 px de altura, com 8 px em volta e 4 px entre os itens.
 
 ## Tema
 

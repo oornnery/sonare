@@ -514,6 +514,16 @@ def recording(s: Sonare):
             ),
             key='capture-rtp',
         )
+    with Card(title=t('Report and .zip of a call')):
+        yield Switch(
+            SettingsState.hide_digits,
+            t('Hide the digits typed in the call'),
+            description=t(
+                'Each DTMF digit becomes "x", so a PIN does not leave with the file. '
+                'Its time, method and duration stay.'
+            ),
+            key='hide-digits',
+        )
 
 
 def record_files(p: SettingsState):

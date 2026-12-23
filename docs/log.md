@@ -1,5 +1,44 @@
 # Work log
 
+## 2026-12-23 · 0.0.35: hidden digits, AppImage on X11, a real PBX
+
+- Did: `diagnostics/mask.py` replaces the DTMF digits in the report and the `.zip` when `Prefs.hide_digits` is on: the
+  digit list, the SIP INFO bodies and the log lines. Off by default. The other exports keep them.
+- Did: the header has the Sonare icon with the app menu in a narrow window; the bottom menu is 68 px high.
+- Bug: the sizes of the bottom menu came out smaller than asked → `density='compact'` makes 1rem 14 px → a size asked
+  for in pixels is written in pixels.
+- Did: a stacked History shows the list or the open call at every width, not only under 48rem.
+- Bug: the AppImage did not open on X11 without the xcb-util libraries → PySide6's wheel does not bring them and the
+  build computer had them → `packaging/appimage.sh` copies the 7 into it and stops if one is missing.
+- Did: the CSS, JavaScript and icons of the package are in `src/sonare/assets/`. `docs/images` stays where it is: the
+  PyPI pages of the releases already out link to it. `packaging/` keeps the icons Briefcase and the `PKGBUILD` read.
+- Did: `lint.yml` and `test.yml` run on push and pull request; until now the checks ran only on the tag. `publish.yml`
+  has a time limit per job and one run at a time per tag.
+- Did: README and installation show how to install on Arch with the `PKGBUILD`.
+- Checked: `makepkg` builds `sonare-bin` 0.0.34 from the `PKGBUILD` on GitHub.
+- Did: winget manifests for 0.0.34 in `packaging/winget`. RFC 0002, a draft, has the scope of the optional AI.
+- Bug: on Windows, closing to the tray froze the app → Ardor's window thread waits for `on_close`, and `window('hide')`
+  waits for the window thread → never call a window action from `on_close`, queue it → `test_close_to_tray_hides_the_window_instead_of_closing_it`.
+- Bug: on Windows the global shortcuts never fired → pynput does not match Ctrl+Alt+letter there → `hotkeys.py` uses
+  `RegisterHotKey` on Windows → `tests/test_hotkeys.py`.
+- Bug: the packaged Windows app has an empty `sys.executable`, so the login entry was `. -m sonare` and a profile switch
+  could not reopen it; in the AppImage it is inside a mount that goes away → `paths.own_command()` serves both →
+  `test_reopening_keeps_the_command_line_options`.
+- Checked: Windows 11 VM with the 0.0.34 `.msi` (`winget install --manifest`) and `.zip`. Both open and close by the X.
+  With the fixes copied in: close to tray, shortcuts from another app, minimized and maximized, the login entry, start
+  minimized, and passwords kept apart per profile.
+- Checked: the 0.0.35 AppImage reopens on the new profile.
+- Checked: 723 tests. On a clean Arch container with an X11 screen, the 0.0.34 AppImage aborted, and opened with
+  the 7 libraries added.
+- Checked: a local Asterisk 22. Registration over UDP and TLS, a wrong password (401) and a refused certificate (503,
+  with the reason). With the server and port as the account's proxy: a call with audio both ways, SRTP over TLS, busy
+  (486) and the voicemail notice.
+- Left: simple-phone 0.1.36 sends calls to port 5060 over UDP whatever the port and transport of the account. Until its
+  next version, an account on another port or on TLS needs the proxy field, such as `sip:pbx.test:5061;transport=tls;lr`.
+- Left: on Windows, File > Quit and a profile switch freeze the app: Ardor 0.0.51 closes the window from the handler the
+  window is waiting for. Reported to Ardor; with a trial fix of it in the VM both work.
+- RFC: 0002 (draft)
+
 ## 2026-12-23 · 0.0.34: DTMF detail and audio in the capture
 
 - Did: simple-phone 0.1.36. `telephony/models.py:Digit` has the time, direction, method and duration of a digit, from the

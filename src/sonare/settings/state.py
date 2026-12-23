@@ -56,6 +56,7 @@ class SettingsState(VoiceForm):
     rx_drop_pct: int = 0
     tx_drop_pct: int = 0
     capture_rtp: bool = False
+    hide_digits: bool = False
     key_tones: bool = True
     early_media: bool = False
     send_typing: bool = True
@@ -154,6 +155,7 @@ class SettingsState(VoiceForm):
         self.rx_drop_pct, self.tx_drop_pct = p.rx_drop_pct, p.tx_drop_pct
         self.key_tones, self.early_media = p.key_tones, p.early_media
         self.send_typing, self.capture_rtp = p.send_typing, p.capture_rtp
+        self.hide_digits = p.hide_digits
         self.stun, self.public_address = Field('\n'.join(p.stun)), Field(p.public_address)
         self.record_scope, self.record_folder = p.record_scope, p.record_folder
         self.record_name, self.record_keep_days = (
@@ -188,6 +190,7 @@ class SettingsState(VoiceForm):
             rx_drop_pct=self.rx_drop_pct,
             tx_drop_pct=self.tx_drop_pct,
             capture_rtp=self.capture_rtp,
+            hide_digits=self.hide_digits,
             key_tones=self.key_tones,
             early_media=self.early_media,
             send_typing=self.send_typing,

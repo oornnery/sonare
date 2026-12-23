@@ -16,7 +16,7 @@
   "Load": "Carga",
   "Trunks needed": "Troncos necessários",
   "Blocking with them": "Bloqueio com eles",
-  "This system does not let an app read keys globally": "Este sistema não deixa um app ler teclas globalmente",
+  "The system refused the shortcuts, or another app uses one of them": "O sistema recusou os atalhos, ou outro app usa um deles",
   "Global shortcuts": "Atalhos globais",
   "Ctrl+Alt+A answers, Ctrl+Alt+H hangs up and Ctrl+Alt+S shows the window, from any app. Not available on Wayland.": "Ctrl+Alt+A atende, Ctrl+Alt+H desliga e Ctrl+Alt+S mostra a janela, de qualquer app. Não funciona no Wayland.",
   "From any app (turned on in Settings)": "De qualquer app (ligado nos Ajustes)",

@@ -13,13 +13,13 @@ import asyncio
 import logging
 import threading
 from dataclasses import dataclass
-from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
 from ardor import MenuCheck, MenuItem, MenuSeparator, dismiss_notification, notify
 from ardor import Tray as TrayIcon
 
 from sonare.i18n import t
+from sonare.paths import ASSETS
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
@@ -27,7 +27,7 @@ if TYPE_CHECKING:
     from ardor import App, TrayEntry
 
 log = logging.getLogger(__name__)
-ICON = Path(__file__).parent / 'ui' / 'icon.png'  # the app icon, also in the tray and notifications
+ICON = ASSETS / 'icons' / 'sonare.png'  # the app icon, also in the tray and notifications
 TITLE_MAX, TEXT_MAX = 128, 1024  # what Ardor accepts in a notification
 CLEAR_S = 0.5  # what the last notifications get to leave the screen when Sonare quits
 
@@ -36,7 +36,7 @@ CLEAR_S = 0.5  # what the last notifications get to leave the screen when Sonare
 class DesktopAction:
     """A request from the tray, a notification or a global shortcut."""
 
-    name: Literal['show', 'answer', 'hangup', 'reject', 'dnd', 'quit', 'notice']
+    name: Literal['show', 'hide', 'answer', 'hangup', 'reject', 'dnd', 'quit', 'notice']
     ref: str = ''
     title: str = ''  # of a 'notice', the notification a script asked for
     text: str = ''

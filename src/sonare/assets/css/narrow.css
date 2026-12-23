@@ -1,6 +1,6 @@
 /* Narrow window and phone, under 48rem: the menu goes to the bottom, the pages get the whole width. */
-.bottom-nav { display: none; }
-:root { --bottom-nav: calc(3.75rem + env(safe-area-inset-bottom)); }
+.bottom-nav, .ui-header [data-key='brand-mark'] { display: none; }
+:root { --bottom-nav: calc(68px + env(safe-area-inset-bottom)); }
 @media (max-width: 47.99rem) {
   .ui-shell > :is(.ui-sidebar, .ui-menubar, .ui-statusbar), .ui-fab,
   .ui-header :is(.ui-sidebar-trigger, .ui-separator, .ui-breadcrumb, .ui-badge, .ui-spacer),
@@ -9,20 +9,21 @@
   .ui-inset { grid-column: 1 / -1 !important; border: 0; border-radius: 0; }
   .ui-inset > .ui-page > :last-child:not(.split, .panes, .ui-modal) { margin-bottom: 0; }
   .ui-header { height: 3rem; }
+  .ui-header [data-key='brand-mark'] { display: inline-flex; }
   /* Ardor leaves only the magnifier; here the search has the room for its text */
   .ui-shell .ui-header .ui-search-button { flex: 1 1 0; min-width: 0; width: auto; justify-content: flex-start; padding-inline: 0.75rem; }
   .ui-shell.narrow .ui-header .ui-search-button > .ui-search-button-text { display: block; }
   .ui-header .ui-search-button > :not(svg, .ui-search-button-text) { display: none; }
 
   .bottom-nav {
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); flex: none;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; flex: none;
     position: relative; z-index: 30;  /* over the open phone */
-    padding: 0.25rem 0.25rem calc(0.25rem + env(safe-area-inset-bottom));
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
     background: var(--sidebar); color: var(--sidebar-foreground);
   }
   :is(.bottom-nav, .more-pages) .ui-nav-item {
     position: relative; flex-direction: column; justify-content: center; gap: 0.25rem;
-    height: 3.25rem; padding: 0 0.25rem; font-size: var(--text-xs);
+    height: 52px; padding: 0 0.25rem; font-size: var(--text-xs);
   }
   :is(.bottom-nav, .more-pages) .ui-nav-item svg { width: 1.25rem; height: 1.25rem; }
   /* the unread count over the icon's corner */
@@ -65,11 +66,6 @@
   /* a log line in two rows: the text takes the second */
   .log-list .ui-grid { grid-template-columns: auto auto minmax(0, 1fr) !important; row-gap: 0; padding: 0.25rem 0; }
   .log-list .ui-grid > :nth-child(4) { grid-column: 1 / -1; }
-  /* History: the list or the open call, each on the whole page; the x goes back to the list */
-  .split.stacked { flex: 1 1 0 !important; }
-  .split.stacked > :is(:first-child, :last-child) { flex: 1 1 0 !important; }
-  .split.stacked > .ui-card:first-child > .ui-scroll { flex: 1 1 0; max-height: none; }
-  .split.stacked.open > :first-child, .split.stacked:not(.open) > :last-child { display: none; }
   /* the open call: the name on its own line, its state under it when they do not fit */
   .chead .ui-avatar { display: none; }
   .chead .ui-row { flex-wrap: wrap; row-gap: 0.25rem; }

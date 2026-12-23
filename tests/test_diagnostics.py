@@ -9,12 +9,26 @@ from dataclasses import replace
 from xml.etree import ElementTree
 
 import pytest
+from ardor.tree import UNSET
 from simple_phone import redact
 
-from sonare.diagnostics import capture, compare, export, highlight, negotiation, pcap, sipp, trace
+from sonare.diagnostics import (
+    capture,
+    compare,
+    export,
+    highlight,
+    mask,
+    negotiation,
+    pcap,
+    sipp,
+    trace,
+)
 from sonare.diagnostics.findings import findings
+from sonare.diagnostics.state import RECORD as RECORD_VIEW
+from sonare.diagnostics.state import DiagState
 from sonare.journal import LogLine
 from sonare.runtime import rt
+from sonare.settings import prefs
 from sonare.telephony.models import (
     DIRECT,
     CallChanged,
@@ -22,6 +36,7 @@ from sonare.telephony.models import (
     CallInfo,
     CallRecord,
     Digit,
+    DtmfSeen,
     EngineStarted,
     OpenRequested,
     RegistrationChanged,
@@ -714,3 +729,63 @@ def test_sdp_tab_shows_the_offer_even_without_an_answer(desk) -> None:
     assert 'PCMA/8000' in html
     assert 'sem resposta' in html
     assert '≠' not in html
+
+
+def run(desk, handler, *args) -> None:
+    session = desk.ui.session
+    session.submit(session.apply_handler, handler, UNSET, *args).result()
+
+
+# ---------------------------------------------------------------- hidden digits
+
+INFO = (
+    'INFO sip:ivr@pbx.test SIP/2.0\r\nCall-ID: dlg-1\r\nContent-Type: {kind}\r\n'
+    'Content-Length: {size}\r\n\r\n{body}'
+)
+
+
+@pytest.mark.parametrize(
+    ('kind', 'body', 'hidden'),
+    [
+        ('application/dtmf-relay', 'Signal=7\r\nDuration=160\r\n', 'Signal=x\r\nDuration=160\r\n'),
+        ('application/dtmf', '7', 'x'),
+        ('text/plain', 'Signal=7', 'Signal=7'),
+    ],
+)
+def test_masked_info_loses_only_the_digit(kind: str, body: str, hidden: str) -> None:
+    raw = INFO.format(kind=kind, size=len(body), body=body)
+    (masked,) = mask.messages([msg(1.0, 'INFO sip:ivr@pbx.test SIP/2.0', True, raw)])
+    assert masked.raw == raw.removesuffix(body) + hidden
+
+
+def test_hide_digits_reaches_the_report_and_every_file_of_the_zip(desk, tmp_path) -> None:
+    raw = INFO.format(kind='application/dtmf-relay', size=24, body='Signal=7\r\nDuration=160\r\n')
+    now = time.time()
+    record = replace(RECORD, started_at=now, answered_at=now, ended_at=now + 30)
+    info = msg(now, 'INFO sip:ivr@pbx.test SIP/2.0', True, raw)
+    desk.emit(DtmfSeen(record.ref, Digit(1.0, '7', False, 'info', 160)))
+
+    def opened(s) -> None:
+        s.diag.record, s.diag.sip, s.diag.selected = record, (info,), RECORD_VIEW
+
+    run(desk, opened)
+
+    def exported() -> str:
+        report, archive = tmp_path / 'r.json', tmp_path / 'c.zip'
+        run(desk, DiagState.write_report, str(report))
+        run(desk, DiagState.write_package, str(archive))
+        with zipfile.ZipFile(archive) as z:
+            files = [z.read(name).decode('latin-1') for name in z.namelist()]
+        return '\n'.join([report.read_text(), *files])
+
+    shown = exported()
+    assert shown.count('Signal=7') == 4  # report twice, the messages and the .pcap
+    assert 'Received 7' in shown
+
+    prefs.save(rt().store, prefs.Prefs(hide_digits=True))
+    hidden = exported()
+    assert hidden.count('Signal=x') == 4
+    assert '"digit": "x"' in hidden
+    assert 'Duration=160' in hidden
+    for digit in ('Signal=7', 'Received 7', '"digit": "7"'):
+        assert digit not in hidden

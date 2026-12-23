@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.0.35
+
+- Ajustes > Gravação: **Esconder os dígitos digitados na chamada** troca cada dígito DTMF por "x" no relatório e no
+  `.zip`. Vem desligado.
+- Janela estreita: o ícone do Sonare fica no topo e abre o menu do app, e o menu de baixo tem mais espaço em volta dos
+  itens.
+- Histórico: em janela média, a lista ou a chamada aberta ocupa a página inteira. Antes as duas dividiam a página, e a
+  lista ficava cortada.
+- AppImage: abre num desktop X11 que não tem as bibliotecas da família `libxcb-cursor`. Agora elas vêm dentro dele.
+- AppImage: iniciar com o sistema e trocar de perfil abrem o arquivo `.AppImage`. Antes apontavam para a pasta
+  temporária de onde ele roda.
+- Windows: com "Fechar para a bandeja" ligado, fechar a janela travava o Sonare. Agora ela vai para a bandeja.
+- Windows: os atalhos globais funcionam, também com o Sonare na bandeja ou minimizado, e o app em foco não recebe mais
+  essas teclas. Quando outro app já usa um deles, o aviso diz isso.
+- Windows: "Iniciar com o sistema" agora abre o app instalado e o do `.zip` portátil.
+
 ## 0.0.34
 
 - Histórico: a ladder mostra cada dígito DTMF, enviado e recebido, com o método (RFC 4733, SIP INFO ou in-band) e

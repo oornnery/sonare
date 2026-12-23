@@ -71,6 +71,8 @@ Lá ficam `sonare.db` (contas sem senha, histórico, contatos, mensagens, automa
 
 ## Pacotes
 
+Todo push em `dev` ou `master`, e todo pull request para `master`, roda os workflows `lint` e `test`.
+
 Uma tag `vX.Y.Z` roda o workflow `publish`. Ele confere o projeto, gera os arquivos abaixo, abre uma
 GitHub Release com eles e o `SHA256SUMS`, e publica o wheel e o sdist no PyPI.
 
@@ -83,13 +85,21 @@ GitHub Release com eles e o `SHA256SUMS`, e publica o wheel e o sdist no PyPI.
 
 Nada é assinado. O SmartScreen do Windows avisa: escolha "Mais informações" e depois "Executar assim mesmo".
 
-Não há pacote no AUR.
+No Arch, pelo `PKGBUILD` do projeto, que instala o AppImage da release:
+
+```bash
+curl -fsSL --create-dirs -o ~/sonare-bin/PKGBUILD https://raw.githubusercontent.com/oornnery/sonare/dev/packaging/aur/PKGBUILD
+```
+
+```bash
+makepkg -si -D ~/sonare-bin
+```
 
 À mão:
 
 ```bash
 uvx --python 3.14 briefcase package windows -p msi   # no Windows; -p zip para o portátil
-packaging/appimage.sh                                # no Linux; pede uv, curl e um compilador C
+packaging/appimage.sh                                # no Linux; pede uv, curl, um compilador C e as bibliotecas X11 do Qt
 ```
 
 ## Licença

@@ -10,6 +10,7 @@ import sys
 from functools import cache
 from pathlib import Path
 
+ASSETS = Path(__file__).with_name('assets')  # what the page and the window load: css, js, icons
 DEFAULT_PROFILE = 'default'
 PROFILE_NAME = re.compile(r'[A-Za-z0-9][\w.-]{0,31}')
 
@@ -23,6 +24,18 @@ def root_dir() -> Path:
     else:
         base = Path(os.environ.get('XDG_DATA_HOME') or Path.home() / '.local' / 'share')
     return base / 'sonare'
+
+
+def own_command() -> list[str]:
+    """How the system opens Sonare: the AppImage, the packaged Windows app or this Python."""
+    appimage, mount = os.environ.get('APPIMAGE', ''), os.environ.get('APPDIR', '')
+    # this Python is in a mount that goes away on exit; another app's AppImage may have started us
+    if appimage and mount and Path(sys.executable).is_relative_to(mount):
+        return [appimage]
+    if sys.executable:
+        return [sys.executable, '-m', 'sonare']
+    # the packaged Windows app leaves `sys.executable` empty
+    return [str(Path(sys.orig_argv[0]).absolute())]
 
 
 def profiles() -> list[str]:

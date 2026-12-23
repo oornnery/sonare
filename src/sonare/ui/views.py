@@ -5,7 +5,6 @@ Screens only read the state and point at handlers; no SIP happens during renderi
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ardor import (
@@ -46,7 +45,7 @@ from sonare import __version__
 from sonare.desk.state import DeskState
 from sonare.fmt import clock, party
 from sonare.i18n import t
-from sonare.paths import DEFAULT_PROFILE, active_profile
+from sonare.paths import ASSETS, DEFAULT_PROFILE, active_profile
 from sonare.settings.state import SettingsState
 from sonare.settings.views import LOOK_LABELS
 from sonare.state import Sonare
@@ -60,7 +59,7 @@ if TYPE_CHECKING:
 
 __all__ = ('KEYPAD', 'SHELL_CSS', 'call_state', 'shell')  # history.py reads KEYPAD from here
 MAX_BADGE = 100  # from here on the unread badge shows '99+'
-SHELL_CSS = Path(__file__).with_name('shell.css').read_text(encoding='utf-8')
+SHELL_CSS = (ASSETS / 'css' / 'shell.css').read_text(encoding='utf-8')
 
 
 def go_back(state: Sonare) -> None:
@@ -192,6 +191,15 @@ def shell(s: Sonare):
 def header(s: Sonare):
     page = current_page() or 'home'
     with Header():
+        # only in a narrow window, where the sidebar and its menu are not on the screen
+        yield DropdownMenu(
+            items=brand_menu(s),
+            trigger_icon='audio-waveform',
+            variant='primary',
+            size='sm',
+            tooltip='Sonare',
+            key='brand-mark',
+        )
         yield SidebarTrigger(Sonare.collapsed)
         yield Separator(orientation='vertical', height=4)
         yield Button(

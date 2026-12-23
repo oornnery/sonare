@@ -17,6 +17,16 @@ Or from PyPI, with [uv](https://docs.astral.sh/uv/):
 uvx sonare
 ```
 
+On Arch, with the project's `PKGBUILD`, which installs the AppImage of the release:
+
+```bash
+curl -fsSL --create-dirs -o ~/sonare-bin/PKGBUILD https://raw.githubusercontent.com/oornnery/sonare/dev/packaging/aur/PKGBUILD
+```
+
+```bash
+makepkg -si -D ~/sonare-bin
+```
+
 From source:
 
 ```bash

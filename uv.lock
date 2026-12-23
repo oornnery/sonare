@@ -1594,7 +1594,7 @@ wheels = [
 
 [[package]]
 name = "sonare"
-version = "0.0.34"
+version = "0.0.35"
 source = { editable = "." }
 dependencies = [
     { name = "desktop-notifier", marker = "sys_platform != 'linux'" },
