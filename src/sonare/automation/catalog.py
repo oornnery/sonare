@@ -303,7 +303,7 @@ KINDS: dict[str, Kind] = {
         t('Speaks a text on the call with the Piper voice chosen in Settings.'),
         'volume-2',
         'Áudio',
-        (Param('text', t('Text'), 'multiline', 'Olá, este é um teste.', t('Accepts ${var}')),),
+        (Param('text', t('Text'), 'multiline', t('Hello, this is a test.'), t('Accepts ${var}')),),
     ),
     'listen': Kind(
         t('Listen'),

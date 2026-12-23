@@ -7,7 +7,7 @@ import io
 from datetime import date, datetime, time, timedelta
 from typing import TYPE_CHECKING
 
-from sonare.fmt import party
+from sonare.fmt import cell, party
 from sonare.i18n import t
 
 if TYPE_CHECKING:
@@ -62,14 +62,6 @@ CSV_HEADERS = (
 )  # fmt: skip
 
 
-def _cell(text: str) -> str:
-    """Text for a spreadsheet: what comes from the network must not start a formula."""
-    formula = text[:1] in {'=', '@', '-', '\t', '\r'} or (
-        text[:1] == '+' and not text[1:].isdigit()
-    )
-    return f"'{text}" if formula else text
-
-
 def _decimal(value: float | None, digits: int) -> str:
     return '' if value is None else f'{value:.{digits}f}'
 
@@ -83,11 +75,11 @@ def to_csv(records: Iterable[CallRecord]) -> str:
         answered = r.answered_at is not None
         writer.writerow([
             datetime.fromtimestamp(r.started_at).strftime('%Y-%m-%d %H:%M:%S'),
-            t('Received') if r.incoming else t('Made', ctx='call'), _cell(party(r.remote)),
-            _cell(r.account_label), t('Answered', ctx='call') if answered else t('Not answered'),
-            '' if r.code is None else r.code, _cell(r.reason), _decimal(r.duration, 0),
-            r.codec or '', _decimal(r.mos, 2), _decimal(r.pdd, 2), _cell(r.tags), _cell(r.notes),
-            _cell(r.call_id),
+            t('Received') if r.incoming else t('Made', ctx='call'), cell(party(r.remote)),
+            cell(r.account_label), t('Answered', ctx='call') if answered else t('Not answered'),
+            '' if r.code is None else r.code, cell(r.reason), _decimal(r.duration, 0),
+            r.codec or '', _decimal(r.mos, 2), _decimal(r.pdd, 2), cell(r.tags), cell(r.notes),
+            cell(r.call_id),
         ])  # fmt: skip
     return out.getvalue()
 

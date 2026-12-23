@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.32
+
+- Scripts: o CSV de uma execução segue o idioma da interface, nas colunas e nos números. Em inglês passa a ter
+  vírgula entre as colunas e ponto decimal; em português continua com `;` e vírgula decimal.
+- Scripts: esse arquivo agora se chama `sonare-run-N.csv`, e a coluna de resultado diz Atendida ou Não atendida.
+- Scripts: o texto de exemplo do passo Falar segue o idioma da interface.
+- Scripts: texto que vem da rede não vira mais fórmula nesse CSV.
+- Ajustes: a mensagem de servidor STUN que não responde aparece em inglês com a interface em inglês.
+
 ## 0.0.31
 
 - Ardor 0.0.48. Menus maiores que a janela rolam, então dá para chegar aos últimos itens. Texto maior que a

@@ -1,5 +1,14 @@
 # Work log
 
+## 2026-12-23 · 0.0.32: the run CSV in the interface language
+
+- Did: `automation/summary.py:to_csv` and the STUN timeout in `telephony/engine.py` go through `t()`. The sample text of Speak too. The
+  separator and the decimal of the CSV follow the language.
+- Bug: a SIP reason starting with `=` became a formula in the run CSV; only the History one guarded against it
+  → both use `fmt.cell` →
+  `tests/test_automation.py:test_run_csv_in_english_has_commas_points_and_no_formula_from_the_network`.
+- Checked: 695 tests.
+
 ## 2026-12-23 · 0.0.31: Ardor 0.0.48
 
 - Did: our column rule for the docked phone left `ui/shell.css`: `AppShell` does it since 0.0.47.

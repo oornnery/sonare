@@ -634,7 +634,7 @@ class SipEngine:
         try:
             event = await self._phone(DIRECT).nat_type()
         except WaitTimeout:
-            self.events.put(NatDetected('', 'O STUN não respondeu'))
+            self.events.put(NatDetected('', t('The STUN server did not respond')))
             return
         self.events.put(NatDetected(event.type) if event.ok else NatDetected('', event.reason))
 
