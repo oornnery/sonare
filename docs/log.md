@@ -40,6 +40,9 @@
 - Checked: a local Asterisk 22 on ports 25060 and 25061, accounts without a proxy. Over UDP: registration, a call with
   audio both ways, busy (486) and the voicemail notice. Over TLS: registration, a call with SRTP and audio both ways,
   busy. A wrong password (401) and a refused certificate (503, with the reason).
+- Checked: the published 0.0.35. The hashes match on GitHub and PyPI. The `.msi` passes Quit, profile switch, close to
+  tray and the shortcut that shows the window on Windows 11; the AppImage and `uvx sonare` open on Linux. The winget
+  manifests pass `winget validate`.
 - RFC: 0002 (draft)
 
 ## 2026-12-23 · 0.0.34: DTMF detail and audio in the capture
