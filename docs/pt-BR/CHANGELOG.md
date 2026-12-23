@@ -5,6 +5,9 @@
 - Histórico: a ladder mostra cada dígito DTMF, enviado e recebido, com o método (RFC 4733, SIP INFO ou in-band) e
   quanto durou. Os dígitos enviados por um script também aparecem.
 - O relatório e o `.zip` de uma chamada listam esses dígitos. Uma senha digitada durante a chamada vai junto.
+- Histórico: **Exportar como PCAP (com áudio)** grava o SIP e o RTP da chamada num arquivo só, e o Wireshark o toca.
+  Ligue antes "Guardar os pacotes de áudio de cada chamada" em Ajustes > Gravação. Vem desligado e guarda as 5
+  últimas chamadas na memória até o Sonare fechar.
 - simple-phone 0.1.36. Um áudio tocando na chamada continua depois da espera, e o áudio volta quando os dois lados
   tinham posto a chamada em espera.
 

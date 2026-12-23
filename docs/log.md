@@ -1,10 +1,14 @@
 # Work log
 
-## 2026-12-23 · 0.0.34: DTMF detail
+## 2026-12-23 · 0.0.34: DTMF detail and audio in the capture
 
 - Did: simple-phone 0.1.36. `telephony/models.py:Digit` has the time, direction, method and duration of a digit, from the
   library's `DtmfSent`, `Dtmf` and `DtmfEnded`. `press` no longer writes the digit by itself, so it shows once.
 - Did: the log line of a sent digit does not say which one, since it may be part of a PIN. The ladder and the report do.
+- Did: `telephony/captures.py` keeps the last 5 ended calls when `capture_rtp` is on, and simple-phone's `trace.save`
+  writes the `.pcapng`. Memory only: the packets are the audio, SRTP already decrypted. Deleting the call, clearing
+  the history or turning the setting off drops them. The `.zip` does not carry them.
+- Checked: 713 tests. tshark reads the file of a 21 s local call: 6 SIP messages, two PCMA streams with no loss and the digit.
 
 ## 2026-12-23 · 0.0.33: narrow window
 

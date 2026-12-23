@@ -353,6 +353,10 @@ def more_items(s: Sonare, x: Shown):
         yield MenuItem(t('Export the ladder'), DiagState.export_ladder, icon='file-text')
         yield MenuItem(t('Export the SIP messages'), DiagState.export_sip, icon='file-code')
         yield MenuItem(t('Export as PCAP (SIP only)'), DiagState.export_pcap, icon='network')
+        if x.record.ref in rt().engine.captures:
+            yield MenuItem(
+                t('Export as PCAP (with audio)'), DiagState.export_capture, icon='audio-lines'
+            )
         yield MenuItem(t('Export as a SIPp scenario'), DiagState.export_sipp, icon='repeat')
         yield MenuItem(t('Export the report'), DiagState.export_report, icon='file-json')
         yield MenuItem(

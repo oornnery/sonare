@@ -709,6 +709,9 @@ class Sonare(AccountsMixin, CommandsMixin, LiveMixin, ConfigMixin, State):
     def remove_call(self, call_id: int) -> None:
         store = rt().store
         _remove_recording(store.recording(call_id))
+        for record in self.history:
+            if record.id == call_id:
+                rt().engine.captures.drop(record.ref)
         store.delete_call(call_id)
         self.history = tuple(r for r in self.history if r.id != call_id)
 
@@ -730,6 +733,7 @@ class Sonare(AccountsMixin, CommandsMixin, LiveMixin, ConfigMixin, State):
         for path in store.recordings():
             _remove_recording(path)
         store.clear_calls()
+        rt().engine.captures.clear()
         self.history = ()
 
     def choose_theme(self, mode: str) -> None:

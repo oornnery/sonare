@@ -60,28 +60,28 @@ biblioteca). A engine é o simple-phone 0.1.36.
 
 ## Início e Histórico
 
-| Funcionalidade                                                        | Estado  | Testes                                  | Limitações                                                   |
-| --------------------------------------------------------------------- | ------- | --------------------------------------- | ------------------------------------------------------------ |
-| Início: resumo do dia, recentes, contas, keep alive, contatos         | feito   | `test_desk`, `test_home`                | Personalizar muda ordem, coluna e esconde                    |
-| Avisos no Início, cada um com o botão do conserto                     | feito   | `test_home_cards`                       | Disco: 1 GiB; só Linux e Windows medem a pasta               |
-| Qualidade no Início: MOS, jitter, perda, codecs, 24 h e 7 dias        | feito   | `test_home_cards`                       | Jitter e perda vêm do RTP guardado da chamada                |
-| Modo no Início: Não perturbe, Atender automático, Gravar              | feito   | `test_home_cards`                       | Os dois primeiros são da conta de saída                      |
-| Scripts fixados no Início                                             | feito   | `test_automation`                       |                                                              |
-| Histórico persistente com busca e filtros                             | feito   | `test_desk`, `test_units`               | Teto de 5000 chamadas                                        |
-| Notas e etiquetas por chamada, na busca e na lista                    | feito   | `test_history_notes`                    | 4000 caracteres; 20 etiquetas de 32                          |
-| Filtro Scripts: chamadas discadas por um script                       | feito   | `test_history_notes`, `test_automation` | Só as que o script discou; as atendidas não                  |
-| Período: Hoje, Ontem, 7 dias, 30 dias, Tudo e datas                   | feito   | `test_history_notes`                    | Dia local, de meia-noite a meia-noite                        |
-| Limpar o histórico: mais antigas que 7, 30, 90 dias ou tudo           | feito   | `test_history_notes`                    | Sem cópia de segurança; apaga as gravações                   |
-| Copiar resumo da chamada                                              | feito   | `test_history_notes`                    | Texto simples, sem notas                                     |
-| Chamada em andamento no topo da lista                                 | feito   | `test_desk`                             |                                                              |
-| Cartão da chamada: métricas e controles                               | feito   | `test_desk`, `test_diagnostics`         | Sem AMD                                                      |
-| Sinalização e RTP guardados por chamada                               | feito   | `test_diagnostics`                      |                                                              |
-| Ladder SIP: bruta, cabeçalhos, SDP, diferenças                        | feito   | `test_diagnostics`                      | O que a engine viu, com linhas de RTP e DTMF                 |
-| PDD e "Encerrada por" no cartão da chamada                            | feito   | `test_player`                           | Da engine; do rastro SIP nas chamadas antigas                |
-| Relatório RTP: TX e RX, gráficos                                      | feito   | `test_diagnostics`                      | Lado TX depende do RTCP do outro lado                        |
-| Exportar escada, mensagens e relatório                                | feito   | `test_diagnostics`                      | Sem credenciais; com números e IPs                           |
-| Estatísticas como cartões do Início: taxas, MOS, gráficos por período | feito   | `test_tools`                            | Substitui a página Painel, removida na 0.0.15                |
-| PCAP                                                                  | parcial | `test_diagnostics`                      | Um `.pcap` das mensagens SIP; sem captura de rede (ADR 0003) |
+| Funcionalidade                                                        | Estado  | Testes                                  | Limitações                                                       |
+| --------------------------------------------------------------------- | ------- | --------------------------------------- | ---------------------------------------------------------------- |
+| Início: resumo do dia, recentes, contas, keep alive, contatos         | feito   | `test_desk`, `test_home`                | Personalizar muda ordem, coluna e esconde                        |
+| Avisos no Início, cada um com o botão do conserto                     | feito   | `test_home_cards`                       | Disco: 1 GiB; só Linux e Windows medem a pasta                   |
+| Qualidade no Início: MOS, jitter, perda, codecs, 24 h e 7 dias        | feito   | `test_home_cards`                       | Jitter e perda vêm do RTP guardado da chamada                    |
+| Modo no Início: Não perturbe, Atender automático, Gravar              | feito   | `test_home_cards`                       | Os dois primeiros são da conta de saída                          |
+| Scripts fixados no Início                                             | feito   | `test_automation`                       |                                                                  |
+| Histórico persistente com busca e filtros                             | feito   | `test_desk`, `test_units`               | Teto de 5000 chamadas                                            |
+| Notas e etiquetas por chamada, na busca e na lista                    | feito   | `test_history_notes`                    | 4000 caracteres; 20 etiquetas de 32                              |
+| Filtro Scripts: chamadas discadas por um script                       | feito   | `test_history_notes`, `test_automation` | Só as que o script discou; as atendidas não                      |
+| Período: Hoje, Ontem, 7 dias, 30 dias, Tudo e datas                   | feito   | `test_history_notes`                    | Dia local, de meia-noite a meia-noite                            |
+| Limpar o histórico: mais antigas que 7, 30, 90 dias ou tudo           | feito   | `test_history_notes`                    | Sem cópia de segurança; apaga as gravações                       |
+| Copiar resumo da chamada                                              | feito   | `test_history_notes`                    | Texto simples, sem notas                                         |
+| Chamada em andamento no topo da lista                                 | feito   | `test_desk`                             |                                                                  |
+| Cartão da chamada: métricas e controles                               | feito   | `test_desk`, `test_diagnostics`         | Sem AMD                                                          |
+| Sinalização e RTP guardados por chamada                               | feito   | `test_diagnostics`                      |                                                                  |
+| Ladder SIP: bruta, cabeçalhos, SDP, diferenças                        | feito   | `test_diagnostics`                      | O que a engine viu, com linhas de RTP e DTMF                     |
+| PDD e "Encerrada por" no cartão da chamada                            | feito   | `test_player`                           | Da engine; do rastro SIP nas chamadas antigas                    |
+| Relatório RTP: TX e RX, gráficos                                      | feito   | `test_diagnostics`                      | Lado TX depende do RTCP do outro lado                            |
+| Exportar escada, mensagens e relatório                                | feito   | `test_diagnostics`                      | Sem credenciais; com números e IPs                               |
+| Estatísticas como cartões do Início: taxas, MOS, gráficos por período | feito   | `test_tools`                            | Substitui a página Painel, removida na 0.0.15                    |
+| PCAP                                                                  | parcial | `test_diagnostics`                      | SIP, e o RTP com o ajuste ligado; sem captura de rede (ADR 0003) |
 
 ## Contatos e mensagens
 

@@ -125,6 +125,16 @@ class DiagState(State):
     def write_pcap(self, path: str | tuple[str, ...]) -> None:
         self._write(path, pcap.sip_pcap(self.messages()))
 
+    def export_capture(self) -> None:
+        save_file(DiagState.write_capture, name='call.pcapng', types=('PCAPNG (*.pcapng)',))
+
+    def write_capture(self, path: str | tuple[str, ...]) -> None:
+        data = rt().engine.captures.pcapng(self.record.ref) if self.record else None
+        if data is None:  # newer calls took its place while the dialog was open
+            toast(t('The packets of this call are no longer in memory'), tone='warning')
+            return
+        self._write(path, data)
+
     def export_package(self, summary: str) -> None:
         self.summary = summary
         save_file(DiagState.write_package, name='sonare-call.zip', types=('ZIP (*.zip)',))

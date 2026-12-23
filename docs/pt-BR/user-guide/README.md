@@ -64,7 +64,10 @@ controles (Mudo, Espera, Teclado, Transferir, Tocar áudio, Desligar e o "…") 
 Relatório RTP, Notas e Texto. Durante a chamada, duas barras mostram o nível do microfone e do outro lado, e **Volume** muda os
 dois. Chamada encerrada tem "Ligar de novo" e, se houver, a gravação. O "…" dela exporta a ladder, as
 mensagens SIP, um `.pcap` e o relatório, tudo sem credenciais. O `.pcap` abre no Wireshark e traz só as
-mensagens SIP que o Sonare viu, não o áudio. A ladder também marca cada dígito DTMF de uma chamada desta
+mensagens SIP que o Sonare viu, não o áudio. Para ter o áudio também, ligue "Guardar os pacotes de áudio de cada
+chamada" em Ajustes > Gravação antes da chamada. O "…" das 5 últimas chamadas encerradas passa a ter **Exportar como
+PCAP (com áudio)**. Quem abre esse arquivo ouve a chamada, mesmo uma com SRTP. Os pacotes ficam na memória até o
+Sonare fechar. A ladder também marca cada dígito DTMF de uma chamada desta
 sessão, com o método e a duração. O relatório e o `.zip` listam os dígitos, então uma senha digitada na chamada
 vai junto.
 
@@ -211,7 +214,7 @@ não instala nenhum: o aviso diz isso ("use o Python 3.14").
 | Variáveis  | `${nome}` para números, headers, webhooks e scripts; ambientes; segredos no cofre                                                                                      |
 | Áudio      | Dispositivos, ganhos, tom de teste, cancelador de eco, perda de pacotes simulada, codecs, tom nas teclas, mídia antecipada                                             |
 | Rede e NAT | Portas SIP e RTP, interface, transporte, User-Agent, STUN, endereço público                                                                                            |
-| Gravação   | Quando gravar, pasta, nome do arquivo, retenção (automática desligada por padrão)                                                                                      |
+| Gravação   | Quando gravar, pasta, nome do arquivo, retenção (automática desligada por padrão), captura de pacotes                                                                  |
 | Voz        | Arquivo `.onnx` da voz do Piper (Falar), modelo Whisper e idioma da fala (Ouvir)                                                                                       |
 | Webhooks   | POST JSON assinado com HMAC-SHA256 para as URLs cadastradas                                                                                                            |
 | Geral      | Idioma, janela (iniciar com o sistema, minimizado, fechar para a bandeja, sempre no topo), versão nova, atalhos globais, keep alive, alerta de MOS, aviso de digitação |

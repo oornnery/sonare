@@ -61,6 +61,7 @@ def clear(s: Sonare) -> None:
     for path in store.clear_calls(time.time() - days * DAY_SECONDS if days else None):
         _remove_recording(path)
     s.history = store.calls()
+    rt().engine.captures.clear(keep={r.ref for r in s.history})
     s.desk.history_clear = False
     d = s.diag
     if (

@@ -148,6 +148,7 @@ class EngineConfig:
     media: str = 'mic'  # mic, silent ou echo
     rx_drop_pct: int = 0  # % of the received RTP thrown away, to simulate a bad network
     tx_drop_pct: int = 0  # the same for the RTP sent
+    capture_rtp: bool = False  # keep the packets of each call: `captures.py`
 
 
 @dataclass(frozen=True)
