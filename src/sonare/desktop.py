@@ -36,7 +36,7 @@ CLEAR_S = 0.5  # what the last notifications get to leave the screen when Sonare
 class DesktopAction:
     """A request from the tray, a notification or a global shortcut."""
 
-    name: Literal['show', 'hide', 'answer', 'hangup', 'reject', 'dnd', 'quit', 'notice']
+    name: Literal['show', 'answer', 'hangup', 'reject', 'dnd', 'quit', 'notice']
     ref: str = ''
     title: str = ''  # of a 'notice', the notification a script asked for
     text: str = ''

@@ -15,6 +15,9 @@
 - Windows: os atalhos globais funcionam, também com o Sonare na bandeja ou minimizado, e o app em foco não recebe mais
   essas teclas. Quando outro app já usa um deles, o aviso diz isso.
 - Windows: "Iniciar com o sistema" agora abre o app instalado e o do `.zip` portátil.
+- Windows: Arquivo > Sair e trocar de perfil travavam o Sonare. Os dois funcionam, com o Ardor 0.0.52.
+- Uma conta em porta diferente da 5060, ou em TCP ou TLS, liga pelo servidor, pela porta e pelo transporte dela. Antes
+  as chamadas iam para a porta 5060 por UDP. Um proxy de saída preenchido só por isso pode sair. simple-phone 0.1.37.
 
 ## 0.0.34
 

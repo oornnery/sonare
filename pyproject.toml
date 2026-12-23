@@ -9,10 +9,10 @@ license-files = ["LICENSE"]
 dependencies = [
     "desktop-notifier>=6.3.0 ; sys_platform != 'linux'",
     "keyring>=25",
-    "pyardor>=0.0.51,<0.0.52",
+    "pyardor>=0.0.52,<0.0.53",
     "pynput>=1.8.2",
     "pystray>=0.19.5 ; sys_platform != 'linux'",
-    "simple-phone>=0.1.36",
+    "simple-phone>=0.1.37",
 ]
 
 [project.optional-dependencies]

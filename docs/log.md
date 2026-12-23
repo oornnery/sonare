@@ -18,7 +18,12 @@
 - Checked: `makepkg` builds `sonare-bin` 0.0.34 from the `PKGBUILD` on GitHub.
 - Did: winget manifests for 0.0.34 in `packaging/winget`. RFC 0002, a draft, has the scope of the optional AI.
 - Bug: on Windows, closing to the tray froze the app → Ardor's window thread waits for `on_close`, and `window('hide')`
-  waits for the window thread → never call a window action from `on_close`, queue it → `test_close_to_tray_hides_the_window_instead_of_closing_it`.
+  waits for the window thread → fixed in Ardor 0.0.52, so `on_close` hides the window directly →
+  `test_close_to_tray_hides_the_window_instead_of_closing_it`.
+- Bug: on Windows, File > Quit and a profile switch froze the app → same cause: Ardor closed the window from the handler
+  the window was waiting for → fixed in Ardor 0.0.52.
+- Checked: Windows 11 VM, the 0.0.34 `.msi` and `.zip` with this code and Ardor 0.0.52 copied in. File > Quit ends in
+  3 s and a profile switch reopens on the new profile, in both. In the `.msi`, close to tray and back, also maximized.
 - Bug: on Windows the global shortcuts never fired → pynput does not match Ctrl+Alt+letter there → `hotkeys.py` uses
   `RegisterHotKey` on Windows → `tests/test_hotkeys.py`.
 - Bug: the packaged Windows app has an empty `sys.executable`, so the login entry was `. -m sonare` and a profile switch
@@ -30,13 +35,11 @@
 - Checked: the 0.0.35 AppImage reopens on the new profile.
 - Checked: 723 tests. On a clean Arch container with an X11 screen, the 0.0.34 AppImage aborted, and opened with
   the 7 libraries added.
-- Checked: a local Asterisk 22. Registration over UDP and TLS, a wrong password (401) and a refused certificate (503,
-  with the reason). With the server and port as the account's proxy: a call with audio both ways, SRTP over TLS, busy
-  (486) and the voicemail notice.
-- Left: simple-phone 0.1.36 sends calls to port 5060 over UDP whatever the port and transport of the account. Until its
-  next version, an account on another port or on TLS needs the proxy field, such as `sip:pbx.test:5061;transport=tls;lr`.
-- Left: on Windows, File > Quit and a profile switch freeze the app: Ardor 0.0.51 closes the window from the handler the
-  window is waiting for. Reported to Ardor; with a trial fix of it in the VM both work.
+- Bug: calls went to port 5060 over UDP whatever the port and transport of the account → simple-phone built the target
+  without them → fixed in simple-phone 0.1.37; the account needs no proxy for it.
+- Checked: a local Asterisk 22 on ports 25060 and 25061, accounts without a proxy. Over UDP: registration, a call with
+  audio both ways, busy (486) and the voicemail notice. Over TLS: registration, a call with SRTP and audio both ways,
+  busy. A wrong password (401) and a refused certificate (503, with the reason).
 - RFC: 0002 (draft)
 
 ## 2026-12-23 · 0.0.34: DTMF detail and audio in the capture
