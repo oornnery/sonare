@@ -29,20 +29,40 @@ Mais em [installation.md](installation.md).
 
 ## Funções
 
-| Área        | O que tem                                                                       |
-| ----------- | ------------------------------------------------------------------------------- |
-| Contas      | Várias ao mesmo tempo: registro, por IP ou local; importa e edita em lote       |
-| Chamadas    | Espera, mudo, DTMF, gravação, transferência cega e assistida, conferência       |
-| Histórico   | Cada chamada com a escada SIP, o log e o relatório RTP, ao vivo ou encerrada    |
-| Contatos    | Importa CSV e vCard, BLF, mensagens SIP                                         |
-| Scripts     | Chamadas de teste em fluxo: modelos, gatilhos, entradas, resumo com gráficos    |
-| Ferramentas | Logs com a causa provável, OPTIONS, inspetores de URI e SDP, DNS, calculadoras  |
-| Ajustes     | Variáveis, áudio, rede e NAT, gravação, webhooks; exportar e importar num .zip  |
-| Interface   | Inglês e português, temas, paleta (Ctrl+K), bandeja, atalhos globais            |
+| Área        | O que tem                                                                      |
+| ----------- | ------------------------------------------------------------------------------ |
+| Contas      | Várias ao mesmo tempo: registro, por IP ou local; importa e edita em lote      |
+| Chamadas    | Espera, mudo, DTMF, gravação, transferência cega e assistida, conferência      |
+| Histórico   | Cada chamada com a escada SIP, o log e o relatório RTP, ao vivo ou encerrada   |
+| Contatos    | Importa CSV e vCard, BLF, mensagens SIP                                        |
+| Scripts     | Chamadas de teste em fluxo: modelos, gatilhos, entradas, resumo com gráficos   |
+| Logs        | SIP, RTP e DTMF, com a causa provável dos erros conhecidos                     |
+| Ferramentas | Testes de SIP e rede, leitor de trace, inspetores: [veja abaixo](#ferramentas) |
+| Ajustes     | Variáveis, áudio, rede e NAT, gravação, webhooks; exportar e importar num .zip |
+| Interface   | Inglês e português, temas, paleta (Ctrl+K), bandeja, atalhos globais           |
 
 ![Uma chamada no Histórico, com a escada SIP](../images/history.png)
 
 ![Scripts](../images/scripts.png)
+
+## Ferramentas
+
+Para testar e ler SIP sem fazer uma chamada.
+
+| Ferramenta    | O que faz                                                                                     |
+| ------------- | --------------------------------------------------------------------------------------------- |
+| OPTIONS       | Pergunta se um servidor responde, e em quanto tempo                                           |
+| Trace         | Cole SIP do sngrep, ngrep ou Asterisk, ou abra um `.pcap`: a escada e o que falhou            |
+| Rede          | DNS (A, AAAA, SRV) e TCP, o certificado TLS, o endereço visto de fora (STUN)                  |
+| URI, SDP, SIP | Separa as partes de uma URI, de um SDP ou de uma mensagem inteira e aponta o que há de errado |
+| Códigos SIP   | O que cada código quer dizer                                                                  |
+| Discagem      | O que um número digitado vira sem a pontuação, e se é uma chamada direta                      |
+| Calculadoras  | Banda por codec, troncos (Erlang B), MOS, timers SIP, digest, sub-rede                        |
+
+Uma chamada encerrada tem mais, no Histórico: duas chamadas lado a lado, cada oferta SDP ao lado da
+resposta, e exportar como `.pcap`, como cenário SIPp ou num `.zip` com as mensagens, o relatório e o log.
+
+![Trace: um trace colado, por que a chamada falhou e a escada](../images/tools.png)
 
 ## Temas
 

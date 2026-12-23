@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.31
+
+- Ardor 0.0.48. Menus maiores que a janela rolam, então dá para chegar aos últimos itens. Texto maior que a
+  coluna da tabela termina em "…".
+- Windows: o instalador e o zip portátil não levam mais o Qt, que o Sonare não usa lá.
+- Ferramentas > Códigos: "Causa provável" aparece em inglês com a interface em inglês.
+- README: uma seção de ferramentas.
+
 ## 0.0.30
 
 - O Sonare está no PyPI: `uvx sonare` abre, `uv tool install sonare` instala.

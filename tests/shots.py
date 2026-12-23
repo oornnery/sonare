@@ -61,11 +61,44 @@ SHOTS = (
     ('home', 'home', 'dark', 'neutral', 'default'),
     ('history', 'history', 'dark', 'neutral', 'default'),
     ('scripts', 'automation', 'dark', 'neutral', 'default'),
+    ('tools', 'tools', 'dark', 'neutral', 'default'),
     ('home-light', 'home', 'light', 'neutral', 'violet'),
     ('settings-blue', 'settings', 'dark', 'slate', 'blue'),
     ('scripts-green', 'automation', 'dark', 'stone', 'green'),
     ('accounts-orange', 'accounts', 'dark', 'neutral', 'orange'),
 )
+
+
+# a call refused by the trunk, as sngrep shows it
+TRACE = """\
+2026/12/22 10:00:00.100 192.0.2.10:5070 -> 198.51.100.20:5060
+INVITE sip:+15550100@pbx.example.com SIP/2.0
+CSeq: 1 INVITE
+
+2026/12/22 10:00:00.142 198.51.100.20:5060 -> 192.0.2.10:5070
+SIP/2.0 401 Unauthorized
+CSeq: 1 INVITE
+
+2026/12/22 10:00:00.150 192.0.2.10:5070 -> 198.51.100.20:5060
+ACK sip:+15550100@pbx.example.com SIP/2.0
+CSeq: 1 ACK
+
+2026/12/22 10:00:00.162 192.0.2.10:5070 -> 198.51.100.20:5060
+INVITE sip:+15550100@pbx.example.com SIP/2.0
+CSeq: 2 INVITE
+
+2026/12/22 10:00:00.205 198.51.100.20:5060 -> 192.0.2.10:5070
+SIP/2.0 100 Trying
+CSeq: 2 INVITE
+
+2026/12/22 10:00:01.480 198.51.100.20:5060 -> 192.0.2.10:5070
+SIP/2.0 503 Service Unavailable
+CSeq: 2 INVITE
+
+2026/12/22 10:00:01.488 192.0.2.10:5070 -> 198.51.100.20:5060
+ACK sip:+15550100@pbx.example.com SIP/2.0
+CSeq: 2 ACK
+"""
 
 
 def dialog(start: float) -> tuple[SipMsg, ...]:
@@ -219,6 +252,9 @@ def shot(name: str, page: str, mode: str, base: str, accent: str) -> None:
             ).result()
             ui.settle()
             ui.send('sip-0', 'h1')
+        if page == 'tools':
+            ui.change('tools-tabs', 'trace')
+            ui.type('trace-input', TRACE)
         ui.settle()
 
     capture(app, OUT / f'{name}.png', size=SIZE, before=ready)
