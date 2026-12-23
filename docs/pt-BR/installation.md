@@ -83,7 +83,15 @@ GitHub Release com eles e o `SHA256SUMS`, e publica o wheel e o sdist no PyPI.
 
 Nada é assinado. O SmartScreen do Windows avisa: escolha "Mais informações" e depois "Executar assim mesmo".
 
-Não há pacote no AUR.
+No Arch, pelo `PKGBUILD` do projeto, que instala o AppImage da release:
+
+```bash
+curl -fsSL --create-dirs -o ~/sonare-bin/PKGBUILD https://raw.githubusercontent.com/oornnery/sonare/dev/packaging/aur/PKGBUILD
+```
+
+```bash
+makepkg -si -D ~/sonare-bin
+```
 
 À mão:
 
