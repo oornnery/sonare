@@ -8,6 +8,7 @@ from typing import Any
 
 import pytest
 
+from sonare import autostart
 from sonare.app import main, prepare_display, relaunch_command
 from sonare.state import Sonare
 from sonare.telephony.models import (
@@ -200,14 +201,23 @@ def test_profile_does_not_switch_during_a_call(desk, monkeypatch) -> None:
 
 
 @pytest.mark.parametrize(
-    ('executable', 'head'),
-    [('/usr/bin/python3', ['/usr/bin/python3', '-m', 'sonare']), ('/opt/Sonare', ['/opt/Sonare'])],
+    ('executable', 'appimage', 'head'),
+    [
+        ('/usr/bin/python3', '', ['/usr/bin/python3', '-m', 'sonare']),
+        ('', '', ['/opt/Sonare/Sonare']),  # the packaged Windows app has no `sys.executable`
+        ('/mnt/S/python3', '/opt/Sonare.AppImage', ['/opt/Sonare.AppImage']),
+        ('/usr/bin/python3', '/opt/Editor.AppImage', ['/usr/bin/python3', '-m', 'sonare']),
+    ],
 )
-def test_reopening_keeps_the_command_line_options(monkeypatch, executable, head) -> None:
+def test_reopening_keeps_the_command_line_options(monkeypatch, executable, appimage, head) -> None:
     monkeypatch.setattr('sys.executable', executable)
+    monkeypatch.setattr('sys.orig_argv', ['/opt/Sonare/Sonare'])
+    monkeypatch.setenv('APPIMAGE', appimage)
+    monkeypatch.setenv('APPDIR', '/mnt/S')
     monkeypatch.setattr('sys.argv', ['sonare', '--web', '--port', '8799'])
 
     assert relaunch_command() == [*head, '--web', '--port', '8799']
+    assert autostart.command() == head
 
 
 def test_sonare_opens_again_where_qt_is_not_installed(monkeypatch, tmp_path) -> None:

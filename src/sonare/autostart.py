@@ -7,6 +7,8 @@ import sys
 from contextlib import suppress
 from pathlib import Path
 
+from sonare.paths import own_command
+
 NAME = 'Sonare'
 RUN_KEY = r'Software\Microsoft\Windows\CurrentVersion\Run'
 
@@ -16,13 +18,11 @@ def supported() -> bool:
 
 
 def command() -> list[str]:
-    """What the system runs: the frozen executable, or this Python with `-m sonare`."""
-    if getattr(sys, 'frozen', False):
-        return [sys.executable]
-    exe = Path(sys.executable)
-    if sys.platform == 'win32' and (exe.parent / 'pythonw.exe').exists():
-        exe = exe.parent / 'pythonw.exe'  # no console window
-    return [str(exe), '-m', 'sonare']
+    """What the system runs at login."""
+    exe, *args = own_command()
+    if args and sys.platform == 'win32' and Path(exe).with_name('pythonw.exe').exists():
+        exe = str(Path(exe).with_name('pythonw.exe'))  # no console window
+    return [exe, *args]
 
 
 def _desktop_file() -> Path:

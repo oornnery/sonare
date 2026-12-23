@@ -9,6 +9,12 @@
 - Histórico: em janela média, a lista ou a chamada aberta ocupa a página inteira. Antes as duas dividiam a página, e a
   lista ficava cortada.
 - AppImage: abre num desktop X11 que não tem as bibliotecas da família `libxcb-cursor`. Agora elas vêm dentro dele.
+- AppImage: iniciar com o sistema e trocar de perfil abrem o arquivo `.AppImage`. Antes apontavam para a pasta
+  temporária de onde ele roda.
+- Windows: com "Fechar para a bandeja" ligado, fechar a janela travava o Sonare. Agora ela vai para a bandeja.
+- Windows: os atalhos globais funcionam, também com o Sonare na bandeja ou minimizado, e o app em foco não recebe mais
+  essas teclas.
+- Windows: "Iniciar com o sistema" agora abre o app instalado e o do `.zip` portátil.
 
 ## 0.0.34
 

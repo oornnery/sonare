@@ -9,6 +9,12 @@
 - History: in a medium window the list or the open call takes the whole page. They used to share it, and the list
   was cut.
 - AppImage: it opens on an X11 desktop that lacks the `libxcb-cursor` family of libraries. They now come inside it.
+- AppImage: starting with the system and changing the profile open the `.AppImage` file. They used to point at the
+  temporary folder it runs from.
+- Windows: with "Close to tray" on, closing the window froze Sonare. It now goes to the tray.
+- Windows: the global shortcuts work, also with Sonare in the tray or minimized, and the app in focus no longer
+  receives those keys.
+- Windows: "Start with the system" now opens the installed app and the portable `.zip`.
 
 ## 0.0.34
 

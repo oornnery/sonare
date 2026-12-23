@@ -25,6 +25,18 @@ def root_dir() -> Path:
     return base / 'sonare'
 
 
+def own_command() -> list[str]:
+    """How the system opens Sonare: the AppImage, the packaged Windows app or this Python."""
+    appimage, mount = os.environ.get('APPIMAGE', ''), os.environ.get('APPDIR', '')
+    # this Python is in a mount that goes away on exit; another app's AppImage may have started us
+    if appimage and mount and Path(sys.executable).is_relative_to(mount):
+        return [appimage]
+    if sys.executable:
+        return [sys.executable, '-m', 'sonare']
+    # the packaged Windows app leaves `sys.executable` empty
+    return [str(Path(sys.orig_argv[0]).absolute())]
+
+
 def profiles() -> list[str]:
     """The default profile and the ones created, by name."""
     folder = root_dir() / 'profiles'

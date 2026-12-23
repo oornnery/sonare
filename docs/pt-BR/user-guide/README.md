@@ -256,7 +256,8 @@ Valem na hora, sem Salvar, e ficam guardadas neste computador.
 Sem "Fechar para a bandeja" ligado, fechar a janela encerra o Sonare. A janela fecha na hora; a engine SIP para depois.
 
 - **Atalhos globais**: desligados por padrão. Ctrl+Alt+A atende, Ctrl+Alt+H desliga e Ctrl+Alt+S mostra a janela, de
-  qualquer app. Não funcionam no Wayland. Usam o `pynput`.
+  qualquer app. Não funcionam no Wayland. No Windows, AltGr conta como Ctrl+Alt: com eles ligados, AltGr+A, H e S não
+  digitam caractere.
 
 ### Exportar e importar a configuração
 

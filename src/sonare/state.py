@@ -175,7 +175,10 @@ class Sonare(AccountsMixin, CommandsMixin, LiveMixin, ConfigMixin, State):
         """
         if self.desk.hides_on_close():
             keep_open()
-            window('hide')
+            # later, from the queue: on Windows the window waits for this handler, and hiding it
+            # from here would wait for the window
+            events: Any = rt().engine.events
+            events.put(DesktopAction('hide'))
 
     def quit(self) -> None:
         """Quit from the menu: with a call in progress it asks first, because quitting hangs up."""
@@ -485,12 +488,10 @@ class Sonare(AccountsMixin, CommandsMixin, LiveMixin, ConfigMixin, State):
         match action.name:
             case 'show':
                 self._raise()
-            case 'answer':  # a global shortcut has no call: it answers the one ringing
-                if action.ref:
-                    self.answer(action.ref)
-                else:
-                    self.answer_ringing()
-                self._raise()
+            case 'hide':
+                window('hide')
+            case 'answer':
+                self._answer_and_show(action.ref)
             case 'hangup':
                 self.hangup_live()
             case 'reject':
@@ -503,6 +504,13 @@ class Sonare(AccountsMixin, CommandsMixin, LiveMixin, ConfigMixin, State):
                 if self.calls:  # the confirmation needs the window
                     self._raise()
                 self.quit()
+
+    def _answer_and_show(self, ref: str) -> None:
+        if ref:
+            self.answer(ref)
+        else:  # a global shortcut has no call: it answers the one ringing
+            self.answer_ringing()
+        self._raise()
 
     def _raise(self) -> None:
         """Brings the window to the front, even when hidden in the tray."""

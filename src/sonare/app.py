@@ -18,7 +18,7 @@ from sonare.desktop import ArdorNotifier, ArdorTray, Notifier, Tray
 from sonare.diagnostics import views as diagnostics
 from sonare.hotkeys import Hotkeys
 from sonare.logs import views as logs
-from sonare.paths import DEFAULT_PROFILE, active_profile, root_dir
+from sonare.paths import DEFAULT_PROFILE, active_profile, own_command, root_dir
 from sonare.settings import prefs
 from sonare.state import Sonare
 from sonare.storage import Store, data_dir
@@ -113,10 +113,9 @@ def start_desktop(services: runtime.Runtime) -> None:
 
 
 def relaunch_command() -> list[str]:
-    """How to open Sonare again with the same options: through Python, or the packaged app's
-    own executable. `main()` already took the `sip:` target out of `sys.argv`."""
-    python = Path(sys.executable).stem.lower().startswith('python')
-    return [sys.executable, *(['-m', 'sonare'] if python else []), *sys.argv[1:]]
+    """How to open Sonare again with the same options. `main()` already took the `sip:` target
+    out of `sys.argv`."""
+    return [*own_command(), *sys.argv[1:]]
 
 
 def prepare_display() -> None:

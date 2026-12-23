@@ -248,7 +248,8 @@ These take effect at once, without Save, and are kept on this computer.
 Without "Close to tray", closing the window quits Sonare. The window closes at once; the SIP engine stops after it.
 
 - **Global shortcuts**: off by default. Ctrl+Alt+A answers, Ctrl+Alt+H hangs up and Ctrl+Alt+S shows the window, from
-  any app. Not available on Wayland. They use `pynput`.
+  any app. Not available on Wayland. On Windows, AltGr counts as Ctrl+Alt: while they are on, AltGr+A, H and S do not
+  type a character.
 
 ### Export and import the configuration
 
