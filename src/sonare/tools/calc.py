@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ardor import Card, DescriptionList, Grid, Input, Row, Select, Stat, Switch, Text
+from ardor import Alert, Button, Card, DescriptionList, Grid, Input, Row, Select, Stat, Switch, Text
 
 from sonare.fmt import measured
 from sonare.i18n import t
@@ -80,9 +80,16 @@ def _number(text: str) -> float | None:
     return value if value > 0 else None
 
 
-def calc_tab(s: Sonare):
-    yield from bandwidth(s)
-    yield from traffic(s)
+def run_button() -> Button:
+    return Button(
+        t('Calculate'), icon='play', variant='primary', key='calc-run',
+        on_click=ToolsState.run_calc,
+    )  # fmt: skip
+
+
+def problem(text: str) -> Alert:
+    """What to fix in the fields, after asking for the result."""
+    return Alert(text, tone='destructive', key='calc-error')
 
 
 def bandwidth(s: Sonare):
@@ -96,11 +103,17 @@ def bandwidth(s: Sonare):
                 ToolsState.calc_ptime, [(p, f'{p} ms') for p in PTIMES], label=t('Packet time'),
                 key='calc-ptime',
             )  # fmt: skip
-            yield Input(ts.calc_calls, label=t('Simultaneous calls'), key='calc-calls')
+            yield Input(
+                ts.calc_calls, label=t('Simultaneous calls'), key='calc-calls',
+                on_submit=ToolsState.run_calc,
+            )  # fmt: skip
             yield Switch(ToolsState.calc_srtp, 'SRTP', key='calc-srtp')
+            yield run_button()
+        if not ts.calculated():
+            return
         calls = _number(ts.calc_calls.value)
         if calls is None:
-            yield Text(t('Type how many calls.'), size='sm', muted=True)
+            yield problem(t('Type how many calls.'))
             return
         ip, eth = packet_kbps(CODECS[ts.calc_codec], int(ts.calc_ptime), srtp=ts.calc_srtp)
         with Grid(cols=3, gap=3):
@@ -128,12 +141,18 @@ def traffic(s: Sonare):
     ts = s.tools
     with Card(pad=3, title=t('Trunks for a load (Erlang B)'), key='calc-traffic'):
         with Row(gap=2, align='end', wrap=True):
-            yield Input(ts.erl_calls, label=t('Calls in the busy hour'), key='erl-calls')
-            yield Input(ts.erl_secs, label=t('Average duration (s)'), key='erl-secs')
-            yield Input(ts.erl_block, label=t('Blocking accepted (%)'), key='erl-block')
+            for field, label, key in (
+                (ts.erl_calls, t('Calls in the busy hour'), 'erl-calls'),
+                (ts.erl_secs, t('Average duration (s)'), 'erl-secs'),
+                (ts.erl_block, t('Blocking accepted (%)'), 'erl-block'),
+            ):
+                yield Input(field, label=label, key=key, on_submit=ToolsState.run_calc)
+            yield run_button()
+        if not ts.calculated():
+            return
         values = [_number(f.value) for f in (ts.erl_calls, ts.erl_secs, ts.erl_block)]
         if None in values:
-            yield Text(t('Fill the three fields with numbers above zero.'), size='sm', muted=True)
+            yield problem(t('Fill the three fields with numbers above zero.'))
             return
         per_hour, seconds, percent = (v or 0 for v in values)
         load = erlangs(per_hour, seconds)

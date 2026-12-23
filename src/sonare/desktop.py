@@ -13,6 +13,7 @@ import logging
 import sys
 import threading
 from dataclasses import dataclass
+from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
 from sonare.i18n import t
@@ -21,8 +22,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 log = logging.getLogger(__name__)
-ICON_SIZE = 64
-BARS = (0.35, 0.7, 1.0, 0.55, 0.3)  # the waveform of the app icon
+ICON = Path(__file__).parent / 'ui' / 'icon.png'  # the app icon, also in the tray and notifications
 
 
 @dataclass(frozen=True)
@@ -44,11 +44,11 @@ class Notifier:
 
     def start(self) -> None:
         try:
-            from desktop_notifier import DesktopNotifier
+            from desktop_notifier import DesktopNotifier, Icon
         except ImportError as exc:
             log.info('notifications off: %s', exc)
             return
-        self._notifier = DesktopNotifier(app_name='Sonare')
+        self._notifier = DesktopNotifier(app_name='Sonare', app_icon=Icon(path=ICON))
         self._loop = asyncio.new_event_loop()
         threading.Thread(target=self._loop.run_forever, name='notifier', daemon=True).start()
 
@@ -114,6 +114,7 @@ class Tray:
     def start(self) -> None:
         try:
             import pystray
+            from PIL import Image
         except Exception as exc:  # no backend (ValueError) or no display: the backend's own error
             log.info('tray off: %s', exc)
             return
@@ -133,7 +134,7 @@ class Tray:
             pystray.Menu.SEPARATOR,
             pystray.MenuItem(t('Quit'), lambda: put(DesktopAction('quit'))),
         )
-        self._icon = pystray.Icon('sonare', icon_image(), 'Sonare', menu)
+        self._icon = pystray.Icon('sonare', Image.open(ICON), 'Sonare', menu)
         try:
             self._icon.run_detached()
         except Exception as exc:
@@ -161,21 +162,3 @@ class Tray:
         if self._icon is not None:
             self._icon.stop()
             self._icon = None
-
-
-def icon_image() -> Any:
-    """The app icon drawn on the spot: a square with the waveform."""
-    from PIL import Image, ImageDraw
-
-    size = ICON_SIZE
-    image = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((0, 0, size - 1, size - 1), radius=size // 5, fill=(24, 24, 27, 255))
-    step = size // (len(BARS) + 2)
-    for i, height in enumerate(BARS):
-        x = step * (i + 1) + step // 4
-        half = int(size * 0.32 * height)
-        draw.rounded_rectangle(
-            (x, size // 2 - half, x + step // 2, size // 2 + half), radius=2, fill='white'
-        )
-    return image

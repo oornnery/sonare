@@ -3,8 +3,7 @@
 ## Requirements
 
 - Python 3.14 or newer, and [uv](https://docs.astral.sh/uv/).
-- Linux x86_64, Windows x86_64 or macOS arm64 (the platforms with a simple-phone wheel). Only Linux has
-  been tested.
+- Linux x86_64, Windows x86_64 or macOS arm64 (the platforms with a simple-phone wheel).
 - A system password vault: Secret Service (Linux), Credential Manager (Windows), Keychain (macOS). Without
   one, passwords last only until Sonare closes.
 
@@ -15,6 +14,19 @@
 | PJSIP        | inside the simple-phone wheel            | With TLS and SRTP in the Linux wheel           |
 | Qt WebEngine | PySide6, through the `pyardor[qt]` extra | On Linux it needs the X11 or Wayland libraries |
 | Audio        | ALSA or PulseAudio/PipeWire (Linux)      | CoreAudio on macOS, WASAPI on Windows          |
+
+## From PyPI
+
+```bash
+uvx sonare                # run it
+uv tool install sonare    # or keep it installed
+```
+
+On Linux, `uv` builds PyGObject (the tray) and needs its libraries. On Debian and Ubuntu:
+
+```bash
+sudo apt install libcairo2-dev libgirepository-2.0-dev
+```
 
 ## From the source code
 
@@ -56,8 +68,8 @@ The folder holds `sonare.db` (accounts without passwords, history, contacts, mes
 
 ## Packages
 
-A `vX.Y.Z` tag runs the `publish` workflow. It checks the project, builds the files below and opens a
-GitHub Release with them and `SHA256SUMS`.
+A `vX.Y.Z` tag runs the `publish` workflow. It checks the project, builds the files below, opens a
+GitHub Release with them and `SHA256SUMS`, and publishes the wheel and the sdist to PyPI.
 
 | File            | What it is                                                                 |
 | --------------- | -------------------------------------------------------------------------- |

@@ -7,7 +7,9 @@ import time
 from dataclasses import replace
 from typing import Any
 
-from sonare.desktop import ICON_SIZE, DesktopAction, Notifier, icon_image
+import desktop_notifier
+
+from sonare.desktop import ICON, DesktopAction, Notifier
 
 
 class FakeNotifier:
@@ -75,8 +77,16 @@ def test_notifier_that_never_started_ignores_calls() -> None:
     notifier.clear('c1')
 
 
-def test_tray_icon_is_drawn_at_its_size() -> None:
-    assert icon_image().size == (ICON_SIZE, ICON_SIZE)
+def test_notifications_carry_the_sonare_icon(monkeypatch) -> None:
+    made: list[dict[str, Any]] = []
+    monkeypatch.setattr(desktop_notifier, 'DesktopNotifier', lambda **fields: made.append(fields))
+    notifier = Notifier(queue.Queue().put)
+
+    notifier.start()
+    notifier.stop()
+
+    assert made[0]['app_icon'].path == ICON
+    assert ICON.is_file()
 
 
 class Recorder:

@@ -30,9 +30,8 @@ from sonare.state import DIRECT_LABEL
 from sonare.telephony import dialplan
 from sonare.telephony.models import DIRECT
 from sonare.tools import codes
-from sonare.tools.calc import calc_tab
 from sonare.tools.inspectors import message_tab, sdp_tab, uri_tab
-from sonare.tools.sipcalc import sip_calculators
+from sonare.tools.sipcalc import calculators_tab
 from sonare.tools.state import ToolsState
 from sonare.tools.tracing import trace_tab
 from sonare.ui.manage import ENGINE, STATUS
@@ -330,11 +329,6 @@ def engine_tab(s: Sonare):
                 size='sm',
                 key=f'dev-{d.id}',
             )
-
-
-def calculators_tab(s: Sonare):
-    yield from calc_tab(s)
-    yield from sip_calculators(s)
 
 
 SECTIONS = {

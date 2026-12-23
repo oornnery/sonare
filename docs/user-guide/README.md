@@ -177,7 +177,7 @@ says so ("use Python 3.14").
   with a table of what differs: the answer, the messages, timings, codecs, media address and headers.
 - **Calculators** (a tab in Tools): bandwidth per codec and a table of all codecs, trunks for a load (Erlang B),
   MOS for a given delay, jitter and loss, SIP retransmission timers, the digest response of a 401 or 407, and
-  subnets.
+  subnets. Pick one at the left, fill it and press **Calculate** or Enter.
 - **Findings**: the Log tab of a call lists what stands out in it: retransmissions, a private address in the
   SDP sent to a public peer, SIP rewritten on the way (the SIP ALG of a router), repeated authentication, the
   refusal and a slow start of ringing.

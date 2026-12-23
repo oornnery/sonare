@@ -4,7 +4,6 @@
 
 - Python 3.14 ou mais novo e [uv](https://docs.astral.sh/uv/).
 - Linux x86_64, Windows x86_64 ou macOS arm64: são as plataformas com wheel do simple-phone.
-  Só o Linux foi testado.
 - Um cofre de senhas do sistema (Secret Service no Linux, Credential Manager no Windows, Keychain
   no macOS). Sem ele, as senhas valem só até fechar o Sonare.
 
@@ -15,6 +14,19 @@
 | PJSIP        | dentro do wheel do simple-phone     | Com TLS e SRTP no wheel de Linux               |
 | Qt WebEngine | PySide6, pelo extra `pyardor[qt]`   | No Linux pede as bibliotecas de X11 ou Wayland |
 | Áudio        | ALSA ou PulseAudio/PipeWire (Linux) | CoreAudio no macOS, WASAPI no Windows          |
+
+## Pelo PyPI
+
+```bash
+uvx sonare                # abre
+uv tool install sonare    # ou deixa instalado
+```
+
+No Linux, o `uv` compila o PyGObject (a bandeja) e precisa das bibliotecas dele. No Debian e no Ubuntu:
+
+```bash
+sudo apt install libcairo2-dev libgirepository-2.0-dev
+```
 
 ## A partir do código
 
@@ -59,8 +71,8 @@ Lá ficam `sonare.db` (contas sem senha, histórico, contatos, mensagens, automa
 
 ## Pacotes
 
-Uma tag `vX.Y.Z` roda o workflow `publish`. Ele confere o projeto, gera os arquivos abaixo e abre uma
-GitHub Release com eles e o `SHA256SUMS`.
+Uma tag `vX.Y.Z` roda o workflow `publish`. Ele confere o projeto, gera os arquivos abaixo, abre uma
+GitHub Release com eles e o `SHA256SUMS`, e publica o wheel e o sdist no PyPI.
 
 | Arquivo       | O que é                                                                        |
 | ------------- | ------------------------------------------------------------------------------ |

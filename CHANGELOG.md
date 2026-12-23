@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.30
+
+- Sonare is on PyPI: `uvx sonare` runs it, `uv tool install sonare` installs it.
+- Tools > Calculators: one calculator at a time, picked from a list at the left. Each has a **Calculate**
+  button, and Enter works too.
+- Notifications show the Sonare icon, not the Python one. The tray uses the same icon.
+- New pictures in the README and the docs.
+
 ## 0.0.29
 
 - Ardor 0.0.46. The menu bar, the sidebar with the Sonare menu, the content panel and the status bar are now

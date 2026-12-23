@@ -1,14 +1,27 @@
-"""Calculators for SIP work: MOS for a given network, retransmission timers, digest and subnet."""
+"""The Calculators tab, and the ones for SIP work: MOS, retransmission timers, digest and subnet."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ardor import Card, DescriptionList, Grid, Input, Row, Select, Stat, Text
+from ardor import (
+    Button,
+    Card,
+    Column,
+    DescriptionList,
+    Element,
+    Grid,
+    Input,
+    Row,
+    Select,
+    Stat,
+    Text,
+)
 
 from sonare.fmt import measured, num, plain
 from sonare.i18n import t
 from sonare.tools import formulas
+from sonare.tools.calc import bandwidth, problem, run_button, traffic
 from sonare.tools.state import ToolsState
 
 if TYPE_CHECKING:
@@ -35,12 +48,18 @@ def quality(s: Sonare):
                 ToolsState.mos_codec, [(c, c) for c in formulas.IMPAIRMENT], label='Codec',
                 key='mos-codec',
             )  # fmt: skip
-            yield Input(ts.mos_delay, label=t('One-way delay (ms)'), key='mos-delay')
-            yield Input(ts.mos_jitter, label='Jitter (ms)', key='mos-jitter')
-            yield Input(ts.mos_loss, label=t('Loss (%)'), key='mos-loss')
+            for field, label, key in (
+                (ts.mos_delay, t('One-way delay (ms)'), 'mos-delay'),
+                (ts.mos_jitter, 'Jitter (ms)', 'mos-jitter'),
+                (ts.mos_loss, t('Loss (%)'), 'mos-loss'),
+            ):
+                yield Input(field, label=label, key=key, on_submit=ToolsState.run_calc)
+            yield run_button()
+        if not ts.calculated():
+            return
         values = [_amount(f.value) for f in (ts.mos_delay, ts.mos_jitter, ts.mos_loss)]
         if None in values:
-            yield Text(t('Fill the three fields with numbers.'), size='sm', muted=True)
+            yield problem(t('Fill the three fields with numbers.'))
             return
         delay, jitter, loss = (v or 0.0 for v in values)
         r, score = formulas.mos(ts.mos_codec, delay, jitter, min(loss, 100.0))
@@ -59,10 +78,17 @@ def quality(s: Sonare):
 def timers(s: Sonare):
     ts = s.tools
     with Card(pad=3, title=t('SIP timers over UDP'), key='calc-timers'):
-        yield Input(ts.t1, label='T1 (ms)', key='timers-t1', width='140px')
+        with Row(gap=2, align='end', wrap=True):
+            yield Input(
+                ts.t1, label='T1 (ms)', key='timers-t1', width='140px',
+                on_submit=ToolsState.run_calc,
+            )  # fmt: skip
+            yield run_button()
+        if not ts.calculated():
+            return
         t1 = _amount(ts.t1.value)
         if t1 is None or t1 == 0:
-            yield Text(t('Type T1 in milliseconds; the default is 500.'), size='sm', muted=True)
+            yield problem(t('Type T1 in milliseconds; the default is 500.'))
             return
         rows = {}
         for label, invite in ((t('INVITE sent again at'), True), (t('Other requests at'), False)):
@@ -78,22 +104,36 @@ def digest(s: Sonare):
     ts = s.tools
     with Card(pad=3, title=t('Digest response (401 and 407)'), key='calc-digest'):
         with Grid(cols=3, gap=2):
-            yield Input(ts.dg_user, label=t('User'), key='dg-user')
-            yield Input(ts.dg_realm, label='Realm', key='dg-realm')
-            yield Input(ts.dg_password, label=t('Password'), type='password', key='dg-password')
-            yield Input(ts.dg_method, label=t('Method'), key='dg-method')
-            yield Input(ts.dg_uri, label='URI', placeholder='sip:pbx.example.com', key='dg-uri')
-            yield Input(ts.dg_nonce, label='Nonce', key='dg-nonce')
-            yield Input(ts.dg_qop, label='qop', placeholder='auth', key='dg-qop')
-            yield Input(ts.dg_nc, label='nc', key='dg-nc')
-            yield Input(ts.dg_cnonce, label='cnonce', key='dg-cnonce')
-        yield Select(ToolsState.dg_algorithm, ALGORITHMS, label=t('Algorithm'), key='dg-algorithm')
+            for field, label, key, example in (
+                (ts.dg_user, t('User'), 'user', None),
+                (ts.dg_realm, 'Realm', 'realm', None),
+                (ts.dg_password, t('Password'), 'password', None),
+                (ts.dg_method, t('Method'), 'method', None),
+                (ts.dg_uri, 'URI', 'uri', 'sip:pbx.example.com'),
+                (ts.dg_nonce, 'Nonce', 'nonce', None),
+                (ts.dg_qop, 'qop', 'qop', 'auth'),
+                (ts.dg_nc, 'nc', 'nc', None),
+                (ts.dg_cnonce, 'cnonce', 'cnonce', None),
+            ):
+                yield Input(
+                    field,
+                    label=label,
+                    type='password' if key == 'password' else 'text',
+                    placeholder=example,
+                    key=f'dg-{key}',
+                    on_submit=ToolsState.run_calc,
+                )
+        with Row(gap=2, align='end', wrap=True):
+            yield Select(
+                ToolsState.dg_algorithm, ALGORITHMS, label=t('Algorithm'), key='dg-algorithm'
+            )
+            yield run_button()
+        if not ts.calculated():
+            return
         needed = (ts.dg_user, ts.dg_realm, ts.dg_password, ts.dg_method, ts.dg_uri, ts.dg_nonce)
         if not all(f.value.strip() for f in needed):
-            yield Text(
-                t('Fill user, realm, password, method, URI and nonce as they are in the trace.'),
-                size='sm',
-                muted=True,
+            yield problem(
+                t('Fill user, realm, password, method, URI and nonce as they are in the trace.')
             )
             return
         response = formulas.digest(
@@ -113,11 +153,18 @@ def digest(s: Sonare):
 def subnet(s: Sonare):
     ts = s.tools
     with Card(pad=3, title=t('Subnet'), key='calc-subnet'):
-        yield Input(ts.subnet, label=t('Address and prefix'), key='subnet-input', width='260px')
+        with Row(gap=2, align='end', wrap=True):
+            yield Input(
+                ts.subnet, label=t('Address and prefix'), key='subnet-input', width='260px',
+                on_submit=ToolsState.run_calc,
+            )  # fmt: skip
+            yield run_button()
+        if not ts.calculated():
+            return
         try:
             net = formulas.subnet(ts.subnet.value)
         except ValueError:
-            yield Text(t('Use the form 192.168.1.10/24.'), size='sm', muted=True)
+            yield problem(t('Use the form 192.168.1.10/24.'))
             return
         yield DescriptionList(
             {
@@ -130,8 +177,32 @@ def subnet(s: Sonare):
         )
 
 
-def sip_calculators(s: Sonare):
-    yield from quality(s)
-    yield from timers(s)
-    yield from digest(s)
-    yield from subnet(s)
+# name -> (label, icon, view); the names are those of `CALC_FIELDS`
+CALCULATORS = {
+    'bandwidth': (t('Bandwidth'), 'gauge', bandwidth),
+    'traffic': (t('Trunks'), 'phone-call', traffic),
+    'mos': ('MOS', 'activity', quality),
+    'timers': (t('SIP timers'), 'timer', timers),
+    'digest': ('Digest', 'key-round', digest),
+    'subnet': (t('Subnet'), 'network', subnet),
+}
+
+
+def calculators_tab(s: Sonare):
+    """One calculator at a time, picked at the left like the sections of Settings."""
+    chosen = s.tools.calc
+    with Element('div', classes='st-layout'):
+        with Element('nav', classes='st-nav', style={'min-height': '0'}):
+            for name, (label, icon, _) in CALCULATORS.items():
+                yield Button(
+                    label,
+                    icon=icon,
+                    variant='secondary' if name == chosen else 'ghost',
+                    on_click=ToolsState.pick_calc,
+                    value=name,
+                    key=f'calc-pick-{name}',
+                    justify='start',
+                    width='100%',
+                )
+        with Column(gap=3, key=f'calc-{chosen}-pane', css={'min-width': '0'}):
+            yield from CALCULATORS[chosen][2](s)

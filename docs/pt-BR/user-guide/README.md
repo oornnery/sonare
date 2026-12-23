@@ -185,7 +185,7 @@ não instala nenhum: o aviso diz isso ("use o Python 3.14").
   cabeçalhos.
 - **Calculadoras** (uma aba de Ferramentas): banda por codec e uma tabela de todos os codecs, troncos para uma
   carga (Erlang B), MOS para um atraso, jitter e perda, timers de retransmissão SIP, a resposta digest de um
-  401 ou 407 e sub-redes.
+  401 ou 407 e sub-redes. Escolha uma à esquerda, preencha e aperte **Calcular** ou Enter.
 - **Achados**: a aba Log de uma chamada lista o que chama atenção nela: retransmissões, endereço privado no
   SDP enviado a um destino público, SIP reescrito no caminho (o SIP ALG de um roteador), autenticação repetida,
   a recusa e demora para começar a chamar.

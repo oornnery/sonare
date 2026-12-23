@@ -1,5 +1,21 @@
 # Work log
 
+## 2026-12-23 · 0.0.30: PyPI, calculators apart
+
+- Did: the `publish` workflow has a `pypi` job: it takes the wheel and the sdist of the GitHub Release and
+  publishes them with Trusted Publishing, so no token is stored.
+- Did: `README.md` uses full addresses for links and images, because PyPI shows it outside the repository.
+- Did: `tests/shots.py` takes the README pictures again, with made-up data and the fake engine of the tests.
+- Did: `tools/sipcalc.py:calculators_tab` shows one calculator at a time and each answers on Calculate; an edit
+  hides the old result, so it never stands beside other values.
+- Bug: notifications showed the Python logo: `DesktopNotifier` was made without `app_icon` and has its own
+  default → give the library our icon →
+  `tests/test_desktop.py:test_notifications_carry_the_sonare_icon`. The tray reads the same `ui/icon.png`.
+- Bug: `uv build` in a working folder put any file lying there in the sdist → hatch packs all that git does not
+  ignore → the sdist now names what goes in (`only-include`).
+- Checked: 693 tests; each calculator in the app; the icon of a notification and of the tray on Hyprland;
+  the contents of the wheel and the sdist; `twine check` on both.
+
 ## 2026-12-23 · 0.0.29: the window frame is Ardor's
 
 - Did: `ui/views.py` uses `AppShell`, `SidebarInset` and `Sidebar(menu=)` from Ardor 0.0.46; our own brand

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.30
+
+- O Sonare está no PyPI: `uvx sonare` abre, `uv tool install sonare` instala.
+- Ferramentas > Calculadoras: uma calculadora por vez, escolhida numa lista à esquerda. Cada uma tem um botão
+  **Calcular**, e o Enter também funciona.
+- As notificações mostram o ícone do Sonare, não o do Python. A bandeja usa o mesmo ícone.
+- Imagens novas no README e na documentação.
+
 ## 0.0.29
 
 - Ardor 0.0.46. A barra de menus, a barra lateral com o menu do Sonare, o painel do conteúdo e a barra de

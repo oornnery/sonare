@@ -20,6 +20,7 @@ from sonare.telephony.models import (
 from sonare.tools import calc, codes, formulas, metrics, net
 from sonare.tools.sdp import parse_sdp, problems
 from sonare.tools.sip import parse_message, parse_uri
+from sonare.tools.sipcalc import CALCULATORS
 
 RUNNING = EngineStarted(('PCMA/8000/1', 'PCMU/8000/1'), '0.1.25')
 NOW = time.time()
@@ -582,13 +583,35 @@ def test_erlang_b_matches_the_published_table() -> None:
     assert calc.trunks_for(0, 0.01) is None
 
 
-def test_calculators_tab_shows_the_trunks_for_the_default_load(desk) -> None:
+def calculate(desk, name: str) -> dict[str, str]:
+    """Opens one calculator, presses Calculate and gives the numbers it shows."""
     desk.ui.navigate('tools')
     desk.ui.change('tools-tabs', 'calc')
+    desk.ui.click(f'calc-pick-{name}')
+    assert not _nodes(desk, 'stat')  # nothing before the button
+    desk.ui.click('calc-run')
+    return {n.props['label']: n.props['value'] for n in _nodes(desk, 'stat')}
 
-    stats = {n.props['label']: n.props['value'] for n in _nodes(desk, 'stat')}
-    assert stats['Troncos necessários'] == '11'
-    assert stats['Por chamada, cada sentido (IP)'] == '80,0 kbit/s'
+
+def test_each_calculator_is_apart_and_answers_on_calculate(desk) -> None:
+    band = calculate(desk, 'bandwidth')
+    assert band['Por chamada, cada sentido (IP)'] == '80,0 kbit/s'
+    assert 'Troncos necessários' not in band
+    assert calculate(desk, 'traffic')['Troncos necessários'] == '11'
+    assert 4.0 < float(calculate(desk, 'mos')['MOS'].replace(',', '.')) < 4.5
+
+
+def test_an_edit_hides_the_result_until_calculate_again(desk) -> None:
+    calculate(desk, 'traffic')
+
+    desk.ui.type('erl-calls', '0')
+    assert not _nodes(desk, 'stat')
+    desk.ui.click('calc-run')
+    assert desk.ui.find('calc-error')
+
+    desk.ui.type('erl-calls', '200')
+    desk.ui.click('calc-run')
+    assert _nodes(desk, 'stat')
 
 
 # ---------------------------------------------------------------- MOS, timers, digest, subnet, STUN
@@ -678,14 +701,27 @@ def test_tls_test_reports_a_port_that_refuses_instead_of_raising() -> None:
     assert not report.subject
 
 
-def test_calculators_tab_shows_mos_and_the_trace_tab_draws_a_pasted_trace(desk) -> None:
+def test_timers_subnet_and_digest_answer_on_calculate(desk) -> None:
+    calculate(desk, 'timers')
+    assert any('0,5 · 1,5 · 3,5' in str(n.props) for n in _nodes(desk, 'description-list'))
+    calculate(desk, 'subnet')
+    assert any('192.168.1.255' in str(n.props) for n in _nodes(desk, 'description-list'))
+    calculate(desk, 'digest')
+    assert desk.ui.find('calc-error')  # the fields start empty
+
+
+def test_enter_calculates_in_every_text_field(desk) -> None:
     desk.ui.navigate('tools')
     desk.ui.change('tools-tabs', 'calc')
-    assert 4.0 < float(desk.ui.find('mos-value').props['value'].replace(',', '.')) < 4.5
-    assert any('0,5 · 1,5 · 3,5' in str(n.props) for n in _nodes(desk, 'description-list'))
-    assert desk.ui.find('calc-digest')
-    assert desk.ui.find('calc-subnet')
+    for name in CALCULATORS:
+        desk.ui.click(f'calc-pick-{name}')
+        fields = _nodes(desk, 'input')
+        assert fields
+        assert all('submit' in field.events for field in fields), name
 
+
+def test_the_trace_tab_draws_a_pasted_trace(desk) -> None:
+    desk.ui.navigate('tools')
     desk.ui.change('tools-tabs', 'trace')
     desk.ui.type(
         'trace-input',

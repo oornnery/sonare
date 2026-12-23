@@ -1,7 +1,9 @@
 name: publish
 
-# A tag vX.Y.Z builds the Windows installer, the Linux AppImage, the wheel and the sdist, and opens
-# a GitHub Release. Run by hand (Actions > publish > Run workflow) it builds everything and keeps
+# A tag vX.Y.Z builds the Windows installer, the Linux AppImage, the wheel and the sdist, opens a GitHub
+# Release and publishes the same wheel and sdist to PyPI. Trusted Publishing (OIDC): no stored token.
+# PyPI publisher: owner oornnery, repository sonare, workflow publish.yml, environment pypi.
+# Run by hand (Actions > publish > Run workflow) it builds everything and keeps
 # the installer and the AppImage as artifacts, without a Release.
 on:
   push:
@@ -84,3 +86,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes
+
+  pypi:
+    needs: release
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write  # PyPI trusts this job's OIDC token
+    steps:
+      - uses: astral-sh/setup-uv@v5
+      - name: The wheel and the sdist of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern 'sonare-*' --dir dist
+      # --check-url: a file already on PyPI is skipped, not an error
+      - run: uv publish --trusted-publishing always --check-url https://pypi.org/simple/ dist/*

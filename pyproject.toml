@@ -1,7 +1,7 @@
 [project]
 name = "sonare"
-version = "0.0.29"
-description = "Softphone SIP desktop com diagnóstico de chamadas"
+version = "0.0.30"
+description = "Desktop SIP softphone with call diagnostics"
 readme = "README.md"
 requires-python = ">=3.14"
 license = "GPL-2.0-or-later"
@@ -19,12 +19,19 @@ dependencies = [
 [project.optional-dependencies]
 voz = ["simple-phone[stt,tts]>=0.1.35"]  # Speak and Listen steps; on Python 3.15 it installs no engine yet
 
+[project.urls]
+Repository = "https://github.com/oornnery/sonare"
+Changelog = "https://github.com/oornnery/sonare/blob/master/CHANGELOG.md"
+
 [project.scripts]
 sonare = "sonare.app:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "CHANGELOG.md"]  # never what happens to be in the folder
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/sonare"]
