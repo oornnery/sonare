@@ -125,6 +125,16 @@ class DiagState(State):
     def write_pcap(self, path: str | tuple[str, ...]) -> None:
         self._write(path, pcap.sip_pcap(self.messages()))
 
+    def export_capture(self) -> None:
+        save_file(DiagState.write_capture, name='call.pcapng', types=('PCAPNG (*.pcapng)',))
+
+    def write_capture(self, path: str | tuple[str, ...]) -> None:
+        data = rt().engine.captures.pcapng(self.record.ref) if self.record else None
+        if data is None:  # newer calls took its place while the dialog was open
+            toast(t('The packets of this call are no longer in memory'), tone='warning')
+            return
+        self._write(path, data)
+
     def export_package(self, summary: str) -> None:
         self.summary = summary
         save_file(DiagState.write_package, name='sonare-call.zip', types=('ZIP (*.zip)',))
@@ -132,7 +142,9 @@ class DiagState(State):
     def write_package(self, path: str | tuple[str, ...]) -> None:
         if self.record is not None:
             logs = rt().journal.logs
-            self._write(path, package.build(self.record, self.sip, self.rtp, self.summary, logs))
+            digits = rt().journal.dtmf.get(self.record.ref, ())
+            data = package.build(self.record, self.sip, self.rtp, self.summary, logs, digits)
+            self._write(path, data)
 
     def export_sipp(self) -> None:
         save_file(DiagState.write_sipp, name='sipp-scenario.xml', types=('XML (*.xml)',))
@@ -146,7 +158,8 @@ class DiagState(State):
     def write_report(self, path: str) -> None:
         record = self.record if self.selected == RECORD else None
         samples = self.rtp if self.selected == RECORD else ()
-        data = export.report(record, self.messages(), samples)
+        digits = rt().journal.dtmf.get(record.ref, ()) if record else ()
+        data = export.report(record, self.messages(), samples, digits)
         self._write(path, json.dumps(data, ensure_ascii=False, indent=2))
 
     def export_logs(self) -> None:

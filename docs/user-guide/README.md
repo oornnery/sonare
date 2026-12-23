@@ -62,6 +62,11 @@ how loud the microphone and the other side are, and **Volume** changes both. Con
 Play audio, Hang up and "…". Tabs: SIP Ladder, Log, SDP, RTP Report, Notes and Text. An ended call has "Call again" and its
 recording, if there is one. Its "…" exports the ladder, the SIP messages, a `.pcap` and the report, all without
 credentials. The `.pcap` opens in Wireshark and holds only the SIP messages Sonare saw, not the audio.
+For a file with the audio too, turn on "Keep the audio packets of each call" in Settings > Recording before the call.
+Then the "…" of the last 5 ended calls has **Export as PCAP (with audio)**. Whoever opens that file can hear the call,
+even one that used SRTP. The packets stay in memory until Sonare quits.
+The ladder also marks each DTMF digit of a call of this session, with its method and duration. The report and the
+`.zip` list the digits too, so a PIN typed during the call goes with them.
 
 - **Play audio**: choose a WAV and the other side hears it. **Stop audio** ends it.
 - **Text**: real-time text (RTT) of the call. Turn on **Real-time text (RTT)** in the account; the other side needs
@@ -201,7 +206,7 @@ says so ("use Python 3.14").
 | Variables       | `${name}` for numbers, headers, webhooks and scripts; environments; secrets in the keyring                                                             |
 | Audio           | Devices, gains, test tone, echo canceller, simulated packet loss, codecs, key tones, early media                                                       |
 | Network and NAT | SIP and RTP ports, interface, transport, User-Agent, STUN, public address                                                                              |
-| Recording       | When to record, folder, file name, retention (automatic off by default)                                                                                |
+| Recording       | When to record, folder, file name, retention (automatic off by default), packet capture                                                                |
 | Voice           | Piper `.onnx` voice file (Speak), Whisper model and speech language (Listen)                                                                           |
 | Webhooks        | JSON POST signed with HMAC-SHA256 to the registered URLs                                                                                               |
 | General         | Language, window (start with the system, minimized, close to tray, always on top), new version, global shortcuts, keep alive, MOS alert, typing notice |

@@ -14,7 +14,7 @@ from ardor import App
 from sonare import i18n, instance, runtime
 from sonare.automation import views as automation
 from sonare.contacts import views as contacts
-from sonare.desktop import ArdorTray, Notifier, Tray
+from sonare.desktop import ArdorNotifier, ArdorTray, Notifier, Tray
 from sonare.diagnostics import views as diagnostics
 from sonare.hotkeys import Hotkeys
 from sonare.logs import views as logs
@@ -103,11 +103,11 @@ def start_desktop(services: runtime.Runtime) -> None:
     """The tray, the notifications and the global shortcuts: only with a window."""
     put, store = services.engine.events.put, services.store
     services.hotkeys = Hotkeys(put)
+    if sys.platform == 'linux':
+        services.tray, services.notifier = ArdorTray(put), ArdorNotifier(put)
+        return
     services.notifier = Notifier(put)
     services.notifier.start()
-    if sys.platform == 'linux':
-        services.tray = ArdorTray(put)
-        return
     services.tray = Tray(put, lambda: any(a.dnd for a in store.accounts()))
     services.tray.start()
 

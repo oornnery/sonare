@@ -24,6 +24,8 @@ from sonare.telephony.models import (
     CallRecord,
     CommandFailed,
     DialRule,
+    DtmfEnded,
+    DtmfSeen,
     EngineConfig,
     EngineStarted,
     Event,
@@ -344,6 +346,43 @@ def test_dtmf_goes_out_by_the_method_of_the_account() -> None:
 
         sent = wait_for(engine, SipSeen, lambda e: e.message.method == 'INFO')
         assert sent.account_id == 'alice'
+        got = wait_for(engine, DtmfSeen, lambda e: not e.digit.sent).digit
+        assert (got.digit, got.method) == ('5', 'info')
+    finally:
+        engine.stop()
+
+
+def test_digits_come_with_direction_method_and_duration() -> None:
+    engine = SipEngine(audio=False, sip_port=15115)
+    engine.start(
+        [
+            (Account(id=n, label=n, server='127.0.0.1', user=n, register=False), None)
+            for n in ('alice', 'bob')
+        ]
+    )
+    try:
+        wait_for(engine, EngineStarted)
+        engine.answer(incoming_at_bob(engine))
+        wait_for(engine, CallChanged, lambda e: not e.call.incoming and e.call.state == 'CONFIRMED')
+
+        engine.dtmf(leg(engine, 'alice'), '7')
+
+        # the two legs report in any order: read until the last of the three
+        seen: list[DtmfSeen] = []
+        ended = None
+        deadline = time.monotonic() + 10
+        while (ended is None or len(seen) < 2) and time.monotonic() < deadline:
+            event = engine.events.get(timeout=10)
+            if isinstance(event, DtmfSeen):
+                seen.append(event)
+            elif isinstance(event, DtmfEnded):
+                ended = event
+        sent, got = sorted((e.digit for e in seen), key=lambda d: not d.sent)
+        assert (sent.digit, sent.sent, sent.method) == ('7', True, 'rfc4733')
+        assert (sent.duration_ms or 0) > 0
+        assert (got.digit, got.sent, got.method) == ('7', False, 'rfc4733')
+        assert ended is not None
+        assert (ended.duration_ms or 0) > 0
     finally:
         engine.stop()
 

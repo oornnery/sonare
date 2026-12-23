@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.0.34
+
+- History: the ladder shows every DTMF digit, sent and received, with its method (RFC 4733, SIP INFO or in-band) and
+  how long it lasted. Digits sent by a script show too.
+- The report and the `.zip` of a call list those digits. A PIN typed during the call goes in them.
+- History: **Export as PCAP (with audio)** writes the SIP and the RTP of a call in one file, and Wireshark plays it. Turn
+  on "Keep the audio packets of each call" in Settings > Recording first. It is off by default and keeps the last 5
+  calls in memory until Sonare quits.
+- simple-phone 0.1.36. A sound playing in a call goes on after a hold, and the audio comes back when both sides had
+  held the call.
+- Ardor 0.0.51. On Linux the notifications are Ardor's too, with Answer and Decline.
+- History: clearing old calls also drops their audio packets from memory.
+
 ## 0.0.33
 
 - Narrow window: Sonare works down to 360 px wide. Below 768 px the menu goes to the bottom: Home, History, Phone,

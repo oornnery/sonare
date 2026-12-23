@@ -14,7 +14,7 @@ from sonare.storage import data_dir
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from sonare.desktop import ArdorTray, Notifier, Tray
+    from sonare.desktop import ArdorNotifier, ArdorTray, Notifier, Tray
     from sonare.hotkeys import Hotkeys
     from sonare.storage import Store
     from sonare.telephony.engine import SipEngine
@@ -28,7 +28,9 @@ class Runtime:
     engine: SipEngine
     journal: Journal = field(default_factory=Journal)
     recordings: Path = field(default_factory=lambda: data_dir() / 'recordings')
-    notifier: Notifier | None = None  # system notification and tray: native app only
+    notifier: Notifier | ArdorNotifier | None = (
+        None  # system notification and tray: native app only
+    )
     tray: Tray | ArdorTray | None = None
     relaunch: bool = False  # the profile changed: `main` opens Sonare again after closing
     hotkeys: Hotkeys | None = None  # global shortcuts: started only when the option is on

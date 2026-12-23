@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
 
     from sonare.journal import LogLine
-    from sonare.telephony.models import CallRecord, RtpSample, SipMsg
+    from sonare.telephony.models import CallRecord, Digit, RtpSample, SipMsg
 
 
 def local_address(messages: Sequence[SipMsg]) -> str:
@@ -79,7 +79,10 @@ def logs_text(lines: Iterable[LogLine]) -> str:
 
 
 def report(
-    record: CallRecord | None, messages: Sequence[SipMsg], samples: Sequence[RtpSample]
+    record: CallRecord | None,
+    messages: Sequence[SipMsg],
+    samples: Sequence[RtpSample],
+    digits: Sequence[Digit] = (),
 ) -> dict[str, Any]:
     """The full report of a call, ready for JSON."""
     return {
@@ -90,5 +93,6 @@ def report(
         'pdd': timing.pdd(messages, record),
         'encerrada_por': timing.ended_by(messages, record),
         'rtp': [asdict(sample) for sample in samples],
+        'dtmf': [asdict(digit) for digit in digits],
         'captura_de_rede': 'not available: the report comes from engine events, not from a PCAP',
     }

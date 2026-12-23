@@ -148,6 +148,7 @@ class EngineConfig:
     media: str = 'mic'  # mic, silent ou echo
     rx_drop_pct: int = 0  # % of the received RTP thrown away, to simulate a bad network
     tx_drop_pct: int = 0  # the same for the RTP sent
+    capture_rtp: bool = False  # keep the packets of each call: `captures.py`
 
 
 @dataclass(frozen=True)
@@ -327,9 +328,29 @@ class LevelsSeen:
 
 
 @dataclass(frozen=True)
+class Digit:
+    """A DTMF digit of a call, timed from its start."""
+
+    at: float
+    digit: str
+    sent: bool
+    method: str = DTMF_METHODS[0]
+    duration_ms: int | None = None  # None: not over yet, or the other side did not say
+
+
+@dataclass(frozen=True)
 class DtmfSeen:
+    """A digit started; a received one has its duration only in `DtmfEnded`."""
+
+    ref: str
+    digit: Digit
+
+
+@dataclass(frozen=True)
+class DtmfEnded:
     ref: str
     digit: str
+    duration_ms: int | None
 
 
 @dataclass(frozen=True)
@@ -468,6 +489,7 @@ type Event = (
     | RtpSeen
     | LevelsSeen
     | DtmfSeen
+    | DtmfEnded
     | TextSeen
     | TransferProgress
     | LogSeen

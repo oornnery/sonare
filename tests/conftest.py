@@ -18,6 +18,7 @@ from sonare.app import build
 from sonare.desktop import ArdorTray
 from sonare.state import Sonare
 from sonare.storage import Store
+from sonare.telephony.captures import Captures
 from sonare.telephony.engine import SipEngine
 from sonare.telephony.models import EngineConfig
 from sonare.vault import Vault
@@ -36,6 +37,7 @@ class FakeEngine(SipEngine):
         self._accounts = {}
         self._scripted = {}
         self.config = EngineConfig()
+        self.captures = Captures()
 
     @override
     def start(self, accounts=(), config=None) -> None:

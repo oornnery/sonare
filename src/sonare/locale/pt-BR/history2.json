@@ -18,5 +18,7 @@
   "Comma-separated. They show in the list and in the search.": "Separadas por vírgula. Aparecem na lista e entram na busca.",
   "A tag is longer than {limit} characters": "Uma etiqueta passa de {limit} caracteres",
   "echo, customer, test": "eco, cliente, teste",
-  "script": "script"
+  "script": "script",
+  "Export as PCAP (with audio)": "Exportar como PCAP (com áudio)",
+  "The packets of this call are no longer in memory": "Os pacotes desta chamada não estão mais na memória"
 }

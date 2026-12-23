@@ -12,7 +12,7 @@ import pytest
 from ardor import MenuCheck
 
 from conftest import Desk
-from sonare.desktop import ICON, DesktopAction, Notifier
+from sonare.desktop import ICON, ArdorNotifier, DesktopAction, Notifier
 from sonare.telephony.models import CallChanged, CallInfo
 
 
@@ -103,6 +103,33 @@ def test_notifications_carry_the_sonare_icon(monkeypatch) -> None:
     assert ICON.is_file()
 
 
+RINGING = CallInfo('c1', '', True, 'sip:9@h', 'INCOMING', started_at=1.0)
+
+
+def test_linux_notification_answers_the_call_and_leaves_when_it_ends(desk) -> None:
+    desk.services.notifier = ArdorNotifier(desk.engine.events.put)
+    desk.emit(CallChanged(RINGING))
+
+    note, _ = desk.ui.transport.notifications[0]
+    assert note.stay
+    assert [label for label, _ in note.actions] == ['Atender', 'Recusar']
+    desk.ui.click_notification(action='Atender')
+    desk.emit()
+    assert desk.engine.commands[-1][:2] == ('answer', 'c1')
+
+    desk.emit(CallChanged(replace(RINGING, state='CONFIRMED', answered_at=2.0)))
+    assert desk.ui.dismissed_notifications == ['c1']
+
+
+def test_linux_script_notification_goes_through_the_queue(desk) -> None:
+    notifier = ArdorNotifier(desk.engine.events.put)
+
+    assert notifier.message(' ', 'x' * 2000)
+    desk.emit()
+
+    assert desk.ui.notifications == [('Sonare', 'x' * 1024)]
+
+
 class Recorder:
     def __init__(self) -> None:
         self.calls: list[tuple[str, ...]] = []
@@ -117,10 +144,9 @@ class Recorder:
 def test_ringing_call_notifies_and_answering_clears_it(desk) -> None:
     recorder = Recorder()
     desk.services.notifier = recorder
-    ringing = CallInfo('c1', '', True, 'sip:9@h', 'INCOMING', started_at=1.0)
 
-    desk.emit(CallChanged(ringing))
-    desk.emit(CallChanged(replace(ringing, state='CONFIRMED', answered_at=2.0)))
+    desk.emit(CallChanged(RINGING))
+    desk.emit(CallChanged(replace(RINGING, state='CONFIRMED', answered_at=2.0)))
 
     assert recorder.calls == [('incoming', 'c1', 'sip:9@h'), ('clear', 'c1')]
 

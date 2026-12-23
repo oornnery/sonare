@@ -11,6 +11,9 @@ A escada e os gráficos RTP usam só esses eventos. Eles ficam num diário em me
 são gravados no SQLite junto com a chamada quando ela termina. Não há PCAP, e o relatório
 exportado diz isso.
 
+Desde a 0.0.34 o simple-phone também entrega uma cópia dos pacotes RTP de uma chamada, quando o usuário pede, e o
+Sonare os grava num `.pcapng` junto com o SIP. Continua não sendo uma captura de rede.
+
 ## Consequências
 
 - Funciona sem privilégio, em qualquer plataforma.

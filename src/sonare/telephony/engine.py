@@ -24,6 +24,7 @@ from simple_phone import Event as SipEvent
 from sonare.i18n import t
 from sonare.settings.variables import expand
 from sonare.telephony import convert, dialplan
+from sonare.telephony.captures import Captures
 from sonare.telephony.models import (
     DIRECT,
     DTMF_METHODS,
@@ -37,6 +38,7 @@ from sonare.telephony.models import (
     CallRecord,
     CommandFailed,
     DevicesListed,
+    DtmfEnded,
     DtmfSeen,
     EngineConfig,
     EngineFailed,
@@ -73,7 +75,10 @@ _NATIVE_PREFIX = re.compile(r'^[\d:.]+\s+\S+\s+\.*')  # time, source file, depth
 ANY_INTERFACE = '0.0.0.0'  # noqa: S104  # nosec B104
 
 
-_NEEDS_CALL = (Call.Ended, Call.MediaChanged, Call.Stats, Call.Dtmf, Call.Text, Call.TransferStatus)
+_NEEDS_CALL = (
+    Call.Ended, Call.MediaChanged, Call.Stats, Call.Text, Call.TransferStatus,
+    Call.Dtmf, Call.DtmfEnded, Call.DtmfSent,
+)  # fmt: skip
 
 
 def real_password(stored: str | None, variables: Mapping[str, str]) -> str | None:
@@ -99,6 +104,7 @@ class SipEngine:
         self._anchor: AsyncPhone | None = (
             None  # owner of the endpoint; also the account for direct calls
         )
+        self.captures = Captures()
         self._phones: dict[str, AsyncPhone] = {}
         self._calls: dict[str, Call] = {}
         self._started: dict[str, float] = {}
@@ -325,6 +331,7 @@ class SipEngine:
             ec_tail=c.ec_tail,
             rx_drop_pct=c.rx_drop_pct,
             tx_drop_pct=c.tx_drop_pct,
+            capture_rtp=c.capture_rtp,
         )
 
     async def _restart(
@@ -332,6 +339,8 @@ class SipEngine:
     ) -> None:
         await self._shutdown()
         self.config = config
+        if not config.capture_rtp:
+            self.captures.clear()
         await self._boot(accounts)
 
     async def _boot(self, accounts: tuple[tuple[Account, str | None], ...]) -> None:
@@ -668,8 +677,10 @@ class SipEngine:
                 put(SipSeen(account_id, convert.sip(event.message)))
             case Call.Stats():
                 put(RtpSeen(call.ref, convert.rtp(event.at, event.stats)))
-            case Call.Dtmf():
-                put(DtmfSeen(call.ref, event.digit))
+            case Call.Dtmf() | Call.DtmfSent():
+                put(DtmfSeen(call.ref, convert.digit(event)))
+            case Call.DtmfEnded():
+                put(DtmfEnded(call.ref, event.digit, event.duration_ms))
             case Call.Text():
                 put(TextSeen(call.ref, event.text, sent=False))
             case Call.Amd():  # only on accounts with AMD on
@@ -729,6 +740,8 @@ class SipEngine:
 
     def _ended(self, call: Call, event: Any) -> None:
         report = event.report
+        if self.config.capture_rtp:
+            self.captures.keep(call)
         started = self._started.pop(call.ref, event.at)
         self._calls.pop(call.ref, None)
         self._held.discard(call.ref)

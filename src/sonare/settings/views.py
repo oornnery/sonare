@@ -37,6 +37,7 @@ from sonare.settings.updates_view import check_updates_row
 from sonare.settings.variables_view import env_dialog, variable_dialog, variables
 from sonare.settings.voice import voice
 from sonare.state import SYSTEM_DEVICE, Sonare
+from sonare.telephony.captures import MAX_CALLS
 from sonare.telephony.models import TRANSPORTS
 
 DEFAULT_CODECS = ('PCMA', 'PCMU')  # what simple-phone offers without a list (auto)
@@ -502,6 +503,17 @@ def recording(s: Sonare):
         )
     yield from record_files(p)
     yield from retention(p)
+    with Card(title=t('Packet capture')):
+        yield Switch(
+            SettingsState.capture_rtp,
+            t('Keep the audio packets of each call'),
+            description=t(
+                'Adds "Export as PCAP (with audio)" to the last {n} ended calls, for Wireshark. '
+                'The packets stay in memory until Sonare quits. Saving reconnects the accounts.',
+                n=MAX_CALLS,
+            ),
+            key='capture-rtp',
+        )
 
 
 def record_files(p: SettingsState):

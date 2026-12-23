@@ -39,6 +39,7 @@ class Prefs:
     ec_tail: int = 200
     rx_drop_pct: int = 0  # simulated loss, % of the RTP received
     tx_drop_pct: int = 0  # the same for the RTP sent
+    capture_rtp: bool = False  # keeps the packets of the last calls in memory, to export
     send_typing: bool = True  # tells who we write to that a message is being typed
     key_tones: bool = True  # DTMF tone of each dialer key, played in the browser (keytones.js)
     early_media: bool = False  # 183 with SDP on incoming calls, before answering
@@ -98,6 +99,7 @@ class Prefs:
             media=self.media,
             rx_drop_pct=self.rx_drop_pct,
             tx_drop_pct=self.tx_drop_pct,
+            capture_rtp=self.capture_rtp,
         )
 
 

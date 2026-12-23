@@ -21,6 +21,7 @@ from sonare.telephony.models import (
     CallEnded,
     CallInfo,
     CallRecord,
+    Digit,
     EngineStarted,
     OpenRequested,
     RegistrationChanged,
@@ -346,6 +347,13 @@ def test_report_carries_no_credentials_and_says_it_is_not_a_pcap() -> None:
     assert 'deadbeef' not in text
     assert 'hunter2' not in text
     assert 'PCAP' in text
+
+
+def test_report_lists_the_digits_with_method_and_duration() -> None:
+    data = export.report(RECORD, DIALOG, [], [Digit(2.0, '5', True, 'info', 160)])
+    assert data['dtmf'] == [
+        {'at': 2.0, 'digit': '5', 'sent': True, 'method': 'info', 'duration_ms': 160}
+    ]
 
 
 # ---------------------------------------------------------------- screens

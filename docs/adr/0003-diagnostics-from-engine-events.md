@@ -11,6 +11,9 @@ The ladder and the RTP charts use only those events. They are kept in an in-memo
 ceiling, and are saved to SQLite together with the call when it ends. There is no PCAP, and the exported
 report says so.
 
+Since 0.0.34 simple-phone also hands over a copy of the RTP packets of a call, when the user asks for it, and Sonare
+writes them to a `.pcapng` beside the SIP. It is still not a network capture.
+
 ## Consequences
 
 - It works without privilege, on any platform.

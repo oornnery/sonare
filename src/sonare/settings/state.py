@@ -35,7 +35,7 @@ if TYPE_CHECKING:
 
 ENGINE_FIELDS = (
     'sip_port', 'rtp_port', 'bind_address', 'user_agent', 'transport', 'stun', 'public_address',
-    'codecs', 'media', 'ec_tail', 'rx_drop_pct', 'tx_drop_pct',
+    'codecs', 'media', 'ec_tail', 'rx_drop_pct', 'tx_drop_pct', 'capture_rtp',
 )  # fmt: skip
 
 
@@ -55,6 +55,7 @@ class SettingsState(VoiceForm):
     ec_tail: int = 200
     rx_drop_pct: int = 0
     tx_drop_pct: int = 0
+    capture_rtp: bool = False
     key_tones: bool = True
     early_media: bool = False
     send_typing: bool = True
@@ -152,7 +153,7 @@ class SettingsState(VoiceForm):
         )
         self.rx_drop_pct, self.tx_drop_pct = p.rx_drop_pct, p.tx_drop_pct
         self.key_tones, self.early_media = p.key_tones, p.early_media
-        self.send_typing = p.send_typing
+        self.send_typing, self.capture_rtp = p.send_typing, p.capture_rtp
         self.stun, self.public_address = Field('\n'.join(p.stun)), Field(p.public_address)
         self.record_scope, self.record_folder = p.record_scope, p.record_folder
         self.record_name, self.record_keep_days = (
@@ -186,6 +187,7 @@ class SettingsState(VoiceForm):
             ec_tail=self.ec_tail,
             rx_drop_pct=self.rx_drop_pct,
             tx_drop_pct=self.tx_drop_pct,
+            capture_rtp=self.capture_rtp,
             key_tones=self.key_tones,
             early_media=self.early_media,
             send_typing=self.send_typing,

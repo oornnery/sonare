@@ -3,7 +3,7 @@
 Status as of 0.0.33.
 
 States: **done** (with automated test), **partial**, **missing**, **blocked** (depends on another
-library). The engine is simple-phone 0.1.35.
+library). The engine is simple-phone 0.1.36.
 
 ## Accounts
 
@@ -60,28 +60,28 @@ library). The engine is simple-phone 0.1.35.
 
 ## Home and History
 
-| Feature                                                     | State   | Tests                                   | Limitations                                                  |
-| ----------------------------------------------------------- | ------- | --------------------------------------- | ------------------------------------------------------------ |
-| Home: day summary, recents, accounts, keep alive, contacts  | done    | `test_desk`, `test_home`                | Customizing changes order, column and hides                  |
-| Warnings on Home, each with its fix button                  | done    | `test_home_cards`                       | Disk: 1 GiB; only Linux and Windows measure the folder       |
-| Quality on Home: MOS, jitter, loss, codecs, 24 h and 7 days | done    | `test_home_cards`                       | Jitter and loss come from the call's stored RTP              |
-| Mode on Home: Do not disturb, Auto-answer, Record           | done    | `test_home_cards`                       | The first two belong to the outgoing account                 |
-| Scripts pinned on Home                                      | done    | `test_automation`                       |                                                              |
-| Persistent history with search and filters                  | done    | `test_desk`, `test_units`               | Cap of 5000 calls                                            |
-| Notes and tags per call, in search and in the list          | done    | `test_history_notes`                    | 4000 characters; 20 tags of 32                               |
-| Scripts filter: calls dialed by a script                    | done    | `test_history_notes`, `test_automation` | Only those the script dialed; answered ones are not          |
-| Period: Today, Yesterday, 7 days, 30 days, All and dates    | done    | `test_history_notes`                    | Local day, from midnight to midnight                         |
-| Clear history: older than 7, 30, 90 days or everything      | done    | `test_history_notes`                    | No safety copy; deletes the recordings                       |
-| Copy call summary                                           | done    | `test_history_notes`                    | Plain text, without notes                                    |
-| Ongoing call at the top of the list                         | done    | `test_desk`                             |                                                              |
-| Call card: metrics and controls                             | done    | `test_desk`, `test_diagnostics`         | No AMD                                                       |
-| Signaling and RTP stored per call                           | done    | `test_diagnostics`                      |                                                              |
-| SIP ladder: raw, headers, SDP, differences                  | done    | `test_diagnostics`                      | Only what the engine saw; no RTP or DTMF lines               |
-| PDD and "Ended by" on the call card                         | done    | `test_player`                           | From the engine; from the SIP trace on old calls             |
-| RTP report: TX and RX, charts                               | done    | `test_diagnostics`                      | TX side depends on the other side's RTCP                     |
-| Export ladder, messages and report                          | done    | `test_diagnostics`                      | No credentials; with numbers and IPs                         |
-| Statistics as Home cards: rates, MOS, charts by period      | done    | `test_tools`                            | Replaces the Dashboard page, removed in 0.0.15               |
-| PCAP                                                        | partial | `test_diagnostics`                      | A `.pcap` of the SIP messages; no network capture (ADR 0003) |
+| Feature                                                     | State   | Tests                                   | Limitations                                                            |
+| ----------------------------------------------------------- | ------- | --------------------------------------- | ---------------------------------------------------------------------- |
+| Home: day summary, recents, accounts, keep alive, contacts  | done    | `test_desk`, `test_home`                | Customizing changes order, column and hides                            |
+| Warnings on Home, each with its fix button                  | done    | `test_home_cards`                       | Disk: 1 GiB; only Linux and Windows measure the folder                 |
+| Quality on Home: MOS, jitter, loss, codecs, 24 h and 7 days | done    | `test_home_cards`                       | Jitter and loss come from the call's stored RTP                        |
+| Mode on Home: Do not disturb, Auto-answer, Record           | done    | `test_home_cards`                       | The first two belong to the outgoing account                           |
+| Scripts pinned on Home                                      | done    | `test_automation`                       |                                                                        |
+| Persistent history with search and filters                  | done    | `test_desk`, `test_units`               | Cap of 5000 calls                                                      |
+| Notes and tags per call, in search and in the list          | done    | `test_history_notes`                    | 4000 characters; 20 tags of 32                                         |
+| Scripts filter: calls dialed by a script                    | done    | `test_history_notes`, `test_automation` | Only those the script dialed; answered ones are not                    |
+| Period: Today, Yesterday, 7 days, 30 days, All and dates    | done    | `test_history_notes`                    | Local day, from midnight to midnight                                   |
+| Clear history: older than 7, 30, 90 days or everything      | done    | `test_history_notes`                    | No safety copy; deletes the recordings                                 |
+| Copy call summary                                           | done    | `test_history_notes`                    | Plain text, without notes                                              |
+| Ongoing call at the top of the list                         | done    | `test_desk`                             |                                                                        |
+| Call card: metrics and controls                             | done    | `test_desk`, `test_diagnostics`         | No AMD                                                                 |
+| Signaling and RTP stored per call                           | done    | `test_diagnostics`                      |                                                                        |
+| SIP ladder: raw, headers, SDP, differences                  | done    | `test_diagnostics`                      | What the engine saw, with RTP and DTMF lines                           |
+| PDD and "Ended by" on the call card                         | done    | `test_player`                           | From the engine; from the SIP trace on old calls                       |
+| RTP report: TX and RX, charts                               | done    | `test_diagnostics`                      | TX side depends on the other side's RTCP                               |
+| Export ladder, messages and report                          | done    | `test_diagnostics`                      | No credentials; with numbers and IPs                                   |
+| Statistics as Home cards: rates, MOS, charts by period      | done    | `test_tools`                            | Replaces the Dashboard page, removed in 0.0.15                         |
+| PCAP                                                        | partial | `test_diagnostics`                      | SIP, and the RTP when the setting is on; no network capture (ADR 0003) |
 
 ## Contacts and messages
 
