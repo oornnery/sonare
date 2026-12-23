@@ -37,6 +37,7 @@ from sonare.telephony.models import (
     CallRecord,
     CommandFailed,
     DevicesListed,
+    DtmfEnded,
     DtmfSeen,
     EngineConfig,
     EngineFailed,
@@ -73,7 +74,10 @@ _NATIVE_PREFIX = re.compile(r'^[\d:.]+\s+\S+\s+\.*')  # time, source file, depth
 ANY_INTERFACE = '0.0.0.0'  # noqa: S104  # nosec B104
 
 
-_NEEDS_CALL = (Call.Ended, Call.MediaChanged, Call.Stats, Call.Dtmf, Call.Text, Call.TransferStatus)
+_NEEDS_CALL = (
+    Call.Ended, Call.MediaChanged, Call.Stats, Call.Text, Call.TransferStatus,
+    Call.Dtmf, Call.DtmfEnded, Call.DtmfSent,
+)  # fmt: skip
 
 
 def real_password(stored: str | None, variables: Mapping[str, str]) -> str | None:
@@ -668,8 +672,10 @@ class SipEngine:
                 put(SipSeen(account_id, convert.sip(event.message)))
             case Call.Stats():
                 put(RtpSeen(call.ref, convert.rtp(event.at, event.stats)))
-            case Call.Dtmf():
-                put(DtmfSeen(call.ref, event.digit))
+            case Call.Dtmf() | Call.DtmfSent():
+                put(DtmfSeen(call.ref, convert.digit(event)))
+            case Call.DtmfEnded():
+                put(DtmfEnded(call.ref, event.digit, event.duration_ms))
             case Call.Text():
                 put(TextSeen(call.ref, event.text, sent=False))
             case Call.Amd():  # only on accounts with AMD on

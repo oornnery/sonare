@@ -1,6 +1,6 @@
 [project]
 name = "sonare"
-version = "0.0.33"
+version = "0.0.34"
 description = "Desktop SIP softphone with call diagnostics"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -12,7 +12,7 @@ dependencies = [
     "pyardor>=0.0.50,<0.0.51",
     "pynput>=1.8.2",
     "pystray>=0.19.5 ; sys_platform != 'linux'",
-    "simple-phone>=0.1.35",
+    "simple-phone>=0.1.36",
 ]
 
 [project.optional-dependencies]

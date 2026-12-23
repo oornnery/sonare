@@ -3,7 +3,7 @@
 Status as of 0.0.33.
 
 States: **done** (with automated test), **partial**, **missing**, **blocked** (depends on another
-library). The engine is simple-phone 0.1.35.
+library). The engine is simple-phone 0.1.36.
 
 ## Accounts
 
@@ -76,7 +76,7 @@ library). The engine is simple-phone 0.1.35.
 | Ongoing call at the top of the list                         | done    | `test_desk`                             |                                                              |
 | Call card: metrics and controls                             | done    | `test_desk`, `test_diagnostics`         | No AMD                                                       |
 | Signaling and RTP stored per call                           | done    | `test_diagnostics`                      |                                                              |
-| SIP ladder: raw, headers, SDP, differences                  | done    | `test_diagnostics`                      | Only what the engine saw; no RTP or DTMF lines               |
+| SIP ladder: raw, headers, SDP, differences                  | done    | `test_diagnostics`                      | What the engine saw, with RTP and DTMF lines                 |
 | PDD and "Ended by" on the call card                         | done    | `test_player`                           | From the engine; from the SIP trace on old calls             |
 | RTP report: TX and RX, charts                               | done    | `test_diagnostics`                      | TX side depends on the other side's RTCP                     |
 | Export ladder, messages and report                          | done    | `test_diagnostics`                      | No credentials; with numbers and IPs                         |

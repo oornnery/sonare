@@ -64,7 +64,9 @@ controles (Mudo, Espera, Teclado, Transferir, Tocar áudio, Desligar e o "…") 
 Relatório RTP, Notas e Texto. Durante a chamada, duas barras mostram o nível do microfone e do outro lado, e **Volume** muda os
 dois. Chamada encerrada tem "Ligar de novo" e, se houver, a gravação. O "…" dela exporta a ladder, as
 mensagens SIP, um `.pcap` e o relatório, tudo sem credenciais. O `.pcap` abre no Wireshark e traz só as
-mensagens SIP que o Sonare viu, não o áudio.
+mensagens SIP que o Sonare viu, não o áudio. A ladder também marca cada dígito DTMF de uma chamada desta
+sessão, com o método e a duração. O relatório e o `.zip` listam os dígitos, então uma senha digitada na chamada
+vai junto.
 
 - **Tocar áudio**: escolha um WAV e o outro lado o ouve. **Parar áudio** encerra.
 - **Texto**: o texto em tempo real (RTT) da chamada. Ligue **Texto em tempo real (RTT)** na conta; o outro lado

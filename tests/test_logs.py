@@ -7,6 +7,7 @@ from sonare.telephony.models import (
     DIRECT,
     CallChanged,
     CallInfo,
+    Digit,
     DtmfSeen,
     LogSeen,
     RegistrationChanged,
@@ -219,13 +220,21 @@ def test_rtp_lines_say_when_audio_starts_and_when_nothing_arrives(desk) -> None:
 
 def test_dtmf_line_belongs_to_its_call(desk) -> None:
     a = add_account(desk)
-    desk.emit(call(a.id), DtmfSeen('r1', '5'))
+    desk.emit(call(a.id), DtmfSeen('r1', Digit(1.0, '5', False)))
     desk.ui.navigate('logs')
     desk.ui.change('log-kind', 'dtmf')
     pick(desk, 'Received 5')
 
     assert a.label in desk.ui.find('log-meta').props['text']
     assert desk.ui.find('log-call')
+
+
+def test_sent_digit_is_not_written_in_the_log(desk) -> None:
+    a = add_account(desk)
+    desk.emit(call(a.id), DtmfSeen('r1', Digit(1.0, '7', True, 'info', 160)))
+    desk.ui.navigate('logs')
+    desk.ui.change('log-kind', 'dtmf')
+    assert [line.text for line in rows(desk)] == ['Sent a digit (info)']
 
 
 def test_refused_tls_certificate_is_named_even_with_a_sip_code_in_the_line() -> None:

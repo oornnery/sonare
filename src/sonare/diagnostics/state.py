@@ -132,7 +132,9 @@ class DiagState(State):
     def write_package(self, path: str | tuple[str, ...]) -> None:
         if self.record is not None:
             logs = rt().journal.logs
-            self._write(path, package.build(self.record, self.sip, self.rtp, self.summary, logs))
+            digits = rt().journal.dtmf.get(self.record.ref, ())
+            data = package.build(self.record, self.sip, self.rtp, self.summary, logs, digits)
+            self._write(path, data)
 
     def export_sipp(self) -> None:
         save_file(DiagState.write_sipp, name='sipp-scenario.xml', types=('XML (*.xml)',))
@@ -146,7 +148,8 @@ class DiagState(State):
     def write_report(self, path: str) -> None:
         record = self.record if self.selected == RECORD else None
         samples = self.rtp if self.selected == RECORD else ()
-        data = export.report(record, self.messages(), samples)
+        digits = rt().journal.dtmf.get(record.ref, ()) if record else ()
+        data = export.report(record, self.messages(), samples, digits)
         self._write(path, json.dumps(data, ensure_ascii=False, indent=2))
 
     def export_logs(self) -> None:

@@ -1,5 +1,11 @@
 # Work log
 
+## 2026-12-23 · 0.0.34: DTMF detail
+
+- Did: simple-phone 0.1.36. `telephony/models.py:Digit` has the time, direction, method and duration of a digit, from the
+  library's `DtmfSent`, `Dtmf` and `DtmfEnded`. `press` no longer writes the digit by itself, so it shows once.
+- Did: the log line of a sent digit does not say which one, since it may be part of a PIN. The ladder and the report do.
+
 ## 2026-12-23 · 0.0.33: narrow window
 
 - Did: phase 1 of the Android proposal. `ui/narrow.py` has the bottom menu and the More panel (Ardor's `NavItem` and

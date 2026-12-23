@@ -62,6 +62,8 @@ how loud the microphone and the other side are, and **Volume** changes both. Con
 Play audio, Hang up and "…". Tabs: SIP Ladder, Log, SDP, RTP Report, Notes and Text. An ended call has "Call again" and its
 recording, if there is one. Its "…" exports the ladder, the SIP messages, a `.pcap` and the report, all without
 credentials. The `.pcap` opens in Wireshark and holds only the SIP messages Sonare saw, not the audio.
+The ladder also marks each DTMF digit of a call of this session, with its method and duration. The report and the
+`.zip` list the digits too, so a PIN typed during the call goes with them.
 
 - **Play audio**: choose a WAV and the other side hears it. **Stop audio** ends it.
 - **Text**: real-time text (RTT) of the call. Turn on **Real-time text (RTT)** in the account; the other side needs

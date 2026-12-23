@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 def metrics_row(x: Shown):
     last = x.rtp[-1] if x.rtp else None
     r = x.record
-    digits = ''.join(digit for _, digit, _ in x.dtmf)
+    digits = ''.join(d.digit for d in x.dtmf)
     cells = [
         ('Codec', (last.codec if last else (r.codec if r else None)) or '—'),
         ('MOS', measured(last.mos if last else (r.mos if r else None), digits=2)),

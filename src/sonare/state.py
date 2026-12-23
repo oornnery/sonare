@@ -64,6 +64,7 @@ from sonare.telephony.models import (
     CallRecord,
     CommandFailed,
     DevicesListed,
+    DtmfEnded,
     DtmfSeen,
     EngineFailed,
     EngineStarted,
@@ -248,8 +249,13 @@ class Sonare(AccountsMixin, CommandsMixin, LiveMixin, ConfigMixin, State):
             case LogSeen():
                 journal.log(event.level, event.source, event.text)
             case DtmfSeen():
-                journal.add_dtmf(event.ref, event.digit, sent=False)
-                journal.log('info', 'dtmf', f'Received {event.digit}')
+                journal.add_dtmf(event.ref, event.digit)
+                # a sent digit may be part of a PIN: the log does not say which
+                x = event.digit
+                text = f'Sent a digit ({x.method})' if x.sent else f'Received {x.digit}'
+                journal.log('info', 'dtmf', text)
+            case DtmfEnded():
+                journal.end_dtmf(event.ref, event.digit, event.duration_ms)
             case TextSeen():
                 journal.add_text(event.ref, event.text, sent=event.sent)
             case TransferProgress():
@@ -409,7 +415,6 @@ class Sonare(AccountsMixin, CommandsMixin, LiveMixin, ConfigMixin, State):
         active = next((c for c in self.calls if c.state == 'CONFIRMED' and not c.held), None)
         if active is not None and key in DTMF_KEYS:
             rt().engine.dtmf(active.ref, key)
-            rt().journal.add_dtmf(active.ref, key, sent=True)
 
     def backspace(self) -> None:
         self.number = Field(self.number.value[:-1])

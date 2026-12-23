@@ -8,11 +8,11 @@ from __future__ import annotations
 
 import time
 from collections import deque
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from sonare.telephony.models import RtpSample, SipMsg
+    from sonare.telephony.models import Digit, RtpSample, SipMsg
 
 MAX_DIALOGS = 200
 MAX_MESSAGES = 2000  # per dialog
@@ -51,7 +51,7 @@ class Journal:
         self.texts: dict[str, list[TextLine]] = {}  # real-time text, by call reference
         self.sip: dict[str, list[SipMsg]] = {}  # by Call-ID, in order of appearance
         self.rtp: dict[str, list[RtpSample]] = {}  # by call reference
-        self.dtmf: dict[str, list[tuple[float, str, bool]]] = {}  # (time, digit, sent)
+        self.dtmf: dict[str, list[Digit]] = {}  # by call reference
         self.logs: deque[LogLine] = deque(maxlen=MAX_LOGS)
 
     def add_sip(self, message: SipMsg) -> None:
@@ -66,12 +66,20 @@ class Journal:
         if len(samples) < MAX_SAMPLES:
             samples.append(sample)
 
-    def add_dtmf(self, ref: str, digit: str, *, sent: bool) -> None:
+    def add_dtmf(self, ref: str, digit: Digit) -> None:
         digits = self.dtmf.setdefault(ref, [])
         if len(digits) < MAX_MESSAGES:
-            digits.append((time.time(), digit, sent))
+            digits.append(digit)
         while len(self.dtmf) > MAX_DIALOGS:
             del self.dtmf[next(iter(self.dtmf))]
+
+    def end_dtmf(self, ref: str, digit: str, duration_ms: int | None) -> None:
+        """The last received `digit` is over."""
+        digits = self.dtmf.get(ref, [])
+        for i in reversed(range(len(digits))):
+            if digits[i].digit == digit and not digits[i].sent:
+                digits[i] = replace(digits[i], duration_ms=duration_ms)
+                return
 
     def add_text(self, ref: str, text: str, *, sent: bool) -> None:
         lines = self.texts.setdefault(ref, [])

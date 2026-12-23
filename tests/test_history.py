@@ -9,6 +9,8 @@ from sonare.telephony.models import (
     CallChanged,
     CallEnded,
     CallRecord,
+    Digit,
+    DtmfEnded,
     DtmfSeen,
     LevelsSeen,
     RtpSeen,
@@ -78,10 +80,15 @@ def test_ladder_header_names_both_sides_with_their_address(desk) -> None:
 
 def test_dtmf_and_rtp_start_show_up_as_ladder_rows(desk) -> None:
     call = replace(CALL, call_id='dlg-1')
-    open_dialog(desk, RtpSeen('c1', sample(2.0)), DtmfSeen('c1', '5'))
+    open_dialog(
+        desk,
+        RtpSeen('c1', sample(2.0)),
+        DtmfSeen('c1', Digit(3.0, '5', False)),
+        DtmfEnded('c1', '5', 160),
+    )
     desk.emit(CallChanged(replace(call, answered_at=101.0)))
     shown = tree(desk)
-    assert 'DTMF 5' in shown
+    assert 'DTMF 5 · RFC 4733 · 160 ms' in shown
     assert 'RTP recebido · PCMA' in shown
 
 

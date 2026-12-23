@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from simple_phone import redact
+from simple_phone import Call, redact
 
-from sonare.telephony.models import RtpSample, SipMsg
+from sonare.telephony.models import Digit, RtpSample, SipMsg
 
 
 def sip(message: Any) -> SipMsg:
@@ -40,6 +40,12 @@ def rtp(at: float, stats: Any) -> RtpSample:
         rtt_ms=stats.rtt_ms,
         mos=stats.mos,
     )
+
+
+def digit(event: Call.Dtmf | Call.DtmfSent) -> Digit:
+    if isinstance(event, Call.DtmfSent):
+        return Digit(event.at, event.digit, True, event.method, event.duration_ms)
+    return Digit(event.at, event.digit, False, event.method)
 
 
 def presence(event: Any) -> str:

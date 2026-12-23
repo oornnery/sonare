@@ -34,10 +34,11 @@ from sonare.i18n import t
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from sonare.telephony.models import RtpSample, SipMsg
+    from sonare.telephony.models import Digit, RtpSample, SipMsg
 
 LADDER_CSS = Path(__file__).with_name('ladder.css').read_text(encoding='utf-8')
 CHART_POINTS = 120
+METHODS = {'rfc4733': 'RFC 4733', 'info': 'SIP INFO', 'inband': 'in-band'}
 LEVELS = {'all': (), 'warning': ('warning', 'error'), 'error': ('error',)}
 
 
@@ -62,10 +63,15 @@ class Line:
     index: int | None = None
 
 
+def digit_label(x: Digit) -> str:
+    lasted = '' if x.duration_ms is None else f' · {x.duration_ms} ms'
+    return f'DTMF {x.digit} · {METHODS.get(x.method, x.method)}{lasted}'
+
+
 def trace_lines(
     messages: Sequence[SipMsg],
     samples: Sequence[RtpSample] = (),
-    digits: Sequence[tuple[float, str, bool]] = (),
+    digits: Sequence[Digit] = (),
     *,
     ended: bool = False,
 ) -> list[Line]:
@@ -83,7 +89,7 @@ def trace_lines(
     ]
     if ended and len(samples) > 1:
         lines.append(Line(samples[-1].at, t('RTP end'), False, 'rtp', 'rtp'))
-    lines += [Line(at, f'DTMF {d}', sent, 'dtmf', 'dtmf') for at, d, sent in digits]
+    lines += [Line(x.at, digit_label(x), x.sent, 'dtmf', 'dtmf') for x in digits]
     return sorted(lines, key=lambda line: line.at)
 
 

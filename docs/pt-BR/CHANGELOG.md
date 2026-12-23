@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.34
+
+- Histórico: a ladder mostra cada dígito DTMF, enviado e recebido, com o método (RFC 4733, SIP INFO ou in-band) e
+  quanto durou. Os dígitos enviados por um script também aparecem.
+- O relatório e o `.zip` de uma chamada listam esses dígitos. Uma senha digitada durante a chamada vai junto.
+- simple-phone 0.1.36. Um áudio tocando na chamada continua depois da espera, e o áudio volta quando os dois lados
+  tinham posto a chamada em espera.
+
 ## 0.0.33
 
 - Janela estreita: o Sonare funciona a partir de 360 px de largura. Abaixo de 768 px o menu vai para baixo: Início,

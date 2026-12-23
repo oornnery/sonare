@@ -55,7 +55,7 @@ if TYPE_CHECKING:
     from ardor.components.content import Tone
 
     from sonare.journal import TextLine
-    from sonare.telephony.models import CallInfo, CallRecord, RtpSample, SipMsg
+    from sonare.telephony.models import CallInfo, CallRecord, Digit, RtpSample, SipMsg
 
 # ladder and message side by side only when each pane has the width for what it shows
 TRACE_STACK_BELOW = '60rem'
@@ -78,7 +78,7 @@ class Shown:
     record: CallRecord | None
     sip: Sequence[SipMsg]
     rtp: Sequence[RtpSample]
-    dtmf: Sequence[tuple[float, str, bool]] = ()
+    dtmf: Sequence[Digit] = ()
 
     @property
     def remote(self) -> str:

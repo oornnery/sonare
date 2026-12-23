@@ -3,7 +3,7 @@
 Estado em 0.0.33.
 
 Estados: **feito** (com teste automático), **parcial**, **falta**, **bloqueado** (depende de outra
-biblioteca). A engine é o simple-phone 0.1.35.
+biblioteca). A engine é o simple-phone 0.1.36.
 
 ## Contas
 
@@ -76,7 +76,7 @@ biblioteca). A engine é o simple-phone 0.1.35.
 | Chamada em andamento no topo da lista                                 | feito   | `test_desk`                             |                                                              |
 | Cartão da chamada: métricas e controles                               | feito   | `test_desk`, `test_diagnostics`         | Sem AMD                                                      |
 | Sinalização e RTP guardados por chamada                               | feito   | `test_diagnostics`                      |                                                              |
-| Ladder SIP: bruta, cabeçalhos, SDP, diferenças                        | feito   | `test_diagnostics`                      | Só o que a engine viu; sem linhas de RTP e DTMF              |
+| Ladder SIP: bruta, cabeçalhos, SDP, diferenças                        | feito   | `test_diagnostics`                      | O que a engine viu, com linhas de RTP e DTMF                 |
 | PDD e "Encerrada por" no cartão da chamada                            | feito   | `test_player`                           | Da engine; do rastro SIP nas chamadas antigas                |
 | Relatório RTP: TX e RX, gráficos                                      | feito   | `test_diagnostics`                      | Lado TX depende do RTCP do outro lado                        |
 | Exportar escada, mensagens e relatório                                | feito   | `test_diagnostics`                      | Sem credenciais; com números e IPs                           |

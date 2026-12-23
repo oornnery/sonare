@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
 
     from sonare.journal import LogLine
-    from sonare.telephony.models import CallRecord, RtpSample, SipMsg
+    from sonare.telephony.models import CallRecord, Digit, RtpSample, SipMsg
 
 AROUND_S = 5.0  # log lines kept before and after the call
 
@@ -25,12 +25,13 @@ def build(
     samples: Sequence[RtpSample],
     summary: str,
     logs: Iterable[LogLine],
+    digits: Sequence[Digit] = (),
 ) -> bytes:
     """The .zip. The user's notes, tags and recording path are theirs and stay out."""
     first, last = record.started_at - AROUND_S, record.ended_at + AROUND_S
     during = [x for x in logs if first <= x.at <= last]
     shared = replace(record, notes='', tags='', recording='')
-    report = export.report(shared, messages, samples)
+    report = export.report(shared, messages, samples, digits)
     files: dict[str, str | bytes] = {
         'summary.txt': summary + '\n',
         'report.json': json.dumps(report, ensure_ascii=False, indent=2),
