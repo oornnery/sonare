@@ -7,7 +7,7 @@ import webbrowser
 from dataclasses import field
 from typing import TYPE_CHECKING
 
-from ardor import Field, State, toast, window
+from ardor import Field, State, current_page, navigate, toast, window
 
 from sonare import autostart, updates
 from sonare.desk import layout
@@ -30,6 +30,9 @@ class DeskState(State):
     dialer: bool = False  # the floating phone is open
     docked: bool = False  # the docked phone in a right column (stored across sessions)
     dock_width: int = DOCK_WIDTH  # docked column width, in px (stored across sessions)
+    # narrow window: the page the full-screen phone was opened over; on any other it steps aside
+    phone_page: str = ''
+    more: bool = False  # the More panel of the bottom menu (narrow window)
     dialer_tab: str = 'keys'  # keys, contacts
     shortcuts: bool = False  # the shortcuts dialog
     about: bool = False  # the About Sonare dialog
@@ -103,10 +106,34 @@ class DeskState(State):
 
     def toggle_dialer(self) -> None:
         self.dialer = not self.dialer
+        self.phone_page = current_page()
+
+    def phone_here(self) -> bool:
+        return self.dialer and self.phone_page == current_page()
+
+    def toggle_phone(self) -> None:
+        """The Phone item of the bottom menu."""
+        if self.phone_here():
+            self.dialer = False
+        else:
+            self.dialer, self.phone_page = True, current_page()
+
+    def leave_phone(self) -> None:
+        """Shows the page behind the full-screen phone; in a wide window nothing changes."""
+        self.phone_page = ''
+
+    def open_more(self) -> None:
+        self.more = True
+
+    def visit(self, page: str) -> None:
+        """A page of the bottom menu: what covers it goes away."""
+        self.more = False
+        self.leave_phone()
+        navigate(page)
 
     def toggle_dock(self) -> None:
         self.docked = not self.docked
-        self.dialer = True
+        self.dialer, self.phone_page = True, current_page()
         rt().store.set('dialer_docked', '1' if self.docked else '0')
 
     def set_dock_width(self, width: int) -> None:
@@ -115,7 +142,7 @@ class DeskState(State):
 
     def open_dialer(self) -> None:
         """The keypad: opens the phone on the keys tab, where DTMF is sent."""
-        self.dialer, self.dialer_tab = True, 'keys'
+        self.dialer, self.dialer_tab, self.phone_page = True, 'keys', current_page()
 
     def close_dialer(self) -> None:
         self.dialer = False
@@ -140,7 +167,7 @@ class DeskState(State):
         self.shortcuts = is_open
 
     def show_about(self) -> None:
-        self.about = True
+        self.about, self.more = True, False
 
     def open_data(self) -> None:
         open_folder(data_dir())

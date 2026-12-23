@@ -8,8 +8,11 @@ from dataclasses import replace
 from typing import Any
 
 import desktop_notifier
+from ardor import MenuCheck
 
+from conftest import Desk
 from sonare.desktop import ICON, DesktopAction, Notifier
+from sonare.telephony.models import CallChanged, CallInfo
 
 
 class FakeNotifier:
@@ -70,6 +73,16 @@ def test_clearing_a_call_removes_its_notification() -> None:
     notifier.stop()
 
 
+def test_quitting_removes_the_notification_of_a_ringing_call() -> None:
+    notifier, fake = running_notifier(queue.Queue())
+    notifier.incoming('c1', 'Bob', '')
+    wait_until(lambda: 'c1' in notifier._ids)
+
+    notifier.stop()
+
+    wait_until(lambda: fake.cleared == ['n1'])
+
+
 def test_notifier_that_never_started_ignores_calls() -> None:
     notifier = Notifier(queue.Queue().put)
 
@@ -101,8 +114,6 @@ class Recorder:
 
 
 def test_ringing_call_notifies_and_answering_clears_it(desk) -> None:
-    from sonare.telephony.models import CallChanged, CallInfo
-
     recorder = Recorder()
     desk.services.notifier = recorder
     ringing = CallInfo('c1', '', True, 'sip:9@h', 'INCOMING', started_at=1.0)
@@ -224,3 +235,35 @@ def test_global_shortcuts_turn_on_and_act_only_on_a_call(desk) -> None:
     desk.emit(DesktopAction('answer'), DesktopAction('hangup'))  # no call: nothing to do
 
     assert not [c for c in desk.engine.commands if c[0] in ('answer', 'hangup')]
+
+
+def dnd_item(desk) -> MenuCheck:
+    return next(e for e in desk.ui.tray.entries if isinstance(e, MenuCheck))
+
+
+def test_linux_tray_runs_and_its_menu_follows_do_not_disturb(tmp_path) -> None:
+    desk = Desk(tmp_path, tray=True)
+    assert desk.services.tray is not None
+    assert desk.services.tray.running
+    desk.ui.session.tray_on = False  # Ardor found no tray on this desktop
+    assert not desk.services.tray.running
+    desk.ui.session.tray_on = True
+
+    assert dnd_item(desk).disabled  # no account to silence
+    desk.ui.navigate('accounts')
+    desk.ui.click('Nova conta')
+    desk.ui.type('f-server', 'pbx.test')
+    desk.ui.type('f-user', '1001')
+    desk.ui.click('f-save')
+
+    desk.ui.tray.pick('Não perturbe')
+    desk.emit()
+    assert dnd_item(desk).checked
+    assert desk.store.accounts()[0].dnd
+
+    desk.ui.tray.pick('Abrir o Sonare')
+    desk.emit()
+    assert window_actions(desk)[-2:] == ['show', 'focus']
+    desk.ui.tray.pick('Sair')
+    desk.emit()
+    assert desk.ui.transport.closed

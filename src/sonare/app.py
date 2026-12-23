@@ -14,7 +14,7 @@ from ardor import App
 from sonare import i18n, instance, runtime
 from sonare.automation import views as automation
 from sonare.contacts import views as contacts
-from sonare.desktop import Notifier, Tray
+from sonare.desktop import ArdorTray, Notifier, Tray
 from sonare.diagnostics import views as diagnostics
 from sonare.hotkeys import Hotkeys
 from sonare.logs import views as logs
@@ -31,7 +31,17 @@ from sonare.vault import Vault
 
 _UI = Path(__file__).parent / 'ui'
 EXIT_GUARD_S = 20  # longer than the engine's own stop timeout
-_CSS_FILES = ('history', 'dialer', 'appearance', 'settings', 'people', 'home', 'panes', 'chat')
+_CSS_FILES = (
+    'history',
+    'dialer',
+    'appearance',
+    'settings',
+    'people',
+    'home',
+    'panes',
+    'chat',
+    'narrow',
+)
 _JS_FILES = ('keytones', 'homedrag', 'flowdrag', 'player')
 _PAGE_CSS = [(_UI / f'{name}.css').read_text(encoding='utf-8') for name in _CSS_FILES]
 
@@ -48,7 +58,8 @@ def media_folders(services: runtime.Runtime) -> list[Path]:
 
 def build(services: runtime.Runtime) -> App[Sonare]:
     runtime.use(services)
-    return App(
+    tray = services.tray if isinstance(services.tray, ArdorTray) else None
+    app = App(
         Sonare(),
         pages={
             'home': home.home,
@@ -77,11 +88,28 @@ def build(services: runtime.Runtime) -> App[Sonare]:
         ],
         media=media_folders(services),
         size=(1280, 800),
-        min_size=(900, 600),
+        min_size=(360, 560),
         keys=REGISTERED,
         on_start=Sonare.boot,
         on_close=Sonare.shutdown,
+        tray=tray.icon if tray else None,
     )
+    if tray:
+        tray.app = app
+    return app
+
+
+def start_desktop(services: runtime.Runtime) -> None:
+    """The tray, the notifications and the global shortcuts: only with a window."""
+    put, store = services.engine.events.put, services.store
+    services.hotkeys = Hotkeys(put)
+    services.notifier = Notifier(put)
+    services.notifier.start()
+    if sys.platform == 'linux':
+        services.tray = ArdorTray(put)
+        return
+    services.tray = Tray(put, lambda: any(a.dnd for a in store.accounts()))
+    services.tray.start()
 
 
 def relaunch_command() -> list[str]:
@@ -122,12 +150,8 @@ def main() -> None:
     profile = active_profile()
     prefix = '' if profile == DEFAULT_PROFILE else f'profile:{profile}:'
     services = runtime.Runtime(store, Vault(prefix=prefix), engine)
-    if not {'--web', '--screenshot'} & set(sys.argv):  # tray and notification: only with a window
-        services.notifier = Notifier(engine.events.put)
-        services.tray = Tray(engine.events.put, lambda: any(a.dnd for a in store.accounts()))
-        services.hotkeys = Hotkeys(engine.events.put)
-        services.notifier.start()
-        services.tray.start()
+    if not {'--web', '--screenshot'} & set(sys.argv):
+        start_desktop(services)
     try:
         build(services).run()
     finally:

@@ -31,11 +31,18 @@ que pede atenção:
   as contas (o mesmo do sino do cabeçalho). Os dois primeiros ficam desligados na chamada direta, que
   não tem conta.
 
+## Janela estreita
+
+Abaixo de 768 px de largura o menu fica embaixo: **Início**, **Histórico**, **Telefone**, **Contatos** e **Mais**. Em
+Mais estão o perfil, Mensagens, Contas, Scripts, Logs, Ferramentas e Ajustes. Telefone abre o discador sobre a
+página inteira; toque de novo para fechar.
+
 ## Telefone
 
 O botão redondo no canto (Ctrl+D) abre o discador: escolha por onde ligar ("Direto" ou uma conta),
 digite o número ou a URI e pressione Enter. A aba Contatos liga com um clique. Ctrl+R repete a última
 chamada.
+Durante a chamada o discador mostra com quem ela é; um clique ali abre a chamada.
 
 Chamada recebida aparece em qualquer tela com **Atender** e **Recusar**; a seta ao lado de Recusar
 escolhe o código: Ocupado (486) ou Indisponível (480). Enquanto a chamada toca, o toque da conta

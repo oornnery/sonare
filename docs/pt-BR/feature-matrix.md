@@ -1,6 +1,6 @@
 # Matriz de funcionalidades
 
-Estado em 0.0.32.
+Estado em 0.0.33.
 
 Estados: **feito** (com teste automático), **parcial**, **falta**, **bloqueado** (depende de outra
 biblioteca). A engine é o simple-phone 0.1.35.
@@ -36,7 +36,8 @@ biblioteca). A engine é o simple-phone 0.1.35.
 
 | Funcionalidade                                           | Estado  | Testes                              | Limitações                                                                             |
 | -------------------------------------------------------- | ------- | ----------------------------------- | -------------------------------------------------------------------------------------- |
-| Telefone flutuante: teclado, contatos, repetir           | feito   | `test_desk`, `test_app`             | Teclado sem as letras sob os números                                                   |
+| Telefone flutuante: teclado, contatos, repetir           | feito   | `test_desk`, `test_app`             |                                                                                        |
+| Janela estreita: menu embaixo, telefone em tela cheia    | feito   | `test_narrow`                       |                                                                                        |
 | Originar, atender, recusar, desligar                     | feito   | `test_engine`, `test_desk`          |                                                                                        |
 | Espera e mudo                                            | feito   | `test_engine`, `test_desk`          |                                                                                        |
 | DTMF                                                     | feito   | `test_desk`, `test_engine`          | O método é da conta (ver Contas)                                                       |
@@ -54,7 +55,7 @@ biblioteca). A engine é o simple-phone 0.1.35.
 | Tocar um WAV na chamada                                  | feito   | `test_live`, `test_engine`          | Só WAV                                                                                 |
 | Simular perda de pacotes, recebidos e enviados           | feito   | `test_live`                         | A mesma para todas as contas                                                           |
 | Aviso de mudança de rede                                 | parcial |                                     | Manual, por botão                                                                      |
-| Notificação do sistema, bandeja                          | feito   | `desktop.py`                        | No Wayland a bandeja precisa do PyGObject                                              |
+| Notificação do sistema, bandeja                          | feito   | `test_desktop`                      |                                                                                        |
 | Sair enquanto a engine para                              | parcial |                                     | A janela não espera a engine                                                           |
 
 ## Início e Histórico

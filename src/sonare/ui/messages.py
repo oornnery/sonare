@@ -239,4 +239,5 @@ def head(peer: str, owner: Contact | None):
         gap=3,
         align='center',
         key='talk-head',
+        cls='talk-head',
     )

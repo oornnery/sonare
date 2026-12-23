@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds dist/Sonare-<version>-x86_64.AppImage: a standalone Python with Sonare installed in it.
-# Needs uv, curl and the PyGObject build libraries (libcairo2-dev, libgirepository-2.0-dev).
+# Needs uv, curl and a C compiler.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

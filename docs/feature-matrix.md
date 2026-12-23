@@ -1,6 +1,6 @@
 # Feature matrix
 
-Status as of 0.0.32.
+Status as of 0.0.33.
 
 States: **done** (with automated test), **partial**, **missing**, **blocked** (depends on another
 library). The engine is simple-phone 0.1.35.
@@ -36,7 +36,8 @@ library). The engine is simple-phone 0.1.35.
 
 | Feature                                            | State   | Tests                               | Limitations                                                                                 |
 | -------------------------------------------------- | ------- | ----------------------------------- | ------------------------------------------------------------------------------------------- |
-| Floating phone: keypad, contacts, redial           | done    | `test_desk`, `test_app`             | Keypad without the letters under the numbers                                                |
+| Floating phone: keypad, contacts, redial           | done    | `test_desk`, `test_app`             |                                                                                             |
+| Narrow window: bottom menu, full-screen phone      | done    | `test_narrow`                       |                                                                                             |
 | Place, answer, decline, hang up                    | done    | `test_engine`, `test_desk`          |                                                                                             |
 | Hold and mute                                      | done    | `test_engine`, `test_desk`          |                                                                                             |
 | DTMF                                               | done    | `test_desk`, `test_engine`          | The method belongs to the account (see Accounts)                                            |
@@ -54,7 +55,7 @@ library). The engine is simple-phone 0.1.35.
 | Play a WAV into the call                           | done    | `test_live`, `test_engine`          | WAV only                                                                                    |
 | Simulate packet loss, received and sent            | done    | `test_live`                         | The same for all accounts                                                                   |
 | Network change warning                             | partial |                                     | Manual, by button                                                                           |
-| System notification, tray                          | done    | `desktop.py`                        | On Wayland the tray needs PyGObject                                                         |
+| System notification, tray                          | done    | `test_desktop`                      |                                                                                             |
 | Quit while the engine stops                        | partial |                                     | The window does not wait for the engine                                                     |
 
 ## Home and History
