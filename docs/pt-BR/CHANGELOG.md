@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.29
+
+- Ardor 0.0.46. A barra de menus, a barra lateral com o menu do Sonare, o painel do conteúdo e a barra de
+  status agora são do próprio Ardor. Tudo continua no mesmo lugar.
+
 ## 0.0.28
 
 - Chamadas: **Tocar áudio** envia um WAV para o outro lado durante a chamada, e **Parar áudio** encerra.
