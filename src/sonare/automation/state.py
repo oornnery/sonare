@@ -170,7 +170,7 @@ class AutomationState(RunMixin, EditMixin):
 
     def ask_csv(self, run_id: int) -> None:
         self.export_run = run_id
-        save_file(AutomationState.exported_csv, name=f'execucao-{run_id}.csv', types=CSV_TYPES)
+        save_file(AutomationState.exported_csv, name=f'sonare-run-{run_id}.csv', types=CSV_TYPES)
 
     def exported_csv(self, path: str | tuple[str, ...]) -> None:
         run = next((r for r in self.runs if r.id == self.export_run), None)

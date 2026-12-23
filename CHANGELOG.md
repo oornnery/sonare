@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.0.32
+
+- Scripts: the CSV of a run follows the interface language, columns and number format. In English it now has
+  commas between columns and a decimal point; in Portuguese it stays with `;` and a decimal comma.
+- Scripts: that file is now named `sonare-run-N.csv`, and its result column says Answered or Not answered.
+- Scripts: the sample text of the Speak step follows the interface language.
+- Scripts: text that comes from the network no longer becomes a formula in that CSV.
+- Settings: the message for a STUN server that does not respond shows in English when the interface is in
+  English.
+
 ## 0.0.31
 
 - Ardor 0.0.48. Menus longer than the window scroll, so their last items can be reached. Text longer than its

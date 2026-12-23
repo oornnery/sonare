@@ -70,3 +70,11 @@ def short_when(at: float, today: date | None = None) -> str:
     if day == (today or date.today()):
         return time.strftime('%H:%M', time.localtime(at))
     return day_label(at, today)
+
+
+def cell(text: str) -> str:
+    """Text for a spreadsheet: what comes from the network must not start a formula."""
+    formula = text[:1] in {'=', '@', '-', '\t', '\r'} or (
+        text[:1] == '+' and not text[1:].isdigit()
+    )
+    return f"'{text}" if formula else text

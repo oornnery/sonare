@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import concurrent.futures
+import csv
 import json
 import queue
 import threading
@@ -374,8 +375,16 @@ def test_summary_groups_by_number_and_csv_uses_decimal_comma() -> None:
     assert (groups['1001'].calls, groups['1001'].answered) == (2, 1)
     lines = to_csv(rows).splitlines()
     assert len(lines) == 4
-    assert ';' in lines[0]
+    assert lines[0].startswith('#;Número;Conta;Início;Resultado')
     assert '4,20' in lines[1]
+
+
+def test_run_csv_in_english_has_commas_points_and_no_formula_from_the_network(monkeypatch) -> None:
+    monkeypatch.setattr('sonare.i18n.current', 'en')
+    row = CallRow(1, '1001', 'a', 0, 'failed', 486, '=HYPERLINK("x")', 10.0, mos=4.2)
+    _, line = csv.reader(to_csv((row,)).splitlines())
+    assert line[6] == '\'=HYPERLINK("x")'
+    assert line[7:9] == ['10.0', '4.20']
 
 
 # ---------------------------------------------------------------- screen

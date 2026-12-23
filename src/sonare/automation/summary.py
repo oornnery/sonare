@@ -11,6 +11,10 @@ import time
 from dataclasses import dataclass, field
 from statistics import mean
 
+from sonare import i18n
+from sonare.fmt import cell
+from sonare.i18n import t
+
 ANSWERED = range(200, 300)
 
 
@@ -108,26 +112,33 @@ def total(rows: tuple[CallRow, ...]) -> Group:
 
 
 CSV_HEADERS = (
-    '#', 'Número', 'Conta', 'Início', 'Resultado', 'SIP', 'Motivo', 'Duração (s)', 'MOS',
-    'MOS mínimo', 'Jitter (ms)', 'Perda (%)', 'RTT (ms)', 'PDD (s)', 'Até atender (s)',
+    '#', t('Number'), t('Account'), t('Start'), t('Result'), 'SIP', t('Reason'),
+    t('Duration (s)'), 'MOS', t('Lowest MOS'), 'Jitter (ms)', t('Loss (%)'), 'RTT (ms)', 'PDD (s)',
+    t('To answer (s)'),
 )  # fmt: skip
 
 
 def _decimal(value: float | None, digits: int = 2) -> str:
-    return '' if value is None else f'{value:.{digits}f}'.replace('.', ',')
+    text = '' if value is None else f'{value:.{digits}f}'
+    return text.replace('.', ',') if i18n.current == 'pt-BR' else text
 
 
 def to_csv(rows: tuple[CallRow, ...]) -> str:
-    """One row per call, with `;` and a decimal comma, as Excel opens it in Portuguese."""
+    """One row per call, as a spreadsheet in the app's language opens it.
+
+    In Portuguese the decimal is a comma, so `;` separates the columns.
+    """
     out = io.StringIO()
-    writer = csv.writer(out, delimiter=';', lineterminator='\r\n')
+    delimiter = ';' if i18n.current == 'pt-BR' else ','
+    writer = csv.writer(out, delimiter=delimiter, lineterminator='\r\n')
     writer.writerow(CSV_HEADERS)
     for r in rows:
         when = time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(r.started))
         writer.writerow([
-            r.n, r.number, r.account, when, 'atendida' if r.answered else 'falhou',
-            '' if r.code is None else r.code, r.reason, _decimal(r.seconds, 1), _decimal(r.mos),
-            _decimal(r.mos_min), _decimal(r.jitter, 1), _decimal(r.loss, 1), _decimal(r.rtt, 1),
-            _decimal(r.pdd, 3), _decimal(r.answer, 3),
+            r.n, cell(r.number), cell(r.account), when,
+            t('Answered', ctx='call') if r.answered else t('Not answered'),
+            '' if r.code is None else r.code, cell(r.reason), _decimal(r.seconds, 1),
+            _decimal(r.mos), _decimal(r.mos_min), _decimal(r.jitter, 1), _decimal(r.loss, 1),
+            _decimal(r.rtt, 1), _decimal(r.pdd, 3), _decimal(r.answer, 3),
         ])  # fmt: skip
     return out.getvalue()

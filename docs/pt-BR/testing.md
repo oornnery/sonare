@@ -4,7 +4,7 @@
 uv run task check
 ```
 
-694 testes em 0.0.31.
+695 testes em 0.0.32.
 
 ## Camadas
 
