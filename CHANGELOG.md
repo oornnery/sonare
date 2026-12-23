@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.36
+
+- Ardor 0.0.53.
+
 ## 0.0.35
 
 - Settings > Recording: **Hide the digits typed in the call** replaces each DTMF digit with "x" in the report and the

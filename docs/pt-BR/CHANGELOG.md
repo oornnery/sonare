@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.36
+
+- Ardor 0.0.53.
+
 ## 0.0.35
 
 - Ajustes > Gravação: **Esconder os dígitos digitados na chamada** troca cada dígito DTMF por "x" no relatório e no

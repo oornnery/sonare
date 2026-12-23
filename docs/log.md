@@ -1,5 +1,10 @@
 # Work log
 
+## 2026-12-23 · 0.0.36: Ardor 0.0.53
+
+- Did: Ardor 0.0.53. Its change to `open_window()` does not reach Sonare, which has one window.
+- Checked: 723 tests, lint, types and security. `--screenshot` ends in 4 s with "Close to tray" on.
+
 ## 2026-12-23 · 0.0.35: hidden digits, AppImage on X11, a real PBX
 
 - Did: `diagnostics/mask.py` replaces the DTMF digits in the report and the `.zip` when `Prefs.hide_digits` is on: the
