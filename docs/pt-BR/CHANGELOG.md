@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.38
+
+- Numa chamada, dígitos in-band e RFC 4733 enviados em sequência rápida chegam todos. Antes alguns se perdiam.
+  simple-phone 0.1.38.
+- Ardor 0.0.56.
+
 ## 0.0.37
 
 - Contatos, Mensagens, Logs, Contas, Scripts e Ajustes > Variáveis: sem nada para mostrar, a mensagem fica no fundo da

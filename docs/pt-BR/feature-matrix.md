@@ -3,7 +3,7 @@
 Estado em 0.0.35.
 
 Estados: **feito** (com teste automático), **parcial**, **falta**, **bloqueado** (depende de outra
-biblioteca). A engine é o simple-phone 0.1.37.
+biblioteca). A engine é o simple-phone 0.1.38.
 
 ## Contas
 

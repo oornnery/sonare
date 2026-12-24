@@ -1,5 +1,12 @@
 # Work log
 
+## 2026-12-24 · 0.0.38: simple-phone 0.1.38, Ardor 0.0.56
+
+- Did: simple-phone 0.1.38, where in-band and RFC 4733 digits sent close together wait for each other. A digit
+  refused after waiting comes as `AsyncPhone.Warning`, which the engine already handles, so no code changed.
+- Did: Ardor 0.0.56. It fixes Whiteboard, which Sonare does not use.
+- Checked: 737 tests, lint, types and security.
+
 ## 2026-12-23 · 0.0.37: one side menu for the tools, a faster History
 
 - Did: Tools uses the side menu of Settings (`nav_button` in `desk/panes.py`) for every tool. The calculators are a

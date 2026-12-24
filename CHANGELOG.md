@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.38
+
+- In a call, in-band and RFC 4733 digits sent close together all arrive. Some were lost before. simple-phone 0.1.38.
+- Ardor 0.0.56.
+
 ## 0.0.37
 
 - Contacts, Messages, Logs, Accounts, Scripts and Settings > Variables: with nothing to show, the message sits on the
