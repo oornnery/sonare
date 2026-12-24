@@ -12,6 +12,7 @@ from ardor.tree import UNSET, iter_nodes
 
 from sonare.desk.state import HISTORY_ROWS
 from sonare.diagnostics.state import DiagState
+from sonare.state import Sonare
 from sonare.storage import Store
 from sonare.telephony.models import CallEnded
 from sonare.ui.history_notes import clean
@@ -22,6 +23,11 @@ DAY = 86400.0
 
 def add(desk, ref: str, **fields) -> None:
     desk.emit(CallEnded(replace(RECORD, ref=ref, call_id=ref, **fields)))
+
+
+def run(desk, handler, *args) -> None:
+    desk.ui.session.submit(desk.ui.session.apply_handler, handler, *args).result()
+    desk.ui.settle()
 
 
 def listed(desk) -> set[str]:
@@ -81,21 +87,31 @@ def test_the_list_draws_more_calls_as_it_scrolls(desk) -> None:
     desk.ui.send(scroll, 'scroll', {'top': 0, 'at_top': True, 'at_bottom': False})
     assert len(listed(desk)) == HISTORY_ROWS
 
-    desk.ui.session.submit(
-        desk.ui.session.apply_handler, DiagState.open_record, UNSET, id_of(desk, 'c0')
-    ).result()
-    desk.ui.settle()
+    run(desk, DiagState.open_record, UNSET, id_of(desk, 'c0'))
     assert len(listed(desk)) == HISTORY_ROWS + 5  # the open call is the oldest one
+
+
+def test_the_history_opens_short_again_after_a_long_scroll(desk) -> None:
+    for n in range(HISTORY_ROWS * 3):
+        add(desk, f'c{n}', started_at=noon(0) - n)
+    desk.ui.navigate('history')
+    nodes = iter_nodes(desk.ui.tree)
+    scroll = next(n for n in nodes if n.kind == 'scroll' and 'scroll' in n.events)
+    desk.ui.send(scroll, 'scroll', {'top': 900, 'at_top': False, 'at_bottom': True})
+    run(desk, Sonare.pump)
+    assert len(listed(desk)) == HISTORY_ROWS * 2  # the timer leaves the open page alone
+
+    desk.ui.navigate('home')
+    run(desk, Sonare.pump)
+    desk.ui.navigate('history')
+    assert len(listed(desk)) == HISTORY_ROWS
 
 
 def test_the_end_of_the_list_adds_calls_with_an_old_one_open(desk) -> None:
     for n in range(HISTORY_ROWS * 4):
         add(desk, f'c{n}', started_at=noon(0) - n)
     desk.ui.navigate('history')
-    desk.ui.session.submit(
-        desk.ui.session.apply_handler, DiagState.open_record, UNSET, id_of(desk, 'c129')
-    ).result()
-    desk.ui.settle()
+    run(desk, DiagState.open_record, UNSET, id_of(desk, 'c129'))
     assert len(listed(desk)) == 130 + HISTORY_ROWS
 
     nodes = iter_nodes(desk.ui.tree)

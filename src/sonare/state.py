@@ -39,7 +39,7 @@ from sonare.automation.state import AutomationState
 from sonare.contacts.state import ContactsState, MessagesState
 from sonare.desk.commands import CommandsMixin
 from sonare.desk.live import LiveMixin
-from sonare.desk.state import DeskState
+from sonare.desk.state import HISTORY_ROWS, DeskState
 from sonare.desktop import DesktopAction, show_notice
 from sonare.diagnostics.state import DiagState
 from sonare.fmt import party
@@ -207,6 +207,8 @@ class Sonare(AccountsMixin, CommandsMixin, LiveMixin, ConfigMixin, State):
                 part.on_event(event)
         if self.calls:
             self.now = float(int(time.time()))
+        if current_page() != 'history':  # it opens again with the short list
+            self.desk.history_rows = HISTORY_ROWS
 
     def apply(self, event: Event) -> None:  # noqa: C901 - one case per event type
         journal = rt().journal
