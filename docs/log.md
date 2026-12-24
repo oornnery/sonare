@@ -1,5 +1,24 @@
 # Work log
 
+## 2026-12-23 · 0.0.36: encrypted passwords, Ardor's tray on Windows
+
+- Did: `settings/secrets.py` encrypts the passwords of the exported `.zip` with `cryptography` (scrypt and Fernet). The
+  payload carries a hash of the other files, so an edited `config.toml` keeps the passwords locked.
+- Bug: a locked keyring looked empty, so an import could replace a saved password → `Vault.get` returns None for both →
+  `Vault.lacks` raises when the keyring does not answer →
+  `test_a_vault_that_does_not_answer_keeps_its_passwords`. An export with the keyring locked says so too →
+  `test_export_says_when_the_vault_is_locked`.
+- Did: Ardor's tray on Windows. `pystray` stays for macOS; `desktop-notifier` for Windows and macOS, because Ardor's
+  notifications have no buttons there.
+- Checked: Windows 11 VM, the 0.0.35 `.zip` with this code copied in: close to tray, Open Sonare and Quit from the tray
+  menu, a profile switch, and encrypting and decrypting.
+- Checked: 729 tests, lint, types and security.
+
+## 2026-12-23 · 0.0.36: Ardor 0.0.53
+
+- Did: Ardor 0.0.53. Its change to `open_window()` does not reach Sonare, which has one window.
+- Checked: 723 tests, lint, types and security. `--screenshot` ends in 4 s with "Close to tray" on.
+
 ## 2026-12-23 · 0.0.35: hidden digits, AppImage on X11, a real PBX
 
 - Did: `diagnostics/mask.py` replaces the DTMF digits in the report and the `.zip` when `Prefs.hide_digits` is on: the
@@ -40,6 +59,9 @@
 - Checked: a local Asterisk 22 on ports 25060 and 25061, accounts without a proxy. Over UDP: registration, a call with
   audio both ways, busy (486) and the voicemail notice. Over TLS: registration, a call with SRTP and audio both ways,
   busy. A wrong password (401) and a refused certificate (503, with the reason).
+- Checked: the published 0.0.35. The hashes match on GitHub and PyPI. The `.msi` passes Quit, profile switch, close to
+  tray and the shortcut that shows the window on Windows 11; the AppImage and `uvx sonare` open on Linux. The winget
+  manifests pass `winget validate`.
 - RFC: 0002 (draft)
 
 ## 2026-12-23 · 0.0.34: DTMF detail and audio in the capture

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.36
+
+- Exportar a configuração: **Levar as senhas junto** põe as senhas no `.zip`, cifradas com uma frase secreta. A
+  importação pede a frase e preenche as senhas que faltam nesta máquina. Vem desligado.
+- Windows: o ícone da bandeja é o do Ardor.
+- Ardor 0.0.53.
+
 ## 0.0.35
 
 - Ajustes > Gravação: **Esconder os dígitos digitados na chamada** troca cada dígito DTMF por "x" no relatório e no

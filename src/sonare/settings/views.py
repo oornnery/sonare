@@ -169,7 +169,7 @@ def nav(p: SettingsState):
 def transfer_actions():
     yield (
         t('Export...'), 'download', Sonare.export_config,
-        t('Saves the settings to a .zip, without passwords'), 'export-config',
+        t('Saves the settings to a .zip; the passwords only with a passphrase'), 'export-config',
     )  # fmt: skip
     yield (
         t('Import...'), 'upload', Sonare.import_config,

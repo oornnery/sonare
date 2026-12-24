@@ -272,11 +272,11 @@ Sem "Fechar para a bandeja" ligado, fechar a janela encerra o Sonare. A janela f
 | `contacts.toml`     | Contatos                                                                                          |
 | `scripts/<id>.json` | Um script por arquivo, o mesmo JSON de Scripts > Exportar                                         |
 
-Os arquivos são TOML e dá para abri-los e editá-los à mão. **Senha nenhuma vai no arquivo**: as das
-contas e os valores das variáveis do tipo segredo ficam no cofre desta máquina, e o aviso da
-exportação diz quantos ficaram de fora. Na outra máquina, digite as senhas de novo. A pasta de
-gravação também não vai (é um caminho desta máquina). Histórico, mensagens, gravações e destinos
-autorizados dos scripts não fazem parte da configuração.
+Os arquivos são TOML e dá para abri-los e editá-los à mão. As senhas das contas e os valores das variáveis do tipo
+segredo ficam no cofre desta máquina, e o aviso diz quantos ficaram de fora. Para levá-los, ligue **Levar as senhas
+junto** na exportação e digite uma frase secreta de pelo menos 12 caracteres: eles vão cifrados no `secrets.enc`. Quem
+perde a frase digita as senhas de novo. A pasta de gravação não vai, porque é um caminho desta máquina. Histórico,
+mensagens, gravações e destinos autorizados dos scripts não fazem parte da configuração.
 
 **Importar...** lê o `.zip`, valida tudo e mostra o resumo antes de gravar. Você confirma:
 
@@ -290,6 +290,8 @@ autorizados dos scripts não fazem parte da configuração.
   no mesmo formato, e ensaia a gravação numa cópia do banco. Um arquivo corrompido, grande demais, com
   caminho suspeito, de formato mais novo ou com preferência inválida é recusado sem mudar nada. Item
   inválido (uma conta com campo errado, por exemplo) fica de fora e aparece listado no resumo.
+- Um arquivo com senhas cifradas pede a frase secreta. Vazia, importa o resto sem elas. As senhas que já existem nesta
+  máquina ficam como estão. Se um arquivo do `.zip` foi editado depois da exportação, as senhas não abrem.
 - O `.zip` de JSON das versões 0.0.x ainda é aceito.
 
 O idioma importado vale na próxima abertura.

@@ -337,7 +337,7 @@
   "Remove the registration": "Remover o registro",
   "Retention": "Retenção",
   "They run in order; stop ends the list. Drag to reorder; removing it from the list turns the rule off.": "Rodam na ordem; parar encerra a lista. Arraste para ordenar; tirar da lista desliga a regra.",
-  "Saves the settings to a .zip, without passwords": "Salva a configuração num .zip, sem senhas",
+  "Saves the settings to a .zip; the passwords only with a passphrase": "Salva a configuração num .zip; as senhas, só com uma frase secreta",
   "Save": "Salvar",
   "Save contact": "Salvar contato",
   "Save and reconnect": "Salvar e reconectar",

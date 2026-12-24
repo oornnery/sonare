@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.36
+
+- Export the configuration: **Take the passwords along** puts the passwords in the `.zip`, encrypted with a passphrase.
+  The import asks for the passphrase and fills in the passwords this machine does not have. Off by default.
+- Windows: the tray icon is Ardor's.
+- Ardor 0.0.53.
+
 ## 0.0.35
 
 - Settings > Recording: **Hide the digits typed in the call** replaces each DTMF digit with "x" in the report and the

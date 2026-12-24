@@ -29,5 +29,20 @@
   "{n} invalid left out: {shown}": "{n} inválido(s) ficam de fora: {shown}",
   "{n} existing one(s) are turned off because their destination changed": "{n} já existente(s) ficam desligados por mudarem de destino",
   "{target} · {accounts} account(s), {contacts} contact(s), {scripts} script(s){left}": "{target} · {accounts} conta(s), {contacts} contato(s), {scripts} script(s){left}",
-  "{what}: {new} new, {updated} updated": "{what}: {new} novo(s), {updated} atualizado(s)"
+  "{what}: {new} new, {updated} updated": "{what}: {new} novo(s), {updated} atualizado(s)",
+  "Export the configuration": "Exportar a configuração",
+  "Take the passwords along": "Levar as senhas junto",
+  "Encrypted with a passphrase. Without it, nobody recovers them.": "Cifradas com uma frase secreta. Sem ela, ninguém as recupera.",
+  "Passphrase": "Frase secreta",
+  "Repeat the passphrase": "Repita a frase secreta",
+  "The file has encrypted passwords. Empty imports the rest without them.": "O arquivo tem senhas cifradas. Em branco, importa o resto sem elas.",
+  "Use a passphrase of at least {n} characters": "Use uma frase secreta de pelo menos {n} caracteres",
+  "The two passphrases differ": "As duas frases são diferentes",
+  "The system vault did not answer": "O cofre do sistema não respondeu",
+  "Unlock it and export again to take the passwords along.": "Destranque o cofre e exporte de novo para levar as senhas.",
+  "Unlock it and import again to bring the passwords.": "Destranque o cofre e importe de novo para trazer as senhas.",
+  "The passwords in the file are in an unknown format": "As senhas do arquivo estão num formato desconhecido",
+  "Wrong passphrase, or a damaged file": "Frase secreta errada ou arquivo danificado",
+  "The settings changed after the export: the passwords stay locked": "A configuração mudou depois da exportação: as senhas continuam trancadas",
+  " · {n} encrypted password(s) and secret(s)": " · {n} senha(s) e segredo(s) cifrados"
 }

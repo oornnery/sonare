@@ -5,10 +5,13 @@
 - A senha de uma conta vai para o cofre do sistema (keyring). Ela nunca entra no SQLite.
 - "Guardar a senha" desligado, ou cofre indisponível: a senha vale só até fechar o Sonare. Desligar a
   opção numa conta que já tinha senha guardada tira a senha do cofre e a deixa só na sessão.
-- Duplicar, exportar e importar contas não levam senha. O .zip de configuração (`config.toml`,
-  `contacts.toml`, `scripts/`) também não leva senhas, valores de segredo nem a pasta de gravação; a
-  exportação diz quantos segredos ficaram no cofre. Cifrar as senhas no arquivo pede um cifrador
-  autenticado, que a biblioteca padrão não tem: por isso não há "exportar com frase-senha".
+- Duplicar uma conta e exportar contas em JSON nunca levam senha.
+- O `.zip` de configuração deixa de fora as senhas, os valores de segredo e a pasta de gravação, a não ser com "Levar as
+  senhas junto" ligado na exportação. Nesse caso elas vão no `secrets.enc`, cifradas (Fernet: AES-128-CBC com
+  HMAC-SHA256) com uma chave feita de uma frase secreta de pelo menos 12 caracteres (scrypt, 128 MB). Nada recupera uma
+  frase perdida.
+- O `secrets.enc` só abre com os outros arquivos do `.zip` exatamente como foram exportados: ninguém troca um servidor
+  para receber a senha. A importação só preenche as senhas que faltam nesta máquina.
 - Uma senha escrita como `${NOME}` é uma referência, não um segredo. O segredo fica no cofre, como valor da
   variável. Uma senha guardada que é exatamente um `${NOME}` é trocada por esse valor quando a conta abre. A
   importação usa isso nas senhas que viram `${ROTULO_PASSWORD}`.
@@ -70,6 +73,12 @@ dígitos digitados na chamada" estiver desligado (Ajustes > Gravação). Olhe an
   ouvido ficam no computador, e o texto só aparece no log da execução.
 - Arquivo de áudio só entra pelo seletor de arquivo; script importado perde os caminhos e nunca entra
   ativo nem fixado.
+
+## Política de assinatura de código
+
+- Os arquivos de Windows ainda não são assinados. Eles saem do workflow `publish`, gerados a partir da tag.
+- Quem altera, revisa e aprova: [oornnery](https://github.com/oornnery).
+- O Sonare não manda nenhuma informação a outros sistemas sem o usuário pedir. Veja [Rede](#rede).
 
 ## Relatar um problema
 

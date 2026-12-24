@@ -5,11 +5,12 @@
 - Account passwords go to the system keyring, never to SQLite.
 - "Save password" off, or no keyring: the password lasts until Sonare closes. Turning the option off on an
   account with a saved password removes it from the keyring.
-- Duplicate, export and import do not carry passwords. The configuration `.zip` (`config.toml`,
-  `contacts.toml`, `scripts/`) also leaves out secret values and the recording folder. The export says how
-  many secrets stayed in the keyring.
-- There is no "export with passphrase". The standard library has no authenticated cipher to encrypt passwords
-  in a file.
+- Duplicating an account and exporting accounts as JSON never carry passwords.
+- The configuration `.zip` leaves out passwords, secret values and the recording folder, unless "Take the passwords
+  along" is on in the export. Then they go in `secrets.enc`, encrypted (Fernet: AES-128-CBC with HMAC-SHA256) with a key
+  made from a passphrase of at least 12 characters (scrypt, 128 MB). Nothing recovers a lost passphrase.
+- `secrets.enc` opens only with the other files of the `.zip` exactly as exported, so nobody can swap a server and get
+  the password sent there. An import fills in only the passwords this machine does not have.
 - A password written as `${NAME}` is a reference, not a secret. The secret stays in the keyring, as the
   variable's value. A stored password that is exactly one `${NAME}` is replaced by that value when the
   account opens. Imports use this for passwords turned into `${LABEL_PASSWORD}`.
@@ -71,6 +72,12 @@ typed in the call" is on (Settings > Recording). Check it before sharing.
   computer, and the text appears only in the run log.
 - An audio file enters only through the file picker. An imported script loses its paths and never comes in
   active or pinned.
+
+## Code signing policy
+
+- The Windows builds are not signed yet. They come from the `publish` workflow, built from the tag.
+- Committers, reviewers and approvers: [oornnery](https://github.com/oornnery).
+- Sonare sends no information to other systems unless the user asks for it. See [Network](#network).
 
 ## Reporting a problem
 

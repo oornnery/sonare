@@ -264,9 +264,10 @@ Without "Close to tray", closing the window quits Sonare. The window closes at o
 | `contacts.toml`     | Contacts                                                                                                             |
 | `scripts/<id>.json` | One script per file, the same JSON as Scripts > Export                                                               |
 
-The files are TOML, and you can open and edit them by hand. **No password goes in the file.** Account passwords and
-secret-type variable values stay in this machine's keyring. The export's notice says how many stayed out. Type the
-passwords again on the other machine. The recording folder is not exported, since it is a path on this machine.
+The files are TOML, and you can open and edit them by hand. Account passwords and secret-type variable values stay in
+this machine's keyring, and the notice says how many stayed out. To take them, turn on **Take the passwords along** in
+the export and type a passphrase of at least 12 characters: they go encrypted in `secrets.enc`. Whoever loses the
+passphrase types the passwords again. The recording folder is not exported, since it is a path on this machine.
 History, messages, recordings and the authorized destinations of scripts are not part of the configuration.
 
 **Import...** reads the `.zip`, validates everything, and shows a summary before writing. You confirm:
@@ -281,6 +282,8 @@ History, messages, recordings and the authorized destinations of scripts are not
   format, and rehearses the write on a copy of the database. A corrupted file, one that is too large, one with a
   suspicious path, one of a newer format, or one with an invalid preference is refused without changing anything. An
   invalid item (an account with a wrong field, for example) is left out and listed in the summary.
+- A file with encrypted passwords asks for the passphrase. Empty imports the rest without them. Passwords already on this
+  machine stay as they are. If a file of the `.zip` was edited after the export, the passwords do not open.
 - `.zip` files of JSON from versions 0.0.x are still accepted.
 
 The imported language takes effect at the next opening.

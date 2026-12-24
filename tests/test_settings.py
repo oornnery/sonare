@@ -255,7 +255,8 @@ def test_config_export_has_no_password_and_import_brings_the_account_back_turned
     account_id = desk.state.accounts[-1].account.id
     target = tmp_path / 'config.zip'
     section(desk, 'general')
-    pick(desk, 'export-config', str(target))
+    desk.ui.click('export-config')
+    pick(desk, 'pack-go', str(target))
     assert 'Configuração exportada' in desk.ui.toasts
     with zipfile.ZipFile(target) as archive:
         assert {'manifest.toml', 'config.toml', 'contacts.toml'} <= set(archive.namelist())
@@ -273,6 +274,67 @@ def test_config_export_has_no_password_and_import_brings_the_account_back_turned
     assert (imported.account.id, imported.account.enabled) == (account_id, False)
     assert 'Configuração importada' in desk.ui.toasts
     assert len(list((desk.folder / 'backups').glob('sonare-backup-*.zip'))) == 1
+
+
+def test_passwords_travel_only_with_the_passphrase(desk, tmp_path) -> None:
+    from sonare.state import Sonare
+
+    desk.ui.navigate('accounts')
+    desk.ui.click('Nova conta')
+    for key, value in {'f-server': 'pbx.test', 'f-user': '1001', 'f-password': 'segredo'}.items():
+        desk.ui.type(key, value)
+    desk.ui.click('f-save')
+    account_id = desk.state.accounts[-1].account.id
+    target = tmp_path / 'config.zip'
+    section(desk, 'general')
+    desk.ui.click('export-config')
+    desk.ui.change('pack-secrets', True)
+    desk.ui.type('pack-pass', 'curta')
+    desk.ui.click('pack-go')
+    assert 'pelo menos 12' in desk.state.prefs.pack_error
+    desk.ui.type('pack-pass', 'uma frase bem longa')
+    desk.ui.type('pack-again', 'outra frase longa')
+    desk.ui.click('pack-go')
+    assert desk.state.prefs.pack_error == 'As duas frases são diferentes'
+    desk.ui.type('pack-again', 'uma frase bem longa')
+    pick(desk, 'pack-go', str(target))
+    assert (desk.state.prefs.pack, desk.state.prefs.pack_pass.value) == ('', '')
+    assert b'segredo' not in target.read_bytes()
+
+    desk.ui.session.submit(
+        desk.ui.session.apply_handler, Sonare.delete_account, account_id
+    ).result()
+    desk.ui.settle()
+    assert desk.services.vault.get(account_id) is None
+    pick(desk, 'import-config', (str(target),))
+    desk.ui.type('pack-pass', 'uma frase bem errada')
+    desk.ui.click('pack-go')
+    assert desk.state.prefs.pack_error == 'Frase secreta errada ou arquivo danificado'
+    assert desk.state.accounts == ()
+    desk.ui.type('pack-pass', 'uma frase bem longa')
+    desk.ui.click('pack-go')
+    assert [v.account.enabled for v in desk.state.accounts] == [False]
+    assert desk.services.vault.get(account_id) == 'segredo'
+    assert account_id in desk.state.passwords
+
+
+def test_export_says_when_the_vault_is_locked(desk, tmp_path, monkeypatch) -> None:
+    from keyring.errors import KeyringLocked
+
+    def locked(_key: str) -> bool:
+        raise KeyringLocked
+
+    desk.ui.navigate('accounts')
+    desk.ui.click('Nova conta')
+    for key, value in {'f-server': 'pbx.test', 'f-user': '1001', 'f-password': 'segredo'}.items():
+        desk.ui.type(key, value)
+    desk.ui.click('f-save')
+    monkeypatch.setattr(desk.services.vault, 'lacks', locked)
+    target = tmp_path / 'config.zip'
+    section(desk, 'general')
+    pick(desk, 'export-config', str(target))
+    assert 'O cofre do sistema não respondeu' in desk.ui.toasts
+    assert target.exists()
 
 
 def test_open_config_toml_writes_no_secret_and_reload_goes_through_the_import_question(
