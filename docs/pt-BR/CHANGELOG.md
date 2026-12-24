@@ -4,6 +4,8 @@
 
 - Contatos, Mensagens, Logs, Contas, Scripts e Ajustes > Variáveis: sem nada para mostrar, a mensagem fica no fundo da
   página, sem o cartão cinza, como no Histórico. Em Contas e Scripts ela ocupa a página inteira.
+- Ferramentas: todas ficam num menu só, à esquerda, com as calculadoras como um grupo dele. As abas de cima saíram.
+- O Histórico abre mais rápido: a lista desenha 60 chamadas e acrescenta mais conforme se rola.
 - Enter responde os diálogos que pedem um texto, como Nova conversa. Antes ele cancelava.
 - Ardor 0.0.55.
 

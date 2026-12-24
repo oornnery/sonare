@@ -175,7 +175,7 @@ def test_every_search_key_exists_on_its_page(desk, page) -> None:
     put_account(desk, Account('a1', 'Lab', '127.0.0.1', 'lab', kind='local'))
     desk.ui.navigate(page)
     if page == 'tools':
-        desk.ui.change('tools-tabs', 'codes')  # the search belongs to the Codes tab
+        desk.ui.click('tool-codes')  # the search belongs to Codes
     if page == 'automation':  # the search only appears with scripts in the list
         run(desk, AutomationState.create_from, 'blank')
         run(desk, AutomationState.back)

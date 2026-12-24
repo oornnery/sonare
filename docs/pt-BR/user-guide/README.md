@@ -187,18 +187,18 @@ não instala nenhum: o aviso diz isso ("use o Python 3.14").
 
 - **Logs**: Tudo, Erros, SIP, RTP e DTMF; busca, filtro por conta, pausar, copiar e limpar. A linha
   escolhida mostra a mensagem SIP inteira e a causa provável do erro.
-- **Ferramentas**: OPTIONS, inspetores de URI, SDP e mensagem, códigos SIP, DNS, plano de discagem.
-- **Rede** (uma aba de Ferramentas): DNS e TCP; **Testar TLS** mostra o certificado ou por que foi recusado;
+- **Ferramentas**: escolha uma no menu à esquerda: OPTIONS, inspetores de URI, SDP e mensagem, códigos SIP, DNS, plano de discagem.
+- **Rede** (em Ferramentas): DNS e TCP; **Testar TLS** mostra o certificado ou por que foi recusado;
   **Testar NAT** pergunta a um servidor STUN que você digita como ele vê esta máquina.
-- **Trace** (uma aba de Ferramentas): cole mensagens SIP do sngrep, do ngrep ou de um log do Asterisk, ou abra
+- **Trace** (em Ferramentas): cole mensagens SIP do sngrep, do ngrep ou de um log do Asterisk, ou abra
   um `.pcap` ou `.pcapng` (SIP sobre UDP ou TCP, não TLS), e veja a ladder e o que chama atenção. Nada sai
   desta máquina.
 - **Comparar** (uma aba de uma chamada encerrada no Histórico): escolha outra chamada e veja as duas ladders
   lado a lado, com uma tabela do que difere: a resposta, as mensagens, tempos, codecs, endereço de mídia e
   cabeçalhos.
-- **Calculadoras** (uma aba de Ferramentas): banda por codec e uma tabela de todos os codecs, troncos para uma
+- **Calculadoras** (um grupo de Ferramentas): banda por codec e uma tabela de todos os codecs, troncos para uma
   carga (Erlang B), MOS para um atraso, jitter e perda, timers de retransmissão SIP, a resposta digest de um
-  401 ou 407 e sub-redes. Escolha uma à esquerda, preencha e aperte **Calcular** ou Enter.
+  401 ou 407 e sub-redes. Preencha uma e aperte **Calcular** ou Enter.
 - **Achados**: a aba Log de uma chamada lista o que chama atenção nela: retransmissões, endereço privado no
   SDP enviado a um destino público, SIP reescrito no caminho (o SIP ALG de um roteador), autenticação repetida,
   a recusa e demora para começar a chamar.

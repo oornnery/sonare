@@ -1,15 +1,12 @@
-"""The Calculators tab, and the ones for SIP work: MOS, retransmission timers, digest and subnet."""
+"""The list of calculators, and those for SIP work: MOS, retransmission timers, digest, subnet."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from ardor import (
-    Button,
     Card,
-    Column,
     DescriptionList,
-    Element,
     Grid,
     Input,
     Row,
@@ -186,23 +183,3 @@ CALCULATORS = {
     'digest': ('Digest', 'key-round', digest),
     'subnet': (t('Subnet'), 'network', subnet),
 }
-
-
-def calculators_tab(s: Sonare):
-    """One calculator at a time, picked at the left like the sections of Settings."""
-    chosen = s.tools.calc
-    with Element('div', classes='st-layout'):
-        with Element('nav', classes='st-nav', style={'min-height': '0'}):
-            for name, (label, icon, _) in CALCULATORS.items():
-                yield Button(
-                    label,
-                    icon=icon,
-                    variant='secondary' if name == chosen else 'ghost',
-                    on_click=ToolsState.pick_calc,
-                    value=name,
-                    key=f'calc-pick-{name}',
-                    justify='start',
-                    width='100%',
-                )
-        with Column(gap=3, key=f'calc-{chosen}-pane', css={'min-width': '0'}):
-            yield from CALCULATORS[chosen][2](s)

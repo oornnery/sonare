@@ -253,7 +253,7 @@ def shot(name: str, page: str, mode: str, base: str, accent: str) -> None:
             ui.settle()
             ui.send('sip-0', 'h1')
         if page == 'tools':
-            ui.change('tools-tabs', 'trace')
+            ui.click('tool-trace')
             ui.type('trace-input', TRACE)
         ui.settle()
 

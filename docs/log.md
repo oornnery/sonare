@@ -1,5 +1,17 @@
 # Work log
 
+## 2026-12-23 · 0.0.37: one side menu for the tools, a faster History
+
+- Did: Tools uses the side menu of Settings (`nav_button` in `desk/panes.py`) for every tool. The calculators are a
+  group of the same menu, so there is no second level.
+- Did: History draws 60 calls and adds 60 when the scroll reaches the end (`Scroll(on_scroll=)`). It drew all of them,
+  up to 500, and opening it kept the window busy for 502 ms with 181 calls. Now 310 ms (medians of 5, Linux, a busy
+  machine).
+- Checked: the scrolling that stutters on the development machine. A page with only plain text scrolls at 31 frames
+  per second there, like Home and History, with the GPU at 99% from other programs.
+- Checked: the 0.0.36 `.zip` on a clean Windows 11 starts with the default accent.
+- Checked: pictures of Tools at 1280, 900 and 390 px. 736 tests, lint, types and security.
+
 ## 2026-12-23 · 0.0.37: one look for the empty screens, Ardor 0.0.55
 
 - Did: the empty detail of Contacts, Messages and Logs, and the empty Variables, left their cards. `.ui-page > .ui-empty`
