@@ -87,16 +87,23 @@ def logs(s: Sonare):
         with Card(pad=0, css={'min-height': '0', 'display': 'flex', 'flex-direction': 'column'}):
             yield from toolbar(lg.paused_at, len(lines), len(journal.logs), pending(lg.paused_at))
             yield from rows(s, lines, tags, accounts)
-        with Card(
-            pad=4,
-            css={
-                'min-height': '0',
-                'overflow': 'auto',
-                'padding-bottom': '4.5rem',
-            },  # under the floating button
-            key='log-detail',
-        ):
-            yield from detail(lg.selected, tags.get(lg.selected) if lg.selected else None, accounts)
+        if lg.selected is None:
+            yield Empty(
+                icon='scroll-text',
+                title=t('Choose a line'),
+                description=t('The full SIP message and the likely cause of errors appear here.'),
+            )
+        else:
+            with Card(
+                pad=4,
+                css={
+                    'min-height': '0',
+                    'overflow': 'auto',
+                    'padding-bottom': '4.5rem',
+                },  # under the floating button
+                key='log-detail',
+            ):
+                yield from detail(lg.selected, tags.get(lg.selected), accounts)
 
 
 def pending(paused_at: float) -> int:
@@ -168,14 +175,7 @@ def rows(s: Sonare, lines: list[LogLine], tags: dict[LogLine, Tag], accounts: di
         )
 
 
-def detail(line: LogLine | None, tag: Tag | None, accounts: dict[str, str]):
-    if line is None:
-        yield Empty(
-            icon='scroll-text', title=t('Choose a line'),
-            description=t('The full SIP message and the likely cause of errors appear here.'),
-            css={'height': '100%'}, cls='log-empty',
-        )  # fmt: skip
-        return
+def detail(line: LogLine, tag: Tag | None, accounts: dict[str, str]):
     sip = tag.sip if tag else None
     with Row(gap=2, align='center'):
         yield Badge(line.source.upper(), tone='outline', dot=tone_of(line))

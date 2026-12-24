@@ -1,5 +1,12 @@
 # Work log
 
+## 2026-12-23 · 0.0.37: one look for the empty screens, Ardor 0.0.55
+
+- Did: the empty detail of Contacts, Messages and Logs, and the empty Variables, left their cards. `.ui-page > .ui-empty`
+  makes the empty Accounts and Scripts fill the page.
+- Did: Ardor 0.0.55. Text held by `debounce=` now arrives before the click, and Enter answers a `prompt()`.
+- Checked: pictures of each empty screen, wide and at 390 px. 733 tests, lint, types and security.
+
 ## 2026-12-23 · 0.0.36: encrypted passwords, Ardor's tray on Windows
 
 - Did: `settings/secrets.py` encrypts the passwords of the exported `.zip` with `cryptography` (scrypt and Fernet). The

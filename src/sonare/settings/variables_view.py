@@ -47,30 +47,31 @@ def variables(s: Sonare):
     p = s.prefs
     yield from environment_card(p)
     used = usage_of(s)
-    with Card(title=t('Variables')):
-        with Row(gap=2, align='center', justify='between', wrap=True):
-            yield Tabs(value=SettingsState.var_filter, tabs=VAR_FILTERS, key='var-filter')
-            yield Input(
-                p.var_search,
-                placeholder=t('Search'),
-                type='search',
-                key='var-search',
-                width='220px',
-            )
-        shown = [v for v in p.variables if _shown(p, v)]
-        if not p.variables:
-            yield Empty(
-                icon='variable',
-                title=t('No variables'),
-                description=t(
-                    'A variable keeps a value you use in many places: write ${server} in a '
-                    'number, header, webhook or script step. Use New variable to create one.'
-                ),
-            )
-        elif not shown:
-            yield Text(t('Nothing found'), size='sm', muted=True)
-        else:
-            yield from table(p, shown, used)
+    if not p.variables:
+        yield Empty(
+            icon='variable',
+            title=t('No variables'),
+            description=t(
+                'A variable keeps a value you use in many places: write ${server} in a '
+                'number, header, webhook or script step. Use New variable to create one.'
+            ),
+        )
+    else:
+        with Card(title=t('Variables')):
+            with Row(gap=2, align='center', justify='between', wrap=True):
+                yield Tabs(value=SettingsState.var_filter, tabs=VAR_FILTERS, key='var-filter')
+                yield Input(
+                    p.var_search,
+                    placeholder=t('Search'),
+                    type='search',
+                    key='var-search',
+                    width='220px',
+                )
+            shown = [v for v in p.variables if _shown(p, v)]
+            if not shown:
+                yield Text(t('Nothing found'), size='sm', muted=True)
+            else:
+                yield from table(p, shown, used)
     with Card(title=t('System'), description=t('Ready to use; no need to create them.')):
         yield DescriptionList({f'${{{name}}}': text for name, text in vars_mod.SYSTEM.items()})
 

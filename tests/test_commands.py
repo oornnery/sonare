@@ -9,6 +9,8 @@ from sonare import __version__
 from sonare.accounts.handlers import AccountView
 from sonare.automation.state import AutomationState
 from sonare.paths import data_dir
+from sonare.settings import variables
+from sonare.settings.state import SettingsState
 from sonare.state import Sonare
 from sonare.telephony.models import (
     DIRECT,
@@ -177,6 +179,10 @@ def test_every_search_key_exists_on_its_page(desk, page) -> None:
     if page == 'automation':  # the search only appears with scripts in the list
         run(desk, AutomationState.create_from, 'blank')
         run(desk, AutomationState.back)
+    if page == 'settings':  # and here with variables in the list
+        env = variables.DEFAULT_ENV
+        variables.save(desk.store, variables.Variable('ramal', 'text', ((env, '1001'),)))
+        run(desk, SettingsState.reload)
 
     assert desk.ui.find(keys.SEARCH[page]) is not None
 

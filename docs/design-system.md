@@ -12,7 +12,8 @@ Sonare uses the Ardor components and tokens (shadcn style). Its own CSS lives in
   red for 4xx to 6xx or failure.
 - **Selection is a neutral fill**: the chosen row gets `var(--muted)`. Never a colored border or side stripe.
 - **Monospace for what gets copied**: URI, Call-ID, SIP code, raw message.
-- **Empty states explain themselves**: every empty list says what will appear there and how.
+- **Empty states explain themselves**: every empty list says what will appear there and how. The message (`Empty`) sits on
+  the page background: never add a card just to hold it. The list of a two-column page keeps its card.
 
 ## Spacing
 

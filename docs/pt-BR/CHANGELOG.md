@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.37
+
+- Contatos, Mensagens, Logs, Contas, Scripts e Ajustes > Variáveis: sem nada para mostrar, a mensagem fica no fundo da
+  página, sem o cartão cinza, como no Histórico. Em Contas e Scripts ela ocupa a página inteira.
+- Enter responde os diálogos que pedem um texto, como Nova conversa. Antes ele cancelava.
+- Ardor 0.0.55.
+
 ## 0.0.36
 
 - Exportar a configuração: **Levar as senhas junto** põe as senhas no `.zip`, cifradas com uma frase secreta. A

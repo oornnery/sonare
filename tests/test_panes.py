@@ -27,6 +27,12 @@ def test_narrow_pages_stack_through_the_ardor_resizable(desk, route) -> None:
     assert desk.ui.find(f'panes-{route}').props['stack_below'] == '53rem'
 
 
+@pytest.mark.parametrize('route', ['contacts', 'history', 'messages', 'logs'])
+def test_with_nothing_chosen_the_detail_is_the_message_without_a_card(desk, route) -> None:
+    desk.ui.navigate(route)
+    assert desk.ui.find(f'panes-{route}').children[-1].kind == 'empty'
+
+
 def test_toasts_come_up_at_the_bottom_center(desk) -> None:
     assert desk.ui.session.app.toast_position == 'bottom-center'
 
