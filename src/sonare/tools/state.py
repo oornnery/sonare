@@ -198,10 +198,14 @@ class ToolsState(State):
     def nat_done(self, report: net.NatReport) -> None:
         self.nat, self.net_busy = report, False
 
-    # ------------------------------------------------------------ calculators
+    def pick(self, name: str) -> None:
+        """An entry of the side menu: a calculator or any other tool."""
+        if name in CALC_FIELDS:
+            self.tab, self.calc = 'calc', name
+        else:
+            self.tab = name
 
-    def pick_calc(self, name: str) -> None:
-        self.calc = name
+    # ------------------------------------------------------------ calculators
 
     def run_calc(self) -> None:
         others = tuple(ran for ran in self.calc_ran if ran[0] != self.calc)

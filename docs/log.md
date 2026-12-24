@@ -1,5 +1,24 @@
 # Work log
 
+## 2026-12-23 · 0.0.37: one side menu for the tools, a faster History
+
+- Did: Tools uses the side menu of Settings (`nav_button` in `desk/panes.py`) for every tool. The calculators are a
+  group of the same menu, so there is no second level.
+- Did: History draws 60 calls and adds 60 when the scroll reaches the end (`Scroll(on_scroll=)`). It drew all of them,
+  up to 500, and opening it kept the window busy for 502 ms with 181 calls. Now 310 ms (medians of 5, Linux, a busy
+  machine). Once another page is open, the timer (`pump`) puts the list back to 60.
+- Checked: the scrolling that stutters on the development machine. A page with only plain text scrolls at 31 frames
+  per second there, like Home and History, with the GPU at 99% from other programs.
+- Checked: the 0.0.36 `.zip` on a clean Windows 11 starts with the default accent.
+- Checked: pictures of Tools at 1280, 900 and 390 px. 737 tests, lint, types and security.
+
+## 2026-12-23 · 0.0.37: one look for the empty screens, Ardor 0.0.55
+
+- Did: the empty detail of Contacts, Messages and Logs, and the empty Variables, left their cards. `.ui-page > .ui-empty`
+  makes the empty Accounts and Scripts fill the page.
+- Did: Ardor 0.0.55. Text held by `debounce=` now arrives before the click, and Enter answers a `prompt()`.
+- Checked: pictures of each empty screen, wide and at 390 px. 733 tests, lint, types and security.
+
 ## 2026-12-23 · 0.0.36: encrypted passwords, Ardor's tray on Windows
 
 - Did: `settings/secrets.py` encrypts the passwords of the exported `.zip` with `cryptography` (scrypt and Fernet). The
@@ -13,6 +32,9 @@
 - Checked: Windows 11 VM, the 0.0.35 `.zip` with this code copied in: close to tray, Open Sonare and Quit from the tray
   menu, a profile switch, and encrypting and decrypting.
 - Checked: 729 tests, lint, types and security.
+- Checked: the published 0.0.36. The hashes match on GitHub and PyPI. On Windows 11 the `.msi` installs, passes close to
+  tray, Open Sonare and Quit from the tray menu, and uninstalls. The AppImage and `uvx sonare` open on Linux, the
+  `PKGBUILD` builds, and the winget manifests pass `winget validate`.
 
 ## 2026-12-23 · 0.0.36: Ardor 0.0.53
 

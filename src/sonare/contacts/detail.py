@@ -84,14 +84,7 @@ def detail(s: Sonare):
     contact = c.contact(c.selected)
     if c.stranger:
         yield from stranger(s)
-    elif contact is None:
-        yield Empty(
-            icon='user',
-            title=t('Choose a contact'),
-            description=t('Numbers, messages and calls with them appear here.'),
-            css={'height': '100%'},
-        )
-    else:
+    elif contact:
         yield head(contact)
         with Tabs(
             value=c.tab,

@@ -134,8 +134,15 @@ def contacts(s: Sonare):
     with panes(s, 'contacts', shown):
         with Card(pad=0, css=_CARD), Column(gap=0, css=_COLUMN):
             yield from contact_list(s)
-        with Card(pad=4, css={'min-height': '0', 'overflow': 'auto'}, key='contact-detail'):
-            yield from detail(s)
+        if c.stranger or c.contact(c.selected):
+            with Card(pad=4, css={'min-height': '0', 'overflow': 'auto'}, key='contact-detail'):
+                yield from detail(s)
+        else:
+            yield Empty(
+                icon='user',
+                title=t('Choose a contact'),
+                description=t('Numbers, messages and calls with them appear here.'),
+            )
     yield contact_sheet(s)
 
 

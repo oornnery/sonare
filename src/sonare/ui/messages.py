@@ -90,16 +90,15 @@ def messages(s: Sonare):
             Column(gap=0, css={'height': '100%', 'min-height': '0'}),
         ):
             yield from talk_list(s, talks)
-        with Card(pad=4, key='talk', css={'min-height': '0', 'overflow': 'auto'}):
-            if open_now:
+        if open_now:
+            with Card(pad=4, key='talk', css={'min-height': '0', 'overflow': 'auto'}):
                 yield from conversation(s, m.current)
-            else:
-                yield Empty(
-                    icon='message-square',
-                    title=t('Pick a conversation'),
-                    description=t('Messages with an extension or contact appear here.'),
-                    css={'height': '100%'},
-                )
+        else:
+            yield Empty(
+                icon='message-square',
+                title=t('Pick a conversation'),
+                description=t('Messages with an extension or contact appear here.'),
+            )
 
 
 # ---------------------------------------------------------------- list

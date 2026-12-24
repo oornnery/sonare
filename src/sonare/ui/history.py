@@ -197,12 +197,18 @@ def rows(s: Sonare, current: Shown | None):
     )
     live = [live_row(s, call, current is not None and current.call is call) for call in s.calls]
     chosen = current.record.id if current is not None and current.record is not None else None
-    ended = [record_row(r, r.id == chosen) for r in records]
+    # counted from the open call: an old one is drawn too, and the end of the list still adds more
+    last = next((n for n, r in enumerate(records, 1) if r.id == chosen), 0)
+    drawn = records[: last + s.desk.history_rows]
+    ended = [record_row(r, r.id == chosen) for r in drawn]
     if not live and not ended:
         text = t('No calls yet.') if not s.history else t('Nothing matches this filter.')
         yield Element('div', Text(text, size='sm', muted=True), classes='pane-head')
         return
-    yield Scroll(Element('div', *live, *ended, classes='list pane-body'))
+    yield Scroll(
+        Element('div', *live, *ended, classes='list pane-body'),
+        on_scroll=DeskState.history_scrolled,
+    )
 
 
 def dotted(*parts: str) -> str:

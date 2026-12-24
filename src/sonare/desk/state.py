@@ -19,11 +19,16 @@ from sonare.runtime import rt
 from sonare.telephony.models import UpdateChecked, UpdateFound
 
 if TYPE_CHECKING:
+    from ardor import ScrollEvent
+
     from sonare.telephony.models import Event
 
 
 def tray_running() -> bool:
     return (tray := rt().tray) is not None and tray.running
+
+
+HISTORY_ROWS = 60  # each row costs time when the page opens
 
 
 class DeskState(State):
@@ -58,6 +63,7 @@ class DeskState(State):
     history_clear: bool = False  # the clear-history dialog
     history_older: str = '30'  # clear what is older than this many days; '0' is everything
     history_search: Field = Field()
+    history_rows: int = HISTORY_ROWS  # how many calls the list draws; more come as it scrolls
     accounts_tab: str = 'accounts'  # accounts, keepalive
     account_search: Field = Field()
     contact_search: Field = Field()
@@ -156,6 +162,12 @@ class DeskState(State):
     def reset_filters(self) -> None:
         self.history_account = self.history_way = self.history_range = 'all'
         self.history_dates = ('', '')
+
+    def history_scrolled(self, event: ScrollEvent) -> None:
+        if event.at_top:
+            self.history_rows = HISTORY_ROWS
+        elif event.at_bottom:
+            self.history_rows += HISTORY_ROWS
 
     def toggle_keypad(self) -> None:
         self.keypad = not self.keypad

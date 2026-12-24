@@ -21,6 +21,7 @@ from sonare.tools import calc, codes, formulas, metrics, net
 from sonare.tools.sdp import parse_sdp, problems
 from sonare.tools.sip import parse_message, parse_uri
 from sonare.tools.sipcalc import CALCULATORS
+from sonare.tools.views import SECTIONS
 
 RUNNING = EngineStarted(('PCMA/8000/1', 'PCMU/8000/1'), '0.1.25')
 NOW = time.time()
@@ -412,7 +413,17 @@ def test_period_keeps_only_calls_since_its_start() -> None:
 
 def open_tab(desk, tab: str) -> None:
     desk.ui.navigate('tools')
-    desk.ui.change('tools-tabs', tab)
+    desk.ui.click(f'tool-{tab}')
+
+
+def test_one_side_menu_opens_every_tool(desk) -> None:
+    desk.ui.navigate('tools')
+    for name in (*SECTIONS, *CALCULATORS):
+        desk.ui.click(f'tool-{name}')
+        assert desk.ui.find(f'tool-{name}-pane')
+        entries = [n for n in _nodes(desk, 'button') if str(n.key).startswith('tool-')]
+        chosen = [n.key for n in entries if n.props['variant'] == 'secondary']
+        assert chosen == [f'tool-{name}']
 
 
 def test_options_goes_to_the_engine_and_the_answer_shows_up(desk) -> None:
@@ -586,8 +597,7 @@ def test_erlang_b_matches_the_published_table() -> None:
 def calculate(desk, name: str) -> dict[str, str]:
     """Opens one calculator, presses Calculate and gives the numbers it shows."""
     desk.ui.navigate('tools')
-    desk.ui.change('tools-tabs', 'calc')
-    desk.ui.click(f'calc-pick-{name}')
+    desk.ui.click(f'tool-{name}')
     assert not _nodes(desk, 'stat')  # nothing before the button
     desk.ui.click('calc-run')
     return {n.props['label']: n.props['value'] for n in _nodes(desk, 'stat')}
@@ -712,9 +722,8 @@ def test_timers_subnet_and_digest_answer_on_calculate(desk) -> None:
 
 def test_enter_calculates_in_every_text_field(desk) -> None:
     desk.ui.navigate('tools')
-    desk.ui.change('tools-tabs', 'calc')
     for name in CALCULATORS:
-        desk.ui.click(f'calc-pick-{name}')
+        desk.ui.click(f'tool-{name}')
         fields = _nodes(desk, 'input')
         assert fields
         assert all('submit' in field.events for field in fields), name
@@ -722,7 +731,7 @@ def test_enter_calculates_in_every_text_field(desk) -> None:
 
 def test_the_trace_tab_draws_a_pasted_trace(desk) -> None:
     desk.ui.navigate('tools')
-    desk.ui.change('tools-tabs', 'trace')
+    desk.ui.click('tool-trace')
     desk.ui.type(
         'trace-input',
         '2026/12/22 10:00:00.1 10.0.0.2:5070 -> 93.184.216.34:5060\n'
@@ -736,6 +745,6 @@ def test_the_trace_tab_draws_a_pasted_trace(desk) -> None:
     with pytest.raises(LookupError):
         desk.ui.find('ladder')
 
-    desk.ui.change('tools-tabs', 'net')
+    desk.ui.click('tool-net')
     assert desk.ui.find('tls-check')
     assert desk.ui.find('nat-check')

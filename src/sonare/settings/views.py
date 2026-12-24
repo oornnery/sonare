@@ -26,7 +26,7 @@ from ardor import (
 )
 
 from sonare import autostart, i18n
-from sonare.desk.panes import page_top
+from sonare.desk.panes import nav_button, page_top
 from sonare.desk.state import DeskState, tray_running
 from sonare.i18n import t
 from sonare.settings.config_view import config, config_actions
@@ -140,15 +140,13 @@ def page(s: Sonare):
 
 def nav(p: SettingsState):
     for key, (title, icon, _) in SECTIONS.items():
-        yield Button(
+        yield nav_button(
             title,
-            icon=icon,
-            variant='secondary' if p.section == key else 'ghost',
+            icon,
+            chosen=p.section == key,
             on_click=SettingsState.go,
             value=key,
             key=f'section-{key}',
-            justify='start',
-            width='100%',
         )
     with Element('div', classes='st-nav-foot'):
         yield Separator()

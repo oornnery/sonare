@@ -107,39 +107,38 @@ def page(s: Sonare):
     if s.form.open:
         yield from editor.page(s)
         return
-    with Column(gap=4):
-        yield from page_top(t('Accounts'), *header_actions(s), description=DESCRIPTION)
-        if not s.accounts:
-            yield Empty(
-                Button(t('Add account'), icon='plus', on_click=Sonare.new_account),
-                icon='users',
-                title=t('No account'),
-                description=t(
-                    'Add the PBX extension (Register), an IP trunk or a Local '
-                    'account for tests. Without an account, Sonare calls an IP '
-                    'or a URI directly.'
-                ),
-            )
-            return
-        yield filters(s)
-        shown = visible(s)
-        if not shown:
-            yield Empty(
-                Button(
-                    t('Clear filter'),
-                    variant='outline',
-                    on_click=Sonare.clear_account_filter,
-                ),
-                icon='search-x',
-                title=t('No account matches this filter'),
-                description=t('Change the search, tab or type.'),
-            )
-            return
-        yield from bulk.toolbar(s, shown)
-        yield from bulk.dialog(s)
-        with Column(gap=2):
-            for view in shown:
-                yield row(s, view)
+    yield from page_top(t('Accounts'), *header_actions(s), description=DESCRIPTION)
+    if not s.accounts:
+        yield Empty(
+            Button(t('Add account'), icon='plus', on_click=Sonare.new_account),
+            icon='users',
+            title=t('No account'),
+            description=t(
+                'Add the PBX extension (Register), an IP trunk or a Local '
+                'account for tests. Without an account, Sonare calls an IP '
+                'or a URI directly.'
+            ),
+        )
+        return
+    yield filters(s)
+    shown = visible(s)
+    if not shown:
+        yield Empty(
+            Button(
+                t('Clear filter'),
+                variant='outline',
+                on_click=Sonare.clear_account_filter,
+            ),
+            icon='search-x',
+            title=t('No account matches this filter'),
+            description=t('Change the search, tab or type.'),
+        )
+        return
+    yield from bulk.toolbar(s, shown)
+    yield from bulk.dialog(s)
+    with Column(gap=2):
+        for view in shown:
+            yield row(s, view)
 
 
 def header_actions(s: Sonare):

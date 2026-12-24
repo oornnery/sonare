@@ -1,4 +1,4 @@
-/* Settings. */
+/* Settings, and the side menu it shares with Tools. */
 .st-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .st-nav {
   display: flex; flex-direction: column; gap: 0.25rem;
@@ -7,6 +7,9 @@
 /* Export, Import and config.toml sit at the foot of the nav, under a thin separator. */
 .st-nav-foot { display: flex; flex-direction: column; gap: 0.25rem; margin-top: auto; }
 .st-nav-foot > .ui-separator { margin: 0.5rem 0; }
+
+/* A group inside the menu, as Calculators in Tools. */
+.st-nav-title { padding: 0.75rem 0.75rem 0.25rem; }
 
 /* Hover underlines the label; pressed darkens the fill; no border and no colour change. */
 .st-nav .ui-button { cursor: pointer; text-underline-offset: 4px; }
@@ -42,6 +45,7 @@
   .st-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .st-nav { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0.25rem; position: static; min-height: 0; }
   .st-nav > *, .st-nav-foot > * { flex: none; width: auto !important; }
+  .st-nav-title { padding: 0 0.5rem; }
   .st-nav-foot { display: contents; }
   .st-nav-foot > .ui-separator { width: 1px !important; height: 1.5rem; margin: 0 0.25rem; }
   .st-var { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 6.5rem; }

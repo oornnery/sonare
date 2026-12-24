@@ -13,7 +13,8 @@ O Sonare usa os componentes e os tokens do Ardor (estilo shadcn). O que é próp
 - **Seleção é um fundo neutro**: a linha escolhida ganha `var(--muted)`. Nunca borda ou faixa lateral
   colorida.
 - **Monoespaçada para o que se copia**: URI, Call-ID, código SIP, mensagem bruta.
-- **Vazio explicado**: toda lista vazia diz o que vai aparecer ali e como.
+- **Vazio explicado**: toda lista vazia diz o que vai aparecer ali e como. A mensagem (`Empty`) fica no
+  fundo da página: nunca crie um cartão só para ela. A lista de uma página de duas colunas mantém o cartão.
 
 ## Espaçamento
 

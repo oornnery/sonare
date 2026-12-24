@@ -63,7 +63,7 @@
 }
 .metric b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* The floating phone does not cover the page end or the notices. */
-.ui-inset > .ui-page > :last-child:not(.split, .panes, .ui-modal) { margin-bottom: 3.5rem; }
+.ui-inset > .ui-page > :last-child:not(.split, .panes, .ui-empty, .ui-modal) { margin-bottom: 3.5rem; }
 
 /* Keep alive: one bar per OPTIONS, the height is the latency. */
 .bars { display: flex; align-items: flex-end; gap: 2px; height: 1.5rem; padding: 0 0.75rem 0.5rem; }
@@ -84,6 +84,9 @@
 .ui-collapsible-summary { cursor: pointer; }
 /* Advanced is one card: the groups inside are told apart by title and space. */
 .acc-advanced .ui-card { border: 0; background: none; box-shadow: none; padding: 0.5rem 0 0.75rem; }
+
+/* A page with nothing in it: the message takes the space the content would. */
+.ui-page > .ui-empty { flex: 1 1 auto; }
 
 /* The top of a page: one size above the headings inside it. */
 .page-top .ui-page-header-title { font-size: 1.5rem; }

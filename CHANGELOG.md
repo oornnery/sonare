@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.37
+
+- Contacts, Messages, Logs, Accounts, Scripts and Settings > Variables: with nothing to show, the message sits on the
+  page background, without the gray card, as in History. In Accounts and Scripts it takes the whole page.
+- Tools: every tool is in one menu at the left, with the calculators as a group of it. The tabs on top are gone.
+- History opens faster: the list draws 60 calls and adds more as it scrolls.
+- Enter answers the dialogs that ask for a text, such as New conversation. It used to cancel them.
+- Ardor 0.0.55.
+
 ## 0.0.36
 
 - Export the configuration: **Take the passwords along** puts the passwords in the `.zip`, encrypted with a passphrase.

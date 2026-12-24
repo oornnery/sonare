@@ -12,6 +12,7 @@ from ardor import (
     Card,
     Column,
     DescriptionList,
+    Element,
     Empty,
     Grid,
     Input,
@@ -19,11 +20,10 @@ from ardor import (
     Select,
     Spacer,
     Spinner,
-    Tabs,
     Text,
 )
 
-from sonare.desk.panes import page_top
+from sonare.desk.panes import nav_button, page_top
 from sonare.fmt import measured
 from sonare.i18n import t
 from sonare.state import DIRECT_LABEL
@@ -31,32 +31,25 @@ from sonare.telephony import dialplan
 from sonare.telephony.models import DIRECT
 from sonare.tools import codes
 from sonare.tools.inspectors import message_tab, sdp_tab, uri_tab
-from sonare.tools.sipcalc import calculators_tab
+from sonare.tools.sipcalc import CALCULATORS
 from sonare.tools.state import ToolsState
 from sonare.tools.tracing import trace_tab
 from sonare.ui.manage import ENGINE, STATUS
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Mapping
+    from typing import Any
+
     from ardor.components.content import Tone
 
     from sonare.state import Sonare
     from sonare.tools.net import NatReport, Report, TlsReport
     from sonare.tools.state import Probe
 
+    type Entry = tuple[str, str, Callable[[Sonare], Any]]
+
 __all__ = ['tools']
 
-TABS = [
-    ('options', 'OPTIONS'),
-    ('uri', 'URI'),
-    ('sdp', 'SDP'),
-    ('message', t('Message')),
-    ('codes', t('Codes')),
-    ('dialplan', t('Dialing')),
-    ('net', t('Network')),
-    ('trace', t('Trace')),
-    ('calc', t('Calculators')),
-    ('engine', t('Engine')),
-]
 FIRST_FAILURE = 300
 AUTH_CODES = (401, 407)
 OPTIONS_NOTE = t(
@@ -70,8 +63,26 @@ def tools(s: Sonare):
         t('Tools'),
         description=t('SIP tests without placing a call: OPTIONS, URI, SDP and network.'),
     )
-    with Tabs(value=ToolsState.tab, tabs=TABS, key='tools-tabs'), Column(gap=3):
-        yield from SECTIONS[s.tools.tab](s)
+    chosen = s.tools.calc if s.tools.tab == 'calc' else s.tools.tab
+    with Element('div', classes='st-layout'):
+        with Element('nav', classes='st-nav', style={'min-height': '0'}):
+            yield from entries(SECTIONS, chosen)
+            yield Text(t('Calculators'), size='xs', muted=True, cls='st-nav-title')
+            yield from entries(CALCULATORS, chosen)
+        with Column(gap=3, key=f'tool-{chosen}-pane', css={'min-width': '0'}):
+            yield from {**SECTIONS, **CALCULATORS}[chosen][2](s)
+
+
+def entries(group: Mapping[str, Entry], chosen: str):
+    for name, (label, icon, _) in group.items():
+        yield nav_button(
+            label,
+            icon,
+            chosen=name == chosen,
+            on_click=ToolsState.pick,
+            value=name,
+            key=f'tool-{name}',
+        )
 
 
 # ---------------------------------------------------------------- OPTIONS
@@ -332,15 +343,15 @@ def engine_tab(s: Sonare):
             )
 
 
-SECTIONS = {
-    'options': options_tab,
-    'uri': uri_tab,
-    'sdp': sdp_tab,
-    'message': message_tab,
-    'codes': codes_tab,
-    'dialplan': dialplan_tab,
-    'net': net_tab,
-    'trace': trace_tab,
-    'calc': calculators_tab,
-    'engine': engine_tab,
+# name -> (label, icon, view)
+SECTIONS: dict[str, Entry] = {
+    'options': ('OPTIONS', 'radar', options_tab),
+    'uri': ('URI', 'link', uri_tab),
+    'sdp': ('SDP', 'file-text', sdp_tab),
+    'message': (t('Message'), 'mail', message_tab),
+    'codes': (t('Codes'), 'hash', codes_tab),
+    'dialplan': (t('Dialing'), 'phone', dialplan_tab),
+    'net': (t('Network'), 'globe', net_tab),
+    'trace': (t('Trace'), 'waypoints', trace_tab),
+    'engine': (t('Engine'), 'cpu', engine_tab),
 }
