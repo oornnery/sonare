@@ -13,6 +13,9 @@
 - Checked: Windows 11 VM, the 0.0.35 `.zip` with this code copied in: close to tray, Open Sonare and Quit from the tray
   menu, a profile switch, and encrypting and decrypting.
 - Checked: 729 tests, lint, types and security.
+- Checked: the published 0.0.36. The hashes match on GitHub and PyPI. On Windows 11 the `.msi` installs, passes close to
+  tray, Open Sonare and Quit from the tray menu, and uninstalls. The AppImage and `uvx sonare` open on Linux, the
+  `PKGBUILD` builds, and the winget manifests pass `winget validate`.
 
 ## 2026-12-23 · 0.0.36: Ardor 0.0.53
 
