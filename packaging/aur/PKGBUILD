@@ -1,7 +1,7 @@
 # Maintainer: oornnery <https://github.com/oornnery>
 # Installs the AppImage of the GitHub release; nothing is built here.
 pkgname=sonare-bin
-pkgver=0.0.36
+pkgver=0.0.37
 pkgrel=1
 pkgdesc='Desktop SIP softphone with call diagnostics'
 arch=('x86_64')
@@ -19,7 +19,7 @@ source=(
 )
 noextract=("Sonare-${pkgver}-x86_64.AppImage")
 sha256sums=(
-  '23fcf625f95d93421692bb6ee4e457bf7e092c64fa0eb655626b7480e83c0db9'
+  '5b8cc893f92aa1dcfe558f4b05188bb582d85d04c4133ff65bcd24a7d0605460'
   'SKIP'
   'SKIP'
 )

@@ -11,6 +11,8 @@
   per second there, like Home and History, with the GPU at 99% from other programs.
 - Checked: the 0.0.36 `.zip` on a clean Windows 11 starts with the default accent.
 - Checked: pictures of Tools at 1280, 900 and 390 px. 737 tests, lint, types and security.
+- Checked: the published 0.0.37. The hashes match on GitHub and PyPI. The AppImage and `uvx sonare` open on Linux, the
+  `PKGBUILD` builds, and the winget manifests pass their schemas.
 
 ## 2026-12-23 · 0.0.37: one look for the empty screens, Ardor 0.0.55
 
