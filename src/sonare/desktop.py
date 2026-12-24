@@ -1,7 +1,8 @@
 """System tray and notifications.
 
-On Linux both are Ardor's (`ArdorTray`, `ArdorNotifier`); elsewhere `Tray` and `Notifier`, as Ardor
-has no tray on macOS and no notification buttons on Windows. Each talks to the app only through the
+Ardor's where it has them: the tray (`ArdorTray`) on Linux and Windows, the notifications
+(`ArdorNotifier`) on Linux. It has no tray on macOS and no notification buttons on Windows: there
+`Tray` and `Notifier`. Each talks to the app only through the
 engine event queue (`DesktopAction`), like everything else that comes from outside.
 Without a tray it turns off quietly; without a notification server Ardor shows a toast instead, and
 elsewhere the notifications turn off and note it in the log once.
@@ -43,7 +44,7 @@ class DesktopAction:
 
 
 class ArdorTray:
-    """Tray icon through Ardor (Linux): `icon` goes to `App(tray=)`, which redraws the menu."""
+    """Tray icon through Ardor (Linux and Windows): `icon` goes to `App(tray=)`."""
 
     def __init__(self, put: Callable[[Any], object]) -> None:
         # functions, not methods: Ardor calls a method with the app state as `self`
@@ -194,7 +195,7 @@ def _log_failure(future: Any) -> None:
 
 
 class Tray:
-    """Tray icon: Open, Do not disturb on all accounts and Quit."""
+    """Tray icon (macOS): Open, Do not disturb on all accounts and Quit."""
 
     def __init__(self, put: Callable[[Any], object], dnd_on: Callable[[], bool]) -> None:
         self._put = put

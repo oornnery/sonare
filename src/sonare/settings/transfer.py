@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ardor import confirm, open_file, open_path, save_file, toast
+from keyring.errors import KeyringError
 
 from sonare import i18n
 from sonare.accounts.handlers import AccountView, initial_status
@@ -17,6 +18,8 @@ from sonare.contacts import store as contacts_store
 from sonare.i18n import t
 from sonare.runtime import rt
 from sonare.settings import bundle, restore, suggest
+from sonare.settings import secrets as secrets_mod
+from sonare.settings import variables as vars_mod
 
 if TYPE_CHECKING:
     from ardor import CodeCompletion, CodePosition
@@ -33,6 +36,7 @@ TYPES = (t('Settings (*.zip)'),)
 class ConfigMixin:
     if TYPE_CHECKING:
         accounts: tuple[AccountView, ...]
+        passwords: tuple[str, ...]
         prefs: SettingsState
         contacts: ContactsState
         automation: AutomationState
@@ -41,18 +45,55 @@ class ConfigMixin:
         def _reopen(self, account: Account) -> None: ...
 
     def export_config(self) -> None:
+        """Asks about the passwords when there is one to take along."""
+        services = rt()
+        try:
+            secrets = bundle.count_secrets(services.store, services.vault)
+        except KeyringError:
+            toast(
+                t('The system vault did not answer'),
+                description=t('Unlock it and export again to take the passwords along.'),
+                tone='warning',
+            )
+            secrets = 0
+        if secrets:
+            self.prefs.close_pack()
+            self.prefs.pack = 'export'
+        else:
+            self._pick_target()
+
+    def confirm_export(self) -> None:
+        p = self.prefs
+        if p.pack_secrets and len(p.pack_pass.value) < secrets_mod.MIN_PASSPHRASE:
+            p.pack_error = t(
+                'Use a passphrase of at least {n} characters', n=secrets_mod.MIN_PASSPHRASE
+            )
+        elif p.pack_secrets and p.pack_pass.value != p.pack_again.value:
+            p.pack_error = t('The two passphrases differ')
+        else:
+            p.pack_error = ''
+            self._pick_target()
+
+    def _pick_target(self) -> None:
         name = f'sonare-config-{time.strftime("%Y-%m-%d")}.zip'
         save_file(ConfigMixin.write_config, name=name, types=TYPES)
 
     def write_config(self, path: str | tuple[str, ...]) -> None:
         target = Path(path[0] if isinstance(path, tuple) else path)
-        services = rt()
+        services, p = rt(), self.prefs
+        passphrase = p.pack_pass.value if p.pack_secrets else None
         try:
-            done = bundle.write(services.store, services.vault, target)
+            done = bundle.write(services.store, services.vault, target, passphrase)
         except (OSError, ValueError) as exc:
             toast(t('Could not export'), description=str(exc), tone='destructive')
             return
-        left = t(" · {n} password(s) and secret(s) stayed in this machine's vault", n=done.secrets)
+        p.close_pack()
+        if bool(passphrase):
+            left = t(' · {n} encrypted password(s) and secret(s)', n=done.secrets)
+        else:
+            left = t(
+                " · {n} password(s) and secret(s) stayed in this machine's vault", n=done.secrets
+            )
         toast(
             t('Settings exported'),
             description=t(
@@ -128,6 +169,11 @@ class ConfigMixin:
         except (OSError, ValueError, sqlite3.Error) as exc:
             toast(t('Import refused'), description=str(exc), tone='destructive')
             return
+        if found.locked:
+            p = self.prefs
+            p.close_pack()
+            p.pack, p.pack_path, p.pack_text = 'import', str(source), restore.summary(merged, found)
+            return
         own = source == bundle.config_path()
         confirm(
             restore.summary(merged, found),
@@ -138,15 +184,34 @@ class ConfigMixin:
             no=t('Cancel'),
         )
 
+    def apply_locked(self) -> None:
+        """Imports a file with passwords; without the passphrase, all but them."""
+        p, opened = self.prefs, None
+        if p.pack_pass.value:
+            try:
+                opened = bundle.read_locked(Path(p.pack_path), p.pack_pass.value)
+            except (OSError, ValueError) as exc:
+                p.pack_error = str(exc)
+                return
+        path = p.pack_path
+        p.close_pack()
+        self._apply(path, opened)
+
     def apply_config(self, path: str) -> None:
+        self._apply(path)
+
+    def _apply(
+        self, path: str, opened: tuple[bundle.Bundle, secrets_mod.Secrets] | None = None
+    ) -> None:
         services = rt()
         folder = Path(self.prefs.default_folder_path).parent / 'backups'
         try:  # the file is read again: it may have changed since the question
-            found = bundle.read(Path(path))
+            found, secrets = opened or (bundle.read(Path(path)), None)
             merged, saved = restore.commit(found, services.store, services.vault, folder)
         except (OSError, ValueError, sqlite3.Error) as exc:
             toast(t('Import refused'), description=str(exc), tone='destructive')
             return
+        self._fill_passwords(merged, secrets)
         self._refresh(merged)
         if Path(path) == bundle.config_path():
             self.prefs.config_draft = None
@@ -163,6 +228,28 @@ class ConfigMixin:
             ),
             tone='success',
         )
+
+    def _fill_passwords(self, merged: restore.Merge, secrets: secrets_mod.Secrets | None) -> None:
+        if secrets is None:
+            return
+        store, vault = rt().store, rt().vault
+        accounts = store.accounts()
+        try:
+            filled = secrets_mod.restore(secrets, vault, accounts, vars_mod.load(store))
+        except KeyringError:
+            toast(
+                t('The system vault did not answer'),
+                description=t('Unlock it and import again to bring the passwords.'),
+                tone='warning',
+            )
+            return
+        self.passwords = (*self.passwords, *(a.id for a in accounts if a.id in filled))
+        changed = {a.id for a in merged.accounts}
+        for account in accounts:
+            if account.id in filled and account.id not in changed:
+                self._reopen(account)  # was waiting for its password
+        if not all(filled.values()):
+            toast(t('No system vault: the password is valid only in this session'), tone='warning')
 
     def _refresh(self, merged: restore.Merge) -> None:
         """The screen and the engine now see what just went into the database."""

@@ -9,7 +9,7 @@ Desktop SIP softphone with call diagnostics, written in Python. Em português:
 
 Download from the [latest release](https://github.com/oornnery/sonare/releases/latest): the `.msi`
 or the portable `.zip` for Windows, the `.AppImage` for Linux. They are not signed, so Windows
-warns before running them.
+warns before running them ([code signing policy](https://github.com/oornnery/sonare/blob/master/docs/security.md#code-signing-policy)).
 
 Or from PyPI, with [uv](https://docs.astral.sh/uv/):
 
@@ -88,8 +88,8 @@ What is done and what is missing: [docs/feature-matrix.md](https://github.com/oo
 
 ## Privacy
 
-Passwords stay in the system vault and never reach the database, the logs or an export. No
-telemetry. The new-version check is off by default. Details: [docs/security.md](https://github.com/oornnery/sonare/blob/master/docs/security.md).
+Passwords stay in the system vault and never reach the database or the logs. An export has them only
+if you ask, encrypted with a passphrase. No telemetry. The new-version check is off by default. Details: [docs/security.md](https://github.com/oornnery/sonare/blob/master/docs/security.md).
 
 ## Docs
 

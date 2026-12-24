@@ -6,7 +6,7 @@ from __future__ import annotations
 import logging
 
 import keyring
-from keyring.errors import KeyringError
+from keyring.errors import KeyringError, NoKeyringError
 
 log = logging.getLogger(__name__)
 SERVICE = 'sonare'
@@ -28,6 +28,18 @@ class Vault:
         except KeyringError:
             log.warning('system keyring unavailable; the password must be typed again')
             return None
+
+    def lacks(self, key: str) -> bool:
+        """Whether nothing is stored under `key`. Raises `KeyringError` when the vault does not
+        answer (locked), which `get` cannot tell from an empty one."""
+        if key in self._session:
+            return False
+        if not self.persistent:
+            return True
+        try:
+            return keyring.get_password(SERVICE, self._prefix + key) is None
+        except NoKeyringError:
+            return True
 
     def set(self, account_id: str, password: str, *, remember: bool) -> bool:
         """Stores the password; False when it stayed only in the session (no vault or no

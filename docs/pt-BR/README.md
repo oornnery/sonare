@@ -9,7 +9,7 @@ Softphone SIP para desktop com diagnóstico de chamadas, em Python. In English:
 
 Baixe da [última release](https://github.com/oornnery/sonare/releases/latest): o `.msi` ou o `.zip`
 portátil para Windows, o `.AppImage` para Linux. Não são assinados, então o Windows avisa antes de
-abrir.
+abrir ([política de assinatura](security.md#política-de-assinatura-de-código)).
 
 Ou pelo PyPI, com o [uv](https://docs.astral.sh/uv/):
 
@@ -88,8 +88,8 @@ O que está pronto e o que falta: [feature-matrix.md](feature-matrix.md).
 
 ## Privacidade
 
-As senhas ficam no cofre do sistema e nunca vão para o banco, os logs ou uma exportação. Sem
-telemetria. A procura por versão nova vem desligada. Detalhes: [security.md](security.md).
+As senhas ficam no cofre do sistema e nunca vão para o banco nem para os logs. Uma exportação só as
+leva se você pedir, cifradas com uma frase secreta. Sem telemetria. A procura por versão nova vem desligada. Detalhes: [security.md](security.md).
 
 ## Documentação
 

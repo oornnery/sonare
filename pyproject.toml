@@ -7,11 +7,12 @@ requires-python = ">=3.14"
 license = "GPL-2.0-or-later"
 license-files = ["LICENSE"]
 dependencies = [
+    "cryptography>=46",
     "desktop-notifier>=6.3.0 ; sys_platform != 'linux'",
     "keyring>=25",
     "pyardor>=0.0.53,<0.0.54",
     "pynput>=1.8.2",
-    "pystray>=0.19.5 ; sys_platform != 'linux'",
+    "pystray>=0.19.5 ; sys_platform == 'darwin'",
     "simple-phone>=0.1.37",
 ]
 
@@ -40,7 +41,7 @@ dev = [
     "bandit>=1.8",
     "desktop-notifier>=6.3.0",  # the Windows notifications: typed, tested and audited here too
     "pip-audit>=2.7",
-    "pystray>=0.19.5",  # the Windows tray: typed and audited here too
+    "pystray>=0.19.5",  # the macOS tray: typed and audited here too
     "pytest>=8.0",
     "ruff>=0.11",
     "rumdl>=0.4",

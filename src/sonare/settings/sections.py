@@ -56,6 +56,7 @@ class Bundle:
     contacts: tuple[Contact, ...] = ()
     scripts: tuple[Script, ...] = ()
     skipped: tuple[str, ...] = ()  # what did not pass validation
+    locked: bool = False  # brings passwords, encrypted with a passphrase
 
 
 def parse(config: dict[str, Any], people: dict[str, Any], scripts: Mapping[str, bytes]) -> Bundle:

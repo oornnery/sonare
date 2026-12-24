@@ -1,5 +1,19 @@
 # Work log
 
+## 2026-12-23 · 0.0.36: encrypted passwords, Ardor's tray on Windows
+
+- Did: `settings/secrets.py` encrypts the passwords of the exported `.zip` with `cryptography` (scrypt and Fernet). The
+  payload carries a hash of the other files, so an edited `config.toml` keeps the passwords locked.
+- Bug: a locked keyring looked empty, so an import could replace a saved password → `Vault.get` returns None for both →
+  `Vault.lacks` raises when the keyring does not answer →
+  `test_a_vault_that_does_not_answer_keeps_its_passwords`. An export with the keyring locked says so too →
+  `test_export_says_when_the_vault_is_locked`.
+- Did: Ardor's tray on Windows. `pystray` stays for macOS; `desktop-notifier` for Windows and macOS, because Ardor's
+  notifications have no buttons there.
+- Checked: Windows 11 VM, the 0.0.35 `.zip` with this code copied in: close to tray, Open Sonare and Quit from the tray
+  menu, a profile switch, and encrypting and decrypting.
+- Checked: 729 tests, lint, types and security.
+
 ## 2026-12-23 · 0.0.36: Ardor 0.0.53
 
 - Did: Ardor 0.0.53. Its change to `open_window()` does not reach Sonare, which has one window.

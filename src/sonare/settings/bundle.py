@@ -5,12 +5,12 @@ sonare-config.zip
 ├── manifest.toml     format, format version, Sonare version, date
 ├── config.toml       [app] [settings] [appearance] [[accounts]] [[variables]] [[webhooks]]
 ├── contacts.toml     [[contacts]]
-└── scripts/<id>.json one script per file (the same JSON as Scripts > Export)
+├── scripts/<id>.json one script per file (the same JSON as Scripts > Export)
+└── secrets.enc       passwords and secret values, only when exported with a passphrase
 ```
 
-No password goes in: account passwords and secret values stay in this machine's vault. Encrypting
-them would need an authenticated cipher, which the stdlib lacks. The file says how many were left
-out.
+Without a passphrase no password goes in: they stay in this machine's vault, and the export says how
+many were left out.
 The JSON .zip of versions 0.0.x (`manifest.json`) is still read.
 """
 
@@ -33,6 +33,7 @@ from sonare.desk import layout
 from sonare.i18n import t
 from sonare.paths import data_dir
 from sonare.settings import prefs as prefs_mod
+from sonare.settings import secrets as secrets_mod
 from sonare.settings import variables as vars_mod
 from sonare.settings import webhooks as hooks_mod
 from sonare.settings.sections import LOCAL_PREFS, Bundle, parse
@@ -45,6 +46,7 @@ if TYPE_CHECKING:
 
 FORMAT, VERSION = 'sonare-config', 1
 MANIFEST, CONFIG, CONTACTS, SCRIPTS = 'manifest.toml', 'config.toml', 'contacts.toml', 'scripts/'
+SECRETS = 'secrets.enc'
 LEGACY_JSON = ('manifest.json', 'accounts.json', 'prefs.json', 'variables.json', 'webhooks.json')
 ZIP_LIMIT = 16 * 1024 * 1024  # bytes of the .zip
 MEMBER_LIMIT = 4 * 1024 * 1024  # bytes of each file inside, already decompressed
@@ -63,14 +65,15 @@ class Exported:
     webhooks: int
     contacts: int
     scripts: int
-    secrets: int  # passwords and secret values left in this machine's vault
+    secrets: int  # passwords and secret values: in the file, or left in this machine's vault
 
 
 # ---------------------------------------------------------------- export
 
 
-def write(store: Store, vault: Vault, target: Path) -> Exported:
-    """Writes the .zip to `target`. Raises `OSError` if it cannot write."""
+def write(store: Store, vault: Vault, target: Path, passphrase: str | None = None) -> Exported:
+    """Writes the .zip to `target`; the passwords go in only with a `passphrase`.
+    Raises `OSError` if it cannot write."""
     db = store.db
     contacts_store.create(db)
     scripts_store.create(db)
@@ -91,17 +94,20 @@ def write(store: Store, vault: Vault, target: Path) -> Exported:
         CONTACTS: dumps({'contacts': [_contact(c) for c in contacts]}),
     }
     parts |= {f'{SCRIPTS}{s.id}.json': dump(s) for s in scripts}
+    files = {name: text.encode() for name, text in parts.items()}
+    secrets = secrets_mod.collect(vault, accounts, variables, envs)
+    if bool(passphrase):  # an empty one never encrypts
+        files[SECRETS] = secrets_mod.seal(secrets, passphrase, files)
     part = target.with_name(target.name + '.part')
     try:
         with zipfile.ZipFile(part, 'w', zipfile.ZIP_DEFLATED) as archive:
-            for name, text in parts.items():
-                archive.writestr(name, text)
+            for name, data in files.items():
+                archive.writestr(name, data)
         part.replace(target)
     finally:
         part.unlink(missing_ok=True)
-    left_out = _secrets(vault, accounts, variables, envs)
     return Exported(
-        len(accounts), len(variables), len(hooks), len(contacts), len(scripts), left_out
+        len(accounts), len(variables), len(hooks), len(contacts), len(scripts), len(secrets)
     )
 
 
@@ -152,15 +158,17 @@ def _contact(c: contacts_store.Contact) -> dict[str, Any]:
     }
 
 
-def _secrets(vault: Vault, accounts, variables, envs) -> int:
-    """How many secrets exist in the vault and, for that reason, did not go in the file."""
-    found = sum(1 for a in accounts if a.register and vault.get(a.id) is not None)
-    return found + sum(
-        1
-        for v in variables
-        if v.kind == 'secret'
-        for env in envs
-        if vault.get(vars_mod.secret_key(env, v.name)) is not None
+def count_secrets(store: Store, vault: Vault) -> int:
+    """How many passwords and secret values an export would leave out. Raises `KeyringError` when
+    the vault does not answer."""
+    return len(
+        secrets_mod.collect(
+            vault,
+            store.accounts(),
+            vars_mod.load(store),
+            vars_mod.environments(store),
+            strict=True,
+        )
     )
 
 
@@ -220,7 +228,7 @@ def _check_names(names: list[str]) -> None:
 def _known(name: str) -> bool:
     if name.startswith(SCRIPTS):
         return name.endswith('.json') and '/' not in name[len(SCRIPTS) :]
-    return name in (MANIFEST, CONFIG, CONTACTS, *LEGACY_JSON)
+    return name in (MANIFEST, CONFIG, CONTACTS, SECRETS, *LEGACY_JSON)
 
 
 def _read_members(archive: zipfile.ZipFile, infos: list[zipfile.ZipInfo]) -> dict[str, bytes]:
@@ -262,8 +270,21 @@ def _read_toml(members: dict[str, bytes]) -> Bundle:
     }
     bundle = parse(_toml(members[CONFIG], CONFIG), people, scripts)
     return replace(
-        bundle, created=_text(manifest, 'created'), app_version=_text(manifest, 'app_version')
+        bundle,
+        created=_text(manifest, 'created'),
+        app_version=_text(manifest, 'app_version'),
+        locked=SECRETS in members,
     )
+
+
+def read_locked(source: Path, passphrase: str) -> tuple[Bundle, secrets_mod.Secrets]:
+    """An exported .zip and its passwords, from one reading of the file, so the settings checked
+    are the ones used. Raises `ValueError` or `OSError` with the reason."""
+    members = _members(source)
+    if MANIFEST not in members:
+        raise BundleError(t('Not a settings file exported by Sonare'))
+    found = _read_toml(members)
+    return found, secrets_mod.unseal(members.pop(SECRETS, b''), passphrase, members)
 
 
 def _text(data: dict[str, Any], key: str) -> str:

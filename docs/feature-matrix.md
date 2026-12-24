@@ -157,7 +157,7 @@ library). The engine is simple-phone 0.1.37.
 | Webhooks with HMAC-SHA256                                                                           | done    | `test_settings`                |                                                              |
 | Appearance: theme, color, radius, scale                                                             | done    | `test_settings`                |                                                              |
 | Export and import the configuration as .zip (TOML); edit `config.toml` in the app or in another one | done    | `test_bundle`, `test_settings` | Merges by id, deletes nothing, copy made first               |
-| Passwords encrypted in the .zip                                                                     | missing |                                | No encryption library among the dependencies                 |
+| Passwords encrypted in the .zip                                                                     | done    | `test_bundle`, `test_settings` | Only the ones missing on the other machine are filled in     |
 
 ## Platform
 

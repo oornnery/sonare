@@ -157,7 +157,7 @@ biblioteca). A engine é o simple-phone 0.1.37.
 | Webhooks com HMAC-SHA256                                                                     | feito  | `test_settings`                |                                                               |
 | Aparência: tema, cor, raio, escala                                                           | feito  | `test_settings`                |                                                               |
 | Exportar e importar a configuração em .zip (TOML); editar o `config.toml` no app ou em outro | feito  | `test_bundle`, `test_settings` | Junta por id, nada apagado, cópia antes                       |
-| Senhas cifradas no .zip                                                                      | falta  |                                | Sem biblioteca de cifra entre as dependências                 |
+| Senhas cifradas no .zip                                                                      | feito  | `test_bundle`, `test_settings` | Só preenche as que faltam na outra máquina                    |
 
 ## Plataforma
 

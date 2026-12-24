@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 from ardor import Look
+from keyring.errors import KeyringLocked
 
 from sonare.automation import store as scripts_store
 from sonare.automation.catalog import new_step
@@ -18,7 +19,7 @@ from sonare.automation.check import dump
 from sonare.automation.model import Script
 from sonare.contacts import store as contacts_store
 from sonare.contacts.store import Contact
-from sonare.settings import bundle, restore
+from sonare.settings import bundle, restore, secrets
 from sonare.settings import prefs as prefs_mod
 from sonare.settings import variables as vars_mod
 from sonare.settings import webhooks as hooks_mod
@@ -33,6 +34,7 @@ if TYPE_CHECKING:
 
 PASSWORD = 'senha-muito-secreta-42'  # noqa: S105 - test value
 SECRET_VALUE = 'valor-do-segredo-77'  # noqa: S105
+PASSPHRASE = 'uma frase bem longa'  # noqa: S105
 SCRIPT = Script('Teste', (new_step('trigger'),), id='s1')
 
 
@@ -174,6 +176,65 @@ def test_export_never_carries_a_password_or_a_secret_value_and_counts_them(tmp_p
     assert done.secrets == 2  # the account password and the secret value
     assert (done.accounts, done.contacts, done.scripts) == (1, 1, 1)
     assert not list(tmp_path.glob('*.part'))
+
+
+def test_passwords_come_back_with_the_passphrase_and_only_where_they_are_missing(tmp_path) -> None:
+    source, target = Machine().fill(), tmp_path / 'c.zip'
+    source.store.save_account(Account('s', 'S', 'pbx.test', '2', remember_password=False))
+    source.vault.set('s', 'so-da-sessao', remember=False)
+    bundle.write(source.store, source.vault, target, PASSPHRASE)
+    with zipfile.ZipFile(target) as archive:
+        everything = b''.join(archive.read(n) for n in archive.namelist())
+    assert PASSWORD.encode() not in everything
+    assert SECRET_VALUE.encode() not in everything
+    assert bundle.read(target).locked
+
+    _, found = bundle.read_locked(target, PASSPHRASE)
+    assert found.accounts == (('a1', PASSWORD),)  # the one of this session only stays out
+    here = Machine().fill()
+    here.vault.set('a1', 'a-daqui', remember=False)
+    here.vault.delete(vars_mod.secret_key('default', 'token'))
+    filled = secrets.restore(found, here.vault, here.store.accounts(), vars_mod.load(here.store))
+    assert list(filled) == ['var:default:token']
+    assert here.vault.get('a1') == 'a-daqui'
+    assert here.vault.get('var:default:token') == SECRET_VALUE
+
+
+def test_a_vault_that_does_not_answer_keeps_its_passwords(tmp_path, monkeypatch) -> None:
+    """`get` says None for a locked vault too: the import must not take that for an empty one."""
+
+    def locked(*_: str) -> None:
+        raise KeyringLocked
+
+    written: list[tuple[str, ...]] = []
+    monkeypatch.setattr('keyring.get_password', locked)
+    monkeypatch.setattr('keyring.set_password', lambda *a: written.append(a))
+    here, found = Machine().fill(), secrets.Secrets((('a1', PASSWORD),))
+    with pytest.raises(KeyringLocked):
+        secrets.restore(found, Vault(), here.store.accounts(), ())
+    assert written == []
+
+
+def test_decrypted_content_of_another_shape_is_refused_with_a_reason() -> None:
+    salt = b's' * secrets.SALT_BYTES
+    token = secrets._cipher(PASSPHRASE, salt).encrypt(b'["x"]')
+    with pytest.raises(ValueError, match='formato desconhecido'):
+        secrets.unseal(secrets.MAGIC + salt + token, PASSPHRASE, {})
+
+
+def test_passwords_stay_locked_with_another_passphrase_or_a_changed_server(tmp_path) -> None:
+    source, target = Machine().fill(), tmp_path / 'c.zip'
+    bundle.write(source.store, source.vault, target, PASSPHRASE)
+    with pytest.raises(ValueError, match='Frase secreta errada'):
+        bundle.read_locked(target, PASSPHRASE + 'x')
+    with zipfile.ZipFile(target) as archive:
+        files = {n: archive.read(n) for n in archive.namelist()}
+    files['config.toml'] = files['config.toml'].replace(b'pbx.test', b'evil.test')
+    with pytest.raises(ValueError, match='mudou depois da exportação'):
+        bundle.read_locked(zipped(tmp_path / 'x.zip', files), PASSPHRASE)
+    files['secrets.enc'] = b'lixo'
+    with pytest.raises(ValueError, match='formato desconhecido'):
+        bundle.read_locked(zipped(tmp_path / 'y.zip', files), PASSPHRASE)
 
 
 def test_export_then_read_gives_back_the_same_things(tmp_path) -> None:

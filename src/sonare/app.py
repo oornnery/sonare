@@ -102,11 +102,15 @@ def start_desktop(services: runtime.Runtime) -> None:
     """The tray, the notifications and the global shortcuts: only with a window."""
     put, store = services.engine.events.put, services.store
     services.hotkeys = Hotkeys(put)
+    if sys.platform != 'darwin':
+        services.tray = ArdorTray(put)
     if sys.platform == 'linux':
-        services.tray, services.notifier = ArdorTray(put), ArdorNotifier(put)
+        services.notifier = ArdorNotifier(put)
         return
     services.notifier = Notifier(put)
     services.notifier.start()
+    if services.tray:
+        return
     services.tray = Tray(put, lambda: any(a.dnd for a in store.accounts()))
     services.tray.start()
 

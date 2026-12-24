@@ -65,6 +65,6 @@ decisions are in [adr/](adr/).
   turning off or removing an account closes only that account.
 - Settings offers only the transports the simple-phone build has (`capabilities()`, read when the engine
   starts). A saved transport that has disappeared stays visible, so it can be changed.
-- On Linux the tray and the notifications are Ardor's; on Windows and macOS they come from `pystray` and
-  `desktop-notifier`.
+- The tray is Ardor's on Linux and Windows, and `pystray`'s on macOS. The notifications are Ardor's on Linux and
+  `desktop-notifier`'s on Windows and macOS, where Ardor's have no buttons.
 - The language is read once, at startup. Changing it in Settings takes effect the next time Sonare opens.

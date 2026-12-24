@@ -71,6 +71,14 @@ class SettingsState(VoiceForm):
     config_opened: bool = False  # config.toml was written and opened: Reload shows
     config_draft: str | None = None  # the config.toml being edited; None: as in the settings
     config_base: str = ''  # the settings, as text, when the edit started
+    # the export and import dialogs
+    pack: str = ''  # 'export' or 'import': the open one
+    pack_secrets: bool = False  # the export takes the passwords along
+    pack_pass: Field = Field()
+    pack_again: Field = Field()
+    pack_error: str = ''
+    pack_path: str = ''  # the .zip being imported
+    pack_text: str = ''  # what it changes here
     nat: str = ''
     look: Look = Look()
     # variables
@@ -219,6 +227,10 @@ class SettingsState(VoiceForm):
             self.error = str(exc)
             return
         self._commit(new)
+
+    def close_pack(self) -> None:
+        self.pack = self.pack_error = self.pack_path = self.pack_text = ''
+        self.pack_pass, self.pack_again, self.pack_secrets = Field(), Field(), False
 
     def reload(self) -> None:
         """After importing: everything Settings shows comes from the database again."""
