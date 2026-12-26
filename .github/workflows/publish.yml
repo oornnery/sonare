@@ -1,6 +1,6 @@
 name: publish
 
-# A tag vX.Y.Z builds the Windows installer, the Linux AppImage, the wheel and the sdist, opens a GitHub
+# A tag vX.Y.Z builds the Windows installer, the Linux AppImage, the macOS app, the wheel and the sdist, opens a GitHub
 # Release and publishes the same wheel and sdist to PyPI. Trusted Publishing (OIDC): no stored token.
 # PyPI publisher: owner oornnery, repository sonare, workflow publish.yml, environment pypi.
 # Run by hand (Actions > publish > Run workflow) it builds everything and keeps
@@ -72,8 +72,54 @@ jobs:
           path: dist/*.AppImage
           if-no-files-found: error
 
+  macos:
+    needs: check
+    strategy:
+      matrix:
+        include:
+          - { runner: macos-15, chip: apple-silicon }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      APP: build/sonare/macos/app/Sonare.app/Contents/MacOS/Sonare
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Versions from the lock, as constraints for the installer
+        run: |
+          uv export --frozen --no-dev --no-emit-project --no-hashes -o constraints.txt
+          echo "PIP_CONSTRAINT=$PWD/constraints.txt" >> "$GITHUB_ENV"
+      - name: Disk image
+        run: |
+          uvx --python 3.14 briefcase package macOS -p dmg --adhoc-sign --no-input
+          mv dist/*.dmg "dist/Sonare-$(uv version --short)-macos-${{ matrix.chip }}.dmg"
+      - name: The app opens and stays open
+        run: |
+          "$APP" --screenshot "$PWD/macos.png"
+          "$APP" > macos.log 2>&1 & pid=$!
+          sleep 20
+          cat macos.log
+          kill -0 "$pid"
+          screencapture -x macos-window.png || true
+          kill "$pid"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macos-${{ matrix.chip }}-check
+          path: |
+            macos*.png
+            macos.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.chip }}
+          path: dist/*.dmg
+          if-no-files-found: error
+      - name: The tests on macOS
+        if: always()  # a failure here must not hide what the app did
+        run: uv sync --locked && uv run task test
+
   release:
-    needs: [windows, linux]
+    needs: [windows, linux, macos]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -86,6 +132,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: dist
+          pattern: '!*-check'  # the check pictures stay out of the release
           merge-multiple: true
       - name: Checksums
         run: cd dist && sha256sum * > SHA256SUMS

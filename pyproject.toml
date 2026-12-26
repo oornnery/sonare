@@ -109,6 +109,16 @@ long_description = "Open-source SIP softphone for calls, contacts, messages, cal
 sources = ["src/sonare"]
 icon = "packaging/sonare"
 
+[tool.briefcase.app.sonare.permission]
+microphone = "Sonare uses the microphone in your calls."
+
+[tool.briefcase.app.sonare.macOS]
+universal_build = false  # one app per chip: simple-phone has no universal2 wheel
+requirement_installer_args = ["--no-binary", "proxy-tools"]  # as on Windows
+
+[tool.briefcase.app.sonare.macOS.entitlement]
+"com.apple.security.device.audio-input" = true  # the microphone, once the app is signed for real
+
 [tool.briefcase.app.sonare.windows]
 # pywebview needs proxy-tools, published only as source (pure Python); Briefcase asks for wheels only
 requirement_installer_args = ["--no-binary", "proxy-tools"]
