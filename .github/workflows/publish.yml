@@ -89,6 +89,11 @@ jobs:
         run: |
           uv export --frozen --no-dev --no-emit-project --no-hashes -o constraints.txt
           echo "PIP_CONSTRAINT=$PWD/constraints.txt" >> "$GITHUB_ENV"
+      # Briefcase takes only wheels here, and proxy-tools (from pywebview) is published as source
+      - name: Wheel of proxy-tools
+        run: |
+          uvx pip wheel --no-deps -w wheels "$(grep -o '^proxy-tools==[0-9.]*' constraints.txt)"
+          echo "PIP_FIND_LINKS=$PWD/wheels" >> "$GITHUB_ENV"
       - name: Disk image
         run: |
           uvx --python 3.14 briefcase package macOS -p dmg --adhoc-sign --no-input

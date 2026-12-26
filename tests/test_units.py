@@ -181,7 +181,7 @@ def test_only_a_password_that_is_one_reference_is_replaced() -> None:
 @pytest.fixture
 def profile_root(tmp_path, monkeypatch):
     monkeypatch.setenv('XDG_DATA_HOME', str(tmp_path))
-    monkeypatch.setenv('APPDATA', str(tmp_path))
+    monkeypatch.setattr('sys.platform', 'linux')
     paths.active_profile.cache_clear()
     yield tmp_path / 'sonare'
     paths.active_profile.cache_clear()

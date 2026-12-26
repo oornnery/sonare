@@ -114,7 +114,6 @@ microphone = "Sonare uses the microphone in your calls."
 
 [tool.briefcase.app.sonare.macOS]
 universal_build = false  # one app per chip: simple-phone has no universal2 wheel
-requirement_installer_args = ["--no-binary", "proxy-tools"]  # as on Windows
 
 [tool.briefcase.app.sonare.macOS.entitlement]
 "com.apple.security.device.audio-input" = true  # the microphone, once the app is signed for real

@@ -225,6 +225,7 @@ def open_general(desk) -> None:
 
 
 def test_autostart_writes_and_removes_the_desktop_entry(desk, tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr('sys.platform', 'linux')
     monkeypatch.setenv('XDG_CONFIG_HOME', str(tmp_path / 'cfg'))
     entry = tmp_path / 'cfg' / 'autostart' / 'sonare.desktop'
     open_general(desk)
@@ -239,6 +240,7 @@ def test_autostart_writes_and_removes_the_desktop_entry(desk, tmp_path, monkeypa
 
 
 def test_autostart_reads_the_entry_that_is_already_there(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr('sys.platform', 'linux')
     monkeypatch.setenv('XDG_CONFIG_HOME', str(tmp_path))
     assert not autostart.enabled()
     autostart.set_enabled(True)

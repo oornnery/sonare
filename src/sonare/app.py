@@ -11,7 +11,7 @@ from pathlib import Path
 
 from ardor import App
 
-from sonare import i18n, instance, runtime
+from sonare import i18n, instance, microphone, runtime
 from sonare.automation import views as automation
 from sonare.contacts import views as contacts
 from sonare.desktop import ArdorNotifier, ArdorTray, Notifier, Tray
@@ -111,6 +111,7 @@ def start_desktop(services: runtime.Runtime) -> None:
     services.notifier.start()
     if services.tray:
         return
+    microphone.ask()
     services.tray = Tray(put, lambda: any(a.dnd for a in store.accounts()))
     services.tray.start()
 
