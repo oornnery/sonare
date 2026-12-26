@@ -38,6 +38,20 @@ def test_recent_call_shows_the_contact_name_when_the_number_matches(desk) -> Non
     assert 'Diego Alves' in [n.props.get('text') for row in keyed for n in iter_nodes(row)]
 
 
+def test_the_contact_button_calls_the_contact_and_not_the_last_number(desk) -> None:
+    desk.ui.navigate('contacts')
+    desk.ui.click('new-contact')
+    desk.ui.type('c-name', 'Diego Alves')
+    desk.ui.type('c-number-0', '1007@pbx.test')
+    desk.ui.click('c-save')
+    desk.emit(EngineStarted(('PCMA/8000/1',), '0.1.38'), CallEnded(RECORD))
+    desk.ui.navigate('home')
+    desk.ui.click(f'home-call-{desk.state.contacts.items[0].id}')
+    dialed = [c[2] for c in desk.engine.commands if c[0] == 'dial']
+    assert len(dialed) == 1
+    assert '1007@pbx.test' in dialed[0]
+
+
 def test_recent_call_without_contact_keeps_the_number(desk) -> None:
     desk.emit(CallEnded(replace(RECORD, remote='sip:1009@pbx.test')))
     desk.ui.navigate('home')

@@ -286,7 +286,7 @@ def ended_buttons(r: CallRecord):
         t('Call again'),
         icon='phone',
         variant='primary',
-        on_click=Sonare.redial,
+        on_click=Sonare.dial_typed,
         value=r.remote,
         key=f'redial-{r.id}',
     )

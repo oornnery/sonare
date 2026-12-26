@@ -81,6 +81,7 @@ class SettingsState(VoiceForm):
     pack_text: str = ''  # what it changes here
     nat: str = ''
     look: Look = Look()
+    language: str = i18n.DEFAULT  # the chosen one; it applies the next time Sonare opens
     # variables
     variables: tuple[vars_mod.Variable, ...] = ()
     secrets_set: tuple[
@@ -115,7 +116,7 @@ class SettingsState(VoiceForm):
     def boot(self) -> None:
         store = rt().store
         self._fill(prefs_mod.load(store))
-        self.look = look_of(store)
+        self.look, self.language = look_of(store), i18n.chosen()
         set_theme(self.look.mode)
         self.variables, self.envs = vars_mod.load(store), vars_mod.environments(store)
         self.env = store.get('var_env', vars_mod.DEFAULT_ENV)
@@ -302,6 +303,7 @@ class SettingsState(VoiceForm):
 
     def choose_language(self, code: str) -> None:
         i18n.choose(code)
+        self.language = code
         confirm(
             t('The language changes when Sonare opens again. Closing now hangs up calls.'),
             SettingsState.close_app,

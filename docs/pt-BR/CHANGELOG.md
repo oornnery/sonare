@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.38
+
+- Numa chamada, dígitos in-band e RFC 4733 enviados em sequência rápida chegam todos. Antes alguns se perdiam.
+  simple-phone 0.1.38.
+- **Ligar de novo** no Histórico, o botão de ligar de um contato no Início e os contatos do discador discam aquele
+  número. Eles discavam o último número que você tinha chamado.
+- Ajustes > Geral > Idioma mostra o idioma escolhido enquanto o antigo ainda está em uso.
+- Ardor 0.0.58.
+
 ## 0.0.37
 
 - Contatos, Mensagens, Logs, Contas, Scripts e Ajustes > Variáveis: sem nada para mostrar, a mensagem fica no fundo da

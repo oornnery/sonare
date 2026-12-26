@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.38
+
+- In a call, in-band and RFC 4733 digits sent close together all arrive. Some were lost before. simple-phone 0.1.38.
+- **Call again** in History, the call button of a contact in Home and the contacts of the dialer dial that number. They
+  dialed the last number you had called.
+- Settings > General > Language shows the language you chose while the old one is still in use.
+- Ardor 0.0.58.
+
 ## 0.0.37
 
 - Contacts, Messages, Logs, Accounts, Scripts and Settings > Variables: with nothing to show, the message sits on the

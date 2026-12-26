@@ -4,7 +4,8 @@ import pytest
 
 from sonare.desk.layout import DOCK_MAX, DOCK_MIN, DOCK_WIDTH, clamp_dock
 from sonare.desk.state import DeskState
-from sonare.telephony.models import DIRECT
+from sonare.telephony.models import DIRECT, CallEnded, EngineStarted
+from test_history import RECORD
 
 
 def with_account(desk):
@@ -58,6 +59,21 @@ def test_dnd_and_auto_are_disabled_on_direct_calls(desk) -> None:
     assert desk.ui.find('mode-dnd').props['disabled']
     assert desk.ui.find('mode-auto').props['disabled']
     assert not desk.ui.find('mode-record').props.get('disabled')
+
+
+def test_a_contact_in_the_dialer_is_called_and_not_the_last_number(desk) -> None:
+    desk.ui.navigate('contacts')
+    desk.ui.click('new-contact')
+    desk.ui.type('c-name', 'Diego Alves')
+    desk.ui.type('c-number-0', '1007@pbx.test')
+    desk.ui.click('c-save')
+    desk.emit(EngineStarted(('PCMA/8000/1',), '0.1.38'), CallEnded(RECORD))
+    desk.ui.click('fab')
+    desk.ui.change('dialer-tab', 'contacts')
+    desk.ui.click(f'dial-contact-{desk.state.contacts.items[0].id}')
+    dialed = [c[2] for c in desk.engine.commands if c[0] == 'dial']
+    assert len(dialed) == 1
+    assert '1007@pbx.test' in dialed[0]
 
 
 def test_redial_is_disabled_until_a_number_was_dialed(desk) -> None:

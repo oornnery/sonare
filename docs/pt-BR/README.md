@@ -1,5 +1,14 @@
 # Sonare
 
+[![lint](https://img.shields.io/github/actions/workflow/status/oornnery/sonare/lint.yml?branch=master&label=lint)](https://github.com/oornnery/sonare/actions/workflows/lint.yml)
+[![test](https://img.shields.io/github/actions/workflow/status/oornnery/sonare/test.yml?branch=master&label=test)](https://github.com/oornnery/sonare/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/oornnery/sonare)](https://github.com/oornnery/sonare/releases/latest)
+[![PyPI](https://img.shields.io/pypi/v/sonare)](https://pypi.org/project/sonare/)
+[![Python](https://img.shields.io/pypi/pyversions/sonare)](https://pypi.org/project/sonare/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/sonare)](https://pypistats.org/packages/sonare)
+[![GitHub downloads](https://img.shields.io/github/downloads/oornnery/sonare/total)](https://github.com/oornnery/sonare/releases)
+[![license](https://img.shields.io/github/license/oornnery/sonare)](../../LICENSE)
+
 Softphone SIP para desktop com diagnóstico de chamadas, em Python. In English:
 [README](../../README.md).
 
