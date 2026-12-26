@@ -12,6 +12,8 @@
   the value of the app, and the app gave it the language in use.
 - Did: badges in both READMEs, and the Python versions in the package metadata, which the Python badge reads.
 - Checked: the three tests fail on the old code. 740 tests, lint, types and security.
+- Checked: 0.0.38 published. The files match `SHA256SUMS`, GitHub and PyPI; the AppImage and `uvx sonare` open; the
+  `PKGBUILD` builds, and the winget manifests pass their schemas.
 
 ## 2026-12-24 · 0.0.38: simple-phone 0.1.38, Ardor 0.0.56
 
