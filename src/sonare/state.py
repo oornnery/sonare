@@ -425,8 +425,8 @@ class Sonare(AccountsMixin, CommandsMixin, LiveMixin, ConfigMixin, State):
         if not self.calls:  # in a call, the button is Hang up and Enter does not dial another
             self._dial(self.number.value)
 
-    def redial(self, target: str = '') -> None:
-        target = target or next((r.remote for r in self.history if not r.incoming), '')
+    def redial(self) -> None:
+        target = next((r.remote for r in self.history if not r.incoming), '')
         if not target:
             toast(t('No call to repeat'))
             return

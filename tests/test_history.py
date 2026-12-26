@@ -12,6 +12,7 @@ from sonare.telephony.models import (
     Digit,
     DtmfEnded,
     DtmfSeen,
+    EngineStarted,
     LevelsSeen,
     RtpSeen,
     SipSeen,
@@ -107,6 +108,19 @@ def test_ended_call_shows_only_the_buttons_that_work(desk) -> None:
     assert 'Mudo' not in tree(desk)
     assert 'Transferir' not in tree(desk)
     assert not desk.ui.find(f'redial-{desk.state.history[0].id}').props.get('disabled')
+
+
+def test_call_again_dials_the_open_call_and_not_the_last_one(desk) -> None:
+    old = replace(RECORD, ref='old', call_id='old', incoming=True, remote='sip:1005@pbx.test')
+    desk.emit(EngineStarted(('PCMA/8000/1',), '0.1.38'), CallEnded(old))
+    desk.emit(CallEnded(replace(RECORD, ref='new', call_id='new')))
+    opened = next(r for r in desk.state.history if '1005' in r.remote)
+    desk.ui.navigate('history')
+    desk.ui.click(f'record-{opened.id}')
+    desk.ui.click(f'redial-{opened.id}')
+    dialed = [c[2] for c in desk.engine.commands if c[0] == 'dial']
+    assert len(dialed) == 1
+    assert '1005@pbx.test' in dialed[0]
 
 
 def test_failed_outgoing_call_says_why_in_its_badge(desk) -> None:

@@ -217,6 +217,7 @@ class ConfigMixin:
             self.prefs.config_draft = None
         if found.language and found.language != i18n.chosen():
             i18n.choose(found.language)
+            self.prefs.language = found.language
         total = [sum(getattr(c, f) for c in merged.counts.values()) for f in ('new', 'updated')]
         toast(
             t('Settings imported'),

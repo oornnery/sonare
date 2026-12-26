@@ -90,7 +90,8 @@ class CommandsMixin:
             self.ask_transfer(call.ref)
 
     def dial_typed(self, text: str) -> None:
-        """The palette's "Call <text>": same path as the dialer."""
+        """The palette's "Call <text>" and the call buttons of a contact or an ended call: same
+        path as the dialer."""
         self._dial(text)
 
     # ------------------------------------------------------------ screens

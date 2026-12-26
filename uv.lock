@@ -1096,7 +1096,7 @@ wheels = [
 
 [[package]]
 name = "pyardor"
-version = "0.0.56"
+version = "0.0.58"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyside6", marker = "sys_platform == 'linux'" },
@@ -1104,9 +1104,9 @@ dependencies = [
     { name = "qtpy", marker = "sys_platform == 'linux'" },
     { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9f/8b/2449f4095d2d961622611b0d0502343400714a479d916b7118559fbae07e/pyardor-0.0.56.tar.gz", hash = "sha256:c76cd871f5def51e2a89a8badf1eacc47102978901c1247d94158806ca5d6aeb", size = 3153516, upload-time = "2026-12-24T03:44:35.439Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0a/1d/fb0605cca4f70588f9418b6821f60daf61c6f63764136b3c0f0d345839c0/pyardor-0.0.58.tar.gz", hash = "sha256:d792885126355da1c9255be0142bf23139beac6f6be65ecba88e8bd128e13747", size = 3155953, upload-time = "2026-12-26T06:17:31.08Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/67/a5/44491d7e14696cf933a2f3262909ea8dd986573cf76663c2b41dd6da61ce/pyardor-0.0.56-py3-none-any.whl", hash = "sha256:921f5d4de8579c432452ea8f6f2fa9d725214a125162949718dfb5f9cd3415a2", size = 3326972, upload-time = "2026-12-24T03:44:34.015Z" },
+    { url = "https://files.pythonhosted.org/packages/51/0f/5c19362347b7f85c90b2b6a96dda9847ad0d9a413965cd16ca9eda5aa8e2/pyardor-0.0.58-py3-none-any.whl", hash = "sha256:a0bfc32fe11a8ae9384b6628ec706fe01af5b801e5eb866e20e1c0bf1bfcdaef", size = 3329491, upload-time = "2026-12-26T06:17:29.23Z" },
 ]
 
 [[package]]
@@ -1648,7 +1648,7 @@ requires-dist = [
     { name = "cryptography", specifier = ">=46" },
     { name = "desktop-notifier", marker = "sys_platform != 'linux'", specifier = ">=6.3.0" },
     { name = "keyring", specifier = ">=25" },
-    { name = "pyardor", specifier = ">=0.0.56,<0.0.57" },
+    { name = "pyardor", specifier = ">=0.0.58,<0.0.59" },
     { name = "pynput", specifier = ">=1.8.2" },
     { name = "pystray", marker = "sys_platform == 'darwin'", specifier = ">=0.19.5" },
     { name = "simple-phone", specifier = ">=0.1.38" },

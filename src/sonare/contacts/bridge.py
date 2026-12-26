@@ -97,7 +97,7 @@ def chat_with(s: Sonare, number: str) -> None:
     open_chat(s, number)
 
 
-def show_chat(s: Sonare, _: object = None) -> None:
+def show_chat(s: Sonare) -> None:
     """The open conversation, seen on the Messages page."""
     navigate('messages')
 

@@ -477,6 +477,7 @@ def test_language_choice_is_saved_for_next_start_and_says_so(desk, monkeypatch, 
     desk.ui.change('language', 'en')
     desk.ui.answer('no')
     assert choice.read_text(encoding='utf-8') == 'en'
+    assert desk.ui.find('language').props['value'] == 'en'  # the choice, not the one in use
     assert i18n.t('O idioma muda na próxima abertura do Sonare.') in desk.ui.toasts
 
 

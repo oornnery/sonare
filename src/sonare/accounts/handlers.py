@@ -128,8 +128,8 @@ class AccountsMixin:
 
     # ------------------------------------------------------------ editor
 
-    def new_account(self, kind: str = 'register') -> None:
-        self.form = AccountForm(open=True, kind=kind)
+    def new_account(self) -> None:
+        self.form = AccountForm(open=True)
         navigate('accounts')
 
     def edit_account(self, account_id: str) -> None:

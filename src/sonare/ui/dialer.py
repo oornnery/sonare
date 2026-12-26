@@ -278,7 +278,7 @@ def dialer_contacts(s: Sonare):
             title=person.name,
             description=person.numbers[0],
             icon='phone',
-            on_click=Sonare.redial,
+            on_click=Sonare.dial_typed,
             value=person.numbers[0],
             key=f'dial-contact-{person.id}',
             size='sm',

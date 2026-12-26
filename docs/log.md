@@ -1,5 +1,18 @@
 # Work log
 
+## 2026-12-26 · 0.0.38: the call buttons dial the right number, Ardor 0.0.58
+
+- Did: Ardor 0.0.58. Since 0.0.57 it refuses a handler whose value parameter has a default.
+- Bug: "Call again" in History, the call button of a contact in Home and the contacts of the dialer dialed the last
+  outgoing number, because `redial(target='')` kept its default and the value of the button was lost → a handler that
+  takes a value has no default → `test_call_again_dials_the_open_call_and_not_the_last_one`,
+  `test_the_contact_button_calls_the_contact_and_not_the_last_number`,
+  `test_a_contact_in_the_dialer_is_called_and_not_the_last_number`. All use `dial_typed` now.
+- Did: Settings > General > Language shows the chosen language (`SettingsState.language`). A control now goes back to
+  the value of the app, and the app gave it the language in use.
+- Did: badges in both READMEs, and the Python versions in the package metadata, which the Python badge reads.
+- Checked: the three tests fail on the old code. 740 tests, lint, types and security.
+
 ## 2026-12-24 · 0.0.38: simple-phone 0.1.38, Ardor 0.0.56
 
 - Did: simple-phone 0.1.38, where in-band and RFC 4733 digits sent close together wait for each other. A digit

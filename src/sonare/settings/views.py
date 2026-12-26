@@ -662,7 +662,7 @@ def general(s: Sonare):
     p = s.prefs
     with Card():
         yield Select(
-            i18n.current,
+            p.language,
             [(c, i18n.NAMES.get(c, c)) for c in i18n.available()],
             label=t('Language'),
             key='language',

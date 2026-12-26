@@ -265,7 +265,7 @@ def contacts_card(s: Sonare, action):
                     variant='ghost',
                     size='sm',
                     tooltip=t('Call {name}', name=person.name),
-                    on_click=Sonare.redial,
+                    on_click=Sonare.dial_typed,
                     value=number,
                     disabled=not number,
                     key=f'home-call-{person.id}',
